@@ -115,11 +115,12 @@
     }
     return shuffle(take(FOCUS_N, true).concat(take(TOTAL - FOCUS_N, false)));
   }
-  function pickPractice(mode){
+  function pickPractice(mode, forceTag){
     var recent = S.recent.slice(-18);
     var tags = []; for(var i = 1; i <= 20; i++) tags.push(i);
     var tg;
-    if(mode === 'weak'){
+    if(forceTag){ tg = +forceTag; }
+    else if(mode === 'weak'){
       var w = tags.map(function(x){ var r = combinedRate(x); return (r == null ? 0.25 : Math.max(0.05, r / 100) + 0.05) * (x === 1 || x === 5 ? 2.5 : 1); });
       var tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, acc = 0; tg = 20;
       for(var j = 0; j < w.length; j++){ acc += w[j]; if(r <= acc){ tg = tags[j]; break; } }
@@ -329,11 +330,11 @@
     w.appendChild(g); w.appendChild(btn('← Quay lại', '', function(){ setView('home'); }));
     return w;
   }
-  function startPractice(mode){
-    newSess(); S.prAct = { mode: mode, q: pickPractice(mode), tries: 0, errTags: [], hadErr: false, shown: false };
+  function startPractice(mode, forceTag){
+    newSess(); S.prAct = { mode: mode, ft: forceTag || 0, q: pickPractice(mode, forceTag), tries: 0, errTags: [], hadErr: false, shown: false };
     persist(); setView('practice');
   }
-  function nextPractice(){ var m = S.prAct ? S.prAct.mode : 'full'; S.prAct = { mode: m, q: pickPractice(m), tries: 0, errTags: [], hadErr: false, shown: false }; persist(); render(); try{ root.scrollIntoView({ block: 'start' }); }catch(e){} }
+  function nextPractice(){ var m = S.prAct ? S.prAct.mode : 'full', ft = S.prAct ? S.prAct.ft : 0; S.prAct = { mode: m, ft: ft, q: pickPractice(m, ft), tries: 0, errTags: [], hadErr: false, shown: false }; persist(); render(); try{ root.scrollIntoView({ block: 'start' }); }catch(e){} }
 
   function rPractice(){
     var A = S.prAct; if(!A){ return rPMode(); }
@@ -341,7 +342,7 @@
     var q = BY[A.q]; if(!q){ S.prAct = null; return rPMode(); }
     curStart = curStart || Date.now();
     var w = h('div', 'gp-card');
-    w.appendChild(h('div', 'gp-row', [h('b', null, A.mode === 'weak' ? '🎯 Luyện chủ điểm yếu' : '🎲 Random Practice'), h('span', 'gp-dir', dirLabel(q)), h('span', 'gp-mut', 'Đã làm ' + SESS.n + ' câu trong lượt này')]));
+    w.appendChild(h('div', 'gp-row', [h('b', null, A.ft ? '🎯 Luyện chủ điểm: ' + (GPG.TAGNAME[A.ft] || '') : A.mode === 'weak' ? '🎯 Luyện chủ điểm yếu' : '🎲 Random Practice'), h('span', 'gp-dir', dirLabel(q)), h('span', 'gp-mut', 'Đã làm ' + SESS.n + ' câu trong lượt này')]));
     w.appendChild(h('div', 'gp-q', q.d === 've' ? q.vi : q.en));
     var ta = h('textarea', null, null, { placeholder: q.d === 've' ? 'Viết câu tiếng Anh...' : 'Dịch sang tiếng Việt...', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off' });
     if(A.last) ta.value = A.last;
@@ -461,6 +462,15 @@
   b2.addEventListener('click', function(){ sub = 'gp'; sync(); render(); });
   try{ new MutationObserver(sync).observe(btnW, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(sync).observe(hostW, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){}
   pr.addEventListener('click', function(){ setTimeout(sync, 30); });
+
+  /* lối tắt từ bài tự chấm Writing: mở Grammar Practice, luyện đúng chủ điểm đã sai */
+  window.GP_JUMP = function(tag){
+    tag = +tag; if(!(tag >= 1 && tag <= 20)) return;
+    if(!btnW.classList.contains('on')) btnW.click();
+    sub = 'gp'; sync();
+    startPractice('weak', tag);
+    try{ bar.scrollIntoView({ block: 'start', behavior: 'smooth' }); }catch(e){}
+  };
 
   /* ---------- đăng nhập + đồng bộ ---------- */
   function boot(a){

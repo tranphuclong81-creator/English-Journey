@@ -113,7 +113,7 @@ function css(){if(document.getElementById('wx-sc-css'))return;var s=document.cre
  '.sc-h{font-weight:900;font-size:16px;margin:16px 0 6px}.sc-ul{list-style:none;margin:0;padding:0}.sc-ul li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;margin:5px 0;border-radius:10px;border:2px solid #e1cfa6;background:#fff;line-height:1.45;font-size:14.5px}'+
  '.sc-ul li.ok{border-color:#9ad3a8;background:#eefaf1}.sc-ul li.no{border-color:#f0b4ab;background:#fff3f1}.sc-ul li i{font-style:normal;flex:0 0 auto;font-weight:900}.sc-ul li small{display:block;color:#6b5a45;font-size:13px}'+
  '.sc-err{border:2px solid #f0b4ab;background:#fff8f6;border-radius:10px;padding:9px 11px;margin:7px 0;font-size:14.5px;line-height:1.5}.sc-err .s{font-style:italic;margin-bottom:4px}.sc-err mark{background:#ffe08a;padding:0 2px;border-radius:3px}'+
- '.sc-err .t{display:inline-block;font-size:11.5px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px}.sc-note{font-size:13.5px;color:#6b5a45;margin:10px 0 0}.sc-good{border:2px solid #9ad3a8;background:#eefaf1;border-radius:10px;padding:10px 12px;font-weight:700}';
+ '.sc-jumps{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sc-jump{background:#fff;font-size:14.5px;padding:8px 14px;min-height:40px;text-align:left}.sc-err button.t{border:0;cursor:pointer;font-family:inherit}.sc-err .t{display:inline-block;font-size:11.5px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px}.sc-note{font-size:13.5px;color:#6b5a45;margin:10px 0 0}.sc-good{border:2px solid #9ad3a8;background:#eefaf1;border-radius:10px;padding:10px 12px;font-weight:700}';
  document.head.appendChild(s);}
 
 function cls(v){return v>=7.5?'g':v>=5?'m':'b';}
@@ -146,8 +146,12 @@ function render(out,text,lesson){
  h+='<div class="sc-h">🧩 2. Ngữ pháp ('+Gm.list.reduce(function(a,x){return a+x.e.length;},0)+' lỗi trong '+Gm.count+' câu)</div>';
  if(!Gm.list.length)h+='<div class="sc-good">Không phát hiện lỗi ngữ pháp thường gặp. Rất tốt! 🎉</div>';
  else{var shown=0;Gm.list.forEach(function(x){if(shown>=14)return;var sh=esc(x.s);x.e.forEach(function(e){if(e.f){try{var rx=new RegExp('(^|[^A-Za-z])('+esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![A-Za-z])','i');if(!/<mark>/.test(sh)||true)sh=sh.replace(rx,function(a,b,c){return b+'<mark>'+c+'</mark>';});}catch(er){}}});
-   h+='<div class="sc-err"><div class="s">'+sh+'</div>';x.e.forEach(function(e){shown++;h+='<div><span class="t">'+esc(e.t.map(function(t){return root.GPG.TAGNAME[t]||'';}).filter(Boolean).join(' / ')||'Grammar')+'</span>'+esc(e.m)+'</div>';});h+='</div>';});
+   h+='<div class="sc-err"><div class="s">'+sh+'</div>';x.e.forEach(function(e){shown++;h+='<div>'+(e.t[0]?'<button type="button" class="t" data-jump="'+e.t[0]+'" title="Luyện chủ điểm này">'+esc(root.GPG.TAGNAME[e.t[0]]||'Grammar')+' ➜</button>':'')+esc(e.m)+'</div>';});h+='</div>';});
    if(Gm.list.length>14)h+='<p class="sc-note">… còn thêm lỗi ở các câu sau, em sửa các câu trên rồi chấm lại nhé.</p>';}
+ var tc={};Gm.list.forEach(function(x){x.e.forEach(function(e){var t=e.t[0];if(t)tc[t]=(tc[t]||0)+1;});});
+ var tk=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a];});
+ if(tk.length){h+='<div class="sc-h">🎯 Luyện ngay điểm yếu của em</div><p class="sc-note" style="margin:0 0 6px">Bấm để mở Grammar Practice và luyện đúng chủ điểm em vừa sai:</p><div class="sc-jumps">';
+  tk.slice(0,5).forEach(function(t){h+='<button type="button" class="sc-btn sc-jump" data-jump="'+t+'">'+esc(root.GPG.TAGNAME[t]||'Grammar')+' · '+tc[t]+' lỗi ➜</button>';});h+='</div>';}
  h+='<p class="sc-note">Máy chỉ bắt được các lỗi phổ biến (mạo từ, hoà hợp chủ–vị, bị động, dạng động từ, dấu câu…). Em sửa bài rồi bấm <b>Tự chấm</b> lần nữa để xem điểm tăng.</p>';
  out.innerHTML=h;}
 
@@ -155,6 +159,7 @@ function mount(host,o){
  css();var w=document.createElement('div');w.className='sc-wrap';
  w.innerHTML='<button type="button" class="sc-btn">✅ Tự chấm bài</button><div class="sc-out" aria-live="polite"></div>';
  host.appendChild(w);var out=w.querySelector('.sc-out');
+ out.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-jump]');if(!b)return;var J=root.GP_JUMP||(root.parent&&root.parent!==root&&root.parent.GP_JUMP);if(J)J(b.getAttribute('data-jump'));else b.textContent='Mở tab Practice → Writing → Grammar Practice để luyện nhé';});
  w.querySelector('.sc-btn').onclick=function(){render(out,String(o.getText()||''),o.lesson);try{out.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
  return {render:function(){render(out,String(o.getText()||''),o.lesson);}};}
 
