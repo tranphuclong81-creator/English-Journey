@@ -1,0 +1,485 @@
+/* Grammar Practice – tab con trong Practice → Writing.
+   Màn hình: Home · Giới thiệu bài test · Câu hỏi test · Báo cáo · Random Practice (chọn chế độ / làm bài) · Tổng kết luyện tập.
+   Dữ liệu lưu theo từng học sinh: localStorage (cache) + books/<myId>/gramprac/state. Bài test chính thức và luyện tự do tách riêng. */
+(function(){
+  'use strict';
+  var hostW = document.getElementById('practiceHostW'), btnW = document.getElementById('prSkW');
+  if(!hostW || !btnW || !window.GP_BANK || !window.GPG) return;
+  var GPG = window.GPG, BANK = window.GP_BANK, BY = {};
+  BANK.forEach(function(q){ BY[q.id] = q; });
+  var TOTAL = 30, HALF = 15, XP_FIRST = 3, XP_FIX = 1, XP_DAY_Q = 20;
+
+  /* ---------- tiện ích DOM ---------- */
+  function h(tag, cls, kids, attrs){
+    var e = document.createElement(tag); if(cls) e.className = cls;
+    if(attrs) Object.keys(attrs).forEach(function(k){ if(k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); });
+    (kids == null ? [] : Array.isArray(kids) ? kids : [kids]).forEach(function(c){ if(c == null || c === false) return; e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function t(s){ return document.createTextNode(s); }
+  function btn(label, cls, fn, dis){ var b = h('button', 'gp-btn ' + (cls || ''), label, { type: 'button' }); if(dis) b.disabled = true; b.addEventListener('click', fn); return b; }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtT(sec){ sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return m >= 60 ? Math.floor(m / 60) + ' giờ ' + pad(m % 60) + ' phút' : pad(m) + ':' + pad(s); }
+  function dayKey(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function pct(a, b){ return b ? Math.round(100 * a / b) : 0; }
+
+  /* ---------- giao diện (CSS) ---------- */
+  var css = '' +
+  '.gp{--gp-ink:var(--ink,#2b2118);--gp-mut:var(--ink-muted,#7a6a58);--gp-line:var(--line,#e2d6bd);--gp-sur:var(--surface,#fff);--gp-ok:#2f9e5b;--gp-bad:#d64541;--gp-warn:#d98a1f;--gp-acc:#7a4b22;color:var(--gp-ink);max-width:780px;margin:0 auto;font-family:inherit}' +
+  '.gp *{box-sizing:border-box}' +
+  '.gp-sub{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}' +
+  '.gp-st{flex:1 1 180px;border:1.5px solid var(--line,#e2d6bd);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#2b2118);font:inherit;font-weight:800;font-size:15px;padding:10px 14px;cursor:pointer;text-align:left}' +
+  '.gp-st.on{border-color:#7a4b22;box-shadow:0 0 0 2px rgba(122,75,34,.18);background:var(--surface,#fff)}' +
+  '.gp-card{background:var(--gp-sur);border:1.5px solid var(--gp-line);border-radius:16px;padding:16px;margin:0 0 12px}' +
+  '.gp h2{font-size:22px;margin:0 0 4px}.gp h3{font-size:17px;margin:0 0 8px}.gp p{margin:6px 0}' +
+  '.gp-mut{color:var(--gp-mut);font-size:14px}' +
+  '.gp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--gp-line);background:var(--gp-sur);color:var(--gp-ink);font:inherit;font-weight:800;font-size:15px;border-radius:12px;padding:11px 18px;cursor:pointer}' +
+  '.gp-btn:hover{border-color:var(--gp-acc)}.gp-btn[disabled]{opacity:.5;cursor:not-allowed}' +
+  '.gp-btn.pri{background:#7a4b22;border-color:#7a4b22;color:#fff}.gp-btn.ok{background:var(--gp-ok);border-color:var(--gp-ok);color:#fff}.gp-btn.sm{padding:6px 12px;font-size:13px}' +
+  '.gp-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.gp-row>*{flex:0 0 auto}' +
+  '.gp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}' +
+  '.gp-big{font-size:54px;font-weight:900;line-height:1}.gp-big small{font-size:22px;font-weight:700;color:var(--gp-mut)}' +
+  '.gp-stat{border:1.5px solid var(--gp-line);border-radius:12px;padding:10px 12px;text-align:center}.gp-stat b{display:block;font-size:22px}.gp-stat span{font-size:12px;color:var(--gp-mut)}' +
+  '.gp-prog{height:10px;border-radius:99px;background:var(--gp-line);overflow:hidden;margin:6px 0 14px}.gp-prog i{display:block;height:100%;background:#7a4b22;border-radius:99px}' +
+  '.gp-dir{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:99px;background:rgba(122,75,34,.12);color:var(--gp-acc)}' +
+  '.gp-q{font-size:20px;font-weight:700;line-height:1.5;margin:10px 0 12px}' +
+  '.gp textarea{width:100%;min-height:110px;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:1.5px solid var(--gp-line);border-radius:12px;background:var(--gp-sur);color:var(--gp-ink);resize:vertical}' +
+  '.gp textarea:focus{outline:2px solid rgba(122,75,34,.35);border-color:#7a4b22}' +
+  '.gp-chip{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;margin:0 4px 4px 0;background:rgba(214,69,65,.12);color:var(--gp-bad)}' +
+  '.gp-ok{color:var(--gp-ok)}.gp-bad{color:var(--gp-bad)}' +
+  '.gp mark{background:rgba(214,69,65,.22);color:inherit;border-radius:4px;padding:0 2px;text-decoration:underline wavy var(--gp-bad)}' +
+  '.gp-bar{display:grid;grid-template-columns:minmax(120px,230px) 1fr 80px;gap:10px;align-items:center;margin:7px 0;font-size:14px}' +
+  '.gp-bar .tr{height:16px;border-radius:99px;background:var(--gp-line);overflow:hidden}.gp-bar .tr i{display:block;height:100%;border-radius:99px}' +
+  '.gp-bar.low{opacity:.6}.gp-bar.low .tr i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 5px,transparent 5px 10px)}' +
+  '.gp-err{border:1.5px solid var(--gp-line);border-left:5px solid var(--gp-bad);border-radius:12px;padding:12px;margin:0 0 10px}' +
+  '.gp-err blockquote{margin:6px 0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.04);font-size:15px}' +
+  '.gp-fb{border:1.5px solid var(--gp-bad);border-radius:12px;padding:12px;margin:10px 0;background:rgba(214,69,65,.06)}' +
+  '.gp-fb.good{border-color:var(--gp-ok);background:rgba(47,158,91,.08)}' +
+  '.gp details{margin:6px 0}.gp summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--gp-acc)}' +
+  '.gp-rec{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed var(--gp-line);padding:8px 0;font-size:15px}.gp-rec:last-child{border:0}' +
+  '.gp-lv{font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px}' +
+  '@media (max-width:560px){.gp-bar{grid-template-columns:1fr 60px}.gp-bar .tr{grid-column:1/3;order:3}.gp-big{font-size:44px}.gp-q{font-size:18px}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  /* ---------- dữ liệu học sinh ---------- */
+  var uid = 'guest', db = null, canW = false, S, saveT = null, view = 'home', viewArg = null, root, bar, GPH;
+  function key(){ return 'gp_v1_' + uid; }
+  function fresh(){ return { v: 1, at: '', tests: [], active: null, tag: {}, ptag: {}, pr: { n: 0, ok: 0, first: 0, time: 0, fixed: 0, sessions: 0 }, seen: {}, recent: [], xpq: {}, xpDay: {}, flags: [] }; }
+  function norm(x){
+    var f = fresh(); x = x && typeof x === 'object' ? x : {};
+    Object.keys(f).forEach(function(k){ if(x[k] == null) x[k] = f[k]; });
+    Object.keys(f.pr).forEach(function(k){ if(x.pr[k] == null) x.pr[k] = f.pr[k]; });
+    return x;
+  }
+  function loadLocal(){ try{ var x = JSON.parse(localStorage.getItem(key())); if(x && x.v === 1) return norm(x); }catch(e){} return fresh(); }
+  function saveLocal(){ try{ localStorage.setItem(key(), JSON.stringify(S)); }catch(e){} }
+  function push(){ if(!db || !canW || !uid || uid === 'guest') return; try{ var p = db.collection('books/' + uid + '/gramprac').doc('state').set(JSON.parse(JSON.stringify(S))); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  function persist(){ S.at = new Date().toISOString(); saveLocal(); clearTimeout(saveT); saveT = setTimeout(push, 700); }
+  S = fresh();
+
+  /* ---------- thống kê chủ điểm ---------- */
+  function tagStat(items){          // items: [{q, errs, ...}] -> {tag:{o,e}}
+    var m = {};
+    items.forEach(function(it){
+      var q = BY[it.q], set = {}, er = {};
+      (q ? q.tags : []).forEach(function(x){ set[x] = 1; });
+      (it.errs || []).forEach(function(e){ (e.t || []).forEach(function(x){ set[x] = 1; er[x] = 1; }); });
+      Object.keys(set).forEach(function(x){ var o = m[x] || (m[x] = { o: 0, e: 0 }); o.o++; if(er[x]) o.e++; });
+    });
+    return m;
+  }
+  function addStat(dst, src){ Object.keys(src).forEach(function(x){ var o = dst[x] || (dst[x] = { o: 0, e: 0 }); o.o += src[x].o; o.e += src[x].e; }); }
+  function combinedRate(tag){
+    var a = S.tag[tag] || { o: 0, e: 0 }, b = S.ptag[tag] || { o: 0, e: 0, r: [] };
+    var recent = (b.r || []).slice(-8), re = recent.reduce(function(s, v){ return s + v; }, 0);
+    var o = a.o + recent.length, e = a.e + re;
+    return o >= 2 ? e / o : null;
+  }
+  function levelOf(rate){ return rate >= 50 ? ['Cần cải thiện nhiều', '#d64541'] : rate >= 25 ? ['Cần luyện thêm', '#d98a1f'] : rate > 0 ? ['Gần đạt', '#5b8f2a'] : ['Tốt', '#2f9e5b']; }
+
+  /* ---------- chọn câu hỏi ---------- */
+  function pickTest(){
+    var last = (S.tests[0] && S.tests[0].items || []).reduce(function(m, it){ m[it.q] = 1; return m; }, {});
+    function take(dir, n){
+      var pool = BANK.filter(function(q){ return q.d === dir; });
+      var fresh1 = pool.filter(function(q){ return !last[q.id]; });
+      var src = fresh1.length >= n ? fresh1 : pool;
+      var rnd = shuffle(src).sort(function(a, b){ return (S.seen[a.id] || 0) - (S.seen[b.id] || 0); });
+      // ưu tiên câu ít được làm nhất, giữ ngẫu nhiên trong cùng mức
+      var grp = {}, order = [];
+      rnd.forEach(function(q){ var k = S.seen[q.id] || 0; if(!grp[k]){ grp[k] = []; order.push(k); } grp[k].push(q); });
+      var out = []; order.sort(function(a, b){ return a - b; }).forEach(function(k){ out = out.concat(shuffle(grp[k])); });
+      return out.slice(0, n).map(function(q){ return q.id; });
+    }
+    return shuffle(take('ve', HALF).concat(take('ev', HALF)));
+  }
+  function pickPractice(mode){
+    var recent = S.recent.slice(-18);
+    var tags = []; for(var i = 1; i <= 20; i++) tags.push(i);
+    var tg;
+    if(mode === 'weak'){
+      var w = tags.map(function(x){ var r = combinedRate(x); return r == null ? 0.25 : Math.max(0.05, r / 100) + 0.05; });
+      var tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, acc = 0; tg = 20;
+      for(var j = 0; j < w.length; j++){ acc += w[j]; if(r <= acc){ tg = tags[j]; break; } }
+    } else tg = tags[Math.floor(Math.random() * 20)];
+    var dir = Math.random() < 0.5 ? 've' : 'ev';
+    function find(d, useRecent){ return BANK.filter(function(q){ return (!d || q.d === d) && q.tags.indexOf(tg) >= 0 && (!useRecent || recent.indexOf(q.id) < 0); }); }
+    var c = find(dir, true); if(!c.length) c = find(null, true); if(!c.length) c = find(dir, false); if(!c.length) c = BANK.filter(function(q){ return recent.indexOf(q.id) < 0; });
+    if(!c.length) c = BANK;
+    return c[Math.floor(Math.random() * c.length)].id;
+  }
+
+  /* ---------- hiển thị ---------- */
+  function setView(v, arg){ view = v; viewArg = arg == null ? null : arg; render(); try{ root.scrollIntoView({ block: 'start', behavior: 'smooth' }); }catch(e){} }
+  function render(){
+    if(!root) return; root.textContent = '';
+    var fn = { home: rHome, intro: rIntro, test: rTest, result: rResult, pmode: rPMode, practice: rPractice, psum: rPSum }[view] || rHome;
+    root.appendChild(fn());
+  }
+  function title(sub){ return h('div', null, [h('h2', null, '🧩 Grammar Practice'), h('p', 'gp-mut', sub || 'Practice writing sentences. Understand your mistakes. Build grammatical accuracy.')]); }
+
+  function rHome(){
+    var w = h('div', 'gp-wrap'), last = S.tests[0];
+    w.appendChild(h('div', 'gp-card', [title(),
+      h('p', 'gp-mut', 'Chỉ có hai kiểu bài: viết câu tiếng Anh từ câu tiếng Việt, và dịch câu tiếng Anh sang tiếng Việt. Không học lý thuyết, em làm luôn và xem lỗi của mình.')]));
+    var cards = h('div', 'gp-grid');
+    var c1 = h('div', 'gp-card', [h('h3', null, '📝 GRAMMAR TEST'), h('p', 'gp-mut', '30 câu ngẫu nhiên, hai chiều. Làm xong có báo cáo lỗi theo từng chủ điểm.')]);
+    if(S.active){
+      var a = S.active;
+      c1.appendChild(h('p', 'gp-mut', 'Em đang làm dở: câu ' + (a.i + 1) + ' / ' + TOTAL + '.'));
+      c1.appendChild(h('div', 'gp-row', [btn('▶ TIẾP TỤC BÀI TEST', 'pri', function(){ setView('test'); }), btn('Bỏ bài này', 'sm', function(){ if(confirm('Bỏ bài test đang làm dở? Kết quả các câu đã làm sẽ mất.')){ S.active = null; persist(); render(); } })]));
+    } else c1.appendChild(btn('BẮT ĐẦU', 'pri', function(){ setView('intro'); }));
+    var c2 = h('div', 'gp-card', [h('h3', null, '🎲 RANDOM PRACTICE'), h('p', 'gp-mut', 'Luyện không giới hạn. Sai thì sửa ngay, đúng thì nhận XP.'), btn('LUYỆN TẬP', 'pri', function(){ setView(S.prAct ? 'practice' : 'pmode'); })]);
+    cards.appendChild(c1); cards.appendChild(c2); w.appendChild(cards);
+    // thống kê
+    var pr = S.pr, st = h('div', 'gp-card', [h('h3', null, 'Tiến độ của em')]);
+    var g = h('div', 'gp-grid'); g.style.gridTemplateColumns = 'repeat(auto-fit,minmax(130px,1fr))';
+    function stat(v, l){ return h('div', 'gp-stat', [h('b', null, String(v)), h('span', null, l)]); }
+    g.appendChild(stat(S.tests.length, 'bài test đã làm')); g.appendChild(stat(last ? last.score + '/100' : '—', 'điểm test gần nhất'));
+    g.appendChild(stat(pr.n, 'câu luyện tập')); g.appendChild(stat(pr.n ? pct(pr.first, pr.n) + '%' : '—', 'đúng ngay lần đầu')); g.appendChild(stat(pr.fixed, 'lỗi đã sửa được')); g.appendChild(stat(fmtT(pr.time), 'thời gian luyện'));
+    st.appendChild(g);
+    var weak = Object.keys(S.tag).concat(Object.keys(S.ptag)).filter(function(x, i, a){ return a.indexOf(x) === i; }).map(function(x){ return [x, combinedRate(+x)]; }).filter(function(p){ return p[1] != null && p[1] > 0; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 3);
+    if(weak.length) st.appendChild(h('p', 'gp-mut', 'Chủ điểm còn yếu: ' + weak.map(function(p){ return GPG.TAGNAME[p[0]] + ' (' + Math.round(p[1] * 100) + '%)'; }).join(' · ')));
+    w.appendChild(st);
+    if(S.tests.length){
+      var hs = h('div', 'gp-card', [h('h3', null, 'Lịch sử bài test')]);
+      S.tests.forEach(function(x){ var d = new Date(x.at);
+        hs.appendChild(h('div', 'gp-rec', [h('span', null, pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + x.score + '/100 · ' + x.correct + '/30 đúng'), btn('Xem báo cáo', 'sm', function(){ setView('result', x.id); })]));
+      });
+      w.appendChild(hs);
+    }
+    if(!canW) w.appendChild(h('p', 'gp-mut', 'Lưu ý: đang chưa đăng nhập tài khoản học sinh nên kết quả chỉ lưu trên máy này và không nhận XP.'));
+    return w;
+  }
+
+  function rIntro(){
+    var w = h('div', 'gp-card', [h('h2', null, 'GRAMMAR ACCURACY TEST'),
+      h('p', null, 'Kiểm tra khả năng viết câu và dịch câu tiếng Anh của bạn. Bài kiểm tra gồm 30 câu hỏi được lựa chọn ngẫu nhiên từ các chủ điểm ngữ pháp thường gặp trong IELTS Writing Task 1 và Task 2.'),
+      h('ul', null, ['Tổng số câu: 30.', 'Hình thức: Viết câu và dịch câu.', 'Hai chiều: English → Vietnamese và Vietnamese → English.', 'Tất cả câu hỏi đều được trộn ngẫu nhiên.', 'Không hiển thị đáp án trong quá trình làm bài.'].map(function(x){ return h('li', null, x); })),
+      h('p', 'gp-mut', 'Mỗi câu chấm trên 10 điểm. Em không được bỏ qua câu nào. Nếu đóng trang giữa chừng, bài vẫn được lưu để làm tiếp.'),
+      h('div', 'gp-row', [btn('START TEST', 'pri', startTest), btn('← Quay lại', '', function(){ setView('home'); })])]);
+    return w;
+  }
+
+  function startTest(){
+    S.active = { id: 't' + Date.now(), start: Date.now(), qids: pickTest(), i: 0, ans: [] };
+    persist(); setView('test');
+  }
+
+  function dirLabel(q){ return q.d === 've' ? 'VIETNAMESE → ENGLISH · Viết câu tiếng Anh' : 'ENGLISH → VIETNAMESE · Dịch sang tiếng Việt'; }
+  function draftKey(id){ return 'gp_draft_' + uid + '_' + id; }
+
+  function rTest(){
+    var a = S.active; if(!a){ view = 'home'; return rHome(); }
+    if(a.i >= a.qids.length){ setTimeout(finishTest, 0); return h('div', 'gp-card', 'Đang chấm bài...'); }
+    var q = BY[a.qids[a.i]], w = h('div', 'gp-card');
+    w.appendChild(h('div', 'gp-row', [h('b', null, 'CÂU ' + pad(a.i + 1) + ' / ' + TOTAL), h('span', 'gp-dir', dirLabel(q))]));
+    w.appendChild(h('div', 'gp-prog', h('i', null, null, { style: 'width:' + Math.round(100 * a.i / TOTAL) + '%' })));
+    w.appendChild(h('div', 'gp-q', q.d === 've' ? q.vi : q.en));
+    var ta = h('textarea', null, null, { placeholder: q.d === 've' ? 'Viết câu tiếng Anh của em ở đây...' : 'Viết bản dịch tiếng Việt của em ở đây...', 'aria-label': 'Câu trả lời', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off' });
+    try{ ta.value = localStorage.getItem(draftKey(q.id)) || ''; }catch(e){}
+    ta.addEventListener('input', function(){ try{ localStorage.setItem(draftKey(q.id), ta.value); }catch(e){} });
+    w.appendChild(ta);
+    var msg = h('p', 'gp-bad', ''), sub = btn('SUBMIT ANSWER', 'pri', function(){
+      var v = ta.value.trim(); if(!v){ msg.textContent = 'Em hãy viết câu trả lời trước khi nộp nhé.'; return; }
+      sub.disabled = true; submitTest(q, v);
+    });
+    w.appendChild(h('div', 'gp-row', [sub])); w.appendChild(msg);
+    setTimeout(function(){ try{ ta.focus(); }catch(e){} }, 50);
+    return w;
+  }
+
+  function recOf(q, res, ans, sec){
+    return { q: q.id, d: q.d, ans: ans, sc: res.score, pass: !!res.pass, meaning: !!res.meaning, t: Math.round(sec),
+      errs: res.errors.map(function(e){ return { t: e.t || [], m: e.m, f: e.f || '' }; }), miss: (res.missing || []).slice(0, 4) };
+  }
+  function submitTest(q, ans){
+    var a = S.active; if(!a || a.qids[a.i] !== q.id) return;                  // chống nộp trùng
+    if(a.ans.some(function(x){ return x.q === q.id; })) return;
+    var res = GPG.grade(q, ans, {});
+    var last = a.ans.length ? a.last : a.start; var now = Date.now();
+    a.ans.push(recOf(q, res, ans, Math.min(600, (now - last) / 1000))); a.last = now; a.i++;
+    try{ localStorage.removeItem(draftKey(q.id)); }catch(e){}
+    persist(); render();
+  }
+
+  function finishTest(){
+    var a = S.active; if(!a || a.i < a.qids.length) return;
+    var sum = a.ans.reduce(function(s, x){ return s + x.sc; }, 0);
+    var rec = { id: a.id, at: new Date().toISOString(), start: a.start, dur: Math.round((Date.now() - a.start) / 1000), score: Math.round(sum / (TOTAL * 10) * 100),
+      sum: sum, correct: a.ans.filter(function(x){ return x.pass; }).length, max: a.ans.filter(function(x){ return x.sc === 10; }).length, items: a.ans };
+    if(S.tests.some(function(x){ return x.id === rec.id; })){ S.active = null; persist(); setView('result', rec.id); return; }
+    S.tests.unshift(rec); if(S.tests.length > 10) S.tests.length = 10;
+    addStat(S.tag, tagStat(a.ans));
+    a.qids.forEach(function(id){ S.seen[id] = (S.seen[id] || 0) + 1; });
+    S.active = null; persist(); setView('result', rec.id);
+  }
+
+  function evalText(sc){
+    return sc >= 90 ? 'Rất tốt: hầu hết câu em viết và hiểu đều chính xác, rất ít lỗi ngữ pháp.' :
+      sc >= 75 ? 'Tốt: nền tảng ngữ pháp khá chắc, còn một vài lỗi lặp lại cần sửa.' :
+      sc >= 60 ? 'Khá: em viết được nhiều câu đúng nhưng còn nhiều lỗi ở một số chủ điểm.' :
+      sc >= 40 ? 'Cần cải thiện: lỗi ngữ pháp còn nhiều, nên luyện đều từng chủ điểm yếu bên dưới.' :
+      'Cần ôn lại nền tảng: hãy luyện từng chủ điểm yếu, bắt đầu bằng câu đơn giản.';
+  }
+
+  function hlAnswer(text, frag){
+    var box = h('blockquote', null, null);
+    var m = null;
+    if(frag){ try{ var parts = frag.split(' ').filter(Boolean).map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }); m = new RegExp(parts.join("[^A-Za-z0-9]+"), 'i').exec(text); }catch(e){} }
+    if(m){ box.appendChild(t(text.slice(0, m.index))); box.appendChild(h('mark', null, m[0])); box.appendChild(t(text.slice(m.index + m[0].length))); }
+    else box.appendChild(t(text));
+    return box;
+  }
+
+  function rResult(){
+    var id = viewArg || (S.tests[0] && S.tests[0].id), T = S.tests.filter(function(x){ return x.id === id; })[0];
+    if(!T) return rHome();
+    var w = h('div', 'gp-wrap');
+    var head = h('div', 'gp-card', [h('h2', null, 'Kết quả Grammar Test'),
+      h('div', 'gp-big', [String(T.score), h('small', null, '/100')]),
+      h('p', null, T.items.length + '/' + TOTAL + ' câu đã hoàn thành'), h('p', null, evalText(T.score))]);
+    var g = h('div', 'gp-grid'); g.style.gridTemplateColumns = 'repeat(auto-fit,minmax(120px,1fr))';
+    [[T.correct, 'câu đúng'], [T.items.length - T.correct, 'câu chưa đúng'], [T.max, 'câu đạt 10/10'], [fmtT(T.dur), 'thời gian làm bài']].forEach(function(p){ g.appendChild(h('div', 'gp-stat', [h('b', null, String(p[0])), h('span', null, p[1])])); });
+    head.appendChild(g);
+    head.appendChild(h('p', 'gp-mut', 'Điểm này chỉ đo độ chính xác ngữ pháp khi viết và dịch câu; không quy đổi sang band IELTS.'));
+    w.appendChild(head);
+
+    // biểu đồ tỉ lệ lỗi theo chủ điểm
+    var ts = tagStat(T.items), keys = Object.keys(ts).map(Number).sort(function(a, b){ return (ts[b].e / ts[b].o) - (ts[a].e / ts[a].o) || a - b; });
+    var ch = h('div', 'gp-card', [h('h3', null, 'Tỉ lệ lỗi theo chủ điểm'), h('p', 'gp-mut', 'Tỉ lệ = số câu em mắc lỗi ở chủ điểm đó ÷ số câu có chủ điểm đó × 100. Chỉ hiện các chủ điểm đã xuất hiện trong bài.')]);
+    keys.forEach(function(k){
+      var o = ts[k], r = pct(o.e, o.o), low = o.o < 3, col = levelOf(r)[1];
+      ch.appendChild(h('div', 'gp-bar' + (low ? ' low' : ''), [h('span', null, k + '. ' + GPG.TAGNAME[k] + (low ? ' (chưa đủ dữ liệu)' : '')), h('div', 'tr', h('i', null, null, { style: 'width:' + Math.max(r, r ? 3 : 0) + '%;background:' + col })), h('span', null, r + '% (' + o.e + '/' + o.o + ')')]));
+    });
+    w.appendChild(ch);
+
+    // phân tích lỗi cá nhân
+    var bad = T.items.map(function(x, i){ return { x: x, n: i + 1 }; }).filter(function(p){ return p.x.errs.length || !p.x.pass; });
+    var an = h('div', 'gp-card', [h('h3', null, 'Phân tích lỗi của em (' + bad.length + ' câu)')]);
+    if(!bad.length) an.appendChild(h('p', 'gp-ok', 'Không có lỗi nào. Rất tốt!'));
+    bad.forEach(function(p){
+      var x = p.x, q = BY[x.q]; if(!q) return;
+      var card = h('div', 'gp-err');
+      card.appendChild(h('div', 'gp-mut', 'Câu ' + p.n + ' · ' + (q.d === 've' ? 'Việt → Anh' : 'Anh → Việt') + ' · ' + x.sc + '/10'));
+      card.appendChild(h('div', null, [h('b', null, q.d === 've' ? q.vi : q.en)]));
+      var first = x.errs.filter(function(e){ return e.f; })[0];
+      card.appendChild(h('div', 'gp-mut', 'Câu của em:')); card.appendChild(q.d === 've' ? hlAnswer(x.ans, first && first.f) : h('blockquote', null, x.ans));
+      var seen = {};
+      x.errs.forEach(function(e){
+        var k = e.m; if(seen[k]) return; seen[k] = 1;
+        var line = h('p', null, []);
+        (e.t || []).forEach(function(tg){ line.appendChild(h('span', 'gp-chip', GPG.TAGNAME[tg] || ('#' + tg))); });
+        if(!(e.t || []).length) line.appendChild(h('span', 'gp-chip', 'Ý nghĩa'));
+        line.appendChild(t(' ' + e.m)); card.appendChild(line);
+      });
+      if(!x.errs.length || (x.meaning && !x.errs.some(function(e){ return !(e.t || []).length; }) && q.d === 've')) card.appendChild(h('p', null, 'Ý nghĩa: câu của em chưa diễn đạt đủ ý của câu gốc.'));
+      var det = h('details', null, [h('summary', null, 'Xem đáp án mẫu'), h('p', null, [h('b', null, 'Đáp án: '), q.ref])]);
+      if(q.acc && q.acc.length) det.appendChild(h('p', 'gp-mut', 'Cách viết khác cũng đúng: ' + q.acc.slice(0, 2).join(' / ')));
+      card.appendChild(det);
+      var fl = S.flags.some(function(f){ return f.q === x.q && f.test === T.id; });
+      var fb = btn(fl ? 'Đã báo thầy' : 'Em viết đúng mà bị chấm sai', 'sm', function(){
+        if(fb.disabled) return; S.flags.push({ q: x.q, test: T.id, ans: x.ans, at: new Date().toISOString() }); if(S.flags.length > 60) S.flags.shift(); persist(); fb.textContent = 'Đã báo thầy'; fb.disabled = true; });
+      if(fl) fb.disabled = true; card.appendChild(fb);
+      an.appendChild(card);
+    });
+    w.appendChild(an);
+
+    // đề xuất
+    var rec = h('div', 'gp-card', [h('h3', null, 'Gợi ý luyện tập')]);
+    var rs = keys.filter(function(k){ return ts[k].e > 0; }).slice(0, 6);
+    if(!rs.length) rec.appendChild(h('p', null, 'Em chưa có chủ điểm yếu nào trong bài này. Hãy tiếp tục Random Practice để giữ phong độ.'));
+    rs.forEach(function(k){ var r = pct(ts[k].e, ts[k].o), lv = levelOf(r); rec.appendChild(h('div', 'gp-rec', [h('span', null, GPG.TAGNAME[k]), h('span', 'gp-lv', lv[0], { style: 'color:' + lv[1] + ';background:' + lv[1] + '22' })])); });
+    rec.appendChild(h('div', 'gp-row', [btn('PRACTICE MY WEAKNESS', 'pri', function(){ startPractice('weak'); }), btn('RANDOM PRACTICE', '', function(){ setView('pmode'); }), btn('RETAKE TEST', '', function(){ if(S.active && !confirm('Đang có một bài test làm dở. Tạo bài test mới và bỏ bài cũ?')) return; startTest(); })]));
+    rec.appendChild(h('div', 'gp-row', [btn('← Về Grammar Practice', 'sm', function(){ setView('home'); })]));
+    w.appendChild(rec);
+    return w;
+  }
+
+  /* ---------- Random Practice ---------- */
+  var SESS = null, curStart = 0;
+  function newSess(){ SESS = { n: 0, first: 0, ok: 0, xp: 0, time: 0, err: {}, opp: {}, t0: Date.now() }; }
+  function rPMode(){
+    var w = h('div', 'gp-card', [h('h2', null, 'RANDOM PRACTICE'), h('p', 'gp-mut', 'Không giới hạn số câu. Mỗi lần một câu: sai thì sửa ngay rồi mới sang câu tiếp.')]);
+    var g = h('div', 'gp-grid');
+    g.appendChild(h('div', 'gp-card', [h('h3', null, 'A. PRACTICE MY WEAKNESS'), h('p', 'gp-mut', 'Ưu tiên các chủ điểm em hay sai trong bài test và các câu luyện gần đây.'), btn('PRACTICE MY WEAKNESS', 'pri', function(){ startPractice('weak'); })]));
+    g.appendChild(h('div', 'gp-card', [h('h3', null, 'B. FULL RANDOM PRACTICE'), h('p', 'gp-mut', 'Ngẫu nhiên đều trên cả 20 chủ điểm, cả hai chiều.'), btn('FULL RANDOM PRACTICE', 'pri', function(){ startPractice('full'); })]));
+    w.appendChild(g); w.appendChild(btn('← Quay lại', '', function(){ setView('home'); }));
+    return w;
+  }
+  function startPractice(mode){
+    newSess(); S.prAct = { mode: mode, q: pickPractice(mode), tries: 0, errTags: [], hadErr: false, shown: false };
+    persist(); setView('practice');
+  }
+  function nextPractice(){ var m = S.prAct ? S.prAct.mode : 'full'; S.prAct = { mode: m, q: pickPractice(m), tries: 0, errTags: [], hadErr: false, shown: false }; persist(); render(); try{ root.scrollIntoView({ block: 'start' }); }catch(e){} }
+
+  function rPractice(){
+    var A = S.prAct; if(!A){ return rPMode(); }
+    if(!SESS) newSess();
+    var q = BY[A.q]; if(!q){ S.prAct = null; return rPMode(); }
+    curStart = curStart || Date.now();
+    var w = h('div', 'gp-card');
+    w.appendChild(h('div', 'gp-row', [h('b', null, A.mode === 'weak' ? '🎯 Luyện chủ điểm yếu' : '🎲 Random Practice'), h('span', 'gp-dir', dirLabel(q)), h('span', 'gp-mut', 'Đã làm ' + SESS.n + ' câu trong lượt này')]));
+    w.appendChild(h('div', 'gp-q', q.d === 've' ? q.vi : q.en));
+    var ta = h('textarea', null, null, { placeholder: q.d === 've' ? 'Viết câu tiếng Anh...' : 'Dịch sang tiếng Việt...', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off' });
+    if(A.last) ta.value = A.last;
+    w.appendChild(ta);
+    var fb = h('div', null, null);
+    if(A.fb) fb.appendChild(renderFb(A, q));
+    w.appendChild(fb);
+    var sub = btn(A.tries ? 'SUBMIT AGAIN' : 'SUBMIT ANSWER', 'pri', function(){
+      var v = ta.value.trim(); if(!v){ fb.textContent = ''; fb.appendChild(h('p', 'gp-bad', 'Em hãy viết câu trả lời trước khi nộp nhé.')); return; }
+      sub.disabled = true; submitPractice(q, v);
+    });
+    w.appendChild(h('div', 'gp-row', [sub, btn('Kết thúc & xem tổng kết', 'sm', function(){ setView('psum'); })]));
+    setTimeout(function(){ try{ ta.focus(); }catch(e){} }, 50);
+    return w;
+  }
+
+  function renderFb(A, q){
+    var b = h('div', 'gp-fb');
+    var r = A.fb;
+    b.appendChild(h('b', 'gp-bad', 'Chưa đúng — em xem lỗi rồi viết lại nhé.'));
+    if(r.errors.length){
+      var first = r.errors.filter(function(e){ return e.f; })[0];
+      if(q.d === 've'){ b.appendChild(h('div', 'gp-mut', 'Chỗ sai được đánh dấu:')); b.appendChild(hlAnswer(A.last || '', first && first.f)); }
+      var seen = {};
+      r.errors.forEach(function(e){ if(seen[e.m]) return; seen[e.m] = 1; var line = h('p', null, []); (e.t || []).forEach(function(tg){ line.appendChild(h('span', 'gp-chip', GPG.TAGNAME[tg] || '')); }); if(!(e.t || []).length) line.appendChild(h('span', 'gp-chip', 'Ý nghĩa')); line.appendChild(t(' ' + e.m)); b.appendChild(line); });
+    }
+    if(r.meaning || !r.errors.length) b.appendChild(h('p', null, 'Ý nghĩa: câu của em chưa diễn đạt đủ ý của câu gốc. Hãy đọc lại đề và bổ sung ý còn thiếu.'));
+    if(A.tries >= 2){
+      b.appendChild(h('p', null, [h('b', null, 'Đáp án mẫu: '), q.ref]));
+      b.appendChild(h('p', 'gp-mut', 'Em hãy tự viết lại câu đúng theo đáp án mẫu để tiếp tục.'));
+      var rp = btn('Em viết đúng mà bị chấm sai → bỏ qua câu này', 'sm', function(){
+        S.flags.push({ q: q.id, test: 'practice', ans: A.last || '', at: new Date().toISOString() }); if(S.flags.length > 60) S.flags.shift();
+        SESS.n++; S.pr.n++; persist(); nextPractice(); });
+      b.appendChild(rp);
+    }
+    return b;
+  }
+
+  function addPtag(q, errTags){
+    var set = {}; q.tags.forEach(function(x){ set[x] = 1; }); errTags.forEach(function(x){ set[x] = 1; });
+    Object.keys(set).forEach(function(x){ var o = S.ptag[x] || (S.ptag[x] = { o: 0, e: 0, r: [] }); o.o++; var bad = errTags.indexOf(+x) >= 0 ? 1 : 0; o.e += bad; o.r.push(bad); if(o.r.length > 12) o.r.shift(); SESS.opp[x] = (SESS.opp[x] || 0) + 1; if(bad) SESS.err[x] = (SESS.err[x] || 0) + 1; });
+  }
+
+  function submitPractice(q, ans){
+    var A = S.prAct; if(!A || A.q !== q.id) return;
+    var res = GPG.grade(q, ans, {}), secs = Math.min(300, (Date.now() - curStart) / 1000);
+    A.tries++; A.last = ans;
+    var tg = []; res.errors.forEach(function(e){ (e.t || []).forEach(function(x){ if(tg.indexOf(x) < 0) tg.push(x); }); });
+    if(A.tries === 1){ addPtag(q, tg); A.errTags = tg; A.hadErr = !res.pass; SESS.n++; S.pr.n++; S.recent.push(q.id); if(S.recent.length > 40) S.recent.shift(); }
+    if(res.pass){
+      var first = A.tries === 1;
+      if(first){ S.pr.first++; SESS.first++; } else { S.pr.fixed += A.errTags.length || 1; }
+      SESS.ok++; S.pr.ok++; S.pr.time += Math.round(secs); SESS.time += Math.round(secs); curStart = 0;
+      var xp = first ? XP_FIRST : XP_FIX, gained = awardXp(q, xp);
+      A.fb = null; A.last = '';
+      persist(); showCorrect(q, res, first, gained);
+      return;
+    }
+    A.fb = { meaning: !!res.meaning, errors: res.errors.map(function(e){ return { t: e.t || [], m: e.m, f: e.f || '' }; }) };
+    persist(); render();
+  }
+
+  function awardXp(q, xp){
+    var d = dayKey(); if(S.xpq[q.id]) return 0;
+    if((S.xpDay[d] || 0) >= XP_DAY_Q) return 0;
+    if(typeof window.I8_XPAWARD !== 'function') return 0;
+    var ok = false; try{ ok = window.I8_XPAWARD('pgram_' + q.id, xp, { q: q.id }, 'Grammar Practice đúng 1 câu'); }catch(e){}
+    if(!ok) return 0;
+    S.xpq[q.id] = d; S.xpDay = (function(o){ var n = {}; n[d] = (o[d] || 0) + 1; return n; })(S.xpDay); SESS.xp += xp; persist(); return xp;
+  }
+
+  function showCorrect(q, res, first, gained){
+    root.textContent = '';
+    var w = h('div', 'gp-card');
+    w.appendChild(h('div', 'gp-fb good', [h('b', 'gp-ok', first ? '✅ Chính xác! Em viết đúng ngay lần đầu.' : '✅ Đúng rồi! Em đã sửa được lỗi.'), h('p', null, [h('b', null, 'Đáp án chuẩn: '), q.ref]),
+      (q.acc && q.acc.length && q.d === 've') ? h('p', 'gp-mut', 'Cách viết khác cũng đúng: ' + q.acc.slice(0, 2).join(' / ')) : null,
+      gained ? h('p', 'gp-ok', '+' + gained + ' XP') : h('p', 'gp-mut', S.xpq[q.id] ? 'Câu này đã nhận XP trước đó nên không cộng thêm.' : (canW ? 'Hôm nay đã đủ XP từ Grammar Practice.' : 'Đăng nhập tài khoản học sinh để nhận XP.'))]));
+    w.appendChild(h('div', 'gp-row', [btn('CÂU TIẾP THEO →', 'pri', nextPractice), btn('Kết thúc & xem tổng kết', 'sm', function(){ setView('psum'); })]));
+    root.appendChild(w); try{ root.scrollIntoView({ block: 'start' }); }catch(e){}
+  }
+
+  function rPSum(){
+    var s = SESS || { n: 0, first: 0, ok: 0, xp: 0, time: 0, err: {}, opp: {} };
+    var w = h('div', 'gp-wrap'), c = h('div', 'gp-card', [h('h2', null, 'Tổng kết luyện tập')]);
+    var g = h('div', 'gp-grid'); g.style.gridTemplateColumns = 'repeat(auto-fit,minmax(120px,1fr))';
+    [[s.n, 'câu đã làm'], [s.first, 'đúng ngay lần đầu'], [s.n ? pct(s.first, s.n) + '%' : '—', 'tỉ lệ đúng lần đầu'], [s.xp, 'XP nhận được'], [fmtT(s.time), 'thời gian']].forEach(function(p){ g.appendChild(h('div', 'gp-stat', [h('b', null, String(p[0])), h('span', null, p[1])])); });
+    c.appendChild(g); w.appendChild(c);
+    var ks = Object.keys(s.err).map(Number).sort(function(a, b){ return s.err[b] / s.opp[b] - s.err[a] / s.opp[a]; });
+    var e = h('div', 'gp-card', [h('h3', null, 'Chủ điểm em còn sai trong lượt này')]);
+    if(!ks.length) e.appendChild(h('p', 'gp-ok', s.n ? 'Không có lỗi nào. Tuyệt vời!' : 'Em chưa làm câu nào trong lượt này.'));
+    ks.slice(0, 6).forEach(function(k){ var r = pct(s.err[k], s.opp[k]); e.appendChild(h('div', 'gp-rec', [h('span', null, GPG.TAGNAME[k]), h('span', 'gp-bad', s.err[k] + '/' + s.opp[k] + ' câu (' + r + '%)')])); });
+    w.appendChild(e);
+    w.appendChild(h('div', 'gp-row', [btn('TIẾP TỤC LUYỆN', 'pri', function(){ if(S.prAct) nextPractice(); view = 'practice'; render(); }), btn('PRACTICE MY WEAKNESS', '', function(){ startPractice('weak'); }), btn('GRAMMAR TEST', '', function(){ S.prAct = null; persist(); setView('intro'); }), btn('← Về Grammar Practice', 'sm', function(){ S.prAct = null; persist(); setView('home'); })]));
+    return w;
+  }
+
+  /* ---------- gắn tab con vào Practice → Writing ---------- */
+  var sub = 'w', GP = document.createElement('div'), pr = btnW.parentNode;
+  GP.id = 'practiceHostGP'; GP.hidden = true; GP.className = 'gp';
+  root = h('div', null, null); GP.appendChild(root);
+  hostW.parentNode.insertBefore(GP, hostW.nextSibling);
+  bar = h('div', 'gp-sub'); bar.hidden = true; bar.setAttribute('role', 'tablist');
+  var b1 = h('button', 'gp-st on', '✍️ Task 1 · Process diagram', { type: 'button', role: 'tab', 'aria-selected': 'true' });
+  var b2 = h('button', 'gp-st', '🧩 Grammar Practice', { type: 'button', role: 'tab', 'aria-selected': 'false' });
+  bar.appendChild(b1); bar.appendChild(b2);
+  hostW.parentNode.insertBefore(bar, hostW);
+  function sync(){
+    var wOn = btnW.classList.contains('on');
+    bar.hidden = !wOn;
+    var hw = !(wOn && sub === 'w'), hg = !(wOn && sub === 'gp');
+    if(hostW.hidden !== hw) hostW.hidden = hw;
+    if(GP.hidden !== hg) GP.hidden = hg;
+    b1.classList.toggle('on', sub === 'w'); b2.classList.toggle('on', sub === 'gp');
+    b1.setAttribute('aria-selected', String(sub === 'w')); b2.setAttribute('aria-selected', String(sub === 'gp'));
+  }
+  b1.addEventListener('click', function(){ sub = 'w'; sync(); if(!hostW.firstChild) btnW.click(); });
+  b2.addEventListener('click', function(){ sub = 'gp'; sync(); render(); });
+  try{ new MutationObserver(sync).observe(btnW, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(sync).observe(hostW, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){}
+  pr.addEventListener('click', function(){ setTimeout(sync, 30); });
+
+  /* ---------- đăng nhập + đồng bộ ---------- */
+  function boot(a){
+    a = a || {};
+    uid = a.myId || 'guest';
+    S = loadLocal();
+    if(a.db && a.myId && a.canWrite){
+      db = a.db; canW = true;
+      try{
+        db.collection('books/' + uid + '/gramprac').orderBy('at', 'desc').limit(3).onSnapshot(function(snap){
+          var srv = null; snap.docs.forEach(function(d){ if(d.id === 'state') srv = d.data(); });
+          if(srv && srv.v === 1 && (srv.at || '') > (S.at || '')){ S = norm(srv); saveLocal(); if(view === 'home') render(); }
+          else if(!srv || (S.at || '') > (srv.at || '')){ if(S.at) push(); }
+        }, function(){});
+      }catch(e){}
+    }
+    if(S.active) view = 'home';
+    render();
+  }
+  render();
+  if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(boot, function(){ boot({}); }); else boot({});
+  sync();
+})();

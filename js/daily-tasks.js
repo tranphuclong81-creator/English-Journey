@@ -208,6 +208,8 @@
       ledger[id] = doc; delete inflight[id]; toast('+' + xp + ' XP', label); popCard(); var umAfter = unlockedMax(); if(umAfter > umBefore){ setTimeout(function(){ toast('🎁', 'Mở khoá trang phục: ' + OUT[umAfter][1]); }, 1800); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} wardKey = ''; } render(); if(/^(q_|bonus|f)/.test(code)){ try{ window.I8_ISO && I8_ISO.ready() && I8_ISO.celebrate(); }catch(e){} }
     }, function(){ delete inflight[id]; });
   }
+  /* cho module Grammar Practice: thưởng XP theo mã riêng; trả về true nếu thật sự ghi được */
+  window.I8_XPAWARD = function(code, xp, extra, label){ var id = dkey() + '_' + code; if(!db || !me || !loaded || ledger[id] || inflight[id] || !(xp > 0)) return false; award(code, xp, extra, label); return true; };
   function toast(big, msg){
     var t = el('div', 'qs-toast'); var b = el('b', null, big); t.appendChild(b); t.appendChild(document.createTextNode('  ' + msg));
     t.setAttribute('role', 'status'); document.body.appendChild(t); try{ window.I8_SND && I8_SND.sfx(big === '🎁' ? 'unlock' : 'coin'); }catch(e){}
