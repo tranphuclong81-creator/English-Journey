@@ -1,0 +1,53 @@
+
+/* ---------- Tài liệu của lớp: thêm tài liệu mới thì thêm vào DOCS ---------- */
+(function(){
+  var DOCS = [
+    { skill: 'Speaking', groups: [
+      { name: 'Vocabulary', items: [
+        { t: 'Emotions & Body Reactions', d: '20 cụm từ tả cảm xúc như have butterflies, my mind went blank; có bài nói cặp, Part 2 và Part 3.', id: '1zEpPHM4hEGOWgJiMKekB71vwkEJwBhtq' },
+        { t: 'Daily Habits: Body Language', d: '20 cụm từ tả thói quen, cử chỉ hằng ngày như bite your nails, fidget; có bài nói cặp, Part 2 và Part 3.', id: '1eE3BODHkMF-sFQMBNlZI6x8TXZd0FY67' },
+        { t: 'Crime & Justice', d: '25 từ có hình về tội phạm và pháp luật, như burglary, witness, tougher sentences.', id: '1FYcAltF7-yb6rW6hN0urRpHKOFG8pzhJ' },
+        { t: 'Funerals & Death Anniversaries', d: '25 từ có hình về đám tang, ngày giỗ, như pay your respects, ancestor worship.', id: '1ZKveR0Kv6DMT4lTOPuJHGLKZpFwfN3R0' },
+        { t: 'Childhood Memories', d: '10 cụm từ về tuổi thơ như break the ice, a blast from the past; gắn với kỷ niệm của em, tự đặt câu, kể chuyện và ghi âm trả lời.', id: '1zHw59LvkF-3vEfCq8IPq2eUQyeXLpsxS' }
+      ] },
+      { name: 'Luyện ứng khẩu', items: [
+        { t: 'Speech Topic Generator', d: 'Web tạo đề tài ngẫu nhiên để luyện nói ứng khẩu; bấm để lấy đề rồi nói liền, không chuẩn bị trước.', url: 'https://speechtopicgen.com/' }
+      ] }
+    ] },
+    { skill: 'Writing', groups: [
+      { name: 'Task 1', items: [
+        { t: 'Hướng dẫn chung: Line · Bar · Table · Pie', d: 'Bố cục 4 đoạn dùng cho cả 4 dạng biểu đồ, cách viết Overview và chia nhóm tăng/giảm.', id: '1vcR6keg-rzySeHUp5KFDK8_j7WGkIXQx' },
+        { t: 'Map (bản đồ) · Phần 1', d: 'Cách đọc 2 bản đồ, 5 khung câu cho mọi thay đổi, bài mẫu và bài tập thực hành.', id: '1z6_t2euafWCnGPZ31qZnwaGjV9WiEffa' },
+        { t: 'Map (bản đồ) · Phần 2: 5 dạng đề', d: 'Năm dạng map hay gặp, mỗi dạng có cách viết và bài mẫu.', id: '1cj1VZNfYwjsH43KjvTKtf_vBn4jVLUvF' },
+        { t: 'Process (quy trình)', d: 'Cách viết 1 câu cho 1 bước, câu bị động, bố cục 4 đoạn, bài mẫu và bài tập.', id: '1QJXKQpq6D-gbWEDJG2n-s88jldt5fCau' }
+      ] }
+    ] }
+  ];
+  var host = document.getElementById('docsList'); if(!host) return;
+  function count(sk){ return sk.groups.reduce(function(t, g){ return t + g.items.length; }, 0); }
+  DOCS.forEach(function(sk){
+    var box = document.createElement('details'); box.className = 'docs-skill';
+    var sm = document.createElement('summary');
+    sm.innerHTML = '<span class="docs-sk"></span><span class="docs-n"></span>';
+    sm.querySelector('.docs-sk').textContent = sk.skill; sm.querySelector('.docs-n').textContent = count(sk) + ' tài liệu';
+    box.appendChild(sm);
+    var inner = document.createElement('div'); inner.className = 'docs-in';
+    sk.groups.forEach(function(g){
+      var gd = document.createElement('details'); gd.className = 'docs-grp';
+      var gs = document.createElement('summary');
+      gs.innerHTML = '<span class="docs-g"></span><span class="docs-n"></span>';
+      gs.querySelector('.docs-g').textContent = g.name; gs.querySelector('.docs-n').textContent = g.items.length + ' tài liệu';
+      gd.appendChild(gs);
+      var list = document.createElement('div'); list.className = 'docs-list';
+      g.items.forEach(function(it){
+        var a = document.createElement('a'); a.className = 'doc-card';
+        a.href = it.url || ('https://drive.google.com/file/d/' + it.id + '/view'); a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<span class="doc-ic" aria-hidden="true">PDF</span><span class="doc-tx"><b></b><span></span></span><span class="doc-go">Mở ↗</span>';
+        if(it.url) a.querySelector('.doc-ic').textContent = 'WEB'; a.querySelector('b').textContent = it.t; a.querySelector('.doc-tx span').textContent = it.d;
+        list.appendChild(a);
+      });
+      gd.appendChild(list); inner.appendChild(gd);
+    });
+    box.appendChild(inner); host.appendChild(box);
+  });
+})();
