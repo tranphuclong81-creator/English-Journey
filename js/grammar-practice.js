@@ -7,7 +7,7 @@
   if(!hostW || !btnW || !window.GP_BANK || !window.GPG) return;
   var GPG = window.GPG, BANK = window.GP_BANK.filter(function(q){ return q.d === 've'; }), BY = {};
   BANK.forEach(function(q){ BY[q.id] = q; });
-  var TOTAL = 30, HALF = 15, XP_FIRST = 3, XP_FIX = 1, XP_DAY_Q = 20;
+  var FOCUS_N = 20, TOTAL = 30, HALF = 15, XP_FIRST = 3, XP_FIX = 1, XP_DAY_Q = 20;
 
   /* ---------- tiện ích DOM ---------- */
   function h(tag, cls, kids, attrs){
@@ -99,10 +99,11 @@
   function levelOf(rate){ return rate >= 50 ? ['Cần cải thiện nhiều', '#d64541'] : rate >= 25 ? ['Cần luyện thêm', '#d98a1f'] : rate > 0 ? ['Gần đạt', '#5b8f2a'] : ['Tốt', '#2f9e5b']; }
 
   /* ---------- chọn câu hỏi ---------- */
+  function isFocus(q){ return q.tags.indexOf(1) >= 0 || q.tags.indexOf(5) >= 0; }
   function pickTest(){
     var last = (S.tests[0] && S.tests[0].items || []).reduce(function(m, it){ m[it.q] = 1; return m; }, {});
-    function take(dir, n){
-      var pool = BANK.filter(function(q){ return q.d === dir; });
+    function take(n, focus){
+      var pool = BANK.filter(function(q){ return isFocus(q) === focus; });
       var fresh1 = pool.filter(function(q){ return !last[q.id]; });
       var src = fresh1.length >= n ? fresh1 : pool;
       var rnd = shuffle(src).sort(function(a, b){ return (S.seen[a.id] || 0) - (S.seen[b.id] || 0); });
@@ -112,17 +113,17 @@
       var out = []; order.sort(function(a, b){ return a - b; }).forEach(function(k){ out = out.concat(shuffle(grp[k])); });
       return out.slice(0, n).map(function(q){ return q.id; });
     }
-    return take('ve', TOTAL);
+    return shuffle(take(FOCUS_N, true).concat(take(TOTAL - FOCUS_N, false)));
   }
   function pickPractice(mode){
     var recent = S.recent.slice(-18);
     var tags = []; for(var i = 1; i <= 20; i++) tags.push(i);
     var tg;
     if(mode === 'weak'){
-      var w = tags.map(function(x){ var r = combinedRate(x); return r == null ? 0.25 : Math.max(0.05, r / 100) + 0.05; });
+      var w = tags.map(function(x){ var r = combinedRate(x); return (r == null ? 0.25 : Math.max(0.05, r / 100) + 0.05) * (x === 1 || x === 5 ? 2.5 : 1); });
       var tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, acc = 0; tg = 20;
       for(var j = 0; j < w.length; j++){ acc += w[j]; if(r <= acc){ tg = tags[j]; break; } }
-    } else tg = tags[Math.floor(Math.random() * 20)];
+    } else tg = Math.random() < 0.55 ? (Math.random() < 0.5 ? 1 : 5) : tags[Math.floor(Math.random() * 20)];
     var dir = 've';
     function find(d, useRecent){ return BANK.filter(function(q){ return (!d || q.d === d) && q.tags.indexOf(tg) >= 0 && (!useRecent || recent.indexOf(q.id) < 0); }); }
     var c = find(dir, true); if(!c.length) c = find(null, true); if(!c.length) c = find(dir, false); if(!c.length) c = BANK.filter(function(q){ return recent.indexOf(q.id) < 0; });
@@ -144,7 +145,7 @@
     w.appendChild(h('div', 'gp-card', [title(),
       h('p', 'gp-mut', 'Chỉ có một kiểu bài: đọc câu tiếng Việt rồi viết lại thành câu tiếng Anh. Không học lý thuyết, em làm luôn và xem lỗi của mình.')]));
     var cards = h('div', 'gp-grid');
-    var c1 = h('div', 'gp-card', [h('h3', null, '📝 GRAMMAR TEST'), h('p', 'gp-mut', '30 câu Việt → Anh ngẫu nhiên. Làm xong có báo cáo lỗi theo từng chủ điểm.')]);
+    var c1 = h('div', 'gp-card', [h('h3', null, '📝 GRAMMAR TEST'), h('p', 'gp-mut', '30 câu Việt → Anh, tập trung vào hòa hợp chủ–vị và danh từ số ít / số nhiều. Làm xong có báo cáo lỗi theo từng chủ điểm.')]);
     if(S.active){
       var a = S.active;
       c1.appendChild(h('p', 'gp-mut', 'Em đang làm dở: câu ' + (a.i + 1) + ' / ' + TOTAL + '.'));
@@ -176,7 +177,7 @@
   function rIntro(){
     var w = h('div', 'gp-card', [h('h2', null, 'GRAMMAR ACCURACY TEST'),
       h('p', null, 'Kiểm tra khả năng viết câu tiếng Anh của bạn. Bài kiểm tra gồm 30 câu hỏi được lựa chọn ngẫu nhiên từ các chủ điểm ngữ pháp thường gặp trong IELTS Writing Task 1 và Task 2.'),
-      h('ul', null, ['Tổng số câu: 30.', 'Hình thức: Viết câu tiếng Anh từ câu tiếng Việt (Vietnamese → English).', 'Tất cả câu hỏi đều được trộn ngẫu nhiên.', 'Không hiển thị đáp án trong quá trình làm bài.'].map(function(x){ return h('li', null, x); })),
+      h('ul', null, ['Tổng số câu: 30.', 'Hình thức: Viết câu tiếng Anh từ câu tiếng Việt (Vietnamese → English).', 'Trọng tâm: hòa hợp chủ ngữ – động từ và danh từ số ít / số nhiều, từ cơ bản đến nâng cao (khoảng 2/3 số câu).', 'Tất cả câu hỏi đều được trộn ngẫu nhiên.', 'Không hiển thị đáp án trong quá trình làm bài.'].map(function(x){ return h('li', null, x); })),
       h('p', 'gp-mut', 'Mỗi câu chấm trên 10 điểm. Em không được bỏ qua câu nào. Nếu đóng trang giữa chừng, bài vẫn được lưu để làm tiếp.'),
       h('div', 'gp-row', [btn('START TEST', 'pri', startTest), btn('← Quay lại', '', function(){ setView('home'); })])]);
     return w;
@@ -324,7 +325,7 @@
     var w = h('div', 'gp-card', [h('h2', null, 'RANDOM PRACTICE'), h('p', 'gp-mut', 'Không giới hạn số câu. Mỗi lần một câu: sai thì sửa ngay rồi mới sang câu tiếp.')]);
     var g = h('div', 'gp-grid');
     g.appendChild(h('div', 'gp-card', [h('h3', null, 'A. PRACTICE MY WEAKNESS'), h('p', 'gp-mut', 'Ưu tiên các chủ điểm em hay sai trong bài test và các câu luyện gần đây.'), btn('PRACTICE MY WEAKNESS', 'pri', function(){ startPractice('weak'); })]));
-    g.appendChild(h('div', 'gp-card', [h('h3', null, 'B. FULL RANDOM PRACTICE'), h('p', 'gp-mut', 'Ngẫu nhiên đều trên cả 20 chủ điểm.'), btn('FULL RANDOM PRACTICE', 'pri', function(){ startPractice('full'); })]));
+    g.appendChild(h('div', 'gp-card', [h('h3', null, 'B. FULL RANDOM PRACTICE'), h('p', 'gp-mut', 'Ngẫu nhiên trên 20 chủ điểm, nhưng ra nhiều hơn về hòa hợp chủ–vị và danh từ số ít / số nhiều.'), btn('FULL RANDOM PRACTICE', 'pri', function(){ startPractice('full'); })]));
     w.appendChild(g); w.appendChild(btn('← Quay lại', '', function(){ setView('home'); }));
     return w;
   }

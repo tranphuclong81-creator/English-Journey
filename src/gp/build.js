@@ -1,5 +1,5 @@
 const fs=require('fs');
-const ve=require('./bank-ve.js'), ev=require('./bank-ev.js');
+const ve=[...require('./bank-ve.js'),...require('./bank-ve2.js')], ev=require('./bank-ev.js');
 const items=[...ve].map(it=>{const o=JSON.parse(JSON.stringify(it,(k,v)=>v instanceof RegExp?v.source:v));delete o.w;delete o.ok;
  if(o.rc&&!o.rc.length)delete o.rc; if(o.acc&&!o.acc.length)delete o.acc; if(o.chk&&!o.chk.length)delete o.chk;
  if(o.chk)o.chk.forEach(c=>{Object.keys(c).forEach(k=>c[k]===undefined&&delete c[k]);});return o;});

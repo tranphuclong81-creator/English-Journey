@@ -1,5 +1,5 @@
 const G=require('../../js/gp-grader.js');
-const ve=require('./bank-ve.js'), ev=require('./bank-ev.js');
+const ve=[...require('./bank-ve.js'),...require('./bank-ve2.js')], ev=require('./bank-ev.js');
 function ser(it){return JSON.parse(JSON.stringify(it,(k,v)=>v instanceof RegExp?v.source:v));}
 let bad=0;
 function fail(m){bad++;console.log('FAIL',m);}
