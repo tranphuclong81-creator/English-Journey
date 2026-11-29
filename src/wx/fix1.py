@@ -1,0 +1,20 @@
+a=open('art2.js',encoding='utf8').read()
+def R(o,n):
+    global a
+    assert a.count(o)>=1,o[:70]
+    a=a.replace(o,n)
+R('<rect x="22" y="30" width="14" height="62" rx="7"','<rect x="22" y="10" width="14" height="62" rx="7"')
+R('<rect x="26" y="36" width="6" height="56" fill="#d64541"/>','<rect x="26" y="16" width="6" height="56" fill="#d64541"/>')
+R('<circle cx="29" cy="100" r="9"','<circle cx="29" cy="80" r="9"')
+R("wxT(52,52,'air cools',\"start\")+wxT(52,66,'as it rises',\"start\")","wxT(46,34,'air cools',\"start\")+wxT(46,48,'as it rises',\"start\")")
+R("wxHl(14,22,38,92)","wxHl(14,4,38,88)")
+R("wxCloud(112,64,1,.5)","wxCloud(128,66,1,.5)")
+R("wxT(84,60,'rain falls','start')+wxT(133,238,'windward side')+'<path d=\"M80,223 H188\" stroke=\"#2b2118\" stroke-width=\"2\"/></g>'","wxT(44,46,'rain falls','start')+'</g><g class=\"lab keep\">'+wxT(133,234,'windward side')+'<path d=\"M80,219 H188\" stroke=\"#2b2118\" stroke-width=\"2\"/></g>'")
+R("wxT(270,84,'dry air','start')+wxT(247,238,'leeward side')+'<path d=\"M192,223 H302\" stroke=\"#2b2118\" stroke-width=\"2\"/></g>'","wxT(270,84,'dry air','start')+'</g><g class=\"lab keep\">'+wxT(247,234,'leeward side')+'<path d=\"M192,219 H302\" stroke=\"#2b2118\" stroke-width=\"2\"/></g>'")
+R("'<g class=\"lab\">'+wxT(312,186,'thousands of km')+'<path d=\"M266,191 H356 M266,186 v10 M356,186 v10\" stroke=\"#2b2118\" stroke-width=\"1.8\" fill=\"none\"/>'+wxT(312,206,'rain-shadow desert')+wxT(312,222,'inland areas')+'</g>'","'<g class=\"lab keep\">'+wxT(310,189,'thousands of km')+'<path d=\"M262,194 H358 M262,189 v10 M358,189 v10\" stroke=\"#2b2118\" stroke-width=\"1.8\" fill=\"none\"/>'+wxT(308,211,'rain-shadow desert',null,10.5)+wxT(310,227,'inland areas')+'</g>'")
+R("wxT(38,214,'sea')+wxT(90,214,'coast')+wxT(190,214,'mountains')","wxT(38,208,'sea')+wxT(92,208,'coast')+wxT(190,208,'mountains')")
+open('art2.js','w',encoding='utf8').write(a)
+c=open('css2.js',encoding='utf8').read()
+c=c.replace(".wxg .cp{font:800 11px",".wxg .cp{font:800 12px")
+c=c.replace(".wxg .lay.past .mv{display:none}",".wxg .lay.past .mv{display:none}\n.wxg .lay.past .lab{opacity:0}.wxg .lay.past .lab.keep{opacity:1}")
+open('css2.js','w',encoding='utf8').write(c)

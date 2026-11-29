@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà máy gạch · Hiểu quy trình làm gạch</title>
+<style>
+:root{--ink:#2b2118;--paper:#fff8e8;--gold:#f2b705;--ok:#2f9e5b;--bad:#d64541;--blue:#2c6fbb;--brick:#c0502f}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f3e9d2;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px 48px}
+h1{font-size:21px;margin:4px 0 2px}
+.sub{margin:0 0 8px;color:#6b5a3f;font-size:14px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:12px;margin-top:10px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:3px solid var(--ink);background:var(--gold);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;box-shadow:0 3px 0 var(--ink);min-height:46px}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff}.btn.go{background:var(--ok);color:#fff}.btn.blue{background:#cfe6ff}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hide{display:none!important}
+/* bản đồ các bước */
+.map{display:flex;gap:4px;overflow-x:auto;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+.dot{flex:0 0 auto;width:40px;height:50px;border:3px solid var(--ink);border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;cursor:pointer;line-height:1.1;padding:0}
+.dot small{font-size:10px;font-weight:800}
+.dot.cur{background:var(--gold);transform:translateY(-2px);box-shadow:0 3px 0 var(--ink)}
+.dot.ok{background:#bfe8cd}
+svg#stage{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:12px;background:#dff0ff;touch-action:manipulation}
+.stepT{font-size:19px;font-weight:900;margin:2px 0}
+.stepT small{font-weight:700;color:#6b5a3f;font-size:14px}
+.why{font-size:16px;line-height:1.5;margin:6px 0}
+.task{background:#fff;border:3px dashed var(--ink);border-radius:10px;padding:10px;margin:8px 0}
+.task b{display:block;margin-bottom:6px}
+.msg{margin-top:8px;font-weight:700;font-size:15px;min-height:22px}
+.msg.ok{color:#17713f}.msg.no{color:#a02a27}
+input[type=range]{width:100%;height:34px;accent-color:#c0502f}
+.val{font-weight:900;font-size:17px}
+.en{background:#fff;border-left:6px solid var(--brick);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:17px;line-height:1.5}
+.en mark{background:#ffe27a;padding:0 3px;border-radius:3px;font-weight:800}
+.vi{color:#5b4a30;font-size:15px;margin-top:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:3px 10px;font-size:13.5px}
+.chip b{color:var(--brick)}
+.tip{font-size:13.5px;color:#6b5a3f;margin-top:6px;line-height:1.45}
+.more{margin-top:8px;font-size:14px}.more summary{cursor:pointer;font-weight:800;padding:6px 0}
+.en{font-size:19px!important}.vi{font-size:19px!important;line-height:1.5}.why{font-size:16.5px!important}
+.frm{padding:0;overflow:hidden;margin-top:10px}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--ink);color:#fff}
+.hd .hdI{font-size:28px;line-height:1}.hd b{display:block;font-size:17px;line-height:1.2}.hd small{opacity:.8;font-size:12.5px}
+.hd .hdN{margin-left:auto;font-weight:900;background:var(--gold);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.frm .map{padding:8px 10px 6px;background:#f3e6c4;border-bottom:3px solid var(--ink)}
+.frm svg#stage{border:0;border-radius:0;border-bottom:3px solid var(--ink)}
+.frm .body{padding:12px 12px 4px}.frm .nav{padding:6px 12px 12px}
+.big{font-size:20px;font-weight:900}
+.rec li{margin:6px 0;line-height:1.45;padding:6px 8px;border-radius:8px;border:2px solid transparent}
+.rec li.now{background:#fff0c2;border-color:var(--gold)}
+/* hoạt ảnh */
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(440px)}}.cloud{animation:drift 70s linear infinite}
+@keyframes beltm{to{stroke-dashoffset:-24}}.belt{stroke-dasharray:12 12;animation:beltm .5s linear infinite}
+@keyframes pul{0%,100%{opacity:.5}50%{opacity:1}}.pulse{animation:pul 1s ease-in-out infinite}
+@keyframes fl{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(60px);opacity:0}}.fall{animation:fl 2s linear infinite}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
+@keyframes flick{0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.25) scaleX(.9)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite}
+.flame.b{animation-delay:.12s}.flame.c{animation-delay:.22s}
+@keyframes rise{0%{transform:translateY(0);opacity:.0}20%{opacity:.8}100%{transform:translateY(-34px);opacity:0}}
+.steam{animation:rise 1.6s ease-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bob{animation:bob .6s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:sh .3s}
+.lbl{font:700 13px system-ui,sans-serif;fill:#2b2118;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.cap{font:800 14px system-ui,sans-serif;fill:#2b2118;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Mở đầu -->
+  <section id="intro" class="card">
+    <p class="big" style="margin:0 0 8px">🧱 Bài này em sẽ học cách làm ra một viên gạch</p>
+    <p class="why">Để làm ra một viên gạch, nguyên liệu phải đi qua các giai đoạn sau:</p>
+    <ol style="margin:0 0 8px 18px;padding:0;line-height:1.65;font-size:15.5px">
+      <li><b>Chuẩn bị nguyên liệu:</b> đào đất sét, lọc và cán, trộn cát và nước.</li>
+      <li><b>Tạo hình và sấy:</b> cắt hoặc đúc thành viên gạch, rồi sấy khô.</li>
+      <li><b>Nung và làm nguội:</b> nung ở lò vừa, nung ở lò cao, rồi làm nguội.</li>
+      <li><b>Hoàn thiện:</b> xếp, đóng gói và giao hàng.</li>
+    </ol>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">1</div><div style="font-size:24px;line-height:1.1">🚜</div><div style="font-size:12.5px;font-weight:700">Đào đất sét</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">2</div><div style="font-size:24px;line-height:1.1">⚙️</div><div style="font-size:12.5px;font-weight:700">Lọc và cán đất</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">3</div><div style="font-size:24px;line-height:1.1">💧</div><div style="font-size:12.5px;font-weight:700">Trộn cát và nước</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">4</div><div style="font-size:24px;line-height:1.1">✂️</div><div style="font-size:12.5px;font-weight:700">Tạo hình gạch</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">5</div><div style="font-size:24px;line-height:1.1">☀️</div><div style="font-size:12.5px;font-weight:700">Sấy khô</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">6</div><div style="font-size:24px;line-height:1.1">🔥</div><div style="font-size:12.5px;font-weight:700">Nung lò vừa</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">7</div><div style="font-size:24px;line-height:1.1">🌡️</div><div style="font-size:12.5px;font-weight:700">Nung lò cao</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">8</div><div style="font-size:24px;line-height:1.1">❄️</div><div style="font-size:12.5px;font-weight:700">Làm nguội</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">9</div><div style="font-size:24px;line-height:1.1">📦</div><div style="font-size:12.5px;font-weight:700">Xếp, đóng gói</div></div><div style="flex:0 0 calc(33.33% - 4px);min-width:0;background:#fff;border:2.5px solid #2b2118;border-radius:10px;padding:6px 4px;text-align:center"><div style="font-size:11px;font-weight:800;color:#c0502f">10</div><div style="font-size:24px;line-height:1.1">🚚</div><div style="font-size:12.5px;font-weight:700">Giao hàng</div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn go" id="btnGo">▶ Vào nhà máy</button></div>
+  </section>
+
+  <!-- Chơi -->
+  <section id="play" class="hide card frm">
+    <div class="hd"><span class="hdI">🧱</span><div><b>Nhà máy gạch</b><small>Brick factory</small></div><span class="hdN" id="hdN"></span></div>
+    <div class="map" id="map"></div>
+    <svg id="stage" viewBox="0 0 360 240"></svg>
+    <div class="body">
+      <div class="stepT" id="stT"></div>
+      <div class="why" id="stWhy"></div>
+      <div class="task" id="taskBox"><b id="taskT">👉 Việc em cần làm</b><div id="ctl"></div><div class="msg" id="msg"></div></div>
+      <div id="reveal" class="hide">
+        <div class="en"><span id="enS"></span><div class="vi" id="viS"></div>
+          <div class="row" style="margin-top:8px"><button class="btn blue" id="btnSay">🔊 Nghe câu này</button><button class="btn alt" id="btnSlow">🐢 Chậm</button></div></div>
+        <details class="more"><summary>📚 Từ vựng và mẹo viết</summary><div class="chips" id="vocab"></div><div class="tip" id="tip"></div></details>
+        <button class="btn alt" id="btnRe" style="margin-top:8px">↻ Xem lại hình động</button>
+      </div>
+    </div>
+    <div class="row nav">
+      <button class="btn alt" id="btnPrev">⬅ Trước</button>
+      <button class="btn go" id="btnNext" disabled>Giai đoạn tiếp ➜</button>
+    </div>
+  </section>
+
+  <!-- Tổng kết -->
+  <section id="fin" class="card hide">
+    <p class="big" style="margin:0 0 4px">🎉 Em đã làm ra viên gạch đầu tiên!</p>
+    <p class="why">Đây là toàn bộ quy trình. Đọc theo từng bước, em sẽ thấy câu nào cũng có <b>từ nối</b> (First, Next…) và <b>thể bị động</b> (is/are + V3).</p>
+    <ol class="rec" id="rec" style="margin:6px 0 8px 18px;padding:0"></ol>
+    <div class="row"><button class="btn go" id="btnAll">▶ Nghe cả quy trình</button><button class="btn alt" id="btnAgain">↻ Chơi lại từ đầu</button></div>
+    <div class="task" style="margin-top:12px"><b>✍️ Khi viết bài Task 1 Process, em nhớ 3 điều:</b>
+      <div class="why" style="margin:0">1) Mở bài: viết lại đề bằng từ của em (<i>The diagram illustrates how bricks are made</i>).<br>
+      2) Overview: nêu tổng quát (<i>Overall, the process has 10 stages, from digging clay to delivering the bricks</i>).<br>
+      3) Thân bài: mỗi bước một câu <b>bị động</b>, nối bằng <b>First, Next, Then, After that, Finally</b>.</div></div>
+    <div class="task" style="margin-top:14px"><b>✍️ Viết bài (tối thiểu 150 từ)</b>
+      <div class="en" style="font-size:15.5px;margin:6px 0">The diagram below shows how bricks are made for the building industry.<br><br>Summarise the information by selecting and reporting the main features.</div>
+      <svg viewBox="0 0 360 232" style="width:100%;display:block;background:#fff8e8;border:3px solid #2b2118;border-radius:10px" font-family="system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2b2118"/></marker></defs><rect x="6.0" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="37.0" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">1</text><text x="37.0" y="61" font-size="26" text-anchor="middle">🚜</text><text x="37.0" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Digging</text><text x="37.0" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">the clay</text><path d="M68.5 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="76.5" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="107.5" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">2</text><text x="107.5" y="61" font-size="26" text-anchor="middle">⚙️</text><text x="107.5" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Metal grid</text><text x="107.5" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">and roller</text><path d="M139.0 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="147.0" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="178.0" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">3</text><text x="178.0" y="61" font-size="26" text-anchor="middle">💧</text><text x="178.0" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Adding sand</text><text x="178.0" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">and water</text><path d="M209.5 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="217.5" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="248.5" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">4</text><text x="248.5" y="61" font-size="26" text-anchor="middle">✂️</text><text x="248.5" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Cutting or</text><text x="248.5" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">moulding</text><path d="M280.0 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="288.0" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="319.0" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">5</text><text x="319.0" y="61" font-size="26" text-anchor="middle">☀️</text><text x="319.0" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Drying</text><text x="319.0" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">oven</text><rect x="6.0" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="37.0" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">6</text><text x="37.0" y="173" font-size="26" text-anchor="middle">🔥</text><text x="37.0" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">First kiln</text><text x="37.0" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">(moderate)</text><path d="M68.5 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="76.5" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="107.5" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">7</text><text x="107.5" y="173" font-size="26" text-anchor="middle">🌡️</text><text x="107.5" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Second kiln</text><text x="107.5" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">(high)</text><path d="M139.0 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="147.0" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="178.0" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">8</text><text x="178.0" y="173" font-size="26" text-anchor="middle">❄️</text><text x="178.0" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Cooling</text><text x="178.0" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">chamber</text><path d="M209.5 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="217.5" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="248.5" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">9</text><text x="248.5" y="173" font-size="26" text-anchor="middle">📦</text><text x="248.5" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Stacking and</text><text x="248.5" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">packaging</text><path d="M280.0 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="288.0" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="319.0" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">10</text><text x="319.0" y="173" font-size="26" text-anchor="middle">🚚</text><text x="319.0" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Delivery</text><path d="M319.0 100 C 319.0 108 40 106 37 124" fill="none" stroke="#2b2118" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#ah)"/></svg>
+      <textarea id="bkTa" placeholder="Viết bài của em ở đây…" spellcheck="false" style="width:100%;min-height:230px;margin-top:10px;border:3px solid #2b2118;border-radius:10px;padding:10px;font:inherit;font-size:16px;line-height:1.55;background:#fff;color:#2b2118;resize:vertical"></textarea>
+      <div class="row" style="margin-top:6px;justify-content:space-between"><b id="bkWc" style="font-size:14px">0 từ</b><span class="tip" id="bkSaved"></span></div>
+      <div class="row" style="margin-top:8px"><button class="btn go" id="bkCopy">📋 Sao chép bài để nộp</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i);};
+var stage=$('stage');
+function E(tag,a,p,txt){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);if(txt!=null)e.textContent=txt;return e;}
+function R(p,x,y,w,h,f,r){return E('rect',{x:x,y:y,width:w,height:h,fill:f,stroke:'#2b2118','stroke-width':2,rx:r||0},p);}
+function C(p,x,y,r,f){return E('circle',{cx:x,cy:y,r:r,fill:f,stroke:'#2b2118','stroke-width':2},p);}
+function P(p,pts,f){return E('polygon',{points:pts,fill:f,stroke:'#2b2118','stroke-width':2,'stroke-linejoin':'round'},p);}
+function L(p,x1,y1,x2,y2,c,w){return E('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:c||'#2b2118','stroke-width':w||2,'stroke-linecap':'round'},p);}
+function T(p,x,y,t,cls,anchor){return E('text',{x:x,y:y,'class':cls||'lbl','text-anchor':anchor||'middle'},p,t);}
+function G(p,a){return E('g',a||{},p);}
+function tween(ms,fn,end){var t0=null,stop=false;function f(now){if(stop)return;if(t0===null)t0=now;var k=Math.min(1,(now-t0)/ms);fn(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(k<1)raf=requestAnimationFrame(f);else if(end)end();}var raf=requestAnimationFrame(f);return function(){stop=true;cancelAnimationFrame(raf);};}
+var cancels=[];function track(c){cancels.push(c);return c;}
+function clearAll(){cancels.forEach(function(c){try{c();}catch(e){}});cancels=[];}
+function lerp(a,b,k){return a+(b-a)*k;}
+function mixc(c1,c2,k){function h(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16);});}var a=h(c1),b=h(c2);return'rgb('+a.map(function(v,i){return Math.round(lerp(v,b[i],k));}).join(',')+')';}
+
+/* ---------- âm thanh ---------- */
+var synth=window.speechSynthesis||null,ttsOK=!!(synth&&window.SpeechSynthesisUtterance),voice=null,spkTimer=0;
+function pickVoice(){if(!ttsOK)return;var best=null,sc=-1;(synth.getVoices()||[]).forEach(function(v){var l=(v.lang||'').toLowerCase(),n=v.name||'';if(l.indexOf('en')!==0)return;var s=5;if(l==='en-gb')s+=3;if(l==='en-us')s+=2;if(/google|samantha|daniel|karen|natural|aria|jenny/i.test(n))s+=2;if(s>sc){sc=s;best=v;}});voice=best;}
+if(ttsOK){pickVoice();try{synth.onvoiceschanged=pickVoice;}catch(e){}}
+function speak(text,rate,done){if(!ttsOK){if(done)setTimeout(done,500);return;}try{synth.cancel();}catch(e){}
+ var u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=rate||.92;var fin=false;function end(){if(fin)return;fin=true;clearTimeout(spkTimer);if(done)done();}
+ u.onend=end;u.onerror=end;spkTimer=setTimeout(end,Math.max(4000,text.length*130/(rate||1)));try{synth.speak(u);}catch(e){end();}}
+var AC=null;function tone(f,d,t,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=v||.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+function sOK(){tone(660,.1);setTimeout(function(){tone(880,.16);},100);}
+function sNO(){tone(170,.25,'sawtooth');}
+function sTick(){tone(420,.05,'square',.03);}
+
+/* ---------- nền chung ---------- */
+function base(g){var df=E('defs',{},g);
+ function lg(id,c1,c2){var o=E('linearGradient',{id:id,x1:0,y1:0,x2:0,y2:1},df);E('stop',{offset:0,'stop-color':c1},o);E('stop',{offset:1,'stop-color':c2},o);}
+ lg('gSky','#6ebdf2','#eaf7ff');lg('gGnd','#dcc38d','#b59659');lg('gSteel','#dde4ea','#7f8996');lg('gYel','#ffd23f','#e09a00');lg('gClay','#c97a32','#8d4f1d');lg('gRed','#dd6a42','#a73e1f');lg('gGlass','#d7f0ff','#6fb3e6');
+ var sky=R(g,0,0,360,200,'url(#gSky)');sky.setAttribute('stroke','none');
+ var halo=C(g,322,34,26,'#fff3b0');halo.setAttribute('opacity',.45);halo.setAttribute('stroke','none');var sun=C(g,322,34,15,'#ffd84a');sun.setAttribute('stroke','none');
+ [[30,60,1],[190,36,.8]].forEach(function(c,i){var o=G(g,{transform:'translate(0,'+c[1]+') scale('+c[2]+')'});var cl=G(o,{'class':'cloud'});cl.style.animationDuration=(60+i*25)+'s';cl.style.animationDelay='-'+(i*30)+'s';[[0,0,16],[16,-6,20],[36,0,15],[18,5,20]].forEach(function(a){var e=C(cl,a[0],a[1],a[2],'#fff');e.setAttribute('stroke','none');e.setAttribute('opacity',.9);});});
+ var sk=G(g,{opacity:.55});[[14,150,26,46],[44,160,22,36],[72,142,30,54],[104,164,20,32],[270,152,28,44],[300,140,24,56],[330,158,26,38]].forEach(function(a){var r=R(sk,a[0],a[1],a[2],a[3]+(196-a[1]-a[3]),'#a9c4dc',1);r.setAttribute('stroke','none');});
+ R(sk,80,120,7,40,'#a9c4dc',1).setAttribute('stroke','none');R(sk,306,112,7,34,'#a9c4dc',1).setAttribute('stroke','none');
+ var gd=R(g,0,196,360,44,'url(#gGnd)');gd.setAttribute('stroke','none');L(g,0,196,360,196,'#2b2118',2);
+ for(var i=0;i<14;i++){var p=E('ellipse',{cx:8+i*26+(i%3)*5,cy:224+(i%4)*5,rx:3,ry:1.6,fill:'#a98a4f',opacity:.5},g);}}
+function brick(p,x,y,w,h,c){var r=R(p,x,y,w,h||12,c||'#c0502f',2);return r;}
+function bricksBlock(p,x,y,cols,rows,w,h,c1,c2){var rs=[];for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){rs.push(brick(p,x+c*w,y+r*h,w,h,(r+c)%2?(c1||'#c0502f'):(c2||c1||'#d2603b')));}return rs;}
+function flame(p,x,y,s,cls){var g=G(p,{'class':'flame '+(cls||'')});P(g,[x,y,x-8*s,y-4*s,x-5*s,y-18*s,x,y-30*s,x+5*s,y-18*s,x+8*s,y-4*s].join(' '),'#ff7a1a');P(g,[x,y,x-4*s,y-3*s,x-2*s,y-12*s,x,y-18*s,x+2*s,y-12*s,x+4*s,y-3*s].join(' '),'#ffd34a');return g;}
+function ui(){return $('ctl');}
+function msg(t,k){var m=$('msg');m.textContent=t||'';m.className='msg '+(k||'');}
+function btn(label,cls,fn){var b=document.createElement('button');b.className='btn '+(cls||'');b.textContent=label;b.onclick=fn;b.style.marginRight='8px';b.style.marginBottom='6px';ui().appendChild(b);return b;}
+function slider(min,max,step,val,onIn){var s=document.createElement('input');s.type='range';s.min=min;s.max=max;s.step=step;s.value=val;s.oninput=function(){onIn(+s.value);};ui().appendChild(s);return s;}
+function valLine(){var d=document.createElement('div');d.className='val';ui().appendChild(d);return d;}
+
+/* ---------- 10 bước ---------- */
+var S=[];
+
+/* 1 đào đất sét */
+S.push({ic:'🚜',vi:'Đào đất sét',en:'Digging the clay',
+ why:'Gạch được làm từ <b>đất sét</b> (clay). Việc đầu tiên là dùng <b>máy xúc</b> (digger) đào đất sét từ mặt đất lên.',
+ task:'Bấm nút để điều khiển máy xúc. Xúc đủ 3 xẻng đất sét.',
+ s:'First, the clay is dug up from the ground by a digger.',hl:'is dug up',link:'First',
+ sv:'Đầu tiên, đất sét được máy xúc đào lên từ mặt đất.',
+ vocab:[['digger','máy xúc'],['clay','đất sét'],['dig up','đào lên'],['ground','mặt đất']],
+ tip:'Bị động: <b>is + V3</b> (is dug up) = "được đào lên". Người/máy làm việc đó đứng sau <b>by</b>: by a digger.',
+ build:function(g,done){
+  var pile=P(g,'14,196 44,156 86,138 130,152 168,196','#b5651d');var pileG=pile;
+  T(g,86,186,'đất sét (clay)','lbl');
+  /* máy xúc */
+  R(g,206,176,110,20,'#2b2118',6);C(g,222,186,8,'#6b7480');C(g,260,186,8,'#6b7480');C(g,298,186,8,'#6b7480');
+  R(g,226,140,66,38,'#f2b705',4);R(g,262,114,34,28,'#a9d3f5',3);
+  var boom=G(g,{style:'transform-origin:232px 148px'});
+  L(boom,232,148,176,104,'#2b2118',14);L(boom,232,148,176,104,'#f2b705',9);
+  var stick=G(boom,{style:'transform-origin:176px 104px'});
+  L(stick,176,104,132,142,'#2b2118',12);L(stick,176,104,132,142,'#f2b705',7);
+  var bucket=G(stick);P(bucket,'112,134 138,130 146,150 120,162','#6b7480');
+  var lump=C(bucket,128,146,9,'#b5651d');lump.setAttribute('opacity',0);
+  T(g,260,212,'máy xúc (digger)','lbl');
+  /* đếm */
+  var cnt=0,busy=false;var cd=T(g,60,24,'Đã xúc: 0/3 xẻng','cap');
+  var bin=R(g,12,36,60,28,'#e8c872',3);bin.setAttribute('opacity',.0);
+  function pose(b,s){boom.style.transform='rotate('+b+'deg)';stick.style.transform='rotate('+s+'deg)';}
+  pose(0,0);boom.style.transition='';stick.style.transition='';
+  var b=btn('🚜 Xúc đất sét','',function(){
+   if(busy||cnt>=3)return;busy=true;b.disabled=true;
+   track(tween(800,function(k){pose(lerp(0,-22,k),lerp(0,-14,k));},function(){
+    lump.setAttribute('opacity',1);sTick();
+    track(tween(800,function(k){pose(lerp(-22,0,k),lerp(-14,40,k));},function(){
+     /* đổ vào xe đẩy */
+     var f=C(g,118,170,9,'#b5651d');
+     track(tween(600,function(k){f.setAttribute('cx',lerp(118,40,k));f.setAttribute('cy',lerp(150,60-30*Math.sin(k*Math.PI),k)+ (k*0));},function(){
+      f.remove();lump.setAttribute('opacity',0);cnt++;cd.textContent='Đã xúc: '+cnt+'/3 xẻng';sOK();
+      pileG.setAttribute('transform','translate(0,'+(cnt*4)+') scale(1,'+(1-cnt*.06)+')');pileG.style.transformOrigin='90px 196px';
+      track(tween(500,function(k){pose(40*(1-k),0);},function(){
+       busy=false;b.disabled=false;
+       if(cnt>=3){b.disabled=true;msg('Đủ đất sét rồi! Máy xúc đã đào đất lên.','ok');done();}else msg('Tốt! Xúc tiếp nhé.','ok');
+      }));
+     }));
+    }));
+   }));
+  });
+ }});
+
+/* 2 băng chuyền, lưới, con lăn */
+S.push({ic:'⚙️',vi:'Lọc và cán đất',en:'Metal grid and roller',
+ why:'Đất vừa đào còn lẫn <b>cục to</b>. Nó chạy trên <b>băng chuyền</b> (conveyor belt), đi qua <b>lưới kim loại</b> (metal grid) và <b>con lăn</b> (roller) để thành đất nhỏ, mịn hơn.',
+ task:'Bật băng chuyền, nhìn đất thay đổi sau lưới và sau con lăn.',
+ s:'Next, the clay is passed through a metal grid and onto a roller.',hl:'is passed through',link:'Next',
+ sv:'Tiếp theo, đất sét được cho đi qua lưới kim loại và đưa lên con lăn.',
+ vocab:[['metal grid','lưới kim loại'],['roller','con lăn'],['conveyor belt','băng chuyền'],['pass through','đi qua']],
+ tip:'Bị động: <b>is passed through</b> = "được cho đi qua". Dùng <b>Next</b> để nối với bước trước.',
+ build:function(g,done){
+  R(g,8,150,344,22,'#2b2118',6);for(var i=0;i<8;i++)C(g,24+i*42,161,7,'#6b7480');
+  /* lưới */
+  var gx=100;R(g,gx-6,96,8,54,'#9aa5b1');R(g,gx+92,96,8,54,'#9aa5b1');R(g,gx-6,92,106,8,'#9aa5b1');
+  for(var a=0;a<9;a++)L(g,gx+a*11,98,gx+a*11,128,'#2b2118',1.5);for(var b2=0;b2<3;b2++)L(g,gx,106+b2*10,gx+92,106+b2*10,'#2b2118',1.5);
+  T(g,gx+46,84,'lưới kim loại','lbl');
+  /* con lăn */
+  var rx=268;var rr=C(g,rx,128,18,'#9aa5b1'),rl=G(g,{});L(g,rx-12,128,rx+12,128,'#2b2118',2);L(g,rx,116,rx,140,'#2b2118',2);
+  T(g,rx,100,'con lăn (roller)','lbl');
+  var lumps=[],cols=['#8a5a2b','#7a4c22','#94622f','#835326','#8f5d2c'];
+  for(var j=0;j<5;j++){lumps.push({e:E('ellipse',{cx:-20,cy:140,rx:11,ry:9,fill:cols[j],stroke:'#2b2118','stroke-width':2},g),off:j*58});}
+  var capt=T(g,180,24,'Cục đất to, còn lẫn sỏi','cap');
+  var running=false;
+  var bt=btn('▶ Bật băng chuyền','',function(){
+   if(running)return;running=true;bt.disabled=true;var phase=0;sTick();
+   track(tween(7000,function(k){var tot=7000,t=k*tot;
+    lumps.forEach(function(l){var x=-20+(t*0.08)*1-0+ (l.off*-1)+l.off*0;x=-60+ (t/tot)*(360+60+290) - l.off*1.2+ l.off*0;
+     var xx=x- l.off*0; xx=Math.max(-30,xx);
+     var rxv=11,ryv=9,y=140,col=null;
+     if(xx>gx+100){rxv=7;ryv=6;y=142;}
+     if(xx>rx-6){rxv=11;ryv=3;y=146;}
+     l.e.setAttribute('cx',xx);l.e.setAttribute('cy',y);l.e.setAttribute('rx',rxv);l.e.setAttribute('ry',ryv);
+     if(xx>rx-6)l.e.setAttribute('fill','#b5651d');else if(xx>gx+100)l.e.setAttribute('fill','#a0642c');
+     l.e.style.display=xx>350?'none':'';});
+    var mx=0;lumps.forEach(function(l){mx=Math.max(mx,+l.e.getAttribute('cx'));});
+    var lead=lumps[0].e.getAttribute('cx');
+    capt.textContent=+lead<gx?'Cục đất to, còn lẫn sỏi':+lead<rx-6?'Qua lưới: đất nhỏ hơn':'Qua con lăn: đất mịn, dẻo';
+    rl.setAttribute('transform','rotate('+(k*1800)+' '+rx+' 128)');
+   },function(){msg('Xong! Đất đã nhỏ và mịn, sẵn sàng trộn.','ok');done();}));
+  });
+ }});
+
+/* 3 trộn cát và nước */
+S.push({ic:'💧',vi:'Trộn cát và nước',en:'Adding sand and water',
+ why:'Đất sét mịn được trộn với <b>cát</b> (sand) và <b>nước</b> (water) thành một <b>hỗn hợp</b> mềm, dẻo, dễ tạo hình thành viên gạch.',
+ task:'Bấm "Thêm cát", rồi bấm "Thêm nước". Xem hỗn hợp đổi màu.',
+ s:'Then, sand and water are added to the clay.',hl:'are added',link:'Then',
+ sv:'Sau đó, cát và nước được thêm vào đất sét.',
+ vocab:[['sand','cát'],['water','nước'],['add','thêm vào'],['mixture','hỗn hợp']],
+ tip:'Chủ ngữ có 2 thứ (sand and water) nên dùng <b>are added</b>, không phải "is".',
+ build:function(g,done){
+  P(g,'90,120 270,120 250,192 110,192','#8b7a5a');
+  var fill=R(g,100,134,160,52,'#b5651d',2);fill.setAttribute('rx',4);
+  var spk=G(g,{});
+  T(g,180,212,'bể trộn (mixing tub)','lbl');
+  P(g,'20,30 100,30 74,78 46,78','#e8c872');R(g,52,78,16,18,'#c9a74a',2);T(g,60,22,'cát (sand)','lbl');
+  R(g,270,34,70,16,'#9aa5b1',3);R(g,320,50,14,30,'#9aa5b1',3);T(g,300,26,'nước (water)','lbl');
+  var padG=G(g,{});
+  var sand=false,water=false;
+  function pour(x0,y0,x1,y1,col,end){var ps=[];for(var i=0;i<9;i++)ps.push(C(spk,x0,y0,3,col));
+   track(tween(900,function(k){ps.forEach(function(p,i){var kk=Math.max(0,Math.min(1,k*1.4-i*.07));p.setAttribute('cx',lerp(x0,x1+(i%3-1)*8,kk));p.setAttribute('cy',lerp(y0,y1,kk));p.setAttribute('opacity',kk>0&&kk<1?1:0);});},function(){ps.forEach(function(p){p.remove();});end();}));}
+  function stirIfDone(){if(sand&&water){msg('Khuấy đều... hỗn hợp mềm và dẻo!','ok');
+   var paddle=G(padG,{});L(paddle,180,60,180,150,'#2b2118',4);R(paddle,164,150,32,6,'#9aa5b1',2);
+   track(tween(2200,function(k){paddle.setAttribute('transform','translate('+(Math.sin(k*20)*14)+',0)');fill.setAttribute('fill',mixc('#a97a45','#7a4a1d',k));},function(){paddle.remove();sOK();msg('Hỗn hợp đã sẵn sàng!','ok');done();}));}}
+  var b1=btn('🏖 Thêm cát','',function(){if(sand)return;b1.disabled=true;sTick();pour(60,96,170,134,'#e8c872',function(){sand=true;fill.setAttribute('fill','#c08a4e');fill.setAttribute('y',126);fill.setAttribute('height',60);for(var i=0;i<14;i++)C(g,110+((i*37)%140),140+((i*23)%38),2,'#e8c872').setAttribute('stroke-width',0);msg(water?'':'Đã thêm cát. Giờ thêm nước nhé.','ok');stirIfDone();});});
+  var b2=btn('💧 Thêm nước','blue',function(){if(water)return;b2.disabled=true;sTick();pour(327,80,190,134,'#4aa3e8',function(){water=true;fill.setAttribute('y',120);fill.setAttribute('height',66);msg(sand?'':'Đã thêm nước. Giờ thêm cát nhé.','ok');stirIfDone();});});
+ }});
+
+/* 4 tạo hình */
+S.push({ic:'✂️',vi:'Tạo hình viên gạch',en:'Cutting or moulding',
+ why:'Hỗn hợp được tạo thành viên gạch bằng <b>một trong hai cách</b>: <b>cắt</b> bằng dao dây thép (wire cutter) hoặc <b>ép vào khuôn</b> (mould). Cách nào cũng ra viên gạch.',
+ task:'Thử một cách (hoặc cả hai!).',
+ s:'After that, the mixture is cut into bricks by a wire cutter, or shaped in a mould.',hl:'is cut',link:'After that',
+ sv:'Sau đó, hỗn hợp được cắt thành gạch bằng dao dây thép, hoặc được tạo hình trong khuôn.',
+ vocab:[['wire cutter','dao cắt dây thép'],['mould','khuôn'],['shape','tạo hình'],['mixture','hỗn hợp']],
+ tip:'Từ <b>or</b> cho thấy hai cách thay thế nhau. Trong bài viết: "..., <b>or</b> shaped in a mould".',
+ build:function(g,done){
+  R(g,8,150,344,14,'#a9743a',2);
+  var block=R(g,14,112,166,38,'#7a4a1d',4);
+  /* khung dao dây */
+  R(g,186,64,8,86,'#9aa5b1',2);R(g,226,64,8,86,'#9aa5b1',2);R(g,186,60,48,8,'#9aa5b1',2);
+  var wire=L(g,194,76,226,76,'#2b2118',3);
+  T(g,210,52,'dao dây thép','lbl');
+  /* khuôn */
+  var mould=G(g,{});R(mould,244,104,100,40,'#a9743a',3);R(mould,252,112,84,28,'#7a4a1d',2);
+  T(g,294,98,'khuôn (mould)','lbl');
+  var out=G(g,{});var busy=false,used=0;
+  function end1(){busy=false;used++;bA.disabled=false;bB.disabled=false;msg('Ra gạch rồi! '+(used<2?'Thử cả cách còn lại nữa nhé.':'Em đã thử cả hai cách.'),'ok');done();}
+  var bA=btn('✂️ Cắt bằng dây thép','',function(){if(busy)return;busy=true;bA.disabled=bB.disabled=true;var n=0;
+   function cut(){if(n>=3){return end1();}
+    track(tween(450,function(k){wire.setAttribute('y1',lerp(76,146,k));wire.setAttribute('y2',lerp(76,146,k));},function(){sTick();
+     var b=brick(out,200+n*0,118,0,32,'#c0502f');b.setAttribute('x',182);b.setAttribute('width',40);b.setAttribute('y',112);b.setAttribute('height',38);
+     b.setAttribute('class','pop');
+     /* trượt gạch ra ngoài sang phải */
+     (function(bb,idx){track(tween(500,function(k){bb.setAttribute('x',lerp(182,242+idx*0,k));bb.setAttribute('y',lerp(112,152,k)+0);bb.setAttribute('width',lerp(40,34,k));bb.setAttribute('height',lerp(38,14,k));},function(){bb.setAttribute('x',240+idx*36);bb.setAttribute('y',170-0);bb.setAttribute('height',16);bb.setAttribute('width',32);bb.setAttribute('fill','#c0502f');}));})(b,n);
+     n++;block.setAttribute('x',14+n*40);block.setAttribute('width',166-n*40);
+     track(tween(300,function(k){wire.setAttribute('y1',lerp(146,76,k));wire.setAttribute('y2',lerp(146,76,k));},function(){cut();}));}));}
+   cut();});
+  var bB=btn('🧱 Đổ vào khuôn','blue',function(){if(busy)return;busy=true;bA.disabled=bB.disabled=true;sTick();
+   var press=R(g,262,70,60,18,'#9aa5b1',3);
+   track(tween(600,function(k){press.setAttribute('y',lerp(70,108,k));},function(){
+    track(tween(400,function(k){press.setAttribute('y',lerp(108,70,k));},function(){press.remove();
+     track(tween(700,function(k){mould.setAttribute('transform','translate(0,'+(-62*k)+')');},function(){
+      var b=brick(out,262,126,60,20,'#c0502f');b.setAttribute('class','pop');sOK();end1();
+      track(tween(900,function(k){mould.setAttribute('transform','translate(0,'+(-62+62*k)+')');}));
+     }));}));}));});
+ }});
+
+/* 5 sấy */
+S.push({ic:'☀️',vi:'Sấy khô',en:'Drying oven',
+ why:'Gạch vừa tạo hình còn rất <b>ướt</b>. Nó được đưa vào <b>lò sấy</b> (drying oven) khoảng <b>24 đến 48 giờ</b> để nước bay hơi, gạch khô bớt.',
+ task:'Kéo thanh thời gian. Xem nước (giọt xanh) bay hơi khỏi gạch. Kéo ít nhất 24 giờ.',
+ s:'The bricks are then dried in a drying oven for 24 to 48 hours.',hl:'are then dried',link:'(then)',
+ sv:'Sau đó, gạch được sấy trong lò sấy từ 24 đến 48 giờ.',
+ vocab:[['dry','làm khô, sấy'],['drying oven','lò sấy'],['hours','giờ'],['for 24 to 48 hours','trong 24 đến 48 giờ']],
+ tip:'<b>for + khoảng thời gian</b> (for 24 to 48 hours) cho biết bước này kéo dài bao lâu. <b>then</b> đứng giữa be và V3: are <b>then</b> dried.',
+ build:function(g,done){
+  P(g,'46,84 70,58 300,58 318,84','#aab5c0');R(g,46,84,272,104,'#7c8794',4);R(g,62,96,240,82,'#3a3f46',4);
+  T(g,182,50,'lò sấy (drying oven)','lbl');
+  var bs=[],drops=[];for(var r=0;r<2;r++)for(var c=0;c<5;c++){var b=brick(g,76+c*44,104+r*34,40,28,'#7a4a30');bs.push(b);for(var d=0;d<3;d++)drops.push(C(g,84+c*44+d*12,114+r*34+(d%2)*6,2.6,'#4aa3e8'));}
+  var st=[];for(var s2=0;s2<4;s2++){var w=E('path',{d:'M'+(110+s2*50)+',96 q8,-10 0,-20 q-8,-10 0,-20',fill:'none',stroke:'#fff','stroke-width':3,'stroke-linecap':'round','class':'steam',opacity:0},g);w.style.animationDelay=(s2*.4)+'s';st.push(w);}
+  var cap=T(g,182,214,'0 giờ · rất ướt','cap');var ok=false;
+  var v=valLine();var sl=slider(0,48,1,0,function(h){var m=1-h/48;
+   drops.forEach(function(d,i){d.setAttribute('opacity',Math.max(0,Math.min(1,m*1.2-(i%7)*.05)));});
+   bs.forEach(function(b){b.setAttribute('fill',mixc('#7a4a30','#c0502f',h/48));});
+   st.forEach(function(w){w.setAttribute('opacity',h>0&&h<46?1:0);});
+   v.textContent='⏱ '+h+' giờ';cap.textContent=h+' giờ · '+(h<12?'rất ướt':h<24?'còn ướt':h<48?'gần khô':'khô hẳn');
+   if(h>=24&&!ok){ok=true;sOK();msg('Đủ 24 giờ rồi! Kéo tới 48 giờ để gạch khô hẳn, hoặc bấm Giai đoạn tiếp.','ok');done();}
+   if(h<24&&!ok)msg('Kéo thêm nữa, chưa đủ 24 giờ.','');});
+  v.textContent='⏱ 0 giờ';
+ }});
+
+/* 6 & 7 lò nung */
+function kiln(cfg){return{ic:cfg.ic,vi:cfg.vi,en:cfg.en,why:cfg.why,task:cfg.task,s:cfg.s,hl:cfg.hl,link:cfg.link,sv:cfg.sv,vocab:cfg.vocab,tip:cfg.tip,
+ build:function(g,done){
+  var id='k'+Math.floor(Math.random()*1e6);
+  var df=E('defs',{},g);
+  var gr=E('linearGradient',{id:id+'s',x1:0,y1:0,x2:0,y2:1},df);E('stop',{offset:0,'stop-color':'#c9d2dc'},gr);E('stop',{offset:1,'stop-color':'#7c8794'},gr);
+  var rg=E('radialGradient',{id:id+'g',cx:.5,cy:.85,r:.75},df);E('stop',{offset:0,'stop-color':'#ffd34a'},rg);E('stop',{offset:.45,'stop-color':'#ff7a1a'},rg);E('stop',{offset:1,'stop-color':'#7a1a05','stop-opacity':0},rg);
+  var bg=E('linearGradient',{id:id+'m',x1:0,y1:1,x2:0,y2:0},df);E('stop',{offset:0,'stop-color':'#e5392c'},bg);E('stop',{offset:1,'stop-color':'#ffd34a'},bg);
+  var fl=E('filter',{id:id+'f',x:'-50%',y:'-50%',width:'200%',height:'200%'},df);E('feGaussianBlur',{stdDeviation:2.2},fl);
+  var kg=G(g,{});
+  /* ống khói + khói */
+  R(kg,214,22,28,56,'url(#'+id+'s)',3);R(kg,210,18,36,8,'#5b6570',2);
+  var smoke=[];for(var i=0;i<4;i++){var c=E('circle',{cx:228,cy:16,r:7+i*2,fill:'#9aa5b1','class':'steam',opacity:0},kg);c.style.animationDelay=(i*.55)+'s';smoke.push(c);}
+  /* thân lò */
+  R(kg,16,66,250,134,'url(#'+id+'s)',12);
+  R(kg,28,84,226,96,'#1b1210',8);
+  var glow=R(kg,28,84,226,96,'url(#'+id+'g)',8);glow.setAttribute('stroke','none');glow.setAttribute('opacity',0);
+  for(var r1=0;r1<4;r1++)for(var c1=0;c1<8;c1++)R(kg,22+c1*30+(r1%2)*0,70+r1*0,0,0,'none');
+  /* gạch trên xe đẩy */
+  var trol=G(kg,{});
+  R(trol,50,168,182,8,'#3a3f46',2);C(trol,66,180,6,'#9aa5b1');C(trol,216,180,6,'#9aa5b1');
+  var bs=[];for(var r=0;r<3;r++)for(var c=0;c<6;c++){bs.push(R(trol,54+c*29,150-r*20,27,18,'#9a6a4c',2));}
+  var hot=[];bs.forEach(function(b){var h=R(trol,+b.getAttribute('x'),+b.getAttribute('y'),27,18,'#ffb13a',2);h.setAttribute('opacity',0);h.setAttribute('stroke','none');hot.push(h);});
+  /* mỏ đốt + lửa */
+  var fls=[];[56,92,128,164,200].forEach(function(x,i){R(kg,x-7,184,14,8,'#2b2118',2);var w=G(kg,{transform:'translate('+x+',184) scale(0)'});var f=flame(w,0,0,1.5,i%2?'b':'c');f.setAttribute('filter','url(#'+id+'f)');var f2=flame(w,0,0,1.5,i%2?'c':'b');fls.push(w);});
+  /* tia nóng + tàn lửa */
+  var heat=[];for(var h=0;h<5;h++){var p=E('path',{d:'M'+(54+h*44)+',150 q8,-12 0,-24 q-8,-12 0,-24',fill:'none',stroke:'#ffd34a','stroke-width':3,'stroke-linecap':'round',opacity:0,'class':'steam'},kg);p.style.animationDelay=(h*.3)+'s';heat.push(p);}
+  var sp=[];for(var q=0;q<14;q++)sp.push(C(kg,0,0,1.8,'#ffd34a'));sp.forEach(function(x){x.setAttribute('stroke','none');x.setAttribute('opacity',0);});
+  T(kg,141,60,'lò nung (kiln)','lbl');
+  /* nhiệt kế */
+  var max=1400,top=34,bot=186;function yT(t){return bot-(t/max)*(bot-top);}
+  R(g,296,top-6,26,bot-top+22,'#fff',13);
+  var tz=R(g,300,yT(cfg.hi),18,yT(cfg.lo)-yT(cfg.hi),'#6fd08c',0);tz.setAttribute('stroke','none');tz.setAttribute('opacity',.9);
+  var merc=R(g,305,bot,8,0,'url(#'+id+'m)',3);merc.setAttribute('stroke','none');
+  C(g,309,bot+10,11,'#e5392c');
+  var mk=E('polygon',{points:'292,0 300,-5 300,5',fill:'#2b2118'},g);
+  T(g,309,top-12,'°C','lbl');T(g,340,yT(cfg.hi)+4,cfg.hi+'','lbl');T(g,340,yT(cfg.lo)+4,cfg.lo+'','lbl');
+  var bar=R(g,28,208,226,10,'#fff',5);var prog=R(g,28,208,0,10,'#f2b705',5);var bt2=T(g,141,232,'','cap');
+  var v=valLine(),t=0,lit=false,busy=false;
+  function sparks(k,on){sp.forEach(function(x,i){var ph=(k*3+i*.137)%1;x.setAttribute('cx',60+((i*43)%160));x.setAttribute('cy',178-ph*80);x.setAttribute('opacity',on?(1-ph)*.9:0);});}
+  function show(){var inr=t>=cfg.lo&&t<=cfg.hi,k=t/max;
+   merc.setAttribute('y',yT(t));merc.setAttribute('height',bot-yT(t));mk.setAttribute('transform','translate(0,'+yT(t)+')');
+   v.textContent='🌡 '+t+' °C'+(inr?'  ✔ đúng vùng':t>cfg.hi?'  ⚠ quá nóng':t>0?'  chưa đủ nóng':'');v.style.color=inr?'#17713f':t>cfg.hi?'#a02a27':'#2b2118';
+   var s=t>60?.5+k*1.4:0;fls.forEach(function(w,i){var x=[56,92,128,164,200][i];w.setAttribute('transform','translate('+x+',184) scale('+s+')');});
+   glow.setAttribute('opacity',t>60?Math.min(1,k*1.4):0);heat.forEach(function(p){p.setAttribute('opacity',t>150?.8:0);});smoke.forEach(function(c){c.setAttribute('opacity',t>60?.5:0);});
+   if(!lit){hot.forEach(function(h){h.setAttribute('opacity',Math.min(.75,Math.max(0,(t-300)/900)));});}
+   sparks(0,t>400);}
+  var sl=slider(0,max,10,0,function(x){t=x;show();});show();
+  var b=btn('🔥 Bắt đầu nung','',function(){if(busy||lit)return;
+   if(t<cfg.lo||t>cfg.hi){sNO();msg(t<cfg.lo?'Chưa đủ nóng, gạch vẫn mềm. Lò này phải từ '+cfg.lo+' đến '+cfg.hi+' °C. Kéo thanh lên vùng xanh.':'Nóng quá, gạch sẽ bị nứt. Lò này chỉ từ '+cfg.lo+' đến '+cfg.hi+' °C. Kéo thanh xuống vùng xanh.','no');kg.classList.remove('shake');void kg.getBoundingClientRect();kg.classList.add('shake');return;}
+   busy=true;sl.disabled=true;b.disabled=true;sTick();msg('Đang nung...','ok');
+   track(tween(4800,function(k){
+    trol.setAttribute('transform','translate('+(-90*(1-Math.min(1,k*3))+0)+',0)');
+    var kk=Math.max(0,(k-.15)/.85);bs.forEach(function(x){x.setAttribute('fill',mixc('#9a6a4c',cfg.end,kk));});
+    hot.forEach(function(h,i){h.setAttribute('opacity',Math.min(.85,Math.sin(Math.min(1,kk)*Math.PI)*.85+kk*.1));});
+    prog.setAttribute('width',226*k);bt2.textContent=k<.15?'Đẩy gạch vào lò...':k<.85?'Gạch đang được nung '+Math.round(k*100)+'%':'Gạch đã chín!';
+    sparks(k*4,true);
+   },function(){lit=true;hot.forEach(function(h){h.setAttribute('opacity',.12);});sOK();msg(cfg.ok,'ok');done();}));});
+ }};}
+S.push(kiln({ic:'🔥',vi:'Nung ở lò vừa',en:'First kiln (moderate)',lo:200,hi:980,end:'#d2603b',
+ why:'Gạch khô được đưa vào <b>lò nung</b> (kiln) thứ nhất ở nhiệt độ <b>vừa phải</b> (moderate): <b>200 đến 980 °C</b>. Gạch bắt đầu cứng lại.',
+ task:'Kéo thanh nhiệt độ vào <b>vùng xanh</b> (200 – 980 °C), rồi bấm "Bắt đầu nung".',
+ s:'Next, the bricks are heated in a kiln at a moderate temperature, between 200 and 980 degrees Celsius.',hl:'are heated',link:'Next',
+ sv:'Tiếp theo, gạch được nung trong lò ở nhiệt độ vừa phải, từ 200 đến 980 độ C.',
+ vocab:[['kiln','lò nung'],['moderate','vừa phải'],['heat','làm nóng'],['degrees Celsius','độ C']],
+ tip:'<b>between ... and ...</b> dùng để nói một khoảng: between 200 and 980 degrees Celsius.',
+ ok:'Gạch bắt đầu cứng lại!'}));
+S.push(kiln({ic:'🌡️',vi:'Nung ở lò cao',en:'Second kiln (high)',lo:870,hi:1300,end:'#e8561e',
+ why:'Sau đó gạch vào <b>lò thứ hai</b> nóng hơn (<b>high</b>): <b>870 đến 1300 °C</b>. Nhiệt độ rất cao làm gạch thật cứng và bền.',
+ task:'Lò này nóng hơn. Kéo nhiệt độ vào <b>vùng xanh</b> (870 – 1300 °C) rồi nung.',
+ s:'After that, the bricks are fired in a second kiln at a high temperature, between 870 and 1300 degrees Celsius.',hl:'are fired',link:'After that',
+ sv:'Sau đó, gạch được nung trong lò thứ hai ở nhiệt độ cao, từ 870 đến 1300 độ C.',
+ vocab:[['fire (bricks)','nung gạch'],['high temperature','nhiệt độ cao'],['second kiln','lò thứ hai'],['between ... and ...','trong khoảng ... đến ...']],
+ tip:'Trong bài viết nhớ so sánh: lò 1 <b>moderate</b>, lò 2 <b>high</b> (nóng hơn).',
+ ok:'Gạch đã nung chín, cứng và bền!'}));
+
+/* 8 làm nguội */
+S.push({ic:'❄️',vi:'Làm nguội',en:'Cooling chamber',
+ why:'Gạch vừa ra khỏi lò <b>rất nóng</b> nên được để <b>nguội dần</b> trong <b>buồng làm nguội</b> (cooling chamber) khoảng <b>48 đến 72 giờ</b>.',
+ task:'Kéo thanh thời gian. Xem gạch nguội dần. Kéo ít nhất 48 giờ.',
+ s:'Then, the bricks are left to cool in a cooling chamber for 48 to 72 hours.',hl:'are left to cool',link:'Then',
+ sv:'Sau đó, gạch được để nguội trong buồng làm nguội từ 48 đến 72 giờ.',
+ vocab:[['cool','nguội, làm nguội'],['cooling chamber','buồng làm nguội'],['leave','để (cho nguội)'],['are left to cool','được để nguội']],
+ tip:'<b>are left to cool</b> = "được để cho nguội". Cấu trúc: be left + <b>to</b> + động từ.',
+ build:function(g,done){
+  P(g,'40,88 64,60 296,60 320,88','#aab5c0');R(g,40,88,280,106,'#7c8794',4);R(g,56,98,200,86,'#2b2118',4);
+  T(g,150,52,'buồng làm nguội (cooling chamber)','lbl');
+  var bs=bricksBlock(g,68,108,6,2,30,16,'#e8561e','#f06a2a');
+  var fans=[];[274,274].forEach(function(x,i){var f=G(g,{});var fy=i?150:112;C(f,x+14,fy,18,'#fff');var bl=G(f,{'class':'spin'});bl.style.animationDuration='0s';L(bl,x+14,fy-14,x+14,fy+14,'#2c6fbb',5);L(bl,x,fy,x+28,fy,'#2c6fbb',5);fans.push(bl);});
+  var sn=[];for(var i=0;i<5;i++){var s=T(g,90+i*32,110,'❄','lbl');s.setAttribute('opacity',0);sn.push(s);}
+  var cap=T(g,182,214,'0 giờ · còn rất nóng','cap'),ok=false;var v=valLine();v.textContent='⏱ 0 giờ';
+  slider(0,72,1,0,function(h){var k=h/72;bs.forEach(function(b,i){b.setAttribute('fill',mixc(i%2?'#f06a2a':'#e8561e','#c0502f',k));});
+   fans.forEach(function(f){f.style.animationDuration=h>0?'.5s':'0s';});sn.forEach(function(s,i){s.setAttribute('opacity',h>0&&h<70?.9:0);s.setAttribute('y',110+((h*3+i*20)%70));});
+   v.textContent='⏱ '+h+' giờ';cap.textContent=h+' giờ · '+(h<20?'còn rất nóng':h<48?'đang nguội':'đã nguội');
+   if(h>=48&&!ok){ok=true;sOK();msg('Gạch đã nguội, sờ vào được rồi!','ok');done();}});
+ }});
+
+/* 9 đóng gói */
+S.push({ic:'📦',vi:'Xếp và đóng gói',en:'Stacking and packaging',
+ why:'Gạch nguội được <b>xếp chồng</b> gọn gàng lên tấm pallet, rồi <b>đóng gói</b> (packaging) cho chắc để chở đi.',
+ task:'Bấm "Xếp 1 lớp gạch" 4 lần, rồi bấm "Đóng gói".',
+ s:'After cooling, the bricks are stacked and packaged.',hl:'are stacked and packaged',link:'After cooling',
+ sv:'Sau khi nguội, gạch được xếp chồng và đóng gói.',
+ vocab:[['stack','xếp chồng'],['package','đóng gói'],['packaging','việc đóng gói'],['pallet','tấm pallet gỗ']],
+ tip:'Hai động từ bị động nối bằng <b>and</b>, chỉ cần một "are": are <b>stacked and packaged</b>.',
+ build:function(g,done){
+  R(g,70,176,220,14,'#a9743a',2);T(g,180,214,'đóng gói (packaging)','lbl');
+  var rows=0,pk=false;var grp=G(g,{});
+  var b=btn('🧱 Xếp 1 lớp gạch','',function(){if(rows>=4)return;sTick();var y=176-(rows+1)*22;for(var c=0;c<6;c++){var br=brick(grp,78+c*34,y,32,20,(c+rows)%2?'#c0502f':'#d2603b');br.setAttribute('class','pop');}rows++;msg(rows+'/4 lớp','ok');
+   if(rows===4){b.disabled=true;var w=btn('📦 Đóng gói','go',function(){w.disabled=true;sOK();
+    var strapA=L(g,70,90,70,90,'#2c6fbb',5),strapB=L(g,290,90,290,90,'#2c6fbb',5);
+    track(tween(700,function(k){strapA.setAttribute('x2',70);strapA.setAttribute('y2',lerp(90,176,k));strapB.setAttribute('x2',290);strapB.setAttribute('y2',lerp(90,176,k));strapA.setAttribute('x1',70);strapA.setAttribute('y1',90);},function(){
+     var wrap=R(g,70,86,220,92,'#ffffff',4);wrap.setAttribute('opacity',.35);wrap.setAttribute('stroke','#2c6fbb');
+     L(g,70,132,290,132,'#2c6fbb',5);msg('Gạch đã được xếp và đóng gói chắc chắn!','ok');done();}));});}
+  });
+ }});
+
+/* 10 giao hàng */
+S.push({ic:'🚚',vi:'Giao hàng',en:'Delivery',
+ why:'Bước cuối cùng: gạch được chở bằng <b>xe tải</b> (truck) đến <b>khách hàng</b> (customers).',
+ task:'Bấm "Giao hàng" để xe tải chở gạch đến công trình.',
+ s:'Finally, the bricks are delivered to customers by truck.',hl:'are delivered',link:'Finally',
+ sv:'Cuối cùng, gạch được giao đến khách hàng bằng xe tải.',
+ vocab:[['deliver','giao hàng'],['customer','khách hàng'],['truck','xe tải'],['finally','cuối cùng']],
+ tip:'<b>Finally</b> báo hiệu bước cuối của quy trình. <b>by truck</b>: phương tiện đứng sau by (không có "a").',
+ build:function(g,done){
+  R(g,0,196,360,44,'#7b7f86').setAttribute('stroke','none');for(var i=0;i<8;i++)R(g,10+i*46,214,26,4,'#fff').setAttribute('stroke','none');
+  /* công trình */
+  P(g,'250,196 250,110 310,76 350,110 350,196','#e8d9b0');R(g,276,140,34,56,'#a9743a',2);T(g,300,66,'khách hàng (customer)','lbl');
+  var truck=G(g,{});
+  R(truck,10,150,120,46,'#f6f6f6',3);R(truck,134,164,40,32,'#c0502f',4);R(truck,150,168,18,12,'#a9d3f5',2);
+  bricksBlock(truck,18,134,6,1,18,16,'#c0502f','#d2603b');bricksBlock(truck,18,118,6,1,18,16,'#c0502f','#d2603b');
+  var w1=G(truck,{}),w2=G(truck,{}),w3=G(truck,{});[[40,w1],[90,w2],[154,w3]].forEach(function(a){var w=a[1];C(w,a[0],198,13,'#2b2118');var sp=G(w,{'class':'spin'});sp.style.animationDuration='0s';L(sp,a[0]-8,198,a[0]+8,198,'#9aa5b1',3);L(sp,a[0],190,a[0],206,'#9aa5b1',3);w._sp=sp;});
+  var b=btn('🚚 Giao hàng','',function(){b.disabled=true;sTick();[w1,w2,w3].forEach(function(w){w._sp.style.animationDuration='.4s';});
+   track(tween(2800,function(k){truck.setAttribute('transform','translate('+lerp(0,100,k)+',0)');},function(){
+    [w1,w2,w3].forEach(function(w){w._sp.style.animationDuration='0s';});sOK();
+    var pile=bricksBlock(g,230,184,3,1,14,12,'#c0502f','#d2603b');pile.forEach(function(p){p.setAttribute('class','pop');});
+    msg('Gạch đã đến tay khách hàng!','ok');done();}));});
+ }});
+
+/* ---------- hình ảnh mới ---------- */
+function seq(Ps,D,fn,end,i){i=i||1;if(i>=Ps.length){if(end)end();return;}var a=Ps[i-1],b=Ps[i];track(tween(D[i-1],function(k){fn(a.map(function(v,j){return lerp(v,b[j],k);}));},function(){seq(Ps,D,fn,end,i+1);}));}
+function burst(p,x,y,n,col,rx,ry,ms,r){var cs=[];for(var i=0;i<n;i++){var c=C(p,x,y,r||3,col);c.setAttribute('stroke','none');cs.push(c);}track(tween(ms,function(k){cs.forEach(function(c,i){var a=i/n*6.28+1;c.setAttribute('cx',x+Math.cos(a)*rx*k);c.setAttribute('cy',y+Math.sin(a)*ry*k-12*k);c.setAttribute('opacity',1-k);});},function(){cs.forEach(function(c){c.remove();});}));}
+function ik(tx,ty){var bx=258,by=152,l1=88,l2=72;var dx=tx-bx,dy=ty-by,d=Math.max(20,Math.min(Math.hypot(dx,dy),l1+l2-.5));var A=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d)),phi=Math.atan2(dy,dx);var c1=[bx+l1*Math.cos(phi+A),by+l1*Math.sin(phi+A)],c2=[bx+l1*Math.cos(phi-A),by+l1*Math.sin(phi-A)];var e=c1[1]<c2[1]?c1:c2;var vx=tx-e[0],vy=ty-e[1],vl=Math.hypot(vx,vy)||1;return{ex:e[0],ey:e[1],tx:e[0]+vx/vl*l2,ty:e[1]+vy/vl*l2};}
+var NB={};
+
+/* 1 máy xúc */
+NB[1]=function(g,done){
+ var mound=G(g,{});P(mound,'122,196 138,174 158,160 182,166 202,196','url(#gClay)');
+ [[148,182,3],[170,178,2.5],[160,190,3.5],[188,188,2.2],[140,188,2]].forEach(function(a){var c=C(mound,a[0],a[1],a[2],'#6e3f16');c.setAttribute('stroke','none');});
+ mound.style.transformOrigin='160px 196px';
+ T(g,162,214,'đất sét (clay)','lbl');
+ /* xe tải */
+ R(g,14,150,32,32,'#c0392b',5);R(g,20,156,18,13,'url(#gGlass)',2);R(g,46,140,88,42,'url(#gSteel)',3);R(g,50,144,80,36,'#4b535c',2);R(g,10,180,126,8,'#2b2118',3);
+ var load=R(g,52,178,76,0,'url(#gClay)',3);
+ [34,100,122].forEach(function(x){C(g,x,188,10,'#2b2118');C(g,x,188,4,'#9aa5b1');});
+ T(g,78,214,'xe tải','lbl');
+ /* máy xúc */
+ R(g,222,184,102,16,'#2b2118',8);[238,262,286,308].forEach(function(x){C(g,x,192,5,'#6b7480');});
+ R(g,236,150,64,34,'url(#gYel)',5);R(g,266,118,38,34,'url(#gYel)',4);R(g,271,123,27,20,'url(#gGlass)',2);R(g,300,156,18,26,'#555a62',3);
+ L(g,284,126,296,138,'#fff',2).setAttribute('opacity',.7);
+ T(g,276,214,'máy xúc (digger)','lbl');
+ var bo=L(g,0,0,0,0,'#2b2118',17),bi=L(g,0,0,0,0,'#f2b705',11),so=L(g,0,0,0,0,'#2b2118',14),si=L(g,0,0,0,0,'#f2b705',8);
+ var j0=C(g,258,152,6,'#6b7480'),j1=C(g,0,0,6,'#6b7480');
+ var bk=G(g,{});P(bk,'2,-9 -22,-9 -27,9 -3,14','#6b7480');L(bk,-24,9,-28,15,'#2b2118',2);L(bk,-17,11,-20,17,'#2b2118',2);L(bk,-10,13,-12,19,'#2b2118',2);
+ var lump=E('ellipse',{cx:-13,cy:-3,rx:10,ry:6,fill:'#9a5a22',stroke:'#2b2118','stroke-width':1.5},bk);
+ function upd(a){var r=ik(a[0],a[1]);bo.setAttribute('x1',258);bo.setAttribute('y1',152);bo.setAttribute('x2',r.ex);bo.setAttribute('y2',r.ey);bi.setAttribute('x1',258);bi.setAttribute('y1',152);bi.setAttribute('x2',r.ex);bi.setAttribute('y2',r.ey);
+  so.setAttribute('x1',r.ex);so.setAttribute('y1',r.ey);so.setAttribute('x2',r.tx);so.setAttribute('y2',r.ty);si.setAttribute('x1',r.ex);si.setAttribute('y1',r.ey);si.setAttribute('x2',r.tx);si.setAttribute('y2',r.ty);
+  j1.setAttribute('cx',r.ex);j1.setAttribute('cy',r.ey);bk.setAttribute('transform','translate('+r.tx+','+r.ty+') rotate('+a[2]+')');lump.setAttribute('opacity',a[3]);}
+ var A=[205,112,10,0],B=[165,150,0,0],Cc=[150,188,-15,0],D=[146,186,35,1],Ee=[150,112,35,1],F=[112,120,35,1],Hh=[112,120,-85,0];
+ upd(A);
+ var cnt=0,busy=false,loadH=0;var cd=T(g,66,22,'Đã xúc: 0/3 xẻng','cap');
+ function fin(){cnt++;cd.textContent='Đã xúc: '+cnt+'/3 xẻng';mound.style.transform='scale(1,'+(1-cnt*.2)+')';busy=false;if(cnt>=3){b.disabled=true;msg('Đủ 3 xẻng đất sét rồi!','ok');done();}else{b.disabled=false;msg('Tốt! Xúc tiếp nhé.','ok');}}
+ var b=btn('🚜 Xúc đất sét','',function(){if(busy||cnt>=3)return;busy=true;b.disabled=true;sTick();
+  seq([A,B,Cc],[700,600],upd,function(){burst(g,150,192,7,'#c9a46a',22,8,700,3);sTick();
+   seq([Cc,D,Ee,F],[500,700,700],upd,function(){
+    seq([F,Hh],[500],upd,function(){loadH+=10;load.setAttribute('y',178-loadH);load.setAttribute('height',loadH);
+     var ls=[];for(var i=0;i<5;i++){var c=C(g,104+i*5,124,4,'#9a5a22');ls.push(c);}
+     track(tween(550,function(k){ls.forEach(function(c,i){c.setAttribute('cy',lerp(124,176-loadH,k)+Math.sin(i)*3);});},function(){ls.forEach(function(c){c.remove();});sOK();}));
+     seq([Hh,A],[900],upd,fin);});});});});
+ }
+
+/* 2 băng chuyền */
+NB[2]=function(g,done){
+ P(g,'6,34 70,34 54,86 22,86','url(#gSteel)');R(g,22,86,32,10,'#6b7480',2);T(g,38,26,'phễu nạp','lbl');
+ [50,170,300].forEach(function(x){R(g,x,168,10,28,'#5b6570',1);});
+ R(g,6,150,348,18,'#3a3f46',9);
+ var tread=L(g,18,151,342,151,'#aab5c0',2.5);tread.setAttribute('class','belt');tread.style.animationPlayState='paused';
+ var wh=[];[16,344].forEach(function(x){C(g,x,159,8,'#6b7480');var s=G(g,{'class':'spin'});s.style.animationDuration='0s';L(s,x-6,159,x+6,159,'#2b2118',2);L(s,x,153,x,165,'#2b2118',2);wh.push(s);});
+ R(g,126,176,56,20,'#7a4a1d',3);T(g,154,214,'đá bị loại','lbl');
+ var gx=110,grid=G(g,{});R(grid,gx-4,98,6,52,'#9aa5b1',1);R(grid,gx+88,98,6,52,'#9aa5b1',1);R(grid,gx-4,94,104,6,'#9aa5b1',1);
+ for(var a=0;a<9;a++)L(grid,gx+6+a*9.5,100,gx+6+a*9.5,134,'#2b2118',2);for(var b2=0;b2<3;b2++)L(grid,gx,108+b2*10,gx+90,108+b2*10,'#2b2118',1.5);
+ T(g,gx+46,86,'lưới kim loại','lbl');
+ var rx=268;R(g,rx-26,96,6,54,'#9aa5b1',1);R(g,rx+20,96,6,54,'#9aa5b1',1);R(g,rx-26,92,52,6,'#9aa5b1',1);
+ C(g,rx,134,14,'url(#gSteel)');var rl=G(g,{});L(rl,rx-10,134,rx+10,134,'#2b2118',2);L(rl,rx,124,rx,144,'#2b2118',2);T(g,rx,84,'con lăn (roller)','lbl');
+ var lumps=[],stones=[];for(var i=0;i<5;i++)lumps.push(E('ellipse',{cx:-40,cy:140,rx:13,ry:11,fill:'#7a4a22',stroke:'#2b2118','stroke-width':2},g));
+ for(var j=0;j<2;j++)stones.push(C(g,-40,140,6,'#8d9199'));
+ var capt=T(g,225,20,'Cục đất to, còn lẫn đá','cap'),running=false;
+ var bt=btn('▶ Bật băng chuyền','',function(){if(running)return;running=true;bt.disabled=true;sTick();tread.style.animationPlayState='running';wh.forEach(function(s){s.style.animationDuration='.5s';});
+  track(tween(7500,function(k){
+   lumps.forEach(function(e,i){var x=-30-56*i+604*k,rxv,ryv,col;
+    if(x<gx){rxv=13;ryv=11;col='#7a4a22';}else if(x<gx+92){var q=(x-gx)/92;rxv=lerp(13,8,q);ryv=lerp(11,7,q)+Math.sin(x*.5)*1.2;col=mixc('#7a4a22','#9a6430',q);}else if(x<rx-22){rxv=8;ryv=7;col='#9a6430';}else if(x<rx+8){var q2=(x-(rx-22))/30;rxv=lerp(8,18,q2);ryv=lerp(7,3,q2);col=mixc('#9a6430','#c27a3a',q2);}else{rxv=18;ryv=3;col='#c27a3a';}
+    e.setAttribute('cx',x);e.setAttribute('cy',150-ryv);e.setAttribute('rx',rxv);e.setAttribute('ry',ryv);e.setAttribute('fill',col);e.style.display=(x>358||x<-14)?'none':'';});
+   stones.forEach(function(e,i){var x=-30-56*(i*2+.5)+604*k;var xx=x,y=144;if(x>gx+20){xx=gx+20+(x-gx-20)*.12;y=Math.min(172,144+(x-gx-20)*2.6);}e.setAttribute('cx',xx);e.setAttribute('cy',y);e.style.display=(x<-10)?'none':'';});
+   grid.setAttribute('transform','translate('+(Math.sin(k*220)*1.3)+',0)');rl.setAttribute('transform','rotate('+(k*2200)+' '+rx+' 134)');
+   var lead=lumps[0].getAttribute('cx');capt.textContent=+lead<gx?'Cục đất to, còn lẫn đá':+lead<rx-22?'Qua lưới: đá bị loại, đất nhỏ lại':'Qua con lăn: đất mịn, dẻo';
+  },function(){tread.style.animationPlayState='paused';wh.forEach(function(s){s.style.animationDuration='0s';});sOK();msg('Xong! Đất đã sạch, nhỏ và mịn.','ok');done();}));});
+ }
+
+/* 3 trộn */
+NB[3]=function(g,done){
+ var df=E('defs',{},g);var cp=E('clipPath',{id:'tubc'},df);E('polygon',{points:'92,130 268,130 254,186 106,186'},cp);
+ P(g,'84,122 276,122 260,194 100,194','url(#gSteel)');P(g,'92,130 268,130 254,186 106,186','#2a2018');
+ var cg=G(g,{'clip-path':'url(#tubc)'});
+ var clay=R(cg,80,150,200,40,'#a9743a',0);clay.setAttribute('stroke','none');
+ var sandL=R(cg,80,150,200,0,'#e8c872',0);sandL.setAttribute('stroke','none');
+ var waterL=R(cg,80,150,200,0,'#4aa3e8',0);waterL.setAttribute('stroke','none');waterL.setAttribute('opacity',.8);
+ var sw=[];for(var q=0;q<3;q++){var el=E('ellipse',{cx:180,cy:150,rx:50-q*14,ry:7-q*2,fill:'none',stroke:'#fff','stroke-width':2,opacity:0},cg);sw.push(el);}
+ R(g,80,118,200,8,'#aab5c0',3);T(g,180,214,'bể trộn (mixing tub)','lbl');
+ P(g,'14,24 96,24 72,70 38,70','url(#gSteel)');R(g,46,70,20,12,'#9aa5b1',2);var sandIn=P(g,'20,26 90,26 72,44 38,44','#e8c872');sandIn.setAttribute('stroke','none');T(g,56,16,'cát (sand)','lbl');
+ R(g,250,28,100,14,'url(#gSteel)',4);R(g,334,28,16,52,'url(#gSteel)',4);C(g,300,35,9,'#d64541');T(g,300,20,'nước (water)','lbl');
+ var mot=G(g,{opacity:0});R(mot,152,48,56,30,'url(#gSteel)',4);L(mot,180,78,180,146,'#2b2118',5);var bl=G(mot,{});R(bl,160,142,40,8,'#9aa5b1',2);
+ var sand=false,water=false,sp=[];
+ function pour(){var ps=[];for(var i=0;i<12;i++){var c=C(g,56,84,3,'#e8c872');c.setAttribute('stroke','none');ps.push(c);}
+  track(tween(1200,function(k){ps.forEach(function(c,i){var kk=Math.max(0,Math.min(1,k*1.5-i*.06));c.setAttribute('cx',lerp(56,150,kk)+(i%3-1)*4);c.setAttribute('cy',lerp(84,142,kk)+Math.sin(kk*3.14)*-10);c.setAttribute('opacity',kk>0&&kk<1?1:0);});sandIn.setAttribute('transform','translate(0,'+(k*10)+')');},function(){ps.forEach(function(c){c.remove();});track(tween(500,function(k){sandL.setAttribute('y',lerp(150,140,k));sandL.setAttribute('height',lerp(0,10,k));},function(){sand=true;msg(water?'':'Đã thêm cát. Giờ thêm nước nhé.','ok');stir();}));}));}
+ function stream(){var pth=E('path',{d:'M342,82 Q336,120 236,134',fill:'none',stroke:'#4aa3e8','stroke-width':6,'stroke-linecap':'round','class':'belt'},g);pth.style.animationDuration='.3s';
+  track(tween(1300,function(k){},function(){pth.remove();track(tween(700,function(k){waterL.setAttribute('y',lerp(150,132,k));waterL.setAttribute('height',lerp(0,20,k));},function(){water=true;msg(sand?'':'Đã thêm nước. Giờ thêm cát nhé.','ok');stir();}));}));}
+ function stir(){if(!(sand&&water))return;msg('Khuấy đều... hỗn hợp mềm và dẻo!','ok');mot.setAttribute('opacity',1);
+  track(tween(3200,function(k){bl.setAttribute('transform','translate('+(Math.sin(k*34)*32)+',0)');sw.forEach(function(e,i){e.setAttribute('opacity',(1-k)*.6);e.setAttribute('rx',(50-i*14)*(1+Math.sin(k*20+i)*.1));});
+   var m=Math.min(1,k*1.2);clay.setAttribute('y',lerp(150,132,m));clay.setAttribute('height',lerp(40,58,m));clay.setAttribute('fill',mixc('#a9743a','#8a5a2b',m));sandL.setAttribute('opacity',1-m);waterL.setAttribute('opacity',.8*(1-m));},function(){mot.setAttribute('opacity',0);sOK();msg('Hỗn hợp đã sẵn sàng!','ok');done();}));}
+ var b1=btn('🏖 Thêm cát','',function(){if(sand)return;b1.disabled=true;sTick();pour();});
+ var b2=btn('💧 Thêm nước','blue',function(){if(water)return;b2.disabled=true;sTick();stream();});
+ }
+
+/* 4 tạo hình */
+NB[4]=function(g,done){
+ R(g,6,150,348,12,'#8a5f2b',3);[20,200,330].forEach(function(x){R(g,x,162,8,34,'#6b4a22',1);});
+ var blk=[];for(var k=0;k<4;k++)blk.push(R(g,24+k*40,112,40,38,'url(#gClay)',2));
+ T(g,104,178,'khối đất đã trộn','lbl');
+ var frm=G(g,{});R(frm,14,40,182,8,'url(#gSteel)',3);R(frm,14,40,7,62,'url(#gSteel)',2);R(frm,189,40,7,62,'url(#gSteel)',2);[64,104,144].forEach(function(x){L(frm,x,48,x,100,'#2b2118',2.5);});
+ T(g,104,32,'dao dây thép','lbl');
+ var mg=G(g,{});var mouldF=G(g,{});R(mouldF,216,112,130,38,'url(#gSteel)',3);var cav=[];[0,1,2].forEach(function(i){var c=R(mouldF,222+i*41,118,36,26,'#4b535c',2);cav.push(c);});T(g,281,104,'khuôn (mould)','lbl');
+ var fills=cav.map(function(c){var f=R(mg,+c.getAttribute('x'),118,36,26,'url(#gClay)',2);f.setAttribute('opacity',0);return f;});
+ var busy=false,used=0;
+ function resetCut(){blk.forEach(function(r,k){r.setAttribute('x',24+k*40);r.setAttribute('fill','url(#gClay)');});frm.setAttribute('transform','translate(0,0)');}
+ function resetMould(){fills.forEach(function(f){f.setAttribute('opacity',0);f.setAttribute('fill','url(#gClay)');f.setAttribute('y',118);});mouldF.setAttribute('transform','translate(0,0)');mouldF.setAttribute('opacity',1);}
+ function end1(){busy=false;used++;bA.disabled=false;bB.disabled=false;msg('Ra gạch rồi! '+(used<2?'Thử cả cách còn lại nữa nhé.':'Em đã thử cả hai cách.'),'ok');done();}
+ var bA=btn('✂️ Cắt bằng dây thép','',function(){if(busy)return;busy=true;bA.disabled=bB.disabled=true;resetCut();sTick();
+  track(tween(900,function(k){frm.setAttribute('transform','translate(0,'+(50*k)+')');},function(){sTick();
+   track(tween(600,function(k){blk.forEach(function(r,i){r.setAttribute('x',24+i*40+(i-1.5)*9*k);});},function(){
+    blk.forEach(function(r){r.setAttribute('fill','url(#gRed)');});sOK();
+    track(tween(500,function(k){frm.setAttribute('transform','translate(0,'+(50*(1-k))+')');},end1));}));}));});
+ var bB=btn('🧱 Đổ vào khuôn','blue',function(){if(busy)return;busy=true;bA.disabled=bB.disabled=true;resetMould();sTick();
+  var press=R(g,218,70,126,12,'url(#gSteel)',3);
+  track(tween(500,function(k){fills.forEach(function(f){f.setAttribute('opacity',k);});},function(){
+   track(tween(600,function(k){press.setAttribute('y',lerp(70,102,k));},function(){sTick();
+    track(tween(400,function(k){press.setAttribute('y',lerp(102,70,k));},function(){press.remove();
+     track(tween(800,function(k){mouldF.setAttribute('transform','translate(0,'+(-70*k)+')');mouldF.setAttribute('opacity',1-k);},function(){fills.forEach(function(f){f.setAttribute('fill','url(#gRed)');});sOK();end1();}));}));}));}));});
+ }
+
+/* khung lò chung */
+function oven(g,title,wet){P(g,'38,78 62,52 298,52 322,78','url(#gSteel)');R(g,38,78,284,116,'url(#gSteel)',6);R(g,52,90,256,90,'#2b231b',5);R(g,52,134,256,4,'#6b7480',1);R(g,52,170,256,4,'#6b7480',1);T(g,180,44,title,'lbl');
+ var bs=[];for(var r=0;r<2;r++)for(var c=0;c<5;c++)bs.push(R(g,66+c*46,[108,144][r],38,26,wet,3));return bs;}
+
+/* 5 sấy */
+NB[5]=function(g,done){
+ var bs=oven(g,'lò sấy (drying oven)','#6e4630');
+ for(var i=0;i<5;i++){var e=R(g,66+i*46,94,38,5,'#ff8a2a',2);e.setAttribute('class','pulse');e.style.animationDelay=(i*.2)+'s';}
+ var drops=[];bs.forEach(function(b){var x=+b.getAttribute('x'),y=+b.getAttribute('y');for(var d=0;d<3;d++){var c=C(g,x+8+d*11,y+8+(d%2)*8,3,'#5ab0f0');c.setAttribute('stroke-width',1);drops.push(c);}});
+ var stm=[];for(var s=0;s<4;s++){var w=E('path',{d:'M'+([70,100,262,292][s])+',52 q8,-9 0,-18 q-8,-9 0,-18',fill:'none',stroke:'#fff','stroke-width':4,'stroke-linecap':'round','class':'steam',opacity:0},g);w.style.animationDelay=(s*.4)+'s';stm.push(w);}
+ C(g,332,26,17,'#fff');[0,90,180,270].forEach(function(a){var r=a*Math.PI/180;L(g,332+Math.sin(r)*13,26-Math.cos(r)*13,332+Math.sin(r)*16,26-Math.cos(r)*16,'#2b2118',1.5);});var hand=L(g,332,26,332,15,'#d64541',3);
+ R(g,70,206,220,10,'#fff',5);var wb=R(g,70,206,220,10,'#4aa3f0',5);T(g,180,202,'nước còn trong gạch','lbl');
+ var cap=T(g,180,236,'0 giờ · rất ướt','cap'),ok=false,v=valLine();v.textContent='⏱ 0 giờ';
+ slider(0,48,1,0,function(h){var m=1-h/48;drops.forEach(function(d,i){d.setAttribute('opacity',Math.max(0,Math.min(1,(m-(i%10)*.04)*1.3)));});
+  bs.forEach(function(b){b.setAttribute('fill',mixc('#6e4630','#c0502f',h/48));});stm.forEach(function(w){w.setAttribute('opacity',h>0&&h<46?.9:0);});
+  hand.setAttribute('transform','rotate('+(h*15)+' 332 26)');wb.setAttribute('width',Math.max(0.1,220*m));
+  v.textContent='⏱ '+h+' giờ';cap.textContent=h+' giờ · '+(h<12?'rất ướt':h<24?'còn ướt':h<48?'gần khô':'khô hẳn');
+  if(h>=24&&!ok){ok=true;sOK();msg('Đủ 24 giờ rồi! Kéo tới 48 giờ để gạch khô hẳn, hoặc bấm Giai đoạn tiếp.','ok');done();}
+  if(h<24&&!ok)msg('Kéo thêm nữa, chưa đủ 24 giờ.','');});
+ }
+
+/* 8 làm nguội */
+NB[8]=function(g,done){
+ var bs=oven(g,'buồng làm nguội','#e8561e');
+ var hot=bs.map(function(b){var h=R(g,+b.getAttribute('x'),+b.getAttribute('y'),38,26,'#ffd34a',3);h.setAttribute('opacity',.6);h.setAttribute('stroke','none');return h;});
+ var haze=R(g,52,90,256,90,'#9fd8ff',5);haze.setAttribute('opacity',0);haze.setAttribute('stroke','none');
+ var fans=[];[56,304].forEach(function(x){R(g,x-3,36,6,16,'#6b7480',1);C(g,x,30,15,'#fff');var f=G(g,{'class':'spin'});f.style.animationDuration='0s';L(f,x-12,30,x+12,30,'#2c6fbb',5);L(f,x,18,x,42,'#2c6fbb',5);fans.push(f);});
+ var fk=[];for(var i=0;i<8;i++){var t=T(g,76+i*30,92,'❄','lbl');t.setAttribute('class','fall');t.style.animationDelay=(i*.25)+'s';t.setAttribute('opacity',0);fk.push(t);}
+ var df=E('defs',{},g);var lg=E('linearGradient',{id:'gTemp',x1:0,y1:0,x2:1,y2:0},df);E('stop',{offset:0,'stop-color':'#e8392c'},lg);E('stop',{offset:.5,'stop-color':'#ffd34a'},lg);E('stop',{offset:1,'stop-color':'#4aa3f0'},lg);
+ R(g,70,206,220,10,'url(#gTemp)',5);var mk=E('polygon',{points:'-6,0 6,0 0,10',fill:'#2b2118'},g);mk.setAttribute('transform','translate(70,196)');T(g,46,216,'nóng','lbl');T(g,314,216,'nguội','lbl');
+ var cap=T(g,180,236,'','cap');cap.setAttribute('y',236);cap.textContent='0 giờ · còn rất nóng';
+ var ok=false,v=valLine();v.textContent='⏱ 0 giờ';
+ slider(0,72,1,0,function(h){var k=h/72;bs.forEach(function(b){b.setAttribute('fill',mixc('#e8561e','#c0502f',Math.min(1,k*1.4)));});hot.forEach(function(x){x.setAttribute('opacity',.6*Math.max(0,1-k*1.6));});haze.setAttribute('opacity',k*.3);
+  fans.forEach(function(f){f.style.animationDuration=h>0?'.5s':'0s';});fk.forEach(function(t){t.setAttribute('opacity',h>0&&h<70?.9:0);});mk.setAttribute('transform','translate('+(70+220*k)+',196)');
+  v.textContent='⏱ '+h+' giờ';cap.textContent=h+' giờ · '+(h<20?'còn rất nóng':h<48?'đang nguội':'đã nguội');
+  if(h>=48&&!ok){ok=true;sOK();msg('Gạch đã nguội, sờ vào được rồi!','ok');done();}});
+ }
+
+/* 9 đóng gói */
+NB[9]=function(g,done){
+ var sh=E('ellipse',{cx:180,cy:198,rx:130,ry:8,fill:'#000',opacity:.15},g);
+ R(g,64,176,232,8,'#b07a3a',2);[72,168,262].forEach(function(x){R(g,x,184,26,10,'#8a5f2b',2);});
+ var grp=G(g,{}),rows=0,pk=false;T(g,180,222,'tấm pallet gỗ','lbl');
+ var b=btn('🧱 Xếp 1 lớp gạch','',function(){if(rows>=4||pk)return;b.disabled=true;sTick();var y=176-(rows+1)*22,cs=[];
+  for(var c=0;c<6;c++){var br=R(grp,72+c*36,y,34,20,(c+rows)%2?'url(#gRed)':'#d2603b',2);cs.push(br);}
+  track(tween(500,function(k){cs.forEach(function(r,i){r.setAttribute('y',y-(1-k)*(80+i*6));r.setAttribute('opacity',Math.min(1,k*3));});},function(){cs.forEach(function(r){r.setAttribute('y',y);});rows++;msg(rows+'/4 lớp','ok');
+   if(rows===4){var w=btn('📦 Đóng gói','go',function(){w.disabled=true;sOK();
+    var sA=L(g,110,86,110,86,'#2c6fbb',5),sB=L(g,250,86,250,86,'#2c6fbb',5);
+    track(tween(800,function(k){sA.setAttribute('y2',lerp(86,178,k));sB.setAttribute('y2',lerp(86,178,k));},function(){
+     var wrap=R(g,66,86,228,92,'#ffffff',5);wrap.setAttribute('opacity',.3);wrap.setAttribute('stroke','#2c6fbb');var sine=R(g,66,86,26,92,'#ffffff',0);sine.setAttribute('opacity',.5);sine.setAttribute('stroke','none');
+     R(g,150,120,60,34,'#fff',3);T(g,180,142,'GẠCH','cap');
+     track(tween(900,function(k){sine.setAttribute('x',66+k*200);}));msg('Gạch đã được xếp và đóng gói chắc chắn!','ok');done();}));});}
+   else b.disabled=false;}));});
+ }
+
+/* 10 giao hàng */
+NB[10]=function(g,done){
+ var far=G(g,{});for(var i=0;i<9;i++){var x=10+i*70;R(far,x+12,160,6,36,'#6e4a22',1);var c=C(far,x+15,152,16,'#4aa05a');}
+ var gnd=R(g,0,196,360,44,'#6b7078',0);gnd.setAttribute('stroke','none');L(g,0,196,360,196,'#2b2118',2);
+ var dash=L(g,0,218,360,218,'#fff',4);dash.setAttribute('class','belt');dash.style.animationDuration='.5s';dash.style.animationPlayState='paused';dash.setAttribute('stroke-dasharray','24 18');
+ var house=G(g,{transform:'translate(180,0)'});P(house,'244,196 244,126 296,92 348,126 348,196','#f0dfb8');R(house,284,150,32,46,'#a9743a',2);R(house,256,140,20,20,'url(#gGlass)',2);R(house,322,140,20,20,'url(#gGlass)',2);P(house,'236,128 296,86 356,128','#c0502f');T(house,280,76,'khách hàng','lbl');
+ var person=T(house,300,194,'🧑','lbl');person.setAttribute('font-size','20');
+ var truck=G(g,{});var body=G(truck,{});
+ R(body,10,150,122,36,'#f6f6f6',3);R(body,134,160,42,26,'url(#gRed)',4);R(body,152,164,18,12,'url(#gGlass)',2);
+ for(var r=0;r<2;r++)for(var c2=0;c2<6;c2++){var br=R(body,16+c2*19,[132,114][r]+0,18,17,'#c0502f',2);br.setAttribute('class','tb');}
+ var tb=body.querySelectorAll('.tb');
+ R(body,6,186,172,6,'#2b2118',2);
+ var ws=[];[36,92,156].forEach(function(x){C(truck,x,194,13,'#2b2118');var sp=G(truck,{'class':'spin'});sp.style.animationDuration='0s';L(sp,x-8,194,x+8,194,'#9aa5b1',3);L(sp,x,186,x,202,'#9aa5b1',3);ws.push(sp);});
+ var sm=C(truck,6,176,5,'#aab5c0');sm.setAttribute('class','steam');sm.setAttribute('stroke','none');
+ var bt=btn('🚚 Giao hàng','',function(){bt.disabled=true;sTick();ws.forEach(function(s){s.style.animationDuration='.35s';});dash.style.animationPlayState='running';body.setAttribute('class','bob');
+  track(tween(3200,function(k){far.setAttribute('transform','translate('+(-((k*560)%70))+',0)');house.setAttribute('transform','translate('+(180*(1-k))+',0)');},function(){
+   ws.forEach(function(s){s.style.animationDuration='0s';});dash.style.animationPlayState='paused';body.setAttribute('class','');sOK();
+   var n=tb.length,pile=[];
+   (function unload(i){if(i>=n){person.textContent='🧑';var bub=T(g,270,86,'Cảm ơn!','cap');msg('Gạch đã đến tay khách hàng!','ok');done();return;}
+    var s=tb[i],x0=+s.getAttribute('x')+0,y0=+s.getAttribute('y')+0,tx=196+(i%4)*19,ty=178-Math.floor(i/4)*15;
+    var nb=R(g,x0,y0,18,17,'#c0502f',2);s.setAttribute('opacity',0);
+    track(tween(260,function(k){nb.setAttribute('x',lerp(x0,tx,k));nb.setAttribute('y',lerp(y0,ty,k)-Math.sin(k*3.14)*26);},function(){unload(i+1);}));})(0);
+  }));});
+ }
+
+S.forEach(function(s,i){if(NB[i+1])s.build=NB[i+1];});
+
+/* ---------- điều khiển luồng ---------- */
+var cur=0,doneSet={},played=false;
+function hlS(s){var i=s.s.indexOf(s.hl);return i<0?s.s:s.s.slice(0,i)+'<mark>'+s.hl+'</mark>'+s.s.slice(i+s.hl.length);}
+function buildMap(){var m=$('map');m.innerHTML='';S.forEach(function(s,i){var d=document.createElement('button');d.className='dot'+(i===cur?' cur':'')+(doneSet[i]?' ok':'');d.innerHTML=s.ic+'<small>'+(i+1)+'</small>';d.setAttribute('aria-label','Giai đoạn '+(i+1));d.onclick=function(){go(i);};m.appendChild(d);});
+ var c=m.children[cur];if(c&&c.scrollIntoView)try{c.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
+function go(i,replay){clearAll();if(ttsOK)try{synth.cancel();}catch(e){}cur=i;var s=S[i];
+ stage.innerHTML='';var g=G(stage);base(g);
+ $('hdN').textContent='Giai đoạn '+(i+1)+'/'+S.length;$('stT').innerHTML=s.ic+' '+s.vi+' <small>('+s.en+')</small>';
+ var w1=s.why.split(/\.\s/)[0];$('stWhy').innerHTML=w1+(w1.slice(-1)==='.'?'':'.');$('taskT').innerHTML='👉 '+s.task;$('taskBox').className='task';$('stWhy').className='why';
+ $('ctl').innerHTML='';msg('');
+ var rv=$('reveal');rv.className='hide';
+ $('btnNext').disabled=!doneSet[i];$('btnNext').textContent=i===S.length-1?'Hoàn thành ✔':'Giai đoạn tiếp ➜';$('btnPrev').disabled=i===0;
+ buildMap();
+ s.build(g,function(){if(!doneSet[i]){doneSet[i]=1;}$('btnNext').disabled=false;showReveal();buildMap();});
+ if(doneSet[i]&&!replay){showReveal(true);}
+ window.scrollTo({top:0,behavior:'smooth'});}
+function showReveal(quiet){var s=S[cur];var rv=$('reveal');rv.className='';$('taskBox').className='task hide';$('stWhy').className='why hide';$('enS').innerHTML=hlS(s);$('viS').textContent=s.sv;
+ var v=$('vocab');v.innerHTML='';s.vocab.forEach(function(a){var c=document.createElement('span');c.className='chip';c.innerHTML='<b>'+a[0]+'</b> = '+a[1];v.appendChild(c);});
+ $('tip').innerHTML='🔗 Từ nối: <b>'+s.link+'</b><br>'+s.tip;
+ if(!quiet)setTimeout(function(){speak(s.s,.92);},500);}
+$('btnRe').onclick=function(){go(cur,true);};
+$('btnSay').onclick=function(){speak(S[cur].s,.92);};
+$('btnSlow').onclick=function(){speak(S[cur].s,.62);};
+$('btnPrev').onclick=function(){if(cur>0)go(cur-1);};
+$('btnNext').onclick=function(){if(cur<S.length-1)go(cur+1);else finish();};
+$('btnGo').onclick=function(){$('intro').className='card hide';$('play').className='';go(0);};
+
+/* tổng kết */
+var playing=false;
+function finish(){clearAll();$('play').className='hide';$('fin').className='card';var ol=$('rec');ol.innerHTML='';
+ S.forEach(function(s,i){var li=document.createElement('li');li.setAttribute('data-i',i);li.innerHTML=hlS(s)+'<div class="vi">'+s.sv+'</div>';ol.appendChild(li);});window.scrollTo({top:0,behavior:'smooth'});}
+$('btnAll').onclick=function(){if(playing){playing=false;try{synth.cancel();}catch(e){}$('btnAll').textContent='▶ Nghe cả quy trình';return;}
+ playing=true;$('btnAll').textContent='⏹ Dừng';var i=0;function step(){var lis=$('rec').children;if(!playing||i>=S.length){playing=false;$('btnAll').textContent='▶ Nghe cả quy trình';for(var j=0;j<lis.length;j++)lis[j].classList.remove('now');return;}
+  for(var j=0;j<lis.length;j++)lis[j].classList.toggle('now',j===i);var s=S[i];i++;speak(s.s,.92,function(){setTimeout(step,250);});}step();};
+$('btnAgain').onclick=function(){playing=false;try{synth.cancel();}catch(e){}doneSet={};$('fin').className='card hide';$('play').className='';go(0);};
+})();
+
+(function(){var G=function(x){return document.getElementById(x);},ta=G('bkTa'),wc=G('bkWc'),sv=G('bkSaved'),K='wx-brick-draft';try{ta.value=localStorage.getItem(K)||'';}catch(e){}
+function cnt(){var n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' từ'+(n>=150?' ✔':' (cần ≥150)');return n;}
+ta.addEventListener('input',function(){cnt();try{localStorage.setItem(K,ta.value);sv.textContent='Đã lưu nháp trên máy';}catch(e){}});cnt();
+G('bkCopy').onclick=function(){var n=cnt();function ok(){sv.textContent='Đã sao chép ('+n+' từ). Dán vào chỗ nộp bài Writing cho thầy nhé!';}function bad(){sv.textContent='Không sao chép được, em bôi đen bài và copy tay nhé.';}try{navigator.clipboard.writeText(ta.value).then(ok,bad);}catch(e){bad();}};})();
+</script>
+</body>
+</html>

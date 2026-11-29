@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body style="background:#3a2a20;margin:0"><script src="legend.js"></script><script>
+var tick=0,glowSpr=function(r,c){var cv=document.createElement('canvas');cv.width=cv.height=r*2;var q=cv.getContext('2d'),gr=q.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');q.fillStyle=gr;q.fillRect(0,0,r*2,r*2);return cv;};
+var cv=document.createElement('canvas');cv.width=440;cv.height=250;document.body.appendChild(cv);var g=cv.getContext('2d');g.fillStyle='#6b4a32';g.fillRect(0,0,440,250);
+var S=2;g.imageSmoothingEnabled=false;
+var cases=[['se','idle',0],['se','idle',1],['sw','walk',1],['ne','walk',2]];
+cases.forEach(function(c,i){var sp=genLegend({},c[0],c[1],c[2]);g.drawImage(sp.cv,i*104+2,4,sp.cv.width,sp.cv.height);});
+// fx test at 1x on second row
+g.save();var o={dir:'se',v:.1,sitT:0,fr:4,cel:50};tick=30;legendFx(o,52,170);var sp=genLegend({},'se','walk',1);g.drawImage(sp.cv,52-sp.ax,170-sp.ay);
+o={dir:'sw',v:0,sitT:0,fr:0,cel:0};legendFx(o,200,170);sp=genLegend({},'sw','idle',0);g.drawImage(sp.cv,200-sp.ax,170-sp.ay);
+g.restore();
+document.title='done';
+</script>
