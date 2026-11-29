@@ -1,0 +1,56 @@
+/* ===== Gọn bố cục (nạp sau cùng): chỉ đổi kích thước, khoảng cách và độ nổi; không đổi nội dung hay cách dùng ===== */
+
+/* 1. Đầu trang: banner thấp hơn, chữ nhỏ vừa */
+header.top.hero{min-height:clamp(124px,11vw,150px); padding:16px 24px; margin-bottom:6px}
+.hero-img{object-position:right 88%!important}
+header.top.hero h1.greet{font-size:clamp(24px,2.7vw,34px); line-height:1.15}
+.hero .cheer-line{font-size:14px}
+header.top .head-text{gap:2px}
+
+/* 2. Công tắc khu học + thanh tab chính: thấp, đều, một hàng */
+.zone-sw{padding:3px; margin:6px auto 4px}
+.zs-b{padding:6px 12px!important; min-height:0!important}
+.zs-b .zs-ic{font-size:18px!important}
+.zs-b b{font-size:14px!important}
+.tabs{margin:4px auto 2px; padding:4px}
+.tab{min-height:36px; padding:6px 10px; font-size:14px}
+@media (max-width:700px){
+  .tabs{display:flex; flex-wrap:nowrap!important; overflow-x:auto!important; scrollbar-width:none; gap:4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto!important; white-space:nowrap!important; flex-wrap:nowrap!important; padding:7px 12px!important; font-size:13.5px!important}
+  header.top.hero{min-height:178px; padding:14px 16px 90px}
+  .hero-scene{height:60%!important}
+  header.top.hero h1.greet{font-size:clamp(22px,6.4vw,28px)}
+}
+
+/* 3. Câu trích dẫn: một dải mỏng, không chiếm chỗ của bài học */
+.hype{padding:8px 14px; margin:8px auto 2px; gap:10px; border-radius:12px}
+.hype::after{display:none}
+.hype svg{width:34px; height:27px}
+.hype .hq{font-size:14px; font-weight:600; margin-top:0}
+.hype button{font-size:12px; padding:4px 10px}
+@media (max-width:560px){ .hype .ht{flex:1 1 calc(100% - 50px)} .hype button{margin-left:44px} }
+
+/* 4. Thanh 12 tuần + tiêu đề tuần: nhỏ gọn */
+.trail-scroll{margin:0 -16px 8px; padding:30px 16px 4px}
+.week-head{margin-bottom:2px}
+.week-head h2{font-size:26px}
+.skill-focus{margin-bottom:12px}
+.coach-note{padding:10px 14px; margin-bottom:12px}
+.coach-note .txt p{font-size:15.5px}
+
+/* 5. Khung hướng dẫn / khóa / nộp bài: bớt đỏ, bớt to */
+.sk-guide,.dl-lock{font-size:15.5px; line-height:1.5; padding:10px 14px; background:var(--surface-2); border-left:4px solid var(--accent); border-radius:0 10px 10px 0}
+.sk-guide b,.dl-lock b{color:var(--ink)}
+.sk-guide.gd-fold{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.gd-more{display:block; margin:-4px 0 10px; font:inherit; font-size:13px; font-weight:700; color:var(--primary-ink); background:none; border:0; padding:2px 4px; cursor:pointer; text-decoration:underline}
+.submit-box{margin-top:12px; padding:10px 12px; border-width:1px}
+.sb-lead{font-size:15px!important; color:var(--ink)!important; border-left:0!important; padding-left:0!important; margin-bottom:8px}
+.sb-copytext{min-height:80px}
+
+/* clamp: no bottom padding so no partial 3rd line shows */
+.sk-guide.gd-fold{padding-bottom:0!important;max-height:calc(2 * 1.5em + 10px)}
+
+/* other tabs: fewer repeated quotes, smaller vocab mountain */
+.bq{display:none}
+.mt-artwrap{max-width:640px;margin-left:auto;margin-right:auto}
