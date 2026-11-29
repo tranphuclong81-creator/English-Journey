@@ -6,4 +6,4 @@ Mã nguồn các module của web lớp IELTS (artifact "IELTS" trên claude.ai)
 - `src/lk/` Listening tuần 1 (Cam 20 Test 1): `lp.js` là bản đang dùng (Practice → Listening).
 - `src/fc/`, `ach/`, `game/`, `heart/`, `hport/`, `leg/`, `sk/`: các module khác.
 
-Chưa có trong repo: `index.html` chính (~4,7MB), audio và video. Cần tải `index.html` từ trang artifact rồi thêm vào repo.
+Chưa có trong repo: audio và video (quá nặng). `index.html` là bản chính của web.
