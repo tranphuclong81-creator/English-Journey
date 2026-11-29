@@ -5,7 +5,11 @@
     { t: 'Bài hát 5', src: 'music/bai-5.mp3', id: 5 },
     { t: 'Bài hát 23', src: 'music/bai-23.mp3', id: 23 },
     { t: 'Bài hát 43', src: 'music/bai-43.mp3', id: 43 },
-    { t: 'Bài hát 44', src: 'music/bai-44.mp3', id: 44 }
+    { t: 'Bài hát 44', src: 'music/bai-44.mp3', id: 44 },
+    { t: 'Bài hát 45', src: 'music/bai-45.mp3', id: 45 },
+    { t: 'Bài hát 46', src: 'music/bai-46.mp3', id: 46 },
+    { t: 'Bài hát 47', src: 'music/bai-47.mp3', id: 47 },
+    { t: 'Bài hát 48', src: 'music/bai-48.mp3', id: 48 }
   ];
   var list = document.createElement('div');
   var au = new Audio(); au.preload = 'none'; var cur = -1, tries = 0;
