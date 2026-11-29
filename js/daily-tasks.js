@@ -1,0 +1,466 @@
+
+/* ---------- Nhiệm vụ ngày + XP + mốc Focus + thống kê (Phòng học) ----------
+   Một sổ XP duy nhất: books/<id>/xp/<ngày>_<mã>. Id cố định theo ngày và mã nên một việc chỉ được thưởng một lần.
+   Tiến độ đọc từ dữ liệu sẵn có (attempts, essays, trans, sổ từ, phiên Focus); không tạo bản ghi hoạt động thứ hai. */
+(function(){
+  var root = document.getElementById('rmQuest'); if(!root || !window.CLS_AUTH) return;
+  var $ = function(id){ return document.getElementById(id); };
+  function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
+  function p2(n){ return String(n).padStart(2, '0'); }
+  function dkey(d){ d = d || new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function dayOf(at){ try{ var d = at && at.toDate ? at.toDate() : new Date(at); return isNaN(d) ? '' : dkey(d); }catch(e){ return ''; } }
+  var db = null, me = null, ledger = {}, loaded = false, inflight = {};
+  var att = [], ess = [], trs = [], pending = {};
+  var XP_Q = { focus: 20, vocab: 20, task: 30 }, XP_BONUS = 20, FOCUS_CAP = 180, VALID_MIN = 25, MIN_ANY = 15;
+  var MILE = [[25, 5, '25 phút tập trung hôm nay'], [60, 10, '1 giờ tập trung hôm nay'], [120, 15, '2 giờ tập trung hôm nay']];
+  var CATS = {
+    reading: { n: 'Reading', t: 'Làm 1 bài Reading', d: 'Nộp 1 bài Reading (một passage)', ic: '📖', test: function(s){ return /^(reading\d?|w\dr\d)$/.test(s); } },
+    listening: { n: 'Listening', t: 'Làm 1 bài Listening', d: 'Nộp 1 bài Listening', ic: '🎧', test: function(s){ return /listening/.test(s); } },
+    dictation: { n: 'Dictation', t: 'Làm 1 bài chép chính tả', d: 'Nộp 1 bài Dictation', ic: '✍️', test: function(s){ return /dict/.test(s); } },
+    writing: { n: 'Writing', t: 'Nộp 1 bài viết', d: 'Nộp 1 bài Writing', ic: '📝', test: null }
+  };
+  /* ---- tủ trang phục: tích XP là mở khoá (XP không bị trừ), càng nhiều XP càng lộng lẫy ---- */
+  var OUT = [[0, 'Áo cũ sờn vá', 'Điểm khởi đầu của mọi hành trình'], [100, 'Áo mới + khăn len đỏ', 'Bộ đồ lành lặn đầu tiên'], [300, 'Hoodie đổi màu', 'Tự chọn màu em thích'],
+             [600, 'Áo choàng học giả', 'Choàng xanh viền vàng, quầng sáng tri thức'], [1000, 'Cung đình nhung đỏ', 'Áo nhung, cổ lông trắng, vương miện lá'], [1600, 'Áo choàng sao', 'Gấm xanh đêm thêu bạc, toả sáng'], [2500, 'Huyền thoại đỉnh núi', 'Vàng rực, vầng hào quang']];
+  function unlockedMax(x){ x = x == null ? xpAll() : x; var m = 0; OUT.forEach(function(o, i){ if(x >= o[0]) m = i; }); return m; }
+  /* bộ sưu tập rực rỡ: mở khoá bằng XP, em tự chọn mặc (id trang phục 8..12) */
+  var SP = [[150, 'Dần · Hổ vương', 'Áo vằn cam, tai hổ, đuôi sọc', 9, 'zd'], [400, 'Quý tộc hoàng gia', 'Áo nhung tím, ren trắng, mũ lông vũ', 11, 'rr'], [800, 'Đại bàng vàng', 'Cánh khổng lồ, mào lông trắng', 10, 'rr'], [1300, 'Thìn · Rồng lửa', 'Vảy đỏ vàng, cánh rồng, sừng, tia lửa', 8, 'zd'], [2000, 'Vũ hội cầu vồng', 'Lấp lánh bảy sắc, kính neon, quạt cầu vồng', 12, 'rr'],
+    [100, 'Ông già Noel', 'Áo đỏ viền lông trắng, râu bạc, bao quà', 13, 'noel'], [200, 'Tuần lộc mũi đỏ', 'Sừng tuần lộc, mũi đỏ rực, chuông vàng', 14, 'noel'], [300, 'Người tuyết', 'Mũ chóp đen, mũi cà rốt, khăn đỏ, tay cành cây', 15, 'noel'], [500, 'Yêu tinh Noel', 'Mũ nhọn, tai nhọn, áo sọc xanh đỏ', 16, 'noel'], [900, 'Nữ hoàng Tuyết', 'Vương miện pha lê băng, áo choàng xanh băng, tuyết rơi', 17, 'noel'],
+    [120, 'Tý · Chuột', 'Tai tròn to, râu, đuôi dài mảnh', 18, 'zd'], [220, 'Sửu · Trâu', 'Sừng cong, đốm trắng, chuông cổ', 19, 'zd'], [350, 'Mão · Mèo', 'Tai nhọn, râu mèo, đuôi vằn dựng cao', 20, 'zd'], [550, 'Tỵ · Rắn', 'Mũ trùm rắn, vảy xanh, lưỡi chẻ', 21, 'zd'], [700, 'Ngọ · Ngựa', 'Bờm đen, chăn yên đỏ viền vàng, đuôi dài', 22, 'zd'], [900, 'Mùi · Dê', 'Sừng xoắn, lông xù, chòm râu dê', 23, 'zd'], [1100, 'Thân · Khỉ', 'Băng đô vàng, lông trĩ, đuôi cuộn', 24, 'zd'], [1400, 'Dậu · Gà trống', 'Mào đỏ, mỏ vàng, đuôi lông ba màu', 25, 'zd'], [1700, 'Tuất · Chó', 'Tai cụp, mũi đen, vòng cổ đỏ, đuôi vẫy', 26, 'zd'], [2200, 'Hợi · Heo', 'Tai hồng, mõm heo, đuôi xoắn', 27, 'zd'],
+    [2000, 'Vàng khối', 'Giáp vàng ròng, vương miện vàng, ánh vàng chói loá', 28, 'vip'], [2600, 'Kim cương', 'Pha lê trắng xanh, vương miện kim cương, tia sáng lấp lánh', 29, 'vip'], [3200, 'Cyber Neon', 'Kính neon, đường điện hồng và lam, quét tia sáng', 30, 'vip'], [3600, 'Hoàng đế', 'Áo choàng tím, cổ lông chồn, vương miện nạm ngọc', 31, 'vip'], [4000, 'Ngân hà', 'Áo vũ trụ đầy sao, vầng sao xoay quanh, áo choàng thiên hà', 32, 'vip'], [4600, 'Tím Chói Loá', 'Vương miện vàng, áo choàng tím rực, vòng tròn tím sáng choang phía sau', 33, 'vip'], [5200, 'Four Skills Ascendant', 'Thiên thần bốn kỹ năng: cánh trắng, vương miện vàng, hào quang chói loá, danh hiệu Trùm Vocab', 34, 'vip'], [5800, 'Kẻ Hủy Diệt Reading', 'Vương miện vàng, áo choàng đỏ viền lông, sách phát sáng, vòng phép đỏ vàng, danh hiệu Kẻ Hủy Diệt Reading', 35, 'vip'], [5500, 'Chiến Thần Listening', 'Mũ thám hiểm kính cyan, tai nghe phát sáng, hào quang hình chiếc tai, danh hiệu Chiến Thần Listening', 36, 'vip'], [6000, 'Đồ Tể Writing', 'Áo choàng ngọc lục bảo, cây bút lông vũ khổng lồ, hai cây bút bay vòng quanh, danh hiệu Đồ Tể Writing', 37, 'vip'], [4000, 'Bậc Thầy Speaking', 'Vòng ma pháp sóng âm, cánh equalizer, vương miện ánh sáng, bong bóng hội thoại và hiệu ứng xuất hiện bung sóng', 38, 'vip'], [8000, 'Legendary IELTS Champion', 'Kỵ sĩ sư tử trắng cánh vàng, áo choàng đỏ, vương miện, sách IELTS phát sáng, danh hiệu Chúa Tể Tri Thức', 39, 'vip'], [8000, 'Heart of Serenity', 'Công chúa hoa sen: váy hồng trắng viền vàng, vương miện ngọc hồng, hào quang trái tim, số 29, dải sáng, bướm và đài sen', 40, 'vip']];
+  var GROUPS = [['rr', '✨ Bộ sưu tập rực rỡ', 'Mở khoá bằng XP, em tự chọn mặc bộ nào cũng được', [10, 11, 12]], ['noel', '🎄 Bộ sưu tập Noel', 'Năm bộ đồ mùa Giáng sinh', [13, 14, 15, 16, 17]], ['zd', '🐲 12 con giáp', 'Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi', [18, 19, 9, 20, 8, 21, 22, 23, 24, 25, 26, 27]], ['vip', '💎 Bộ sưu tập Hoàng kim', 'Hàng cao cấp: bóng loáng, chói loá, cần nhiều XP', [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]]];
+  function spById(id){ for(var i = 0; i < SP.length; i++) if(SP[i][3] === id) return SP[i]; return null; }
+  function spOrder(){ var r = []; GROUPS.forEach(function(g){ g[3].forEach(function(id){ var o = spById(id); if(o) r.push(o); }); }); return r; }
+  SP.forEach(function(r){ if(r[4] === 'zd') r[0] = 200; });
+  function spUnlocked(id){ return owned('s' + id); }
+  function specSaved(){ try{ var v = +localStorage.getItem('i8-spec-' + me) | 0; return v >= 8 && v <= 40 ? v : 0; }catch(e){ return 0; } }
+  function cachedOutfit(){ try{ var v = localStorage.getItem('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 40 ? 0 : v; }catch(e){ return 0; } }
+  // trang phục do XP quyết định: em không tự chọn, tích đủ XP là bộ mới tự được mặc
+  var HOOD_C = ['#4a90d9', '#e5634d', '#4fa876', '#f2a93b', '#7F77DD', '#d4537E', '#44606b', '#2f2f36'];
+  function hoodSaved(){ try{ return Math.max(0, Math.min(7, +localStorage.getItem('i8-hood-' + me) | 0)); }catch(e){ return 0; } }
+  window.I8_OUTFIT = { hood: function(){ return hoodSaved(); }, ownWorn: function(){ try{ var v = localStorage.getItem('i8-own-outfit'); v = v == null ? 7 : (+v | 0); return v < 0 || v > 40 ? 7 : v; }catch(e){ return 7; } },
+    setOwn: function(i){ if(!ownerMode || i < 0 || i > 40) return; try{ localStorage.setItem('i8-own-outfit', String(i | 0)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} renderOwn(); },
+    setHood: function(i){ if((!ownerMode && (!loaded || unlockedMax() < 2)) || i < 0 || i > 7) return; try{ localStorage.setItem('i8-hood-' + me, String(i | 0)); }catch(e){} thumbs = {}; wardKey = ''; ownKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} if(ownerMode) renderOwn(); else render(); }, worn: function(){ if(!loaded) return cachedOutfit(); var m = unlockedMax(), sp = specSaved(); if(sp && spUnlocked(sp)) m = sp; try{ localStorage.setItem('i8-outfit-' + me, String(m)); }catch(e){} return m; },
+    setSpec: function(id){ if(!loaded || (id && !spUnlocked(id))) return; try{ localStorage.setItem('i8-spec-' + me, String(id | 0)); }catch(e){} wardKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render(); } };
+  var wardKey = '', thumbs = {}, ownerMode = false, ownBox = null, ownKey = '', othumbs = {};
+  /* tủ đồ của thầy: mở sẵn toàn bộ trang phục, thầy tự chọn */
+  function renderOwn(){
+    if(!ownBox) return;
+    var w = window.I8_OUTFIT.ownWorn(), ready = !!(window.I8_ISO && I8_ISO.ready()), hd0 = window.I8_OUTFIT.hood(), key = [w, ready, hd0].join('|');
+    if(key === ownKey) return; ownKey = key; if(!ready) othumbs = {}; ownBox.textContent = '';
+    var hd = el('div', 'wd-h'); hd.appendChild(el('b', null, 'Tủ đồ của thầy')); hd.appendChild(el('span', null, 'Thầy mở khoá sẵn tất cả, bấm bộ nào là mặc bộ đó')); ownBox.appendChild(hd);
+    var all = []; OUT.forEach(function(o, i){ all.push([i, o[1], o[2]]); }); all.push([7, 'Vương miện cầu vồng', 'Bộ riêng của thầy: cánh và hào quang bảy sắc']); SP.forEach(function(o){ all.push([o[3], o[1], o[2]]); });
+    all.sort(function(a, b){ return a[0] - b[0]; });
+    var grid = el('div', 'wd-g');
+    all.forEach(function(o){
+      var id = o[0], on = id === w, c = el('div', 'wd-c' + (id >= 8 ? ' sp' : '') + (on ? ' on' : '')), th = el('div', 'wd-t');
+      if(ready){ try{ var tk = id + '|' + hd0, cv = othumbs[tk] || (othumbs[tk] = (id === 40 && window.I8_HEARTSKIN ? window.I8_HEARTSKIN.thumb(2) : I8_ISO.thumb(id, 2, hd0))); if(cv){ var cp = document.createElement('canvas'); cp.width = cv.width; cp.height = cv.height; cp.getContext('2d').drawImage(cv, 0, 0); th.appendChild(cp); } }catch(e){} }
+      c.appendChild(th); c.appendChild(el('div', 'wd-n', o[1])); c.appendChild(el('div', 'wd-s', o[2]));
+      var bt = el('button', 'wd-b' + (on ? ' on' : ''), on ? 'Đang mặc' : 'Mặc bộ này'); bt.type = 'button'; bt.addEventListener('click', function(){ window.I8_OUTFIT.setOwn(id); }); c.appendChild(bt);
+      grid.appendChild(c);
+    });
+    ownBox.appendChild(grid);
+    var hr = el('div', 'wd-hood'); hr.appendChild(el('span', null, 'Màu hoodie:'));
+    HOOD_C.forEach(function(c, i){ var sw = el('button', 'wd-sw' + (i === hd0 ? ' on' : '')); sw.type = 'button'; sw.style.background = c; sw.setAttribute('aria-label', 'Màu hoodie ' + (i + 1)); sw.addEventListener('click', function(){ window.I8_OUTFIT.setHood(i); }); hr.appendChild(sw); });
+    hr.appendChild(el('small', null, 'Áp dụng cho Hoodie và Áo choàng học giả'));
+    ownBox.appendChild(hr);
+    try{ ownBox.appendChild(pricePanel()); }catch(e){}
+  }
+  function ownerInit(){
+    ownerMode = true;
+    var sec = document.createElement('section'); sec.className = 'rm-card rm-ownward'; sec.setAttribute('aria-label', 'Tủ đồ của thầy');
+    ownBox = el('div', 'qs-ward'); sec.appendChild(ownBox);
+    root.parentNode.insertBefore(sec, root.nextSibling);
+    renderOwn(); setInterval(renderOwn, 2000);
+  }
+  function drawWard(){
+    var box = $('qWard'), x = xpAll(), um = unlockedMax(), worn = window.I8_OUTFIT.worn(), ready = !!(window.I8_ISO && I8_ISO.ready());
+    var key = [x, spent(), Object.keys(ledger).length, worn, ready, loaded, window.I8_OUTFIT.hood()].join('|'); if(key === wardKey) return; wardKey = key; box.textContent = '';
+    var nx = OUT[um + 1];
+    var hd = el('div', 'wd-h'); hd.appendChild(el('b', null, 'Lộ trình trang phục'));
+    hd.appendChild(el('span', null, nx ? 'Còn ' + (nx[0] - x) + ' XP để mở khoá "' + nx[1] + '"' : 'Em đã mở khoá toàn bộ trang phục! 🏔️')); box.appendChild(hd);
+    if(nx){ var base = OUT[um][0], bar = el('div', 'qb wd-bar'), f = el('i'); f.style.width = Math.min(100, Math.round((x - base) / (nx[0] - base) * 100)) + '%'; bar.appendChild(f); box.appendChild(bar); }
+    var grid = el('div', 'wd-g');
+    OUT.forEach(function(o, i){
+      var ok = i <= um, c = el('div', 'wd-c' + (ok ? '' : ' lock') + (i === worn ? ' on' : '')), th = el('div', 'wd-t');
+      if(ready){ try{ var cv = thumbs[i] || (thumbs[i] = I8_ISO.thumb(i, 2, window.I8_OUTFIT.hood())); if(cv){ var cp = document.createElement('canvas'); cp.width = cv.width; cp.height = cv.height; cp.getContext('2d').drawImage(cv, 0, 0); th.appendChild(cp); } }catch(e){} }
+      if(!ok) th.appendChild(el('span', 'wd-l', '🔒'));
+      c.appendChild(th); c.appendChild(el('div', 'wd-n', o[1])); c.appendChild(el('div', 'wd-s', ok ? o[2] : o[0] + ' XP'));
+      if(i === worn) c.appendChild(el('div', 'wd-w', 'Đang mặc')); grid.appendChild(c);
+    });
+    box.appendChild(grid);
+    GROUPS.forEach(function(gr){
+      var sh2 = el('div', 'wd-h wd-sec'); sh2.appendChild(el('b', null, gr[1])); sh2.appendChild(el('span', null, gr[2])); box.appendChild(sh2);
+      var g2 = el('div', 'wd-g');
+      gr[3].forEach(function(id){
+        var o = spById(id); if(!o) return;
+        var ok = spUnlocked(id), on = worn === id, c = el('div', 'wd-c sp' + (ok ? '' : ' lock') + (on ? ' on' : '')), th = el('div', 'wd-t');
+        if(ready){ try{ var cv = thumbs[id] || (thumbs[id] = I8_ISO.thumb(id, 2, window.I8_OUTFIT.hood())); if(cv){ var cp = document.createElement('canvas'); cp.width = cv.width; cp.height = cv.height; cp.getContext('2d').drawImage(cv, 0, 0); th.appendChild(cp); } }catch(e){} }
+        if(!ok) th.appendChild(el('span', 'wd-l', '🔒'));
+        c.appendChild(th); c.appendChild(el('div', 'wd-n', o[1])); c.appendChild(el('div', 'wd-s', ok ? o[2] : 'Giá ' + o[0] + ' XP'));
+        if(!ok){ c.appendChild(buyBtn('s' + id, o[0], o[1], function(){ window.I8_OUTFIT.setSpec(id); }, 'wd-b')); }
+        if(ok){ var bt = el('button', 'wd-b' + (on ? ' on' : ''), on ? 'Đang mặc · cởi ra' : 'Mặc bộ này'); bt.type = 'button'; bt.addEventListener('click', function(){ window.I8_OUTFIT.setSpec(on ? 0 : id); }); c.appendChild(bt); }
+        g2.appendChild(c);
+      });
+      box.appendChild(g2);
+    });
+    if(um >= 2){
+      var hr = el('div', 'wd-hood'); hr.appendChild(el('span', null, 'Màu hoodie:'));
+      HOOD_C.forEach(function(c, i){ var sw = el('button', 'wd-sw' + (i === window.I8_OUTFIT.hood() ? ' on' : '')); sw.type = 'button'; sw.style.background = c; sw.setAttribute('aria-label', 'Màu hoodie ' + (i + 1)); sw.addEventListener('click', function(){ window.I8_OUTFIT.setHood(i); }); hr.appendChild(sw); });
+      hr.appendChild(el('small', null, 'Áp dụng cho Hoodie và Áo choàng học giả'));
+      box.appendChild(hr);
+    }
+  }
+  var anim = true;
+  try{ anim = localStorage.getItem('i8-quest-noanim') !== '1' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+
+  /* ---- chọn nhiệm vụ của ngày (giữ nguyên cả ngày) ---- */
+  function wordsList(){ return (window.I8_WORDS || []); }
+  function wordsOn(day){ return wordsList().filter(function(w){ return dayOf(w.at) === day; }).length; }
+  function plan(day){
+    var key = 'i8-quest-' + me + '-' + day, saved = null;
+    try{ saved = JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){}
+    if(saved && saved.cat && saved.vocab) return saved;
+    var tot = 0, i; for(i = 1; i <= 7; i++){ var d = new Date(); d.setDate(d.getDate() - i); tot += wordsOn(dkey(d)); }
+    var vocab = tot / 7 < 4 ? 5 : 10;
+    var cnt = { reading: 0, listening: 0, dictation: 0, writing: ess.length };
+    att.forEach(function(a){ Object.keys(CATS).forEach(function(c){ if(CATS[c].test && CATS[c].test(String(a.section || ''))) cnt[c]++; }); });
+    var names = Object.keys(CATS), best = names[0], seed = Math.floor(Date.now() / 86400000);
+    names.forEach(function(c, k){ var cur = cnt[c], bst = cnt[best]; if(cur < bst || (cur === bst && (k + seed) % names.length === 0)) best = c; });
+    saved = { cat: best, vocab: vocab }; try{ localStorage.setItem(key, JSON.stringify(saved)); }catch(e){}
+    return saved;
+  }
+  function taskCount(cat, day){
+    if(cat === 'writing') return ess.filter(function(e){ return dayOf(e.at) === day; }).length + (+sysGet(day).tk.writing | 0);
+    return att.filter(function(a){ return dayOf(a.at) === day && CATS[cat].test(String(a.section || '')); }).length + (+sysGet(day).tk[cat] | 0);
+  }
+  /* ---- nhiệm vụ hệ thống: tự tính từ hoạt động học thật (ôn từ, luyện tập, ngữ pháp) ---- */
+  function sysKey(day){ return 'i8-sys-' + me + '-' + day; }
+  function sysGet(day){ var o = null; try{ o = JSON.parse(localStorage.getItem(sysKey(day)) || 'null'); }catch(e){} o = o || {}; return { rv: +o.rv | 0, pr: +o.pr | 0, gr: Array.isArray(o.gr) ? o.gr : [], tk: (o.tk && typeof o.tk === 'object') ? o.tk : {} }; }
+  function sysSave(day, o){ try{ localStorage.setItem(sysKey(day), JSON.stringify(o)); }catch(e){} }
+  function sysQuests(day){
+    var c = sysGet(day), g = ledger[day + '_q_s_'];
+    function got(id, v, m){ return ledger[day + '_q_s_' + id] ? m : Math.min(m, v); }
+    return [
+      { id: 'rv', ic: '🧠', t: 'Ôn từ vựng theo lịch', d: 'Trả lời đúng 5 từ ở phần Ôn tập trong Sổ từ vựng', cur: got('rv', c.rv, 5), max: 5, xp: 15 },
+      { id: 'pr', ic: '🎯', t: 'Một vòng Luyện tập', d: 'Làm xong 1 vòng Luyện tập (Reading hoặc Listening) và đúng từ 70%', cur: got('pr', c.pr, 1), max: 1, xp: 15 },
+      { id: 'pr3', ic: '🔥', t: 'Ba vòng Luyện tập', d: 'Làm xong 3 vòng Luyện tập trong ngày, mỗi vòng đúng từ 70%', cur: got('pr3', c.pr, 3), max: 3, xp: 25 },
+      { id: 'gr', ic: '✏️', t: 'Làm một bài Ngữ pháp', d: 'Làm đủ và bấm Kiểm tra đáp án ở 1 bài Ngữ pháp', cur: got('gr', c.gr.length, 1), max: 1, xp: 20 }
+    ];
+  }
+  window.addEventListener('i8:sysact', function(ev){
+    var d = ev.detail || {}; if(!me || !loaded || ownerMode) return;
+    var day = dkey(), c = sysGet(day);
+    if(d.k === 'review'){ if(!d.ok) return; c.rv++; }
+    else if(d.k === 'practice'){ if(!(d.n >= 5) || d.ok < 0.7 * d.n) return; c.pr++; }
+    else if(d.k === 'task'){ if(!CATS[d.cat]) return; c.tk[d.cat] = (+c.tk[d.cat] | 0) + 1; }
+    else if(d.k === 'grammar'){ var id = String(d.id || 'g'); if(c.gr.indexOf(id) < 0) c.gr.push(id); else return; }
+    else return;
+    sysSave(day, c); refresh();
+  });
+  function entriesOf(day, pre){ return Object.keys(ledger).map(function(k){ return ledger[k]; }).filter(function(x){ return x.day === day && (!pre || String(x.code).indexOf(pre) === 0); }); }
+  function quests(day){
+    var pl = plan(day), c = CATS[pl.cat];
+    var fs = entriesOf(day, 'f').filter(function(x){ return (+x.min || 0) >= VALID_MIN; }).length;
+    function got(id, v, m){ return ledger[day + '_q_' + id] ? m : v; }
+    return [
+      { id: 'focus', ic: '⏱️', t: 'Một phiên Focus trọn vẹn', d: 'Hoàn thành 1 phiên Focus từ ' + VALID_MIN + ' phút (đồng hồ chỉ tính khi em thật sự ở trên trang)', cur: got('focus', Math.min(1, fs), 1), max: 1, xp: XP_Q.focus },
+      { id: 'vocab', ic: '🔤', t: 'Học ' + pl.vocab + ' từ mới', d: 'Thêm ' + pl.vocab + ' từ vào sổ từ vựng hôm nay', cur: got('vocab', Math.min(pl.vocab, wordsOn(day)), pl.vocab), max: pl.vocab, xp: XP_Q.vocab },
+      { id: 'task', ic: c.ic, t: c.t, d: c.d, cur: got('task', Math.min(1, taskCount(pl.cat, day)), 1), max: 1, xp: XP_Q.task }
+    ];
+  }
+
+  /* ---- sổ XP ---- */
+  function xpOn(day){ return entriesOf(day).reduce(function(a, x){ return a + (+x.xp || 0); }, 0); }
+  function xpAll(){ return Object.keys(ledger).reduce(function(a, k){ return a + (+ledger[k].xp || 0); }, 0); }
+  /* XP mua đồ: XP tổng (xpAll) chỉ tăng, còn XP dùng được = tổng − đã tiêu. Mua rồi là sở hữu vĩnh viễn */
+  /* mốc tuần/tháng theo giờ Việt Nam (Asia/Saigon): tuần bắt đầu thứ Hai */
+  function vnToday(){ try{ return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Saigon' }); }catch(e){ return dkey(); } }
+  function vnWeekStart(t){ var a = t.split('-'), d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])), w = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - w); return d.toISOString().slice(0, 10); }
+  function xpSince(from){ return Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + ((e.day >= from && (+e.xp || 0) > 0) ? +e.xp : 0); }, 0); }
+  function vnShift(t, n){ var a = t.split('-'), d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function xpWeeks(){ var o = {}; Object.keys(ledger).forEach(function(k){ var e = ledger[k]; if(e.day && (+e.xp || 0) > 0) o[vnWeekStart(e.day)] = 1; }); return Object.keys(o).length; }
+  function xpStat(){ var t = vnToday(), x = xpAll(), um = unlockedMax(x), nx = OUT[um + 1], ws = vnWeekStart(t), pw = vnShift(ws, -7); return { d: t, a: x, l: Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + ((e.day >= pw && e.day < ws && (+e.xp || 0) > 0) ? +e.xp : 0); }, 0), nw: xpWeeks(), w: xpSince(vnWeekStart(t)), m: xpSince(t.slice(0, 8) + '01'), lv: um, name: OUT[um][1], base: OUT[um][0], next: nx ? nx[0] : 0, loaded: loaded }; }
+  window.I8_XPSTAT = { get: xpStat, levels: function(){ return OUT.map(function(o){ return [o[0], o[1]]; }); } };
+  function spent(){ return Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + (String(e.code || '').indexOf('buy_') === 0 ? (+e.cost || 0) : 0); }, 0); }
+  function bal(){ return Math.max(0, xpAll() - spent()); }
+  function owned(k){ if(ownerMode) return true; return Object.keys(ledger).some(function(x){ return ledger[x].code === 'buy_' + k; }); }
+  function buy(k, cost, label, done){
+    var day = dkey(), code = 'buy_' + k, lid = day + '_' + code;
+    if(!db || !me || !loaded || owned(k) || inflight[lid] || bal() < cost) return;
+    inflight[lid] = 1; var doc = { day: day, code: code, xp: 0, cost: cost, at: new Date().toISOString() };
+    Promise.resolve(db.collection('books/' + me + '/xp').doc(lid).set(doc)).then(function(){
+      ledger[lid] = doc; delete inflight[lid]; toast('🛍️', 'Đã mua ' + label + ' (−' + cost + ' XP)'); wardKey = ''; if(done) done(); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render();
+    }, function(){ delete inflight[lid]; });
+  }
+  function buyBtn(k, cost, label, done, cls){
+    var ok = bal() >= cost, b = el('button', cls || 'fs-btn', ok ? '🛍️ Mua · ' + cost + ' XP' : '🔒 Cần ' + cost + ' XP (còn thiếu ' + (cost - bal()) + ')'); b.type = 'button'; b.disabled = !ok;
+    b.addEventListener('click', function(){ if(b.dataset.arm){ buy(k, cost, label, done); return; } b.dataset.arm = '1'; b.textContent = 'Bấm lần nữa để trừ ' + cost + ' XP'; setTimeout(function(){ if(b.isConnected){ delete b.dataset.arm; b.textContent = '🛍️ Mua · ' + cost + ' XP'; } }, 3500); });
+    return b;
+  }
+  function award(code, xp, extra, label){
+    var day = dkey(), id = day + '_' + code;
+    if(!db || !me || !loaded || ledger[id] || inflight[id] || xp <= 0) return;
+    inflight[id] = 1;
+    var doc = Object.assign({ day: day, code: code, xp: xp, at: new Date().toISOString() }, extra || {});
+    var umBefore = unlockedMax();
+    Promise.resolve(db.collection('books/' + me + '/xp').doc(id).set(doc)).then(function(){
+      ledger[id] = doc; delete inflight[id]; toast('+' + xp + ' XP', label); popCard(); var umAfter = unlockedMax(); if(umAfter > umBefore){ setTimeout(function(){ toast('🎁', 'Mở khoá trang phục: ' + OUT[umAfter][1]); }, 1800); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} wardKey = ''; } render(); if(/^(q_|bonus|f)/.test(code)){ try{ window.I8_ISO && I8_ISO.ready() && I8_ISO.celebrate(); }catch(e){} }
+    }, function(){ delete inflight[id]; });
+  }
+  function toast(big, msg){
+    var t = el('div', 'qs-toast'); var b = el('b', null, big); t.appendChild(b); t.appendChild(document.createTextNode('  ' + msg));
+    t.setAttribute('role', 'status'); document.body.appendChild(t); try{ window.I8_SND && I8_SND.sfx(big === '🎁' ? 'unlock' : 'coin'); }catch(e){}
+    setTimeout(function(){ t.classList.add('out'); }, 2600); setTimeout(function(){ t.remove(); }, 3100);
+  }
+  function popCard(){ if(!anim) return; root.classList.remove('qs-pop'); void root.offsetWidth; root.classList.add('qs-pop'); }
+
+  /* ---- Focus: chỉ thưởng khi đồng hồ đã đếm đủ giờ thật ---- */
+  window.addEventListener('i8:focusdone', function(ev){
+    var d = ev.detail || {}; if(!d.day || d.day !== dkey()) return;
+    var min = Math.max(0, Math.min(60, +d.min || 0)); if(min < MIN_ANY || !loaded) return;
+    var done = entriesOf(d.day, 'f'), sumMin = done.reduce(function(a, x){ return a + (+x.min || 0); }, 0) + min;
+    if((+d.verified || 0) < 0.8 * sumMin * 60) return;           // giờ đo được phải đủ ≥80% tổng phút các phiên
+    var gained = done.reduce(function(a, x){ return a + (+x.xp || 0); }, 0);
+    var xp = Math.min(min, Math.max(0, FOCUS_CAP - gained)); if(xp <= 0) return;
+    award('f' + (done.length + 1), xp, { min: min }, 'Xong 1 phiên Focus ' + min + ' phút');
+  });
+
+  /* ---- kế hoạch tự đặt (bảng đen "Mục tiêu hôm nay"): xong càng nhiều, XP càng nhiều ---- */
+  var SELF_MIN_AGE = 10 * 60000, SELF_MIN_STUDY = 10;           // mục tiêu phải đặt trước ≥10 phút; mỗi mục tiêu cần ≥10 phút học đã xác thực
+  function selfXp(k){ return 4 + 2 * k; }                       // mục tiêu thứ 1, 2, 3… = 6, 8, 10, 12, 14, 16 XP
+  function selfPlan(){
+    var G = window.I8_GOALS ? window.I8_GOALS() : { day: '', items: [] }, day = dkey(); if(G.day !== day) return { planned: 0, ok: 0, allowed: 0, xp: 0, done: 0 };
+    var planned = G.items.filter(function(x){ return x.t; }), valid = planned.filter(function(x){ return x.d && x.dt && x.at && String(x.t).trim().length >= 6 && /\S+\s+\S+/.test(String(x.t).trim()) && x.dt - x.at >= SELF_MIN_AGE; });
+    valid.sort(function(a, b){ return a.dt - b.dt; });
+    var vm = Math.floor(((window.I8_ROOMSTAT && I8_ROOMSTAT().verified) || 0) / 60), allowed = Math.min(valid.length, Math.floor(vm / SELF_MIN_STUDY));
+    var xp = 0; Object.keys(ledger).forEach(function(k){ var e = ledger[k]; if(e.day === day && /^g/.test(e.code)) xp += +e.xp || 0; });
+    return { planned: planned.length, done: planned.filter(function(x){ return x.d; }).length, ok: valid.length, allowed: allowed, valid: valid, xp: xp };
+  }
+  function checkSelf(){
+    var sp = selfPlan(); if(!sp.valid) return;
+    for(var k = 1; k <= Math.min(sp.allowed, 6); k++) award('g' + k, selfXp(k), { t: String(sp.valid[k - 1].t).slice(0, 60) }, 'Hoàn thành mục tiêu tự đặt');
+    if(sp.planned >= 3 && sp.allowed >= sp.planned) award('gbonus', 10, {}, 'Làm xong cả kế hoạch tự đặt!');
+  }
+  window.addEventListener('i8:goals', function(){ render(); checkSelf(); });
+
+  /* ---- chấm tiến độ, tự trao thưởng ---- */
+  function check(){
+    if(!loaded || !db || !me) return;
+    var day = dkey(), qs = quests(day);
+    qs.forEach(function(q){ if(q.cur >= q.max) award('q_' + q.id, q.xp, {}, 'Hoàn thành: ' + q.t); });
+    if(qs.every(function(q){ return ledger[day + '_q_' + q.id]; })) award('bonus', XP_BONUS, {}, 'Xong cả 3 nhiệm vụ hôm nay!');
+    var v = (window.I8_ROOMSTAT && window.I8_ROOMSTAT().verified) || 0;
+    MILE.forEach(function(m){ if(v >= m[0] * 60) award('m' + m[0], m[1], {}, 'Mốc: ' + m[2]); });
+    sysQuests(day).forEach(function(q){ if(q.cur >= q.max) award('q_s_' + q.id, q.xp, {}, 'Nhiệm vụ: ' + q.t); });
+    checkSelf();
+  }
+
+  /* ---- vẽ ---- */
+  function histDays(){
+    var by = {}; Object.keys(ledger).forEach(function(k){ var x = ledger[k]; if(!x.day) return; var o = by[x.day] || (by[x.day] = { q: 0, xp: 0, min: 0 }); o.xp += +x.xp || 0; if(/^q_(?!s_)/.test(x.code)) o.q++; if(/^f/.test(x.code)) o.min += +x.min || 0; });
+    return Object.keys(by).sort().reverse().slice(0, 14).map(function(d){ return [d, by[d]]; });
+  }
+  function render(){
+    var day = dkey(), qs = quests(day), done = 0;
+    $('qXpToday').textContent = xpOn(day); $('qXpAll').textContent = xpAll();
+    var list = $('qList'); list.textContent = '';
+    qs.forEach(function(q){
+      var ok = q.cur >= q.max; if(ok) done++;
+      var row = el('div', 'qs-q' + (ok ? ' done' : '')), ic = el('div', 'qi', ok ? '✓' : q.ic), mid = el('div'), r = el('div', 'qx', '+' + q.xp + ' XP');
+      mid.appendChild(el('div', 'qt', q.t)); mid.appendChild(el('div', 'qd', q.d));
+      var bar = el('div', 'qb'), fill = el('i'); fill.style.width = Math.round(q.cur / q.max * 100) + '%'; bar.appendChild(fill); mid.appendChild(bar);
+      r.appendChild(el('small', null, ok ? 'Đã nhận' : q.cur + '/' + q.max));
+      row.appendChild(ic); row.appendChild(mid); row.appendChild(r); list.appendChild(row);
+    });
+    var rs = window.I8_ROOMSTAT ? window.I8_ROOMSTAT() : { verified: 0, streak: 0 };
+    var tasks = att.filter(function(a){ return dayOf(a.at) === day; }).length + ess.filter(function(a){ return dayOf(a.at) === day; }).length + trs.filter(function(a){ return dayOf(a.at) === day; }).length;
+    var st = $('qStats'); st.textContent = '';
+    [[Math.floor(rs.verified / 60) + ' phút', 'Giờ học đã xác thực'], [tasks, 'Bài đã nộp'], [xpOn(day), 'XP hôm nay'], [rs.streak + ' ngày', 'Chuỗi ngày học'], [done + '/3', 'Nhiệm vụ']].forEach(function(s){
+      var c = el('div', 'qs-s'); c.appendChild(el('b', null, String(s[0]))); c.appendChild(el('span', null, s[1])); st.appendChild(c);
+    });
+    var sh = el('div', 'qs-sys-h', 'Nhiệm vụ hệ thống · tự tính khi em học'); list.appendChild(sh);
+    sysQuests(day).forEach(function(q){
+      var ok = q.cur >= q.max, row = el('div', 'qs-q qs-sys' + (ok ? ' done' : '')), ic = el('div', 'qi', ok ? '✓' : q.ic), mid = el('div'), r = el('div', 'qx', '+' + q.xp + ' XP');
+      mid.appendChild(el('div', 'qt', q.t)); mid.appendChild(el('div', 'qd', q.d));
+      var bar = el('div', 'qb'), fill = el('i'); fill.style.width = Math.round(q.cur / q.max * 100) + '%'; bar.appendChild(fill); mid.appendChild(bar);
+      r.appendChild(el('small', null, ok ? 'Đã nhận' : q.cur + '/' + q.max));
+      row.appendChild(ic); row.appendChild(mid); row.appendChild(r); list.appendChild(row);
+    });
+    var sp = selfPlan(), sr = el('div', 'qs-q' + (sp.planned && sp.allowed >= sp.planned && sp.planned >= 3 ? ' done' : '')), si = el('div', 'qi', '🗒️'), sm = el('div');
+    sm.appendChild(el('div', 'qt', 'Kế hoạch của em (tự đặt trên bảng đen)')); sm.appendChild(el('div', 'qd', !sp.planned ? 'Viết mục tiêu của riêng em lên bảng đen ở trên. Xong mỗi mục tiêu được thưởng, xong càng nhiều thưởng càng nhiều (6, 8, 10, 12… XP).' : 'Đã xong ' + sp.done + '/' + sp.planned + ' mục tiêu · được tính ' + sp.allowed + '. Mỗi mục tiêu cần đặt trước 10 phút và có thêm 10 phút học đã xác thực.'));
+    var sb = el('div', 'qb'), sf = el('i'); sf.style.width = (sp.planned ? Math.round(Math.min(sp.allowed, sp.planned) / sp.planned * 100) : 0) + '%'; sb.appendChild(sf); sm.appendChild(sb);
+    var sx = el('div', 'qx', '+' + sp.xp + ' XP'); sx.appendChild(el('small', null, 'đã nhận hôm nay'));
+    sr.appendChild(si); sr.appendChild(sm); sr.appendChild(sx); list.appendChild(sr);
+    var hb = $('qHistBox'); if(!hb.hidden){
+      hb.textContent = ''; var hd = histDays();
+      if(!hd.length) hb.appendChild(el('p', 'qs-d', 'Chưa có ngày nào hoàn thành nhiệm vụ. Bắt đầu từ hôm nay nhé!'));
+      hd.forEach(function(h){ var r = el('div', 'qs-h'); r.appendChild(el('span', null, h[0].slice(8) + '/' + h[0].slice(5, 7))); r.appendChild(el('span', 'dots', '●'.repeat(Math.min(3, h[1].q)) + '○'.repeat(3 - Math.min(3, h[1].q)))); r.appendChild(el('span', null, h[1].xp + ' XP' + (h[1].min ? ' · ' + h[1].min + ' phút' : ''))); hb.appendChild(r); });
+    }
+    drawWard();
+    try{ if(sgOv && !sgOv.hidden && sgTab === 'ci') sgRender(); }catch(e){}
+    root.classList.toggle('qs-noanim', !anim);
+  }
+
+  $('qHist').addEventListener('click', function(){ var hb = $('qHistBox'); hb.hidden = !hb.hidden; this.setAttribute('aria-expanded', String(!hb.hidden)); render(); });
+  var cb = $('qAnim'); cb.checked = anim;
+  cb.addEventListener('change', function(){ anim = cb.checked; try{ localStorage.setItem('i8-quest-noanim', anim ? '0' : '1'); }catch(e){} render(); });
+  function refresh(){ render(); check(); }
+  window.addEventListener('i8:words', refresh);
+  window.addEventListener('i8:submitted', function(){ setTimeout(refresh, 1200); });
+  setInterval(function(){ if(!document.hidden && loaded) refresh(); }, 15000);
+
+  window.CLS_AUTH.then(function(a){
+    if(a && a.isOwner){ if(a.db){ pdb = a.db; pdbId = a.myId || ''; } ownerInit(); loadPrices(); return; }
+    if(!a || !a.db || !a.myId) return;
+    db = a.db; me = a.myId; pdb = db; root.hidden = false; loadPrices(); setInterval(loadPrices, 90000);
+    function live(name, n, set){ try{ db.collection('books/' + me + '/' + name).orderBy('at', 'desc').limit(n).onSnapshot(function(s){ set(s.docs.map(function(d){ return d.data() || {}; })); refresh(); }, function(){}); }catch(e){} }
+    live('attempts', 80, function(x){ att = x; }); live('essays', 40, function(x){ ess = x; }); live('trans', 40, function(x){ trs = x; });
+    try{
+      db.collection('books/' + me + '/xp').orderBy('at', 'desc').limit(600).onSnapshot(function(s){
+        var m = {}; s.docs.forEach(function(d){ var x = d.data() || {}; m[d.id] = x; });
+        Object.keys(ledger).forEach(function(k){ if(!m[k]) m[k] = ledger[k]; });  // giữ bản vừa ghi tại máy
+        ledger = m; loaded = true; refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){}
+      }, function(){ loaded = false; root.hidden = true; });
+    }catch(e){ root.hidden = true; }
+    render();
+  });
+
+  /* ---- Sàn diễn thời trang + điểm danh hằng ngày (bấm vào bục / bảng ở góc phải phòng nghỉ) ---- */
+  var CI_XP = 2, CI_GIFT = 10, sgOv = null, sgTab = 'skin', sgSel = -1, sgTh = {};
+  function ciOn(d){ return !!ledger[dkey(d) + '_ci']; }
+  function ciStreak(){ var d = new Date(), n = 0; if(!ciOn(d)) d.setDate(d.getDate() - 1); while(n < 400 && ciOn(d)){ n++; d.setDate(d.getDate() - 1); } return n; }
+  function ciState(){ if(ownerMode || !me || !loaded) return null; var S = ciStreak(), done = ciOn(), filled = done ? ((S - 1) % 5) + 1 : S % 5; return { streak: S, done: done, filled: filled, day: done ? S : S + 1 }; }
+  function ciClaim(){ var st = ciState(); if(!st || st.done) return false; var pos = (st.streak % 5) + 1, gift = pos === 5; award('ci', gift ? CI_GIFT : CI_XP, { streak: st.streak + 1 }, gift ? 'Điểm danh ngày ' + (st.streak + 1) + ' · nhận quà!' : 'Điểm danh ngày ' + (st.streak + 1)); try{ window.I8_ISO && I8_ISO.ready() && I8_ISO.celebrate(); }catch(e){} return true; }
+  window.I8_CHECKIN = { state: ciState, claim: ciClaim };
+  /* ---- thú cưng: mở khoá bằng XP, đi theo em trong phòng học, bạn khác cũng thấy ---- */
+  var PT = [[60, 'Chuột nhắt', 'Bé xíu, nhanh nhẹn, râu run run', 1, '~10 cm'], [150, 'Thỏ trắng', 'Tai dài, đuôi bông', 2, '~40 cm'], [300, 'Mèo', 'Mèo vằn, đuôi dựng cao', 3, '~45 cm'], [500, 'Chó', 'Trung thành, vẫy đuôi theo em', 4, '~60 cm'], [800, 'Cáo lửa', 'Lông cam, đuôi xù đầu trắng', 5, '~70 cm'],
+    [1500, 'Hổ', 'Vằn đen, to cỡ cả người', 6, '~1 m'], [2200, 'Ngựa', 'Bờm đen, cao hơn cả em', 7, '~1,6 m'], [3000, 'Voi ma mút', 'Ngà cong, lông nâu dày', 8, '~3 m'], [3500, 'Khủng long T-rex', 'Hàm răng khổng lồ, tay bé tí', 9, '~4 m'], [4000, 'Rồng lửa', 'Cánh lớn, phun lửa, to nhất lớp', 10, '~6 m']];
+  /* bảng giá: mặc định + thầy chỉnh được (lưu ở notice/shop_prices để cả lớp thấy) */
+  var DEFP = {}, pdb = null, pdbId = '';
+  SP.forEach(function(r){ DEFP['s' + r[3]] = r[0]; }); PT.forEach(function(r){ DEFP['p' + r[3]] = r[0]; });
+  function applyPrices(m){ m = m || {}; SP.forEach(function(r){ var v = m['s' + r[3]]; r[0] = (v != null && v >= 0) ? v : DEFP['s' + r[3]]; }); PT.forEach(function(r){ var v = m['p' + r[3]]; r[0] = (v != null && v >= 0) ? v : DEFP['p' + r[3]]; }); wardKey = ''; ownKey = ''; try{ render(); if(sgOv && !sgOv.hidden) sgRender(); }catch(e){} }
+  function loadPrices(){
+    if(!pdb) return;
+    Promise.resolve(pdb.collection('notice').doc('shop_prices').get()).then(function(sn){ var x = sn && sn.data && sn.data(); var m = (x && x.p && typeof x.p === 'object') ? x.p : {}; var o = {}; Object.keys(m).forEach(function(k){ var v = +m[k]; if(/^[sp]\d+$/.test(k) && v >= 0 && v <= 99999) o[k] = Math.round(v); }); applyPrices(o); }, function(){});
+  }
+  function pricePanel(){
+    var box = el('div', 'wd-hood fs-prices'); box.appendChild(el('b', null, '⚙️ Bảng giá (XP) — thầy tự chỉnh'));
+    box.appendChild(el('small', null, 'Sửa số rồi bấm "Lưu giá". Các em thấy giá mới sau tối đa 1,5 phút hoặc khi tải lại trang.'));
+    var grid = el('div', 'fs-pg'), inputs = {};
+    function add(key, name){ var row = el('label', 'fs-pr'); row.appendChild(el('span', null, name)); var i = document.createElement('input'); i.type = 'number'; i.min = 0; i.max = 99999; i.step = 10; i.value = (key[0] === 's' ? (spById(+key.slice(1)) || [0])[0] : (PT.filter(function(r){ return r[3] === +key.slice(1); })[0] || [0])[0]); inputs[key] = i; row.appendChild(i); grid.appendChild(row); }
+    spOrder().forEach(function(r){ add('s' + r[3], r[1]); }); PT.forEach(function(r){ add('p' + r[3], '🐾 ' + r[1]); });
+    box.appendChild(grid);
+    var bs = el('button', 'wd-b', 'Lưu giá'), br = el('button', 'wd-b', 'Đặt lại mặc định'), msg = el('small', null, ''); bs.type = br.type = 'button';
+    function save(m){ if(!pdb){ msg.textContent = 'Chưa kết nối được dữ liệu, thử lại sau.'; return; } Promise.resolve(pdb.collection('notice').doc('shop_prices').set({ text: '', kind: 'shop', at: '2000-01-01T00:00:00.000Z', by: pdbId, name: 'Thầy Long', p: m })).then(function(){ msg.textContent = 'Đã lưu ✓'; applyPrices(m); }, function(){ msg.textContent = 'Không lưu được (thiếu quyền ghi).'; }); }
+    bs.addEventListener('click', function(){ var m = {}; Object.keys(inputs).forEach(function(k){ var v = Math.round(+inputs[k].value); if(v >= 0 && v <= 99999) m[k] = v; }); save(m); });
+    br.addEventListener('click', function(){ Object.keys(inputs).forEach(function(k){ inputs[k].value = DEFP[k]; }); save({}); });
+    box.appendChild(bs); box.appendChild(br); box.appendChild(msg); return box;
+  }
+  var sgPet = 0;
+  function petUnlocked(id){ if(ownerMode) return true; return owned('p' + id); }
+  function petSaved(){ try{ return Math.max(0, Math.min(10, +localStorage.getItem('i8-pet-' + me) | 0)); }catch(e){ return 0; } }
+  window.I8_PET = { cur: function(){ var v = petSaved(); if(!v) return 0; if(!ownerMode && loaded && !petUnlocked(v)) return 0; return v; },
+    set: function(id){ id = id | 0; if(id < 0 || id > 10) return; if(id && !petUnlocked(id)) return; try{ localStorage.setItem('i8-pet-' + me, String(id)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} } };
+  function sgList(){
+    var x = xpAll(), um = unlockedMax(), L = [];
+    if(ownerMode){ OUT.forEach(function(o, i){ L.push({ id: i, n: o[1], d: o[2], ok: true }); }); L.push({ id: 7, n: 'Cầu vồng vương miện', d: 'Bộ riêng của thầy: cánh và hào quang bảy sắc', ok: true }); spOrder().forEach(function(o){ L.push({ id: o[3], n: o[1], d: o[2], ok: true, grp: o[4] }); }); return L; }
+    OUT.forEach(function(o, i){ L.push({ id: i, n: o[1], d: o[2], ok: i <= um, need: o[0], core: true }); });
+    spOrder().forEach(function(o){ if(o[3] === 40) return; L.push({ id: o[3], n: o[1], d: o[2], ok: spUnlocked(o[3]), need: o[0], sp: true, grp: o[4] }); });
+    return L;
+  }
+  function sgWorn(){ return ownerMode ? window.I8_OUTFIT.ownWorn() : window.I8_OUTFIT.worn(); }
+  function sgThumb(id, k){ if(id === 40 && window.I8_HEARTSKIN){ try{ return window.I8_HEARTSKIN.thumb(k); }catch(e){} } var key = id + '|' + window.I8_OUTFIT.hood() + '|' + k; if(sgTh[key]) return sgTh[key]; try{ return (sgTh[key] = I8_ISO.thumb(id, k, window.I8_OUTFIT.hood())); }catch(e){ return null; } }
+  function cpv(cv){ var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); return c; }
+  function sgClose(){ if(sgOv) sgOv.hidden = true; try{ window.I8_ISO && I8_ISO.setPreview(null); }catch(e){} }
+  function sgApply(id){
+    if(ownerMode){ window.I8_OUTFIT.setOwn(id); return; }
+    var um = unlockedMax(); if(id <= 6){ if(id === um) window.I8_OUTFIT.setSpec(0); } else window.I8_OUTFIT.setSpec(id);
+  }
+  function sgRender(){
+    if(!sgOv || sgOv.hidden) return;
+    var body = sgOv.querySelector('.fs-body'); body.textContent = '';
+    sgOv.querySelectorAll('.fs-tab').forEach(function(t){ t.classList.toggle('on', t.dataset.t === sgTab); });
+    if(sgTab !== 'ci' && !ownerMode) body.appendChild(el('div', 'fs-bal', '💰 XP dùng được: ' + bal() + '  ·  tổng đã kiếm: ' + xpAll()));
+    if(sgTab === 'ci') return sgRenderCi(body);
+    if(sgTab === 'pet') return sgRenderPet(body);
+    var ready = !!(window.I8_ISO && I8_ISO.ready()), list = sgList(), worn = sgWorn(), um = unlockedMax();
+    if(sgSel < 0) sgSel = worn;
+    var cur = list.filter(function(o){ return o.id === sgSel; })[0] || list[0];
+    try{ if(ready) I8_ISO.setPreview(cur.id === 40 ? null : cur.id); }catch(e){}
+    var top = el('div', 'fs-top'), pv = el('div', 'fs-pv'), info = el('div', 'fs-info');
+    if(ready){ var cv = sgThumb(cur.id, 5); if(cv) pv.appendChild(cpv(cv)); }
+    info.appendChild(el('h4', null, cur.n)); info.appendChild(el('p', null, cur.d || ''));
+    var chip = cur.id === worn ? 'Đang mặc' : (cur.ok ? (cur.sp ? 'Đã sở hữu' : 'Đã mở khoá') : (cur.sp ? '🔒 Giá ' + cur.need + ' XP' : '🔒 Cần ' + cur.need + ' XP'));
+    info.appendChild(el('span', 'fs-chip' + (cur.ok ? ' ok' : ''), chip));
+    var can = cur.ok && cur.id !== worn && (ownerMode || !cur.core || cur.id === um);
+    if(can){ var bt = el('button', 'fs-btn', 'Mặc bộ này'); bt.type = 'button'; bt.addEventListener('click', function(){ sgApply(cur.id); setTimeout(sgRender, 60); }); info.appendChild(bt); }
+    else if(cur.core && cur.ok && cur.id < um && !ownerMode) info.appendChild(el('small', 'fs-note', 'Bộ này em đã vượt qua. Trang phục chính tự đổi khi em lên cấp.'));
+    else if(!cur.ok && cur.sp){ info.appendChild(buyBtn('s' + cur.id, cur.need, cur.n, function(){ window.I8_OUTFIT.setSpec(cur.id); setTimeout(sgRender, 80); })); info.appendChild(el('small', 'fs-note', 'Mua bằng XP: mua xong là của em mãi mãi, XP sẽ bị trừ.')); }
+    else if(!cur.ok) info.appendChild(el('small', 'fs-note', 'Em đang xem thử trên bục. Tích đủ XP là mặc được nhé!'));
+    if(um >= 2 || ownerMode){
+      var hr = el('div', 'fs-hood'); hr.appendChild(el('span', null, 'Màu hoodie'));
+      HOOD_C.forEach(function(c, i){ var sw = el('button', 'wd-sw' + (i === window.I8_OUTFIT.hood() ? ' on' : '')); sw.type = 'button'; sw.style.background = c; sw.setAttribute('aria-label', 'Màu hoodie ' + (i + 1)); sw.addEventListener('click', function(){ window.I8_OUTFIT.setHood(i); sgTh = {}; setTimeout(sgRender, 60); }); hr.appendChild(sw); });
+      info.appendChild(hr);
+    }
+    top.appendChild(pv); top.appendChild(info); body.appendChild(top);
+    var car = el('div', 'fs-car');
+    list.forEach(function(o){
+      var c = el('button', 'fs-card' + (o.id === cur.id ? ' sel' : '') + (o.ok ? '' : ' lock') + (o.id === worn ? ' worn' : '') + (o.sp ? ' sp' : '')); c.type = 'button';
+      var th = el('div', 'fs-th'); if(ready){ var cv2 = sgThumb(o.id, 2); if(cv2) th.appendChild(cpv(cv2)); } if(!o.ok) th.appendChild(el('span', 'wd-l', '🔒'));
+      c.appendChild(th); c.appendChild(el('div', 'fs-cn', o.n)); c.addEventListener('click', function(){ sgSel = o.id; sgRender(); }); car.appendChild(c);
+    });
+    body.appendChild(car);
+  }
+  function sgRenderPet(body){
+    var ready = !!(window.I8_ISO && I8_ISO.ready()), cur = petSaved(), sel = sgPet || cur || 1, row = null;
+    try{ I8_ISO.setPreview(null); }catch(e){}
+    PT.forEach(function(r){ if(r[3] === sel) row = r; }); row = row || PT[0];
+    var top = el('div', 'fs-top'), pv = el('div', 'fs-pv'), info = el('div', 'fs-info'), ok = petUnlocked(row[3]);
+    if(ready){ try{ pv.appendChild(I8_ISO.petThumb(row[3], 2)); }catch(e){} }
+    info.appendChild(el('h4', null, row[1])); info.appendChild(el('p', null, row[2] + ' · cao ' + row[4]));
+    info.appendChild(el('span', 'fs-chip' + (ok ? ' ok' : ''), row[3] === cur ? 'Đang đi theo em' : (ok ? 'Đã sở hữu' : '🔒 Giá ' + row[0] + ' XP')));
+    if(ok && row[3] !== cur){ var b1 = el('button', 'fs-btn', 'Cho đi theo em'); b1.type = 'button'; b1.addEventListener('click', function(){ window.I8_PET.set(row[3]); sgRender(); }); info.appendChild(b1); }
+    if(cur && row[3] === cur){ var b2 = el('button', 'fs-btn', 'Cất thú cưng'); b2.type = 'button'; b2.addEventListener('click', function(){ window.I8_PET.set(0); sgRender(); }); info.appendChild(b2); }
+    if(!ok){ info.appendChild(buyBtn('p' + row[3], row[0], row[1], function(){ window.I8_PET.set(row[3]); setTimeout(sgRender, 80); })); info.appendChild(el('small', 'fs-note', 'Mua bằng XP: mua xong là của em mãi mãi, XP sẽ bị trừ.')); }
+    try{ if(ready && !I8_ISO.hasMine()) info.appendChild(el('small', 'fs-note', '⚠️ Em đang đứng ngoài phòng. Bấm "Ngồi vào" (vào phòng học) thì thú cưng mới hiện ra đi theo em nhé!')); }catch(e){}
+    top.appendChild(pv); top.appendChild(info); body.appendChild(top);
+    var car = el('div', 'fs-car');
+    PT.forEach(function(r){
+      var o = petUnlocked(r[3]), c = el('button', 'fs-card' + (r[3] === row[3] ? ' sel' : '') + (o ? '' : ' lock') + (r[3] === cur ? ' worn' : '')); c.type = 'button';
+      var th = el('div', 'fs-th'); if(ready){ try{ th.appendChild(I8_ISO.petThumb(r[3], 1)); }catch(e){} } if(!o) th.appendChild(el('span', 'wd-l', '🔒'));
+      c.appendChild(th); c.appendChild(el('div', 'fs-cn', r[1])); c.addEventListener('click', function(){ sgPet = r[3]; sgRender(); }); car.appendChild(c);
+    });
+    body.appendChild(car);
+  }
+  function sgRenderCi(body){
+    var st = ciState();
+    if(ownerMode){ body.appendChild(el('p', 'fs-msg', 'Thầy không cần điểm danh. Bảng này dành cho các em nhé 😄')); return; }
+    if(!st){ body.appendChild(el('p', 'fs-msg', 'Đang tải dữ liệu điểm danh…')); return; }
+    var hd = el('div', 'fs-cih'); hd.appendChild(el('b', null, 'Điểm danh · Ngày ' + st.day)); hd.appendChild(el('span', null, st.streak ? 'Chuỗi hiện tại: ' + st.streak + ' ngày liên tiếp' : 'Bắt đầu chuỗi mới hôm nay!')); body.appendChild(hd);
+    var row = el('div', 'fs-days');
+    for(var i = 0; i < 5; i++){
+      var on = i < st.filled, nxt = i === st.filled && !st.done, c = el('div', 'fs-day' + (on ? ' on' : '') + (nxt ? ' next' : '') + (i === 4 ? ' gift' : ''));
+      c.appendChild(el('i', null, i === 4 ? '🎁' : (on ? '✓' : String(i + 1)))); c.appendChild(el('small', null, '+' + (i === 4 ? CI_GIFT : CI_XP) + ' XP')); row.appendChild(c);
+    }
+    body.appendChild(row);
+    var bt = el('button', 'fs-btn big', st.done ? 'Hôm nay em đã điểm danh ✓' : 'Điểm danh hôm nay (+' + ((st.streak % 5) === 4 ? CI_GIFT : CI_XP) + ' XP)'); bt.type = 'button'; bt.disabled = st.done;
+    bt.addEventListener('click', function(){ ciClaim(); }); body.appendChild(bt);
+    body.appendChild(el('p', 'fs-note', st.done ? 'Mai quay lại để giữ chuỗi nhé. Đủ 5 ngày liên tiếp là có quà lớn ở hộp 🎁.' : 'Mỗi ngày điểm danh được ' + CI_XP + ' XP. Ngày thứ 5 liên tiếp được ' + CI_GIFT + ' XP. Bỏ lỡ một ngày thì chuỗi bắt đầu lại.'));
+  }
+  function sgOpen(tab){
+    if(!sgOv){
+      sgOv = el('div', 'fs-ov'); sgOv.hidden = true;
+      sgOv.innerHTML = '<div class="fs-box" role="dialog" aria-label="Sàn diễn thời trang"><div class="fs-bar"><div class="fs-tabs"><button type="button" class="fs-tab" data-t="skin">👗 Thử đồ</button><button type="button" class="fs-tab" data-t="ci">📅 Điểm danh</button><button type="button" class="fs-tab" data-t="pet">🐾 Thú cưng</button></div><button type="button" class="fs-x" aria-label="Đóng">✕</button></div><div class="fs-body"></div></div>';
+      document.body.appendChild(sgOv);
+      sgOv.addEventListener('click', function(e){ if(e.target === sgOv) sgClose(); });
+      sgOv.querySelector('.fs-x').onclick = sgClose;
+      sgOv.querySelectorAll('.fs-tab').forEach(function(t){ t.addEventListener('click', function(){ sgTab = t.dataset.t; if(sgTab === 'ci' || sgTab === 'pet'){ try{ I8_ISO.setPreview(null); }catch(e){} } sgRender(); }); });
+      document.addEventListener('keydown', function(e){ if(sgOv && !sgOv.hidden && e.key === 'Escape') sgClose(); });
+    }
+    sgTab = tab; sgSel = -1; sgTh = {}; sgOv.hidden = false; sgRender();
+  }
+  window.addEventListener('i8:stage', function(ev){ var z = ev.detail && ev.detail.zone; sgOpen(z === 'board' ? 'ci' : z === 'pet' ? 'pet' : 'skin'); });
+  window.addEventListener('i8:outfit', function(){ sgTh = {}; if(sgOv && !sgOv.hidden) setTimeout(sgRender, 80); });
+  window.I8_QUEST = { _t: function(){ return { ledger: ledger, quests: function(){ return quests(dkey()); } }; } };
+})();
