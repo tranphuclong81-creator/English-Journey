@@ -8,6 +8,8 @@
     c20: {D:B2, sec:'w2listening', key:'i8-pracl-v1', label:'Cambridge 20 · Test 2', wk:'Tuần 2', ic:'20', sub:'Part 1–4: chăm sóc người thân, tình nguyện viên, bài tập, xu hướng ăn uống', pn:{1:'Part 1 · Chăm sóc người thân', 2:'Part 2 · Tình nguyện viên', 3:'Part 3 · Thảo luận bài tập', 4:'Part 4 · Xu hướng ăn uống'}},
     c21: {D:B3, sec:'w3listening', key:'i8-pracl-v2-c21', label:'Cambridge 21 · Test 3', wk:'Tuần 3', ic:'21', sub:'Part 1–4: phà đảo Shetland, bán đồ ăn đường phố, thời trang bền vững, loài xâm lấn', pn:{1:'Part 1 · Phà đảo Shetland', 2:'Part 2 · Đồ ăn đường phố', 3:'Part 3 · Thời trang bền vững', 4:'Part 4 · Loài xâm lấn'}}
   };
+  var W1 = window.I8_PRL_W1;
+  if(W1){ BOOKS.c20w1 = {D: W1.D, sec:'listening', key:'i8-pracl-v3-c20w1', label:'Cambridge 20 · Test 1', wk:'Tuần 1', ic:'20', sub:'Part 1–4: chọn nhà hàng, xưởng gốm, cô đơn ở thành thị, sông trong thành phố', pn: W1.pn}; }
   var BK = 'c20', D = B2, KEY = BOOKS.c20.key, PN = BOOKS.c20.pn, SEC = 'w2listening';
   function useBook(id){ var b = BOOKS[id] || BOOKS.c20; BK = id in BOOKS ? id : 'c20'; D = b.D; KEY = b.key; PN = b.pn; SEC = b.sec; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
