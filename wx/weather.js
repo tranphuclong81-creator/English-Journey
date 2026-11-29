@@ -588,7 +588,7 @@ function wxMount(root,opts){opts=opts||{};var C=opts.cfg||WX_WEATHER,STEPS=C.ste
  var ta=$('ta'),wc=$('wc');try{ta.value=localStorage.getItem(key)||'';}catch(e){}
  function count(){var n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' từ'+(n>=150?' ✔':' (cần ≥150)');wc.className='wc'+(n>=150?' ok':'');return n;}
  ta.addEventListener('input',function(){count();try{localStorage.setItem(key,ta.value);$('saved').textContent='Đã lưu nháp trên máy';}catch(e){}if(opts.onDraft)opts.onDraft(ta.value);});count();
- var wact=$('wact');if(opts.onSubmit){var sb=document.createElement('button');sb.type='button';sb.className='btn go';sb.textContent=opts.submitLabel||'📨 Nộp bài';sb.onclick=function(){opts.onSubmit(ta.value,count(),function(m){$('saved').textContent=m||'';});};wact.appendChild(sb);}
+ var wact=$('wact');if(opts.selfCheck&&window.WXCHK){WXCHK.mount(wact,{lesson:opts.selfCheck,getText:function(){return ta.value;}});}if(opts.onSubmit){var sb=document.createElement('button');sb.type='button';sb.className='btn go';sb.textContent=opts.submitLabel||'📨 Nộp bài';sb.onclick=function(){opts.onSubmit(ta.value,count(),function(m){$('saved').textContent=m||'';});};wact.appendChild(sb);}
  $('towrite').onclick=function(){S('write').classList.remove('hide');var w=S('write');if(w.scrollIntoView)try{w.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
  return {textarea:ta,count:count};}
 
@@ -778,10 +778,7 @@ window.wxMount=wxMount;window.WX_WEATHER=WX_WEATHER;window.WX_RAIN=WX_RAIN;windo
       return;
     }
     box=document.createElement('div');host.appendChild(box);
-    wxMount(box,{cfg:({weather:window.WX_WEATHER,rain:window.WX_RAIN,bamboo:window.WX_BAMBOO})[L.id],submitLabel:'📋 Sao chép bài để nộp',onSubmit:function(text,count,cb){
-      function ok(){cb('Đã sao chép ('+count+' từ). Dán vào chỗ nộp bài Writing cho thầy nhé!');}
-      try{navigator.clipboard.writeText(text).then(ok,function(){cb('Không sao chép được, em bôi đen bài và copy tay nhé.');});}catch(e){cb('Không sao chép được, em bôi đen bài và copy tay nhé.');}
-    }});
+    wxMount(box,{cfg:({weather:window.WX_WEATHER,rain:window.WX_RAIN,bamboo:window.WX_BAMBOO})[L.id],selfCheck:L.id});
   }
   function other(){return bar.querySelectorAll('.pr-sk');}
   btn.addEventListener('click',function(){

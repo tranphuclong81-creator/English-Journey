@@ -153,11 +153,13 @@ input[type=range]{width:100%;height:34px;accent-color:#c0502f}
       <img alt="Brick manufacturing process diagram" src="img/process-brick.jpg" style="width:100%;display:block;background:#fff;border:3px solid #2b2118;border-radius:10px">
       <textarea id="bkTa" placeholder="Viết bài của em ở đây…" spellcheck="false" style="width:100%;min-height:230px;margin-top:10px;border:3px solid #2b2118;border-radius:10px;padding:10px;font:inherit;font-size:16px;line-height:1.55;background:#fff;color:#2b2118;resize:vertical"></textarea>
       <div class="row" style="margin-top:6px;justify-content:space-between"><b id="bkWc" style="font-size:14px">0 từ</b><span class="tip" id="bkSaved"></span></div>
-      <div class="row" style="margin-top:8px"><button class="btn go" id="bkCopy">📋 Sao chép bài để nộp</button></div>
+      <div class="row" style="margin-top:8px"><div id="bkChk" style="width:100%"></div></div>
     </div>
   </section>
 </div>
 
+<script src="../js/gp-grader.js"></script>
+<script src="self-check.js"></script>
 <script>
 (function(){
 'use strict';
@@ -757,7 +759,7 @@ $('btnAgain').onclick=function(){doneSet={};$('fin').className='card hide';$('pl
 (function(){var G=function(x){return document.getElementById(x);},ta=G('bkTa'),wc=G('bkWc'),sv=G('bkSaved'),K='wx-brick-draft';try{ta.value=localStorage.getItem(K)||'';}catch(e){}
 function cnt(){var n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' từ'+(n>=150?' ✔':' (cần ≥150)');return n;}
 ta.addEventListener('input',function(){cnt();try{localStorage.setItem(K,ta.value);sv.textContent='Đã lưu nháp trên máy';}catch(e){}});cnt();
-G('bkCopy').onclick=function(){var n=cnt();function ok(){sv.textContent='Đã sao chép ('+n+' từ). Dán vào chỗ nộp bài Writing cho thầy nhé!';}function bad(){sv.textContent='Không sao chép được, em bôi đen bài và copy tay nhé.';}try{navigator.clipboard.writeText(ta.value).then(ok,bad);}catch(e){bad();}};})();
+WXCHK.mount(G('bkChk'),{lesson:'brick',getText:function(){return ta.value;}});})();
 </script>
 </body>
 </html>

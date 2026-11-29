@@ -14,3 +14,6 @@ Chưa có trong repo: audio và video (quá nặng). `index.html` là bản chí
 - `wx/phys-weather.js`, `wx/phys-rain.js`, `wx/phys-bamboo.js`: thay các bước của 3 bài weather / rain-shadow / bamboo bằng cảnh tương tác.
 - Cơ chế `act`: mỗi bước có `s.act = function(api){...}` (api: svg, ctl, quiet, msg, finish, track); `quiet=true` vẽ trạng thái cuối khi xem lại.
 - Bài brick giữ nguyên.
+
+## Tự chấm bài Writing (wx/self-check.js)
+Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với hình (các ý/bước, thứ tự, mở bài, overview, từ nối, bị động) và (2) ngữ pháp, dùng `GPG.generic` của `js/gp-grader.js` + vài lỗi riêng của bài process. Chạy offline. Áp dụng cho weather, rain, bamboo (qua `wxMount` opts.selfCheck) và brick (`wx/brick.html`).

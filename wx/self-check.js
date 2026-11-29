@@ -1,0 +1,162 @@
+/* Tự chấm bài Writing Task 1 (process) — chạy hoàn toàn trên máy, không cần mạng.
+   1) Nội dung so với hình: bài có nhắc đủ các bước trong hình, đúng thứ tự, có mở bài / overview / từ nối / bị động không.
+   2) Ngữ pháp: dùng chung bộ chấm của Grammar Practice (window.GPG.generic) + vài lỗi hay gặp ở bài process.
+   Dùng: WXCHK.mount(hostEl, {lesson:'weather'|'rain'|'bamboo'|'brick', getText:function(){return '...';}}) */
+(function(root){
+'use strict';
+var LES={
+ weather:{min:3,steps:'four stages',ideas:[
+  {k:'satellite',g:1,l:'🛰️ satellite (vệ tinh) chụp ảnh',a:[/satellite/],h:'First, a satellite takes pictures of the weather…'},
+  {k:'radar',g:1,l:'📡 radar phát hiện mưa',a:[/radar/],h:'At the same time, a radar station detects rain…'},
+  {k:'buoy',g:1,l:'🛟 buoy (phao) ghi điều kiện trên biển',a:[/buoy/],h:'Meanwhile, a drifting buoy records the conditions at sea…'},
+  {k:'chart',g:1,l:'🗺️ synoptic chart (bản đồ khí tượng)',a:[/synoptic|weather chart|chart/],h:'…the data is used to produce a synoptic chart.'},
+  {k:'analysis',g:2,l:'🔍 thông tin được phân tích',a:[/analy[sz]|forecasters?|examin|studied|study/],h:'Next, the information is analysed by forecasters…'},
+  {k:'computer',g:3,l:'💻 kết quả gửi vào máy tính',a:[/computer/],h:'Then, all the results are sent to a computer.'},
+  {k:'prepare',g:3,l:'📝 bản tin được chuẩn bị',a:[/prepar|bulletin|compil/],h:'After that, the broadcast is prepared…'},
+  {k:'tv',g:4,l:'📺 phát trên TV (newsreader)',a:[/\btv\b|television|newsreader|presenter/],h:'…by a TV newsreader'},
+  {k:'radio',g:4,l:'📻 phát trên radio',a:[/radio/],h:'…on the radio'},
+  {k:'phone',g:4,l:'☎️ thông báo ghi âm qua điện thoại',a:[/phone|telephone|recorded (announcement|message)/],h:'…and as a recorded announcement by telephone.'}]},
+ rain:{min:3,steps:'seven stages',ideas:[
+  {k:'moist',g:1,l:'🌬️ gió ẩm (moist winds) từ biển',a:[/moist|humid|damp|wet wind/],h:'First, moist winds blow from the sea…'},
+  {k:'coast',g:1,l:'🏖️ gió đến gần bờ biển (the coast)',a:[/coast/],h:'…and approach the coast.'},
+  {k:'push',g:2,l:'⛰️ gió bị đẩy lên cao',a:[/(push|forc|driv|lift)\w* (up|upward)|upward|rise|rises|rising/],h:'Then, the winds are pushed upwards by the mountains.'},
+  {k:'cool',g:3,l:'🌡️ không khí lạnh đi',a:[/cool|colder|temperature (drops|falls|decreases)/],h:'As the air rises, it cools down.'},
+  {k:'cloud',g:4,l:'☁️ mây hình thành (clouds form)',a:[/cloud/],h:'As a result, clouds form near the top.'},
+  {k:'rain',g:5,l:'🌧️ mưa rơi (rain falls)',a:[/rain(s|fall)? (falls?|fell)|\brain\b.*\bfall|precipitation|rain is|it rains|rainfall/],h:'Next, rain falls on the windward side.'},
+  {k:'windward',g:5,l:'🌲 sườn đón gió (windward side)',a:[/windward|sea side|side (facing|near) the (sea|coast)/],h:'…on the windward side of the mountains.'},
+  {k:'dry',g:6,l:'🏔️ không khí khô đi qua núi',a:[/\bdry\b/],h:'After that, the dry air continues over the mountains…'},
+  {k:'leeward',g:6,l:'⬇️ xuống sườn khuất gió (leeward side)',a:[/leeward|other side|far side|opposite side|down the/],h:'…and down the leeward side.'},
+  {k:'inland',g:7,l:'🏜️ gió khô đến vùng trong đất liền',a:[/inland/],h:'Finally, the dry winds reach inland areas…'},
+  {k:'desert',g:7,l:'🌵 sa mạc bóng mưa hình thành',a:[/desert/],h:'…where a rain-shadow desert forms.'}]},
+ bamboo:{min:5,steps:'nine stages',ideas:[
+  {k:'plant',g:1,l:'🌱 trồng tre vào mùa xuân',a:[/plant/,/spring/],h:'First, bamboo is planted in spring.'},
+  {k:'harvest',g:2,l:'🍂 thu hoạch vào mùa thu',a:[/harvest|gather|collect|cut down/,/autumn|fall\b/],h:'Then, in autumn, it is harvested.'},
+  {k:'strips',g:3,l:'🔪 thân tre cắt thành dải',a:[/strip|slice|split|cut/],h:'Next, the stems are cut into strips.'},
+  {k:'crush',g:4,l:'⚙️ nghiền thành bột lỏng (pulp)',a:[/crush|grind|mill|pulp/],h:'After that, the strips are crushed to produce liquid pulp.'},
+  {k:'filter',g:5,l:'🧪 lọc lấy sợi dài (filtered)',a:[/filter|separat|sieve|strain/],h:'The pulp is then filtered to separate the long fibres.'},
+  {k:'soften',g:6,l:'💧 làm mềm bằng nước và amine oxide',a:[/soften|amine|chemical/],h:'Next, the fibres are softened by adding water and amine oxide.'},
+  {k:'spin',g:7,l:'🧵 kéo thành sợi chỉ (yarn)',a:[/spun|spin|yarn|thread/],h:'The softened fibres are then spun into yarn.'},
+  {k:'weave',g:8,l:'🧶 dệt thành vải',a:[/weav|woven|loom|(made|turned|made up) into (a )?(fabric|cloth)/],h:'Subsequently, the yarn is woven into fabric.'},
+  {k:'clothes',g:9,l:'👕 may thành quần áo',a:[/clothes|clothing|garment|t-?shirt|dress|trousers/],h:'Finally, the fabric is made into clothes.'}]},
+ brick:{min:5,steps:'ten stages',nums:true,ideas:[
+  {k:'dig',g:1,l:'🚜 đào đất sét (clay)',a:[/dig|dug|excavat|extract/,/clay/],h:'First, clay is dug up from the ground.'},
+  {k:'grid',g:2,l:'⚙️ lọc qua lưới kim loại / cán (roller)',a:[/grid|roller|crush|ground|rolled|screen/],h:'Next, it is passed through a metal grid and rollers.'},
+  {k:'sand',g:3,l:'💧 trộn cát (sand) và nước (water)',a:[/sand/,/water/],h:'Then, sand and water are added.'},
+  {k:'cut',g:4,l:'✂️ cắt / đúc thành viên gạch',a:[/cut|mould|mold|wire|shaped|shape/],h:'After that, the clay is cut or moulded into bricks.'},
+  {k:'dry',g:5,l:'☀️ sấy khô trong lò sấy',a:[/\bdr(y|ied|yed|ying)\b|drying oven/],h:'The bricks are then dried in a drying oven for 24 to 48 hours.'},
+  {k:'kiln1',g:6,l:'🔥 nung ở lò thứ nhất (khoảng 200–980°C)',a:[/kiln|fired|heated|oven/],h:'Next, they are heated in a kiln…'},
+  {k:'kiln2',g:7,l:'🌡️ nung ở lò thứ hai, nhiệt độ cao hơn (đến 1300°C)',a:[/second|another|higher|1,?300|870|hotter/],h:'…and then fired in a second, hotter kiln.'},
+  {k:'cool',g:8,l:'❄️ làm nguội (cooling chamber)',a:[/cool/],h:'After that, the bricks are cooled in a chamber for 2 to 3 days.'},
+  {k:'pack',g:9,l:'📦 xếp và đóng gói',a:[/pack|stack|wrap|pallet/],h:'Next, they are stacked and packaged.'},
+  {k:'deliver',g:10,l:'🚚 giao hàng bằng xe tải',a:[/deliver|truck|lorry|transport/],h:'Finally, the bricks are delivered by truck.'}]}
+};
+var CONN=['first','firstly','then','next','after that','finally','subsequently','meanwhile','at the same time','as a result','once','following this','lastly','eventually','before','after','later','at the end'];
+var PASS=/\b(?:is|are|was|were|be|been)\s+(?:then\s+|also\s+|first\s+|later\s+|finally\s+|next\s+)?(?:[a-z]+ed|made|taken|sent|shown|put|kept|built|dug|spun|woven|broadcast|given|set|done|held|cut|used|passed|drawn|known|fed|laid|left|found|run|ground|sold|brought)\b/gi;
+var BASEV='plant|harvest|crush|filter|soften|make|send|dig|weave|spin|dry|cool|pack|stack|deliver|prepare|analyse|analyze|collect|record|use|produce|add|heat|fire|pass|push|take|show|give|build|transport|form|separate|process|turn';
+var BADPART='maked|sended|digged|weaved|spinned|builded|taked|gived|showed? up|putted|cutted';
+
+var IRR={make:'made',send:'sent',dig:'dug',weave:'woven',spin:'spun',take:'taken',show:'shown',give:'given',build:'built',dry:'dried'};
+function pp(v){return IRR[v]||(/e$/.test(v)?v+'d':v+'ed');}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function words(t){return (t.trim().match(/[A-Za-z0-9'’-]+/g)||[]);}
+function sentences(t){var out=[];t.split(/\n+/).forEach(function(p){p=p.replace(/\s+/g,' ').trim();if(!p)return;p.split(/(?<=[.!?])\s+/).forEach(function(s){s=s.trim();if(s)out.push(s);});});return out;}
+
+/* lỗi riêng của bài process (ngoài bộ lỏi chung của Grammar Practice) */
+function extra(raw,n){
+ var E=[],m;function add(t,msg,p,f){E.push({t:[t],m:msg,p:p,f:f||''});}
+ if((m=n.match(/\b(\w+) \1\b/))&&!/^(had|that|is|very)$/.test(m[1]))add(9,'Lặp từ: "'+m[0]+'" — xoá một từ.',1,m[0]);
+ if((m=n.match(new RegExp('\\b(is|are|was|were) ('+BASEV+')\\b'))))add(12,'Câu bị động = be + V3 (quá khứ phân từ): "'+m[1]+' '+m[2]+'" → "'+m[1]+' '+pp(m[2])+'".',2,m[0]);
+ if((m=raw.toLowerCase().match(new RegExp('\\b(is|are|was|were) ('+BADPART+')\\b'))))add(12,'Dạng quá khứ phân từ chưa đúng: "'+m[2]+'" (make → made, send → sent, dig → dug, weave → woven, spin → spun).',2,m[0]);
+ if((m=n.match(/\bthe (diagram|process|figure|picture|chart) (show|illustrate|describe|explain|present|give)\b/)))add(5,'"The '+m[1]+'" là số ít → động từ thêm -s: "'+m[2]+'s".',2,m[0]);
+ if((m=n.match(/\b(the (?:process|diagram|bamboo|clay|pulp|yarn|fabric|air|rain|forecast|information|radar|satellite|buoy|computer|brick)) (are|were|have)\b/)))add(5,'"'+m[1]+'" là số ít → dùng is/was/has.',2,m[0]);
+ if((m=n.match(/\b((?:the )?(?:strips|stems|fibres|fibers|winds|clouds|bricks|stages|steps|photos|pictures|results|clothes|bricks)) (is|was|has)\b/)))add(5,'"'+m[1]+'" là số nhiều → dùng are/were/have.',2,m[0]);
+ if(/\w, (then|next|after that|finally|subsequently)\s+(the|a|an|it|they|all)\b/i.test(raw))add(20,'Không nối hai câu đầy đủ chỉ bằng dấu phẩy + "then/next…": hãy tách thành 2 câu, hoặc dùng ", and then …".',1,(raw.match(/\w, (then|next|after that|finally|subsequently)/i)||[''])[0]);
+ if((m=raw.match(/^(first|next|finally|overall|meanwhile|subsequently|after that|as a result|at the same time|lastly)\s+(?!,)([a-z]+)/i)))add(20,'Sau từ nối "'+m[1]+'" ở đầu câu cần có dấu phẩy: "'+m[1]+', …".',1,m[1]);
+ return E;}
+
+function grammar(text){
+ var G=root.GPG,S=sentences(text),res=[],pen=0,seen={};
+ S.forEach(function(raw){
+  var n=G.normEn(raw),E=G.generic?G.generic(raw,n,{punct:true}):[];
+  var X=[];E.forEach(function(e){X.push({t:[e.t],m:e.m,p:e.p,f:e.f});});
+  extra(raw,n).forEach(function(e){X.push(e);});
+  var mine=[];
+  X.forEach(function(e){var key=e.t.join(',')+'|'+e.m;if(seen[key]>=2)return;seen[key]=(seen[key]||0)+1;mine.push(e);pen+=e.p;});
+  if(mine.length)res.push({s:raw,e:mine});
+ });
+ return {list:res,pen:pen,count:S.length};}
+
+function content(text,L){
+ var low=text.toLowerCase(),S=sentences(text),found=[],miss=[],pos=[];
+ L.ideas.forEach(function(it){
+  var ok=true,p0=-1;
+  it.a.forEach(function(re,i){var m=re.exec(low);if(!m)ok=false;else if(i===0){var g=new RegExp(re.source,'g'),x,last=m.index;while((x=g.exec(low))){last=x.index;if(x[0]==='')g.lastIndex++;}p0=last;}});
+  if(ok){found.push(it);pos.push({g:it.g,p:p0,it:it});}else miss.push(it);
+ });
+ var inv=0,pairs=0;
+ for(var i=0;i<pos.length;i++)for(var j=0;j<pos.length;j++){if(pos[i].g<pos[j].g){pairs++;if(pos[i].p>pos[j].p)inv++;}}
+ var ordOk=pairs===0?true:(inv/pairs<=0.15);
+ var first=(S[0]||'').toLowerCase();
+ var intro=/diagram|figure|picture|chart|illustrat|process|show/.test(first);
+ var over=/\boverall\b|in general|as can be seen|it is clear|in summary|to summari[sz]e|to sum up/.test(low);
+ var cs=0;CONN.forEach(function(c){if(new RegExp('(^|[^a-z])'+c+'([^a-z]|$)').test(low))cs++;});
+ var pm=text.match(PASS)||[];
+ var opinion=/\bi (think|believe|feel|agree|disagree)\b|in my opinion|personally|i would like/.test(low);
+ var paras=text.split(/\n\s*\n|\n/).filter(function(x){return x.trim();}).length;
+ var nums=/\d/.test(text);
+ return {found:found,miss:miss,ordOk:ordOk,intro:intro,over:over,conn:cs,pass:pm.length,opinion:opinion,paras:paras,nums:nums,ncov:found.length,ntot:L.ideas.length};}
+
+function css(){if(document.getElementById('wx-sc-css'))return;var s=document.createElement('style');s.id='wx-sc-css';
+ s.textContent='.sc-wrap{width:100%}.sc-btn{font:inherit;font-weight:800;font-size:15px;border:3px solid #2b2118;background:#f2b705;color:#2b2118;border-radius:10px;padding:10px 16px;cursor:pointer;box-shadow:0 3px 0 #2b2118;min-height:46px}'+
+ '.sc-out{margin-top:12px;color:#2b2118;text-align:left}.sc-scores{display:flex;gap:10px;flex-wrap:wrap}.sc-sc{flex:1 1 140px;border:3px solid #2b2118;border-radius:12px;background:#fffdf6;padding:10px 12px;text-align:center}'+
+ '.sc-sc b{display:block;font-size:32px;line-height:1.1}.sc-sc span{font-size:13px;font-weight:800}.sc-sc.g b{color:#1f8a43}.sc-sc.m b{color:#c77700}.sc-sc.b b{color:#c0392b}'+
+ '.sc-h{font-weight:900;font-size:16px;margin:16px 0 6px}.sc-ul{list-style:none;margin:0;padding:0}.sc-ul li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;margin:5px 0;border-radius:10px;border:2px solid #e1cfa6;background:#fff;line-height:1.45;font-size:14.5px}'+
+ '.sc-ul li.ok{border-color:#9ad3a8;background:#eefaf1}.sc-ul li.no{border-color:#f0b4ab;background:#fff3f1}.sc-ul li i{font-style:normal;flex:0 0 auto;font-weight:900}.sc-ul li small{display:block;color:#6b5a45;font-size:13px}'+
+ '.sc-err{border:2px solid #f0b4ab;background:#fff8f6;border-radius:10px;padding:9px 11px;margin:7px 0;font-size:14.5px;line-height:1.5}.sc-err .s{font-style:italic;margin-bottom:4px}.sc-err mark{background:#ffe08a;padding:0 2px;border-radius:3px}'+
+ '.sc-err .t{display:inline-block;font-size:11.5px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px}.sc-note{font-size:13.5px;color:#6b5a45;margin:10px 0 0}.sc-good{border:2px solid #9ad3a8;background:#eefaf1;border-radius:10px;padding:10px 12px;font-weight:700}';
+ document.head.appendChild(s);}
+
+function cls(v){return v>=7.5?'g':v>=5?'m':'b';}
+function render(out,text,lesson){
+ var L=LES[lesson];if(!L){out.textContent='';return;}
+ var W=words(text).length;
+ if(W<30){out.innerHTML='<div class="sc-err">Bài mới có <b>'+W+'</b> từ. Em viết thêm (ít nhất khoảng 100–150 từ) rồi bấm chấm lại nhé.</div>';return;}
+ var C=content(text,L),Gm=root.GPG?grammar(text):{list:[],pen:0,count:0};
+ var cov=C.ncov/C.ntot;
+ var st=[C.intro,C.over,C.conn>=4,C.pass>=L.min,C.ordOk,!C.opinion],stn=st.filter(Boolean).length;
+ var cScore=Math.round((cov*7+stn/st.length*3)*10)/10;if(W<150)cScore=Math.max(0,cScore-1);
+ var dens=Gm.pen/Math.max(1,W/100),gScore=Math.max(0,Math.min(10,Math.round((10-dens*1.2)*10)/10));
+ var h='<div class="sc-scores"><div class="sc-sc '+cls(cScore)+'"><b>'+cScore.toFixed(1)+'</b><span>Giống hình · nội dung /10</span></div><div class="sc-sc '+cls(gScore)+'"><b>'+gScore.toFixed(1)+'</b><span>Ngữ pháp /10</span></div></div>';
+ h+='<p class="sc-note">'+W+' từ'+(W<150?' · <b>chưa đủ 150 từ</b> (bị trừ 1 điểm nội dung)':' ✔')+'. Điểm chỉ để tham khảo — máy không thay được cô/thầy chấm.</p>';
+ h+='<div class="sc-h">🖼️ 1. Bài có đúng với hình không? ('+C.ncov+'/'+C.ntot+' ý trong hình đã được nhắc)</div><ul class="sc-ul">';
+ L.ideas.forEach(function(it){var ok=C.found.indexOf(it)>=0;h+='<li class="'+(ok?'ok':'no')+'"><i>'+(ok?'✔':'✘')+'</i><div>'+esc(it.l)+(ok?'':'<small>Chưa thấy trong bài. Gợi ý: <i>'+esc(it.h)+'</i></small>')+'</div></li>';});
+ h+='</ul>';
+ var chk=[
+  [C.intro,'Mở bài: viết lại đề (The diagram illustrates how …)','Câu đầu nên nói hình minh hoạ điều gì, bằng từ của em.'],
+  [C.over,'Có câu Overview (Overall, the process has '+L.steps+'…)','Thêm 1 câu tổng quát: Overall, the process has '+L.steps+', beginning with … and ending with …'],
+  [C.conn>=4,'Dùng từ nối chỉ thứ tự ('+C.conn+' từ nối: First, Next, Then, After that, Finally…)','Cần ít nhất 4 từ nối khác nhau để người đọc theo kịp các bước.'],
+  [C.pass>=L.min,'Dùng thể bị động ('+C.pass+' câu; cần ≥ '+L.min+')','Quy trình thường viết bằng bị động: is/are + V3 (e.g. is planted, are cut).'],
+  [C.ordOk,'Thứ tự các bước giống hình','Có bước viết sai thứ tự so với hình. Hãy xem lại hình và sắp lại các câu.'],
+  [!C.opinion,'Không nêu ý kiến cá nhân (Task 1 chỉ mô tả)','Bỏ "I think / in my opinion…" — Task 1 chỉ mô tả hình.']];
+ if(L.nums)chk.push([C.nums,'Có số liệu (nhiệt độ / thời gian) từ hình','Thêm số liệu: for 24 to 48 hours, from 200°C to 980°C…']);
+ chk.push([C.paras>=3,'Chia đoạn rõ ràng (mở bài · thân bài · …)','Xuống dòng để tách mở bài, overview và các đoạn thân bài.']);
+ h+='<div class="sc-h">📐 Cấu trúc bài process</div><ul class="sc-ul">';
+ chk.forEach(function(c){h+='<li class="'+(c[0]?'ok':'no')+'"><i>'+(c[0]?'✔':'✘')+'</i><div>'+esc(c[1])+(c[0]?'':'<small>'+esc(c[2])+'</small>')+'</div></li>';});
+ h+='</ul>';
+ h+='<div class="sc-h">🧩 2. Ngữ pháp ('+Gm.list.reduce(function(a,x){return a+x.e.length;},0)+' lỗi trong '+Gm.count+' câu)</div>';
+ if(!Gm.list.length)h+='<div class="sc-good">Không phát hiện lỗi ngữ pháp thường gặp. Rất tốt! 🎉</div>';
+ else{var shown=0;Gm.list.forEach(function(x){if(shown>=14)return;var sh=esc(x.s);x.e.forEach(function(e){if(e.f){try{var rx=new RegExp('(^|[^A-Za-z])('+esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![A-Za-z])','i');if(!/<mark>/.test(sh)||true)sh=sh.replace(rx,function(a,b,c){return b+'<mark>'+c+'</mark>';});}catch(er){}}});
+   h+='<div class="sc-err"><div class="s">'+sh+'</div>';x.e.forEach(function(e){shown++;h+='<div><span class="t">'+esc(e.t.map(function(t){return root.GPG.TAGNAME[t]||'';}).filter(Boolean).join(' / ')||'Grammar')+'</span>'+esc(e.m)+'</div>';});h+='</div>';});
+   if(Gm.list.length>14)h+='<p class="sc-note">… còn thêm lỗi ở các câu sau, em sửa các câu trên rồi chấm lại nhé.</p>';}
+ h+='<p class="sc-note">Máy chỉ bắt được các lỗi phổ biến (mạo từ, hoà hợp chủ–vị, bị động, dạng động từ, dấu câu…). Em sửa bài rồi bấm <b>Tự chấm</b> lần nữa để xem điểm tăng.</p>';
+ out.innerHTML=h;}
+
+function mount(host,o){
+ css();var w=document.createElement('div');w.className='sc-wrap';
+ w.innerHTML='<button type="button" class="sc-btn">✅ Tự chấm bài</button><div class="sc-out" aria-live="polite"></div>';
+ host.appendChild(w);var out=w.querySelector('.sc-out');
+ w.querySelector('.sc-btn').onclick=function(){render(out,String(o.getText()||''),o.lesson);try{out.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
+ return {render:function(){render(out,String(o.getText()||''),o.lesson);}};}
+
+root.WXCHK={mount:mount,render:render,_grammar:grammar,_content:content,LES:LES};
+})(typeof window!=='undefined'?window:globalThis);

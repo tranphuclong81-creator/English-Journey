@@ -172,7 +172,7 @@
 
   function grade(it, ans, opts){ return it.d === 'ev' ? gradeEV(it, ans) : gradeVE(it, ans, opts); }
 
-  var API = { TAGNAME: TAGNAME, GROUPS: GROUPS, normEn: normEn, normVi: normVi, grade: grade, gradeVE: gradeVE, gradeEV: gradeEV };
+  var API = { TAGNAME: TAGNAME, GROUPS: GROUPS, generic: generic, normEn: normEn, normVi: normVi, grade: grade, gradeVE: gradeVE, gradeEV: gradeEV };
   if(typeof module !== 'undefined' && module.exports) module.exports = API;
   root.GPG = API;
 })(typeof window !== 'undefined' ? window : globalThis);
