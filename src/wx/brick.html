@@ -74,6 +74,32 @@ input[type=range]{width:100%;height:34px;accent-color:#c0502f}
 .shake{animation:sh .3s}
 .lbl{font:700 13px system-ui,sans-serif;fill:#2b2118;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .cap{font:800 14px system-ui,sans-serif;fill:#2b2118;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+
+/* ---- giao diện mới (bản thử) ---- */
+.frm2{padding:0;overflow:hidden;margin-top:10px;background:#f7ecd6}
+.frm2 svg#stage{border:0;border-radius:0;border-bottom:3px solid var(--ink)}
+.pnl{padding:12px 12px 4px}
+.sbar{display:flex;align-items:center;gap:8px}
+.spill{display:flex;align-items:center;gap:6px;background:#8a5a2b;color:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 12px 3px 6px;font-weight:900;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.spill i{font-style:normal;font-size:20px;line-height:1}
+.pg{flex:1;height:14px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.pg b{display:block;height:100%;width:0;background:#2f9e5b;transition:width .4s}
+.sti{display:flex;align-items:center;gap:8px;margin:12px 0 8px;font-weight:900;font-size:17px}
+.sti .ib{font-size:26px;line-height:1}
+.sti small{font-weight:700;font-size:13px;color:#8a5a2b;background:#fde9b9;border-radius:99px;padding:2px 10px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.dots button{width:34px;height:34px;border:3px solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-weight:900;font-size:14px;color:var(--ink);cursor:pointer;padding:0}
+.dots button.ok{background:#bfe8cd}.dots button.cur{background:var(--gold);box-shadow:0 3px 0 var(--ink)}
+.skip{display:block;margin:10px 0 0;background:none;border:0;padding:4px 0;font:inherit;font-size:13.5px;font-weight:700;color:#8a5a2b;text-decoration:underline;cursor:pointer}
+.kcard{background:#fffdf6;border:3px solid #e1cfa6;border-radius:14px;padding:14px 16px;margin:8px 0}
+.kcard .en{background:none;border:0;border-radius:0;padding:0;margin:0 0 10px;font-size:20px!important;font-weight:800;line-height:1.45}
+.kcard .vi{border-top:2px dashed #d9c79b;padding-top:10px;margin:0;color:#7a6642;font-weight:700;font-size:17px!important;line-height:1.5}
+.kv{background:#fffdf6;border:3px solid #e1cfa6;border-radius:14px;overflow:hidden;margin:10px 0}
+.kv h4{margin:0;padding:6px 12px;background:#f0dfb8;font-size:14px;font-weight:900}
+.kv .cells{display:flex}
+.kv .cell{flex:1;padding:10px 8px;text-align:center;font-size:15.5px}
+.kv .cell+.cell{border-left:2px solid #e1cfa6}
+.kv .cell b{margin-right:6px}
 </style>
 </head>
 <body>
@@ -94,24 +120,21 @@ input[type=range]{width:100%;height:34px;accent-color:#c0502f}
   </section>
 
   <!-- Chơi -->
-  <section id="play" class="hide card frm">
-    <div class="hd"><span class="hdI">🧱</span><div><b>Nhà máy gạch</b><small>Brick factory</small></div><span class="hdN" id="hdN"></span></div>
-    <div class="map" id="map"></div>
+  <section id="play" class="hide card frm2">
     <svg id="stage" viewBox="0 0 360 240"></svg>
-    <div class="body">
-      <div class="stepT" id="stT"></div>
-      <div class="why" id="stWhy"></div>
-      <div class="task" id="taskBox"><b id="taskT">👉 Việc em cần làm</b><div id="ctl"></div><div class="msg" id="msg"></div></div>
+    <div class="pnl">
+      <div class="sbar"><span class="spill"><i id="stIc">🚜</i><span id="stNo">STAGE 01 / 10</span></span><div class="pg"><b id="pgF"></b></div></div>
+      <div class="dots" id="dots"></div>
+      <div class="sti"><span class="ib" id="stIb"></span><span id="stT"></span></div>
+      <div class="task" id="taskBox"><b id="taskT">👉 Việc em cần làm</b><div id="ctl"></div><div class="msg" id="msg"></div><button type="button" class="skip" id="skip">Bỏ qua thao tác, xem câu ➜</button></div>
       <div id="reveal" class="hide">
-        <div class="en"><span id="enS"></span><div class="vi" id="viS"></div>
-          <div class="row" style="margin-top:8px"><button class="btn blue" id="btnSay">🔊 Nghe câu này</button><button class="btn alt" id="btnSlow">🐢 Chậm</button></div></div>
-        <details class="more"><summary>📚 Từ vựng và mẹo viết</summary><div class="chips" id="vocab"></div><div class="tip" id="tip"></div></details>
-        <button class="btn alt" id="btnRe" style="margin-top:8px">↻ Xem lại hình động</button>
+        <div class="kcard"><div class="en" id="enS"></div><div class="vi" id="viS"></div></div>
+        <div class="kv"><h4>📖 Từ vựng chính</h4><div class="cells" id="vocab"></div></div>
       </div>
     </div>
-    <div class="row nav">
+    <div class="row nav" style="padding:6px 12px 12px">
       <button class="btn alt" id="btnPrev">⬅ Trước</button>
-      <button class="btn go" id="btnNext" disabled>Giai đoạn tiếp ➜</button>
+      <button class="btn go" id="btnNext" disabled style="margin-left:auto">Giai đoạn tiếp ➜</button>
     </div>
   </section>
 
@@ -120,14 +143,14 @@ input[type=range]{width:100%;height:34px;accent-color:#c0502f}
     <p class="big" style="margin:0 0 4px">🎉 Em đã làm ra viên gạch đầu tiên!</p>
     <p class="why">Đây là toàn bộ quy trình. Đọc theo từng bước, em sẽ thấy câu nào cũng có <b>từ nối</b> (First, Next…) và <b>thể bị động</b> (is/are + V3).</p>
     <ol class="rec" id="rec" style="margin:6px 0 8px 18px;padding:0"></ol>
-    <div class="row"><button class="btn go" id="btnAll">▶ Nghe cả quy trình</button><button class="btn alt" id="btnAgain">↻ Chơi lại từ đầu</button></div>
+    <div class="row"><button class="btn alt" id="btnAgain">↻ Chơi lại từ đầu</button></div>
     <div class="task" style="margin-top:12px"><b>✍️ Khi viết bài Task 1 Process, em nhớ 3 điều:</b>
       <div class="why" style="margin:0">1) Mở bài: viết lại đề bằng từ của em (<i>The diagram illustrates how bricks are made</i>).<br>
       2) Overview: nêu tổng quát (<i>Overall, the process has 10 stages, from digging clay to delivering the bricks</i>).<br>
       3) Thân bài: mỗi bước một câu <b>bị động</b>, nối bằng <b>First, Next, Then, After that, Finally</b>.</div></div>
     <div class="task" style="margin-top:14px"><b>✍️ Viết bài (tối thiểu 150 từ)</b>
-      <div class="en" style="font-size:15.5px;margin:6px 0">The diagram below shows how bricks are made for the building industry.<br><br>Summarise the information by selecting and reporting the main features.</div>
-      <svg viewBox="0 0 360 232" style="width:100%;display:block;background:#fff8e8;border:3px solid #2b2118;border-radius:10px" font-family="system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2b2118"/></marker></defs><rect x="6.0" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="37.0" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">1</text><text x="37.0" y="61" font-size="26" text-anchor="middle">🚜</text><text x="37.0" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Digging</text><text x="37.0" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">the clay</text><path d="M68.5 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="76.5" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="107.5" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">2</text><text x="107.5" y="61" font-size="26" text-anchor="middle">⚙️</text><text x="107.5" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Metal grid</text><text x="107.5" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">and roller</text><path d="M139.0 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="147.0" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="178.0" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">3</text><text x="178.0" y="61" font-size="26" text-anchor="middle">💧</text><text x="178.0" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Adding sand</text><text x="178.0" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">and water</text><path d="M209.5 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="217.5" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="248.5" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">4</text><text x="248.5" y="61" font-size="26" text-anchor="middle">✂️</text><text x="248.5" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Cutting or</text><text x="248.5" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">moulding</text><path d="M280.0 57 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="288.0" y="14" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="319.0" y="27" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">5</text><text x="319.0" y="61" font-size="26" text-anchor="middle">☀️</text><text x="319.0" y="79" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Drying</text><text x="319.0" y="89" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">oven</text><rect x="6.0" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="37.0" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">6</text><text x="37.0" y="173" font-size="26" text-anchor="middle">🔥</text><text x="37.0" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">First kiln</text><text x="37.0" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">(moderate)</text><path d="M68.5 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="76.5" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="107.5" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">7</text><text x="107.5" y="173" font-size="26" text-anchor="middle">🌡️</text><text x="107.5" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Second kiln</text><text x="107.5" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">(high)</text><path d="M139.0 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="147.0" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="178.0" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">8</text><text x="178.0" y="173" font-size="26" text-anchor="middle">❄️</text><text x="178.0" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Cooling</text><text x="178.0" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">chamber</text><path d="M209.5 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="217.5" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="248.5" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">9</text><text x="248.5" y="173" font-size="26" text-anchor="middle">📦</text><text x="248.5" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Stacking and</text><text x="248.5" y="201" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">packaging</text><path d="M280.0 169 h6.5" stroke="#2b2118" stroke-width="2.4" marker-end="url(#ah)"/><rect x="288.0" y="126" width="62" height="86" rx="8" fill="#fff" stroke="#2b2118" stroke-width="2.4"/><text x="319.0" y="139" font-size="9" font-weight="800" fill="#c0502f" text-anchor="middle">10</text><text x="319.0" y="173" font-size="26" text-anchor="middle">🚚</text><text x="319.0" y="191" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2b2118">Delivery</text><path d="M319.0 100 C 319.0 108 40 106 37 124" fill="none" stroke="#2b2118" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#ah)"/></svg>
+      <div class="tip" style="margin:6px 0">You should spend about 20 minutes on this task.</div><div class="en" style="font-size:15.5px;margin:6px 0">The diagram illustrates the process that is used to manufacture bricks for the building industry.<br><br>Summarize the information by selecting and reporting the main features and make comparisons where relevant.<br><br><b>Write at least 150 words.</b></div>
+      <img alt="Brick manufacturing process diagram" src="img/process-brick.jpg" style="width:100%;display:block;background:#fff;border:3px solid #2b2118;border-radius:10px">
       <textarea id="bkTa" placeholder="Viết bài của em ở đây…" spellcheck="false" style="width:100%;min-height:230px;margin-top:10px;border:3px solid #2b2118;border-radius:10px;padding:10px;font:inherit;font-size:16px;line-height:1.55;background:#fff;color:#2b2118;resize:vertical"></textarea>
       <div class="row" style="margin-top:6px;justify-content:space-between"><b id="bkWc" style="font-size:14px">0 từ</b><span class="tip" id="bkSaved"></span></div>
       <div class="row" style="margin-top:8px"><button class="btn go" id="bkCopy">📋 Sao chép bài để nộp</button></div>
@@ -153,17 +176,8 @@ function clearAll(){cancels.forEach(function(c){try{c();}catch(e){}});cancels=[]
 function lerp(a,b,k){return a+(b-a)*k;}
 function mixc(c1,c2,k){function h(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16);});}var a=h(c1),b=h(c2);return'rgb('+a.map(function(v,i){return Math.round(lerp(v,b[i],k));}).join(',')+')';}
 
-/* ---------- âm thanh ---------- */
-var synth=window.speechSynthesis||null,ttsOK=!!(synth&&window.SpeechSynthesisUtterance),voice=null,spkTimer=0;
-function pickVoice(){if(!ttsOK)return;var best=null,sc=-1;(synth.getVoices()||[]).forEach(function(v){var l=(v.lang||'').toLowerCase(),n=v.name||'';if(l.indexOf('en')!==0)return;var s=5;if(l==='en-gb')s+=3;if(l==='en-us')s+=2;if(/google|samantha|daniel|karen|natural|aria|jenny/i.test(n))s+=2;if(s>sc){sc=s;best=v;}});voice=best;}
-if(ttsOK){pickVoice();try{synth.onvoiceschanged=pickVoice;}catch(e){}}
-function speak(text,rate,done){if(!ttsOK){if(done)setTimeout(done,500);return;}try{synth.cancel();}catch(e){}
- var u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=rate||.92;var fin=false;function end(){if(fin)return;fin=true;clearTimeout(spkTimer);if(done)done();}
- u.onend=end;u.onerror=end;spkTimer=setTimeout(end,Math.max(4000,text.length*130/(rate||1)));try{synth.speak(u);}catch(e){end();}}
-var AC=null;function tone(f,d,t,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=v||.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
-function sOK(){tone(660,.1);setTimeout(function(){tone(880,.16);},100);}
-function sNO(){tone(170,.25,'sawtooth');}
-function sTick(){tone(420,.05,'square',.03);}
+/* ---------- không âm thanh (đã bỏ) ---------- */
+function sOK(){}function sNO(){}function sTick(){}
 
 /* ---------- nền chung ---------- */
 function base(g){var df=E('defs',{},g);
@@ -707,40 +721,37 @@ NB[10]=function(g,done){
 S.forEach(function(s,i){if(NB[i+1])s.build=NB[i+1];});
 
 /* ---------- điều khiển luồng ---------- */
-var cur=0,doneSet={},played=false;
+var cur=0,doneSet={};
+var KV=[[1,2],[0,1],[2,3],[0,1],[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]];
+S[0].sv='Đầu tiên, đất sét được đào lên từ mặt đất bởi máy xúc.';
 function hlS(s){var i=s.s.indexOf(s.hl);return i<0?s.s:s.s.slice(0,i)+'<mark>'+s.hl+'</mark>'+s.s.slice(i+s.hl.length);}
-function buildMap(){var m=$('map');m.innerHTML='';S.forEach(function(s,i){var d=document.createElement('button');d.className='dot'+(i===cur?' cur':'')+(doneSet[i]?' ok':'');d.innerHTML=s.ic+'<small>'+(i+1)+'</small>';d.setAttribute('aria-label','Giai đoạn '+(i+1));d.onclick=function(){go(i);};m.appendChild(d);});
- var c=m.children[cur];if(c&&c.scrollIntoView)try{c.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
-function go(i,replay){clearAll();if(ttsOK)try{synth.cancel();}catch(e){}cur=i;var s=S[i];
+function pad(n){return n<10?'0'+n:''+n;}
+function progress(){var n=0;for(var k in doneSet)if(doneSet[k])n++;$('pgF').style.width=(n/S.length*100)+'%';
+ var d=$('dots').children;for(var j=0;j<d.length;j++)d[j].className=(j===cur?'cur':'')+(doneSet[j]?' ok':'');}
+(function(){var d=$('dots');S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Giai đoạn '+(i+1));b.onclick=function(){go(i);};d.appendChild(b);});})();
+$('skip').onclick=function(){clearAll();doneSet[cur]=1;$('btnNext').disabled=false;showReveal();progress();};
+function go(i){clearAll();cur=i;var s=S[i];
  stage.innerHTML='';var g=G(stage);base(g);
- $('hdN').textContent='Giai đoạn '+(i+1)+'/'+S.length;$('stT').innerHTML=s.ic+' '+s.vi+' <small>('+s.en+')</small>';
- var w1=s.why.split(/\.\s/)[0];$('stWhy').innerHTML=w1+(w1.slice(-1)==='.'?'':'.');$('taskT').innerHTML='👉 '+s.task;$('taskBox').className='task';$('stWhy').className='why';
- $('ctl').innerHTML='';msg('');
- var rv=$('reveal');rv.className='hide';
+ $('stNo').textContent='STAGE '+pad(i+1)+' / '+S.length;$('stIc').textContent=s.ic;
+ $('stT').innerHTML=s.vi+' <small>('+s.en+')</small>';$('stIb').textContent=s.ic;
+ $('taskT').textContent='👉 '+s.task;$('ctl').innerHTML='';msg('');$('taskBox').className='task';
+ $('reveal').className='hide';
  $('btnNext').disabled=!doneSet[i];$('btnNext').textContent=i===S.length-1?'Hoàn thành ✔':'Giai đoạn tiếp ➜';$('btnPrev').disabled=i===0;
- buildMap();
- s.build(g,function(){if(!doneSet[i]){doneSet[i]=1;}$('btnNext').disabled=false;showReveal();buildMap();});
- if(doneSet[i]&&!replay){showReveal(true);}
+ progress();
+ s.build(g,function(){doneSet[i]=1;$('btnNext').disabled=false;showReveal();progress();});
+ if(doneSet[i])showReveal();
  window.scrollTo({top:0,behavior:'smooth'});}
-function showReveal(quiet){var s=S[cur];var rv=$('reveal');rv.className='';$('taskBox').className='task hide';$('stWhy').className='why hide';$('enS').innerHTML=hlS(s);$('viS').textContent=s.sv;
- var v=$('vocab');v.innerHTML='';s.vocab.forEach(function(a){var c=document.createElement('span');c.className='chip';c.innerHTML='<b>'+a[0]+'</b> = '+a[1];v.appendChild(c);});
- $('tip').innerHTML='🔗 Từ nối: <b>'+s.link+'</b><br>'+s.tip;
- if(!quiet)setTimeout(function(){speak(s.s,.92);},500);}
-$('btnRe').onclick=function(){go(cur,true);};
-$('btnSay').onclick=function(){speak(S[cur].s,.92);};
-$('btnSlow').onclick=function(){speak(S[cur].s,.62);};
+function showReveal(){var s=S[cur];$('reveal').className='';$('taskBox').className='task hide';
+ $('enS').innerHTML=hlS(s);$('viS').textContent=s.sv;
+ var v=$('vocab');v.innerHTML='';KV[cur].forEach(function(k){var a=s.vocab[k],c=document.createElement('div');c.className='cell';c.innerHTML='<b>'+a[0]+'</b> = '+a[1];v.appendChild(c);});}
 $('btnPrev').onclick=function(){if(cur>0)go(cur-1);};
 $('btnNext').onclick=function(){if(cur<S.length-1)go(cur+1);else finish();};
-$('btnGo').onclick=function(){$('intro').className='card hide';$('play').className='';go(0);};
+$('btnGo').onclick=function(){$('intro').className='card hide';$('play').className='card frm2';go(0);};
 
 /* tổng kết */
-var playing=false;
 function finish(){clearAll();$('play').className='hide';$('fin').className='card';var ol=$('rec');ol.innerHTML='';
  S.forEach(function(s,i){var li=document.createElement('li');li.setAttribute('data-i',i);li.innerHTML=hlS(s)+'<div class="vi">'+s.sv+'</div>';ol.appendChild(li);});window.scrollTo({top:0,behavior:'smooth'});}
-$('btnAll').onclick=function(){if(playing){playing=false;try{synth.cancel();}catch(e){}$('btnAll').textContent='▶ Nghe cả quy trình';return;}
- playing=true;$('btnAll').textContent='⏹ Dừng';var i=0;function step(){var lis=$('rec').children;if(!playing||i>=S.length){playing=false;$('btnAll').textContent='▶ Nghe cả quy trình';for(var j=0;j<lis.length;j++)lis[j].classList.remove('now');return;}
-  for(var j=0;j<lis.length;j++)lis[j].classList.toggle('now',j===i);var s=S[i];i++;speak(s.s,.92,function(){setTimeout(step,250);});}step();};
-$('btnAgain').onclick=function(){playing=false;try{synth.cancel();}catch(e){}doneSet={};$('fin').className='card hide';$('play').className='';go(0);};
+$('btnAgain').onclick=function(){doneSet={};$('fin').className='card hide';$('play').className='card frm2';go(0);};
 })();
 
 (function(){var G=function(x){return document.getElementById(x);},ta=G('bkTa'),wc=G('bkWc'),sv=G('bkSaved'),K='wx-brick-draft';try{ta.value=localStorage.getItem(K)||'';}catch(e){}
