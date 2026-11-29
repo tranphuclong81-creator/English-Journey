@@ -149,7 +149,7 @@
     if(S.active){
       var a = S.active;
       c1.appendChild(h('p', 'gp-mut', 'Em đang làm dở: câu ' + (a.i + 1) + ' / ' + TOTAL + '.'));
-      c1.appendChild(h('div', 'gp-row', [btn('▶ TIẾP TỤC BÀI TEST', 'pri', function(){ setView('test'); }), btn('Bỏ bài này', 'sm', function(){ if(confirm('Bỏ bài test đang làm dở? Kết quả các câu đã làm sẽ mất.')){ S.active = null; persist(); render(); } })]));
+      c1.appendChild(h('div', 'gp-row', [btn('▶ TIẾP TỤC BÀI TEST', 'pri', function(){ setView('test'); }), (function(){ var b = btn('Bỏ bài này', 'sm', function(){ if(!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = 'Bấm lần nữa để bỏ bài (mất kết quả đã làm)'; setTimeout(function(){ if(b.isConnected){ delete b.dataset.arm; b.textContent = 'Bỏ bài này'; } }, 5000); return; } S.active = null; persist(); render(); }); return b; })()]));
     } else c1.appendChild(btn('BẮT ĐẦU', 'pri', function(){ setView('intro'); }));
     var c2 = h('div', 'gp-card', [h('h3', null, '🎲 RANDOM PRACTICE'), h('p', 'gp-mut', 'Luyện không giới hạn. Sai thì sửa ngay, đúng thì nhận XP.'), btn('LUYỆN TẬP', 'pri', function(){ setView(S.prAct ? 'practice' : 'pmode'); })]);
     cards.appendChild(c1); cards.appendChild(c2); w.appendChild(cards);
@@ -312,7 +312,7 @@
     var rs = keys.filter(function(k){ return ts[k].e > 0; }).slice(0, 6);
     if(!rs.length) rec.appendChild(h('p', null, 'Em chưa có chủ điểm yếu nào trong bài này. Hãy tiếp tục Random Practice để giữ phong độ.'));
     rs.forEach(function(k){ var r = pct(ts[k].e, ts[k].o), lv = levelOf(r); rec.appendChild(h('div', 'gp-rec', [h('span', null, GPG.TAGNAME[k]), h('span', 'gp-lv', lv[0], { style: 'color:' + lv[1] + ';background:' + lv[1] + '22' })])); });
-    rec.appendChild(h('div', 'gp-row', [btn('PRACTICE MY WEAKNESS', 'pri', function(){ startPractice('weak'); }), btn('RANDOM PRACTICE', '', function(){ setView('pmode'); }), btn('RETAKE TEST', '', function(){ if(S.active && !confirm('Đang có một bài test làm dở. Tạo bài test mới và bỏ bài cũ?')) return; startTest(); })]));
+    rec.appendChild(h('div', 'gp-row', [btn('PRACTICE MY WEAKNESS', 'pri', function(){ startPractice('weak'); }), btn('RANDOM PRACTICE', '', function(){ setView('pmode'); }), btn('RETAKE TEST', '', function(){ startTest(); })]));
     rec.appendChild(h('div', 'gp-row', [btn('← Về Grammar Practice', 'sm', function(){ setView('home'); })]));
     w.appendChild(rec);
     return w;
