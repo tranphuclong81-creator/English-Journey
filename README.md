@@ -8,3 +8,9 @@ Mã nguồn các module của web lớp IELTS (artifact "IELTS" trên claude.ai)
 
 Chưa có trong repo: audio và video (quá nặng). `index.html` là bản chính của web.
 - Grammar Practice (Practice → Writing → tab "Grammar Practice"): `js/grammar-practice.js` (giao diện, lưu tiến độ theo học sinh tại `books/<id>/gramprac/state`), `js/gp-grader.js` (bộ chấm), `js/gp-bank.js` (ngân hàng câu, file sinh ra). Nguồn câu hỏi + test tự động ở `src/gp/` (`node test.js` kiểm tra, `node build.js` sinh `js/gp-bank.js`). XP qua `window.I8_XPAWARD` (js/daily-tasks.js), mã `pgram_<id câu>`.
+
+## Practice → Writing: tương tác vật lý (wx/phys-*.js)
+- `wx/phys-core.js`: bộ công cụ `window.PHYS` (kéo-thả, thanh trượt, giữ nút, tween, trọng lực/nảy).
+- `wx/phys-weather.js`, `wx/phys-rain.js`, `wx/phys-bamboo.js`: thay các bước của 3 bài weather / rain-shadow / bamboo bằng cảnh tương tác.
+- Cơ chế `act`: mỗi bước có `s.act = function(api){...}` (api: svg, ctl, quiet, msg, finish, track); `quiet=true` vẽ trạng thái cuối khi xem lại.
+- Bài brick giữ nguyên.
