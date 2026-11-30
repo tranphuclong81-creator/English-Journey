@@ -36,9 +36,10 @@
   /* Practice: biển báo đổi theo kỹ năng đang mở */
   var skill = document.querySelector('.pr-skill'), hR = document.getElementById('practiceHost'), hL = document.getElementById('practiceHostL'), hW = document.getElementById('practiceHostW'), hGP = document.getElementById('practiceHostGP');
   if(skill){
-    function mode(){ if(hGP && !hGP.hidden) return 'gp'; if(hW && !hW.hidden) return 'w'; if(hL && !hL.hidden) return 'l'; return 'r'; }
+    function mode(){ var hB = document.getElementById('practiceHostB'); if(hB && !hB.hidden) return 'b'; if(hGP && !hGP.hidden) return 'gp'; if(hW && !hW.hidden) return 'w'; if(hL && !hL.hidden) return 'l'; return 'r'; }
     var M = { r: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Reading để nhận XP' }, l: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Listening để nhận XP' },
       w: { ids: ['wl', 'ws1', 'ws3'], title: 'Làm Writing để nhận XP' },
+      b: { ids: ['ws1', 'ws3'], title: 'Viết body đạt để nhận XP', note: 'Mỗi đoạn body đạt (đủ ý, không lỗi ngữ pháp) được +8 XP, mỗi đề một lần mỗi ngày.' },
       gp: { ids: ['gr', 'gp10', 'gp25'], title: 'Làm Grammar Practice để nhận XP', note: 'Ngoài ra, mỗi câu đúng ngay lần đầu được +3 XP, câu sai nhưng sửa lại đúng được +1 XP (tối đa 20 câu có XP mỗi ngày).' } };
     var cur = 'r', o = { ids: M.r.ids, title: M.r.title, note: M.r.note }; var box = add(o);
     skill.parentNode.insertBefore(box, skill.nextSibling);

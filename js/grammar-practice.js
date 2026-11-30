@@ -481,12 +481,21 @@
   var b2 = h('button', 'gp-st', '🧩 Grammar Practice', { type: 'button', role: 'tab', 'aria-selected': 'false' });
   bar.appendChild(b1); bar.appendChild(b2);
   hostW.parentNode.insertBefore(bar, hostW);
+  var EXT = [];
+  window.GP_ADDTAB = function(id, label, host, onShow){
+    var b = h('button', 'gp-st', label, { type: 'button', role: 'tab', 'aria-selected': 'false' });
+    bar.appendChild(b); host.hidden = true;
+    EXT.push({ id: id, b: b, host: host });
+    b.addEventListener('click', function(){ sub = id; sync(); if(onShow) onShow(); });
+    sync();
+  };
   function sync(){
     var wOn = btnW.classList.contains('on');
     bar.hidden = !wOn;
     var hw = !(wOn && sub === 'w'), hg = !(wOn && sub === 'gp');
     if(hostW.hidden !== hw) hostW.hidden = hw;
     if(GP.hidden !== hg) GP.hidden = hg;
+    EXT.forEach(function(x){ var hx = !(wOn && sub === x.id); if(x.host.hidden !== hx) x.host.hidden = hx; x.b.classList.toggle('on', sub === x.id); x.b.setAttribute('aria-selected', String(sub === x.id)); });
     b1.classList.toggle('on', sub === 'w'); b2.classList.toggle('on', sub === 'gp');
     b1.setAttribute('aria-selected', String(sub === 'w')); b2.setAttribute('aria-selected', String(sub === 'gp'));
   }
