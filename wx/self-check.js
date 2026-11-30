@@ -146,6 +146,44 @@ function grammar(text){
  });
  return {list:res,pen:pen,count:S.length};}
 
+
+/* gợi ý câu đã sửa: áp dụng các chỗ sửa chắc chắn (x của GRAM_PLUS hoặc "A" → "B" trong lời giải thích) */
+var PPFIX={weaved:'woven',maked:'made',sended:'sent',digged:'dug',spinned:'spun',cutted:'cut',putted:'put',builded:'built',catched:'caught',teached:'taught',buyed:'bought',writed:'written',taked:'taken',gived:'given',eated:'eaten',growed:'grown',knowed:'known',thinked:'thought',goed:'gone',drived:'driven',drawed:'drawn',breaked:'broken',choosed:'chosen',holded:'held',keeped:'kept',leaved:'left',losed:'lost',payed:'paid',selled:'sold',throwed:'thrown'};
+var PLFIX={childs:'children',mans:'men',womans:'women',mens:'men',womens:'women',childrens:'children',foots:'feet',tooths:'teeth',mouses:'mice'};
+function autoX(e,f){
+ var m=e.m||'',w=f.split(/\s+/),last=w[w.length-1],h=w.slice(0,-1).join(' ');function j(x){return (h?h+' ':'')+x;}
+ if(/dùng are\/were\/have/.test(m)){var d={is:'are',was:'were',has:'have'}[last.toLowerCase()];return d?j(d):'';}
+ if(/dùng is\/was\/has/.test(m)){var d2={are:'is',were:'was',have:'has'}[last.toLowerCase()];return d2?j(d2):'';}
+ var q=m.match(/động từ thêm -s: "(\w+)"/);if(q&&q[1].toLowerCase().indexOf(last.toLowerCase())===0)return j(q[1]);
+ if(/Lặp từ/.test(m)&&w.length===2&&w[0].toLowerCase()===w[1].toLowerCase())return w[0];
+ if(/Sau từ nối "[^"]+" ở đầu câu cần có dấu phẩy/.test(m)&&w.length===1)return f+',';
+ if(/phân từ chưa đúng/.test(m)&&PPFIX[last.toLowerCase()])return j(PPFIX[last.toLowerCase()]);
+ if(/Dạng số nhiều không đúng/.test(m)&&PLFIX[f.toLowerCase()])return PLFIX[f.toLowerCase()];
+ if(/không thêm -s/.test(m)&&w.length===1&&/s$/.test(f)&&!/ss$/.test(f))return f.replace(/s$/,'');
+ var v=m.match(/Trước từ bắt đầu bằng nguyên âm \((\w+)\) phải dùng "an"/);
+ if(v&&/^a$/i.test(w[0])){var nn=v[1];if(/^(informations|advices|equipments|knowledges|furnitures|researches)$/i.test(nn))nn=nn.replace(/s$/,'');return 'an '+nn;}
+ return '';}
+function suggest(raw,errs){
+ var orig=String(raw),cur=orig,n=0,endDot=false;
+ errs.forEach(function(e){
+  if(!(e.f||'').trim()&&/Cuối câu cần có dấu chấm/.test(e.m||'')){endDot=true;return;}
+  var f=(e.f||'').trim();if(!f)return;var r=e.x||autoX(e,f);
+  if(!r&&e.m){var re=/"([^"]+)"\s*→\s*"([^"]+)"/g,mm,fl=f.toLowerCase();
+   while((mm=re.exec(e.m))){var l=mm[1].toLowerCase();if(l===fl){r=mm[2];break;}if(fl.indexOf(l)>=0&&l.length>2){f=mm[1];r=mm[2];break;}}}
+  if(!r||/ \/ |…|\(/.test(r)||r.toLowerCase()===f.toLowerCase())return;
+  try{var rx=new RegExp('(^|[^A-Za-z])('+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![A-Za-z])','i');
+   if(!rx.test(cur))return;
+   cur=cur.replace(rx,function(a,b,c){var rr=r;if(/^[A-Z]/.test(c)&&/^[a-z]/.test(rr))rr=rr.charAt(0).toUpperCase()+rr.slice(1);return b+rr;});n++;}catch(_){}
+ });
+ if(endDot&&!/[.!?]["')”’]*$/.test(cur.trim())){cur=cur.replace(/\s+$/,'')+'.';n++;}
+ if(!n||cur===orig)return '';
+ var A=orig.split(/\s+/).filter(Boolean),B=cur.split(/\s+/).filter(Boolean),L=[],i,j;
+ for(i=0;i<=A.length;i++){L.push(new Array(B.length+1).fill(0));}
+ for(i=A.length-1;i>=0;i--)for(j=B.length-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ var out=[];i=0;j=0;
+ while(j<B.length){if(i<A.length&&A[i]===B[j]){out.push(esc(B[j]));i++;j++;}else if(i<A.length&&L[i+1][j]>=L[i][j+1]){i++;}else{out.push('<b>'+esc(B[j])+'</b>');j++;}}
+ return out.join(' ').replace(/<\/b> <b>/g,' ');}
+
 function content(text,L){
  var low=text.toLowerCase(),S=sentences(text),found=[],miss=[],pos=[];
  L.ideas.forEach(function(it){
@@ -173,7 +211,7 @@ function css(){if(document.getElementById('wx-sc-css'))return;var s=document.cre
  '.sc-h{font-weight:900;font-size:16px;margin:16px 0 6px}.sc-ul{list-style:none;margin:0;padding:0}.sc-ul li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;margin:5px 0;border-radius:10px;border:2px solid #e1cfa6;background:#fff;line-height:1.45;font-size:14.5px}'+
  '.sc-ul li.ok{border-color:#9ad3a8;background:#eefaf1}.sc-ul li.no{border-color:#f0b4ab;background:#fff3f1}.sc-ul li i{font-style:normal;flex:0 0 auto;font-weight:900}.sc-ul li small{display:block;color:#6b5a45;font-size:13px}'+
  '.sc-err{border:2px solid #f0b4ab;background:#fff8f6;border-radius:10px;padding:9px 11px;margin:7px 0;font-size:14.5px;line-height:1.5}.sc-err .s{font-style:italic;margin-bottom:4px}.sc-err mark{background:#ffe08a;padding:0 2px;border-radius:3px}'+
- '.sc-jumps{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sc-jump{background:#fff;font-size:14.5px;padding:8px 14px;min-height:40px;text-align:left}.sc-err button.t{border:0;cursor:pointer;font-family:inherit}.sc-err .t{display:inline-block;font-size:11.5px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px}.sc-note{font-size:13.5px;color:#6b5a45;margin:10px 0 0}.sc-good{border:2px solid #9ad3a8;background:#eefaf1;border-radius:10px;padding:10px 12px;font-weight:700}';
+ '.sc-jumps{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sc-jump{background:#fff;font-size:14.5px;padding:8px 14px;min-height:40px;text-align:left}.sc-err button.t{border:0;cursor:pointer;font-family:inherit}.sc-err .t{display:inline-block;font-size:11.5px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px}.sc-fix{background:#eefaf1;border:2px solid #9ad3a8;border-radius:8px;padding:6px 9px;margin:4px 0 6px;font-size:14.5px}.sc-fix b{background:#c9f0d3;padding:0 2px;border-radius:3px}.sc-note{font-size:13.5px;color:#6b5a45;margin:10px 0 0}.sc-good{border:2px solid #9ad3a8;background:#eefaf1;border-radius:10px;padding:10px 12px;font-weight:700}';
  document.head.appendChild(s);}
 
 function cls(v){return v>=7.5?'g':v>=5?'m':'b';}
@@ -206,9 +244,9 @@ function render(out,text,lesson){
  h+='</ul>';
  h+='<div class="sc-h">🧩 2. Ngữ pháp ('+Gm.list.reduce(function(a,x){return a+x.e.length;},0)+' lỗi trong '+Gm.count+' câu)</div>';
  if(!Gm.list.length)h+='<div class="sc-good">Không phát hiện lỗi ngữ pháp thường gặp. Rất tốt! 🎉</div>';
- else{var shown=0;Gm.list.forEach(function(x){if(shown>=14)return;var sh=esc(x.s);x.e.forEach(function(e){if(e.f){try{var rx=new RegExp('(^|[^A-Za-z])('+esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![A-Za-z])','i');if(!/<mark>/.test(sh)||true)sh=sh.replace(rx,function(a,b,c){return b+'<mark>'+c+'</mark>';});}catch(er){}}});
-   h+='<div class="sc-err"><div class="s">'+sh+'</div>';x.e.forEach(function(e){shown++;h+='<div>'+(e.t[0]?'<button type="button" class="t" data-jump="'+e.t[0]+'" title="Luyện chủ điểm này">'+esc(root.GPG.TAGNAME[e.t[0]]||'Grammar')+' ➜</button>':'')+esc(e.m)+'</div>';});h+='</div>';});
-   if(Gm.list.length>14)h+='<p class="sc-note">… còn thêm lỗi ở các câu sau, em sửa các câu trên rồi chấm lại nhé.</p>';}
+ else{var shown=0;Gm.list.forEach(function(x){if(shown>=60)return;var sh=esc(x.s);x.e.forEach(function(e){if(e.f){try{var rx=new RegExp('(^|[^A-Za-z])('+esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![A-Za-z])','i');if(!/<mark>/.test(sh)||true)sh=sh.replace(rx,function(a,b,c){return b+'<mark>'+c+'</mark>';});}catch(er){}}});
+   h+='<div class="sc-err"><div class="s">'+sh+'</div>';var fx=suggest(x.s,x.e);if(fx)h+='<div class="sc-fix">✏️ Gợi ý sửa: '+fx+'</div>';x.e.forEach(function(e){shown++;h+='<div>'+(e.t[0]?'<button type="button" class="t" data-jump="'+e.t[0]+'" title="Luyện chủ điểm này">'+esc(root.GPG.TAGNAME[e.t[0]]||'Grammar')+' ➜</button>':'')+esc(e.m)+'</div>';});h+='</div>';});
+   if(shown>=60)h+='<p class="sc-note">… còn thêm lỗi ở các câu sau, em sửa các câu trên rồi chấm lại nhé.</p>';}
  var tc={};Gm.list.forEach(function(x){x.e.forEach(function(e){var t=e.t[0];if(t)tc[t]=(tc[t]||0)+1;});});
  var tk=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a];});
  if(tk.length){h+='<div class="sc-h">🎯 Luyện ngay điểm yếu của em</div><p class="sc-note" style="margin:0 0 6px">Bấm để mở Grammar Practice và luyện đúng chủ điểm em vừa sai:</p><div class="sc-jumps">';
@@ -224,5 +262,5 @@ function mount(host,o){
  w.querySelector('.sc-btn').onclick=function(){render(out,String(o.getText()||''),o.lesson);try{out.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
  return {render:function(){render(out,String(o.getText()||''),o.lesson);}};}
 
-root.WXCHK={css:css,mount:mount,render:render,_grammar:grammar,_content:content,LES:LES};
+root.WXCHK={css:css,mount:mount,render:render,_grammar:grammar,_suggest:suggest,_content:content,LES:LES};
 })(typeof window!=='undefined'?window:globalThis);

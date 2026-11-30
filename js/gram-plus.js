@@ -110,7 +110,7 @@ var PLURAL_A = A('people children men women police clothes goods ways years thin
 var RULES = [];
 function R(id, tag, src, msg, o){
   o = o || {};
-  RULES.push({ id: id, t: tag, re: new RegExp(src, 'gi'), msg: msg, skip: o.skip, f: o.f, p: o.p == null ? 2 : o.p, raw: !!o.raw });
+  RULES.push({ id: id, t: tag, re: new RegExp(src, 'gi'), msg: msg, skip: o.skip, f: o.f, x: o.x, p: o.p == null ? 2 : o.p, raw: !!o.raw });
 }
 var FUNC_NEXT = SET('such like including especially etc is are was were and or but that which who to for of in on at with by from as than so because if when while has have had can will may should must could would does do did not also then be been being it they we he she there here this these those the a an their its his her our my your'); 
 function nextTok(c, m){ var t = c.low.slice(c.idx + m[0].length).replace(/^\s+/, ''); var w = (t.match(/^[a-z'\-]+/) || [''])[0]; return w; }
@@ -424,7 +424,7 @@ R('comma_splice_adv', 20, '\\b[a-z]{3,}, (however|therefore|moreover|furthermore
 R('adv_no_punct', 20, '[a-z] (however|moreover|furthermore|nevertheless|consequently|therefore) (?:the|a|an|it|they|we|he|she|this|these|those|people|there|many|some|i|students|children)\\b',
   function(m){ return 'Trước "' + m[1] + '" cần dấu chấm hoặc dấu chấm phẩy, sau "' + m[1] + '" cần dấu phẩy.'; },
   { f: function(m){ return m[1]; }, skip: function(m, c){ return /[,;]$/.test(before(c).trim()) || /^(however|therefore)\b/.test(c.low) && c.idx < 3; } });
-R('comma_splice_pron', 20, '\\b[a-z]{3,}, (it|this|they|he|she|we|these|those|people|there|students|children|parents) (is|are|was|were|can|will|should|must|may|might|could|would|has|have|had|does|do|did|make|makes|lead|leads|cause|causes|take|takes|get|gets|become|becomes|need|needs|want|wants|use|uses|help|helps|provide|provides|give|gives|prefer|think|believe|feel|spend|spends|show|shows)\\b',
+R('comma_splice_pron', 20, '\\b[a-z]{3,}, (it|this|they|he|she|we|these|those|people|there|students|children|parents) (is|are|was|were|can|will|should|must|may|might|could|would|has|have|had|does|do|did|make|makes|lead|leads|cause|causes|take|takes|get|gets|become|becomes|need|needs|want|wants|use|uses|help|helps|provide|provides|give|gives|prefer|think|believe|feel|spend|spends|show|shows|cause|harm|damage|waste|lose|contribute|result|suffer|prefer|love|hate|enjoy|avoid|reduce|improve|increase|protect|prevent|produce|create|provide|bring|allow|encourage|keep)\\b',
   function(m){ return 'Lỗi nối câu bằng dấu phẩy (comma splice): hai mệnh đề đầy đủ cần "and/but/so/because", hoặc tách thành 2 câu: ", ' + m[1] + ' ' + m[2] + '…".'; },
   { f: function(m){ return ', ' + m[1] + ' ' + m[2]; }, skip: function(m, c){
       var b = before(c), first = c.low.split(/\s+/)[0] || '';
@@ -476,9 +476,9 @@ var V3S = A('saves makes takes causes leads helps gives becomes reduces requires
 var V3S_TO = A('saves makes takes causes leads helps gives becomes reduces requires provides brings creates improves allows encourages prevents protects produces keeps gets finds knows goes comes');
 var VERB_ONLY = A('invest improve reduce solve achieve prevent avoid ensure join attend play enjoy build protect find make take get give buy sell eat drive live stay do be have go see meet send choose reach provide encourage educate teach punish destroy replace consider accept recycle promote reward spread develop pay keep leave start begin stop');
 var PEOPLE_PL = A('people children students teenagers parents workers citizens adults youngsters employees customers consumers drivers users individuals residents tourists experts scientists teachers doctors farmers companies governments countries cities families friends animals jobs cars problems benefits advantages disadvantages effects results factors reasons skills');
-R('modal_s', 8, '\\b(can|could|will|would|should|must|may|might|shall|do|does|did|cannot|not) (' + V3S + ')\\b',
-  function(m){ var b = m[2].replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); return 'Sau "' + m[1] + '" dùng động từ nguyên mẫu (không thêm -s): "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + b + '".'; },
-  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ return m[1] === 'not' && !/\b(can|could|will|would|should|must|may|might|do|does|did)\s*$/.test(before(c).trim()) && false; } });
+R('modal_s', 8, '\\b(can|could|will|would|should|must|may|might|shall|do|does|did|cannot) ([a-z]{3,}s)\\b',
+  function(m){ var b = third2base(m[2]); return 'Sau "' + m[1] + '" dùng động từ nguyên mẫu (không thêm -s): "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + b + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m){ return !verbish(m[2]) || !!NOUNISH_S[m[2]] || !/s$/.test(m[2]) || /(ss|us|is)$/.test(m[2]) || !VERB_SET[third2base(m[2])]; } });
 R('modal_to', 8, '\\b(can|could|will|would|should|must|may|might|shall) to (' + A('be do have make take get go use protect reduce improve solve ban keep give find ensure provide') + ')\\b',
   function(m){ return 'Sau "' + m[1] + '" KHÔNG dùng "to": "' + m[1] + ' ' + m[2] + '".'; },
   { f: function(m){ return m[1] + ' to'; } });
@@ -573,6 +573,51 @@ R('past_marker_base', 7, '\\b(?:yesterday|last (?:week|month|year|night|summer|d
   function(m){ return 'Có mốc thời gian quá khứ → dùng thì quá khứ đơn: "' + m[1] + '" → V2 (quá khứ).'; },
   { f: function(m){ return m[1]; }, skip: function(m, c){ var w = m[0].split(' '); var k = m[0].lastIndexOf(m[1]); var pre = m[0].slice(0, k).trim().split(/\s+/).pop() || ''; return /^(to|will|would|can|could|should|must|may|might|did|not|and|or|that|which|who|of|in|for|from|by|with|the|a|an|their|his|her|its|our|more|less|many|much|some|any|all|no|every|each|other|this|these|those|such|use|cost|rise|fall|drop|growth|increase|decrease|decline|go|come|take|make|get|has|have|had|be|been|being|is|are|was|were|am|than|as|but|because|if|when|while|so|still|also|even|just|only|now)$/.test(pre) && !/^(people|students|children|parents|workers|tourists|companies|prices|rates|numbers|figures|sales|costs|wages|salaries|governments|countries)$/.test(pre) || /\b(today|now|nowadays|currently|at present|still|these days|than|compared|since|that|which|who|because|while)\b/.test(m[0]); } });
 
+
+/* ---- gợi ý sửa tự động (x = đoạn thay cho f) ---- */
+function third2base(w){ return w.replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); }
+function base2third(w){ return w === 'have' ? 'has' : w === 'do' ? 'does' : w === 'go' ? 'goes' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|sh|ch|x|z|o)$/.test(w) ? w + 'es' : w + 's'; }
+var BE_PL = { is: 'are', was: 'were', has: 'have', does: 'do' }, BE_SG = { are: 'is', were: 'was', have: 'has', 'do': 'does' };
+var FIXES = {
+  modal_s: function(m){ return m[1] + ' ' + third2base(m[2]); },
+  to_s_verb: function(m){ return 'to ' + third2base(m[1]); },
+  modal_to: function(m){ return m[1] + ' ' + m[2]; },
+  modal_to_any: function(m){ return m[1] + ' ' + m[2]; },
+  to_ing_gen: function(m){ return 'to ' + m[2].replace(/ing$/, '').replace(/([^aeiou])\1$/, '$1'); },
+  people_sg: function(m){ var v = m[2]; return m[1] + ' ' + (BE_PL[v] || third2base(v)); },
+  rel_who_sg: function(m){ var v = m[3]; return m[2] + ' ' + (BE_PL[v] || third2base(v)); },
+  sv_general_pl: function(m){ return m[1] + 's ' + BE_PL[m[2]]; },
+  sv_indef: function(m){ return m[1] + ' ' + BE_SG[m[2]]; },
+  sv_unc: function(m){ return m[1] + ' ' + BE_SG[m[2]]; },
+  rate_have: function(m){ return m[1] + ' ' + BE_SG[m[2]]; },
+  sv_pron_base: function(m){ return m[1] + ' ' + base2third(m[2]); },
+  sv_sing_base: function(m){ return m[1] + ' ' + base2third(m[2]); },
+  unc_noun_base: function(m){ return m[1] + ' ' + base2third(m[2]); },
+  gerund_subj_base: function(m){ return base2third(m[1]); },
+  sg_subj_base: function(m){ return m[1] + ' ' + base2third(m[2]); },
+  there_have: function(m){ return 'there ' + (/^(a|an|much|no)$/.test(m[2]) ? 'is' : 'are') + ' ' + m[2]; },
+  there_is_pl: function(m){ return 'there ' + (m[1] === 'is' ? 'are' : 'were') + ' ' + m[2]; },
+  should_of: function(m){ return m[1] + ' have'; },
+  can_able: function(m){ return /^(can|could)$/.test(m[1]) ? 'be able to'.replace(/^/, m[1] === 'can' ? 'can' : 'could').replace(/(can|could) be able to/, m[1] === 'can' ? 'can' : 'could') : m[1] + ' be able to'; },
+  a_plural: function(m){ var w = m[2]; var one = PLN[w] || ({ people: 'person', children: 'child', men: 'man', women: 'woman' })[w]; return one ? m[0].trim().replace(new RegExp(w + '$', 'i'), one) : ''; },
+  irreg_pl: function(m){ return ({ mens: 'men', womens: 'women', childrens: 'children', childs: 'children', mans: 'men', womans: 'women', foots: 'feet', tooths: 'teeth', mouses: 'mice' })[m[1]] || ''; },
+  uncount_plural: function(m){ return m[1].replace(/s$/, ''); },
+  spelling: function(m){ return SPELL[m[1].toLowerCase()] || ''; },
+  this_pl: function(m){ return 'these ' + m[2]; },
+  less_pl: function(m){ return 'fewer ' + m[1]; },
+  then_than: function(m){ return m[1] + ' than'; },
+  be_become: function(m){ return 'have become'; },
+  affect_effect_v: function(m){ return m[1] + ' affect ' + m[2]; },
+  to_much: function(m){ return m[1] + ' too ' + m[2]; },
+  modal_ing: function(m){ return m[1] + ' ' + m[2].replace(/ing$/, '').replace(/([^aeiou])\1$/, '$1'); },
+  make_to: function(m){ return m[1] + ' ' + m[2]; },
+  make_to2: function(m){ return m[1] + ' ' + m[2] + ' ' + m[3]; },
+  to_ed: function(m){ return 'to ' + m[2].replace(/ied$/, 'y').replace(/ed$/, ''); },
+  in_order: function(m){ return 'in order to ' + m[1]; },
+  contraction: function(m){ return ({ "don't": 'do not', "doesn't": 'does not', "can't": 'cannot', "won't": 'will not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "didn't": 'did not', "couldn't": 'could not', "shouldn't": 'should not', "wouldn't": 'would not', "it's": 'it is', "that's": 'that is', "there's": 'there is', "i'm": 'I am', "they're": 'they are', "we're": 'we are', "you're": 'you are', "i've": 'I have', "we've": 'we have', "they've": 'they have', "let's": 'let us', "what's": 'what is' })[m[0]] || ''; }
+};
+RULES.forEach(function(r){ if(FIXES[r.id] && !r.x) r.x = FIXES[r.id]; });
+
 /* chữ hoa (dùng câu gốc) */
 var PROPER = /\b(vietnam|vietnamese|english|american|america|asia|asian|europe|european|china|chinese|japan|japanese|korea|korean|london|hanoi|australia|australian|french|france|germany|german|singapore|thailand|india|indian|russia|russian|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|facebook|youtube|tiktok|google)\b/g;
 
@@ -590,7 +635,8 @@ function check(raw){
       if(skip) continue;
       var f = ''; try{ f = (r.f ? r.f(m) : m[0]).trim(); }catch(e){ f = m[0].trim(); }
       var msg = ''; try{ msg = r.msg(m, c); }catch(e){ msg = 'Lỗi ngữ pháp: "' + f + '".'; }
-      push({ t: [r.t], m: msg, p: r.p, f: f, id: r.id });
+      var xx = ''; try{ xx = r.x ? (r.x(m, c) || '') : ''; }catch(e){ xx = ''; }
+      push({ t: [r.t], m: msg, p: r.p, f: f, id: r.id, x: xx });
       if(r.re.lastIndex <= m.index) r.re.lastIndex = m.index + 1;
     }
   });

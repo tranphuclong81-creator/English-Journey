@@ -62,6 +62,8 @@
       });
       sh = sh.replace(/\u0001(\d+)\u0002/g, function(_, i){ return '<mark>' + marks[+i] + '</mark>'; });
       out += '<div class="gp-err"><blockquote>' + sh + '</blockquote>';
+      var fx = window.WXCHK._suggest ? window.WXCHK._suggest(x.s, x.e) : '';
+      if(fx) out += '<div class="gp-fix" style="background:#eefaf1;border:2px solid #9ad3a8;border-radius:8px;padding:6px 9px;margin:4px 0 6px">✏️ Gợi ý sửa: ' + fx + '</div>';
       x.e.forEach(function(e){
         shown++;
         out += '<div>' + (e.t && e.t[0] ? '<button type="button" class="gp-btn sm" data-jump="' + e.t[0] + '" style="margin:0 6px 4px 0">' + esc(window.GPG.TAGNAME[e.t[0]] || 'Grammar') + ' ➜</button>' : '') + esc(e.m) + '</div>';

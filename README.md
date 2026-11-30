@@ -70,4 +70,5 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - `window.GRAM_PLUS.check(câu)` → danh sách lỗi `{t:[tag], m, p, f}`; mỗi luật quét MỌI vị trí trong câu (không dừng ở lỗi đầu tiên).
 - Được `WXCHK.grammar()` (wx/self-check.js) gọi và gộp với bộ chấm cũ (dedupe theo tag + đoạn lỗi) → dùng cho Task 1 process và "Viết body Task 2".
 - `body-practice.js` `errHtml` đánh dấu (mark) tất cả đoạn lỗi trong câu, hiển thị tối đa 60 lỗi.
+- `WXCHK._suggest(câu, lỗi)` dựng "Gợi ý sửa" (câu đã sửa, chỗ đổi in đậm) từ `x` của luật hoặc cặp "A" → "B" trong lời giải thích; chỉ áp dụng chỗ sửa chắc chắn.
 - Nguyên tắc: thà bỏ sót còn hơn bắt oan; không dùng regex lookbehind trong luật mới. Khi thêm luật: chạy lại kiểm tra trên bài mẫu đúng (BODY_BANK model, GP_BANK ref/acc) để chắc không báo oan.
