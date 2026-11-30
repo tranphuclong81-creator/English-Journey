@@ -72,3 +72,9 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - `body-practice.js` `errHtml` đánh dấu (mark) tất cả đoạn lỗi trong câu, hiển thị tối đa 60 lỗi.
 - `WXCHK._suggest(câu, lỗi)` dựng "Gợi ý sửa" (câu đã sửa, chỗ đổi in đậm) từ `x` của luật hoặc cặp "A" → "B" trong lời giải thích; chỉ áp dụng chỗ sửa chắc chắn.
 - Nguyên tắc: thà bỏ sót còn hơn bắt oan; không dùng regex lookbehind trong luật mới. Khi thêm luật: chạy lại kiểm tra trên bài mẫu đúng (BODY_BANK model, GP_BANK ref/acc) để chắc không báo oan.
+
+## Sửa chi tiết bằng Claude (js/ai-correct.js)
+- Capability `sample` (đã khai báo cùng `db`, `user`). `AICORR.run({text, kind:'task1'|'body'|'sentence', vi, ref, hints})` → mỗi câu: danh sách lỗi {wrong, right, tag 1–22, why, rule} + câu đã sửa; `AICORR.html()` hiển thị, `AICORR.log()` ghi Sổ lỗi (`i8_errbook_<uid>`), `AICORR.reminder()` nhắc 3 lỗi hay mắc trên ô viết.
+- Dùng ở: Task 1 (nút Tự chấm + Nộp bài, wx/self-check.js), Viết body Task 2 (đạt khi Claude báo 0 lỗi), Grammar Practice (luyện tập: chờ Claude chấm; Grammar Test: chấm nền, tự cập nhật trang kết quả).
+- Không có Claude (chưa cho phép / hết lượt 80 lần/ngày/máy / lỗi) → giữ kết quả bộ luật (GPG + gram-plus).
+- Tag 21 = Spelling, 22 = Word Choice / Meaning (không có trong GPG.TAGNAME, không nhảy sang Grammar Practice).

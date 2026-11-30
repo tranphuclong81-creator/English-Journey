@@ -99,6 +99,7 @@
     var wc = h('div', 'gp-mut', '0 từ');
     ta.addEventListener('input', function(){ draft[b.id] = ta.value; wc.textContent = words(ta.value) + ' từ'; });
     wc.textContent = words(ta.value) + ' từ';
+    if(window.AICORR){ window.AICORR.css(); var rem = window.AICORR.reminder(3); if(rem){ var rb = h('div'); rb.innerHTML = rem; card.appendChild(rb); } }
     card.appendChild(ta); card.appendChild(wc);
     var out = h('div', null, null, { 'aria-live': 'polite' });
     card.appendChild(h('div', 'gp-row', [
@@ -113,11 +114,23 @@
   }
   var draft = {};
 
+  var gseq = 0;
   function grade(b, text, out){
     out.textContent = '';
     if(words(text) < 15){ out.appendChild(h('div', 'gp-fb', 'Em viết thêm đã nhé: đoạn body cần ít nhất ' + MIN_W + ' từ (hiện mới ' + words(text) + ' từ).')); return; }
     tries++;
-    var R = check(b, text), first = R.pass && tries === 1;
+    var R = check(b, text), my = ++gseq;
+    if(!window.AICORR){ show(b, text, out, R, null); return; }
+    window.AICORR.css();
+    out.innerHTML = window.AICORR.LOADING;
+    var hints = []; R.G.list.forEach(function(x){ x.e.forEach(function(e){ if(e.f) hints.push({ f: e.f, m: e.m }); }); });
+    window.AICORR.run({ text: text, kind: 'body', hints: hints }).then(function(ai){ if(my === gseq) show(b, text, out, R, ai); });
+  }
+  function show(b, text, out, R, ai){
+    out.textContent = '';
+    var useAI = !!(ai && window.AICORR && window.AICORR.ok(ai));
+    if(useAI){ R.nerr = window.AICORR.count(ai); R.pass = R.nerr === 0 && R.nf >= MIN_IDEAS && R.W >= MIN_W && R.sents >= MIN_S; window.AICORR.log(ai, 'body'); }
+    var first = R.pass && tries === 1;
     var fb = h('div', 'gp-fb' + (R.pass ? ' good' : ''));
     if(R.pass){
       fb.appendChild(h('h3', 'gp-ok', '🎉 Đạt! Đoạn body đủ ý và không có lỗi ngữ pháp.'));
@@ -148,7 +161,8 @@
     if(R.sents < MIN_S) msgs.push('Cần ít nhất ' + MIN_S + ' câu hoàn chỉnh (mỗi câu kết thúc bằng dấu chấm).');
     if(R.nf < MIN_IDEAS) msgs.push('Còn thiếu ý so với đoạn tiếng Việt. Đọc lại và thêm các ý có dấu ✘.');
     msgs.forEach(function(m){ fb.appendChild(h('p', 'gp-bad', m)); });
-    fb.appendChild(h('div', null, null)).innerHTML = '<h3>🧩 Ngữ pháp: ' + (R.nerr ? R.nerr + ' lỗi' : '0 lỗi ✔') + '</h3>' + (R.nerr ? errHtml(R.G) : '<p class="gp-ok">Không phát hiện lỗi ngữ pháp thường gặp.</p>') + '<p class="gp-mut">Máy chỉ bắt được các lỗi phổ biến (mạo từ, hoà hợp chủ–vị, thì, bị động, dạng động từ, dấu câu…).</p>';
+    if(useAI) fb.appendChild(h('div', null, null)).innerHTML = '<h3>🧩 Ngữ pháp: ' + (R.nerr ? R.nerr + ' lỗi' : '0 lỗi ✔') + '</h3>' + window.AICORR.html(ai);
+    else fb.appendChild(h('div', null, null)).innerHTML = (ai && window.AICORR ? window.AICORR.html(ai) : '') + '<h3>🧩 Ngữ pháp: ' + (R.nerr ? R.nerr + ' lỗi' : '0 lỗi ✔') + '</h3>' + (R.nerr ? errHtml(R.G) : '<p class="gp-ok">Không phát hiện lỗi ngữ pháp thường gặp.</p>') + '<p class="gp-mut">Máy chỉ bắt được các lỗi phổ biến (mạo từ, hoà hợp chủ–vị, thì, bị động, dạng động từ, dấu câu…).</p>';
     out.appendChild(fb);
     var row = h('div', 'gp-row');
     if(R.pass) row.appendChild(btn('Đề tiếp theo ➜', 'ok', function(){ S.cur = pick(); tries = 0; shownModel = false; hintOn = false; save(); render(); try{ host.scrollIntoView({ block: 'start', behavior: 'smooth' }); }catch(e){} }));
@@ -161,7 +175,7 @@
   }
 
   window.GP_ADDTAB('body', '📝 Viết body Task 2', host, function(){ render(); });
-  function boot(a){ uid = (a && a.myId) || 'guest'; load(); if(!BY[S.cur]){ S.cur = pick(); save(); } if(!host.hidden) render(); }
+  function boot(a){ uid = (a && a.myId) || 'guest'; if(window.AICORR) window.AICORR.setUid(uid); load(); if(!BY[S.cur]){ S.cur = pick(); save(); } if(!host.hidden) render(); }
   boot({});
   if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(boot, function(){});
 })();

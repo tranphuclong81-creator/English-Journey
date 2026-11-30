@@ -243,6 +243,34 @@
     return w;
   }
 
+  /* ---- sửa chi tiết bằng Claude (js/ai-correct.js) ---- */
+  function aiOn(q){ return !!(window.AICORR && q && q.d === 've'); }
+  function aiHints(res){ return (res.errors || []).filter(function(e){ return e.f; }).map(function(e){ return { f: e.f, m: e.m }; }); }
+  function aiErrs(r){ var out = []; r.sentences.forEach(function(x){ x.errors.forEach(function(e){ out.push({ t: [e.t], m: (e.wrong ? '"' + e.wrong + '" → "' + e.right + '": ' : '') + e.why, f: e.wrong || '' }); }); }); return out; }
+  function aiBad(r){ return window.AICORR.count(r) > 0 || r.meaningOk === false; }
+  function aiSlim(r){ return { sentences: r.sentences, meaningOk: r.meaningOk, meaningNote: r.meaningNote, summary: r.summary, kind: 'sentence' }; }
+  function applyAI(rec, r){
+    rec.ai = aiSlim(r);
+    var n = window.AICORR.count(r);
+    if(aiBad(r)){ rec.pass = false; rec.sc = Math.min(rec.sc, Math.max(0, 10 - 2 * n - (r.meaningOk === false ? 3 : 0))); rec.errs = aiErrs(r); rec.meaning = r.meaningOk === false; }
+    else if(!rec.pass){ rec.pass = true; rec.sc = Math.max(rec.sc, 9); rec.errs = []; rec.meaning = false; }
+  }
+  function recalcTest(T){
+    var sum = T.items.reduce(function(a, x){ return a + x.sc; }, 0);
+    T.sum = sum; T.score = Math.round(sum / (TOTAL * 10) * 100); T.correct = T.items.filter(function(x){ return x.pass; }).length; T.max = T.items.filter(function(x){ return x.sc === 10; }).length;
+  }
+  function testAI(q, ans, res){
+    if(!aiOn(q)) return;
+    window.AICORR.run({ text: ans, kind: 'sentence', vi: q.vi, ref: q.ref, hints: aiHints(res) }).then(function(r){
+      if(!window.AICORR.ok(r)) return;
+      window.AICORR.log(r, 'gtest');
+      var hit = false;
+      if(S.active) S.active.ans.forEach(function(x){ if(x.q === q.id && x.ans === ans && !x.ai){ applyAI(x, r); hit = true; } });
+      S.tests.forEach(function(T){ T.items.forEach(function(x){ if(x.q === q.id && x.ans === ans && !x.ai){ applyAI(x, r); hit = true; recalcTest(T); } }); });
+      if(hit){ persist(); if(view === 'result') render(); }
+    });
+  }
+
   function recOf(q, res, ans, sec){
     return { q: q.id, d: q.d, ans: ans, sc: res.score, pass: !!res.pass, meaning: !!res.meaning, t: Math.round(sec),
       errs: res.errors.map(function(e){ return { t: e.t || [], m: e.m, f: e.f || '' }; }), miss: (res.missing || []).slice(0, 4) };
@@ -253,6 +281,7 @@
     var res = GPG.grade(q, ans, {});
     var last = a.ans.length ? a.last : a.start; var now = Date.now();
     a.ans.push(recOf(q, res, ans, Math.min(600, (now - last) / 1000))); a.last = now; a.i++;
+    testAI(q, ans, res);
     try{ localStorage.removeItem(draftKey(q.id)); }catch(e){}
     persist(); render();
   }
@@ -310,13 +339,18 @@
 
     // phân tích lỗi cá nhân
     var bad = T.items.map(function(x, i){ return { x: x, n: i + 1 }; }).filter(function(p){ return p.x.errs.length || !p.x.pass; });
+    var pend = window.AICORR ? T.items.filter(function(x){ return x.d === 've' && !x.ai; }).length : 0;
     var an = h('div', 'gp-card', [h('h3', null, 'Phân tích lỗi của em (' + bad.length + ' câu)')]);
+    if(pend && (Date.now() - new Date(T.at).getTime()) < 5 * 60000){ an.appendChild(h('p', 'gp-mut', '🤖 Claude đang sửa chi tiết ' + pend + ' câu còn lại, kết quả sẽ tự cập nhật…')); }
+    if(window.AICORR) window.AICORR.css();
     if(!bad.length) an.appendChild(h('p', 'gp-ok', 'Không có lỗi nào. Rất tốt!'));
     bad.forEach(function(p){
       var x = p.x, q = BY[x.q]; if(!q) return;
       var card = h('div', 'gp-err');
       card.appendChild(h('div', 'gp-mut', 'Câu ' + p.n + ' · ' + (q.d === 've' ? 'Việt → Anh' : 'Anh → Việt') + ' · ' + x.sc + '/10'));
       card.appendChild(h('div', null, [h('b', null, q.d === 've' ? q.vi : q.en)]));
+      if(x.ai && window.AICORR){ var ab = h('div'); ab.innerHTML = window.AICORR.html(x.ai); card.appendChild(ab);
+        card.appendChild(h('details', null, [h('summary', null, 'Xem đáp án mẫu'), h('p', null, [h('b', null, 'Đáp án: '), q.ref])])); an.appendChild(card); return; }
       var first = x.errs.filter(function(e){ return e.f; })[0];
       card.appendChild(h('div', 'gp-mut', 'Câu của em:')); card.appendChild(q.d === 've' ? hlAnswer(x.ans, first && first.f) : h('blockquote', null, x.ans));
       var seen = {};
@@ -378,8 +412,9 @@
     w.appendChild(h('div', 'gp-q', q.d === 've' ? q.vi : q.en));
     var ta = h('textarea', null, null, { placeholder: q.d === 've' ? 'Viết câu tiếng Anh...' : 'Dịch sang tiếng Việt...', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off' });
     if(A.last) ta.value = A.last;
+    if(window.AICORR && q.d === 've'){ window.AICORR.css(); var rem = window.AICORR.reminder(3); if(rem){ var rb = h('div'); rb.innerHTML = rem; w.appendChild(rb); } }
     w.appendChild(ta);
-    var fb = h('div', null, null);
+    var fb = h('div', 'gp-fbx', null);
     if(A.fb) fb.appendChild(renderFb(A, q));
     w.appendChild(fb);
     var sub = btn(A.tries ? 'SUBMIT AGAIN' : 'SUBMIT ANSWER', 'pri', function(){
@@ -395,13 +430,15 @@
     var b = h('div', 'gp-fb');
     var r = A.fb;
     b.appendChild(h('b', 'gp-bad', 'Chưa đúng — em xem lỗi rồi viết lại nhé.'));
-    if(r.errors.length){
+    if(r.ai && window.AICORR){ window.AICORR.css(); var ab = h('div'); ab.innerHTML = window.AICORR.html(r.ai); b.appendChild(ab); }
+    else if(r.errors.length){
       var first = r.errors.filter(function(e){ return e.f; })[0];
       if(q.d === 've'){ b.appendChild(h('div', 'gp-mut', 'Chỗ sai được đánh dấu:')); b.appendChild(hlAnswer(A.last || '', first && first.f)); }
       var seen = {};
       r.errors.forEach(function(e){ if(seen[e.m]) return; seen[e.m] = 1; var line = h('p', null, []); (e.t || []).forEach(function(tg){ line.appendChild(h('span', 'gp-chip', GPG.TAGNAME[tg] || '')); }); if(!(e.t || []).length) line.appendChild(h('span', 'gp-chip', 'Ý nghĩa')); line.appendChild(t(' ' + e.m)); b.appendChild(line); });
     }
-    if(r.meaning || !r.errors.length) b.appendChild(h('p', null, 'Ý nghĩa: câu của em chưa diễn đạt đủ ý của câu gốc. Hãy đọc lại đề và bổ sung ý còn thiếu.'));
+    if(!r.ai && (r.meaning || !r.errors.length)) b.appendChild(h('p', null, 'Ý nghĩa: câu của em chưa diễn đạt đủ ý của câu gốc. Hãy đọc lại đề và bổ sung ý còn thiếu.'));
+    if(r.aifail) b.appendChild(h('p', 'gp-mut', r.aifail));
     if(A.tries >= 2){
       b.appendChild(h('p', null, [h('b', null, 'Đáp án mẫu: '), q.ref]));
       b.appendChild(h('p', 'gp-mut', 'Em hãy tự viết lại câu đúng theo đáp án mẫu để tiếp tục.'));
@@ -418,9 +455,29 @@
     Object.keys(set).forEach(function(x){ var o = S.ptag[x] || (S.ptag[x] = { o: 0, e: 0, r: [] }); o.o++; var bad = errTags.indexOf(+x) >= 0 ? 1 : 0; o.e += bad; o.r.push(bad); if(o.r.length > 12) o.r.shift(); SESS.opp[x] = (SESS.opp[x] || 0) + 1; if(bad) SESS.err[x] = (SESS.err[x] || 0) + 1; });
   }
 
+  var pseq = 0;
   function submitPractice(q, ans){
     var A = S.prAct; if(!A || A.q !== q.id) return;
-    var res = GPG.grade(q, ans, {}), secs = Math.min(300, (Date.now() - curStart) / 1000);
+    var res = GPG.grade(q, ans, {});
+    if(!aiOn(q)) return finishPractice(q, ans, res, null);
+    window.AICORR.css();
+    var my = ++pseq, fbx = root.querySelector('.gp-fbx');
+    var ld = h('div'); ld.innerHTML = window.AICORR.LOADING.replace('khoảng 10–30 giây', 'vài giây');
+    if(fbx){ fbx.textContent = ''; fbx.appendChild(ld); } else root.appendChild(ld);
+    window.AICORR.run({ text: ans, kind: 'sentence', vi: q.vi, ref: q.ref, hints: aiHints(res) }).then(function(r){
+      if(my !== pseq || !S.prAct || S.prAct.q !== q.id) return;
+      finishPractice(q, ans, res, r);
+    });
+  }
+  function finishPractice(q, ans, res, ai){
+    var A = S.prAct; if(!A || A.q !== q.id) return;
+    var secs = Math.min(300, (Date.now() - curStart) / 1000);
+    if(ai && window.AICORR.ok(ai)){
+      window.AICORR.log(ai, 'gprac');
+      if(aiBad(ai)) res = { pass: false, meaning: ai.meaningOk === false, errors: aiErrs(ai), score: res.score };
+      else res = { pass: true, meaning: false, errors: [], score: Math.max(res.score || 0, 9) };
+      res.ai = aiSlim(ai);
+    }
     A.tries++; A.last = ans;
     var tg = []; res.errors.forEach(function(e){ (e.t || []).forEach(function(x){ if(tg.indexOf(x) < 0) tg.push(x); }); });
     if(A.tries === 1){ addPtag(q, tg); A.errTags = tg; A.hadErr = !res.pass; SESS.n++; S.pr.n++; S.recent.push(q.id); if(S.recent.length > 40) S.recent.shift(); }
@@ -433,7 +490,7 @@
       persist(); try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'gpq', id: q.id } })); }catch(e){} showCorrect(q, res, first, gained);
       return;
     }
-    A.fb = { meaning: !!res.meaning, errors: res.errors.map(function(e){ return { t: e.t || [], m: e.m, f: e.f || '' }; }) };
+    A.fb = { meaning: !!res.meaning, errors: res.errors.map(function(e){ return { t: e.t || [], m: e.m, f: e.f || '' }; }), ai: res.ai || null, aifail: ai && !window.AICORR.ok(ai) ? window.AICORR.failMsg(ai) : '' };
     persist(); render();
   }
 
@@ -475,6 +532,7 @@
   var sub = 'w', GP = document.createElement('div'), pr = btnW.parentNode;
   GP.id = 'practiceHostGP'; GP.hidden = true; GP.className = 'gp';
   root = h('div', null, null); GP.appendChild(root);
+  root.addEventListener('click', function(ev){ var j = ev.target.closest && ev.target.closest('.ac [data-jump]'); if(j && window.GP_JUMP) window.GP_JUMP(j.getAttribute('data-jump')); });
   hostW.parentNode.insertBefore(GP, hostW.nextSibling);
   bar = h('div', 'gp-sub'); bar.hidden = true; bar.setAttribute('role', 'tablist');
   var b1 = h('button', 'gp-st on', '✍️ Task 1 · Process diagram', { type: 'button', role: 'tab', 'aria-selected': 'true' });
@@ -517,6 +575,7 @@
   function boot(a){
     a = a || {};
     uid = a.myId || 'guest';
+    if(window.AICORR) window.AICORR.setUid(uid);
     S = loadLocal();
     if(a.db && a.myId && a.canWrite){
       db = a.db; canW = true;
