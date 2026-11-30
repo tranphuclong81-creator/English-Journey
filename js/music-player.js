@@ -9,7 +9,10 @@
     { t: 'Bài hát 45', src: 'music/bai-45.mp3', id: 45 },
     { t: 'Bài hát 46', src: 'music/bai-46.mp3', id: 46 },
     { t: 'Bài hát 47', src: 'music/bai-47.mp3', id: 47 },
-    { t: 'Bài hát 48', src: 'music/bai-48.mp3', id: 48 }
+    { t: 'Bài hát 48', src: 'music/bai-48.mp3', id: 48 },
+    { t: 'Bài hát 49', src: 'music/bai-49.mp3', id: 49 },
+    { t: 'Bài hát 50', src: 'music/bai-50.mp3', id: 50 },
+    { t: 'Bài hát 51', src: 'music/bai-51.mp3', id: 51 }
   ];
   var list = document.createElement('div');
   var au = new Audio(); au.preload = 'none'; var cur = -1, tries = 0;
