@@ -163,6 +163,7 @@
     msgs.forEach(function(m){ fb.appendChild(h('p', 'gp-bad', m)); });
     if(useAI) fb.appendChild(h('div', null, null)).innerHTML = '<h3>🧩 Ngữ pháp: ' + (R.nerr ? R.nerr + ' lỗi' : '0 lỗi ✔') + '</h3>' + window.AICORR.html(ai);
     else fb.appendChild(h('div', null, null)).innerHTML = (ai && window.AICORR ? window.AICORR.html(ai) : '') + '<h3>🧩 Ngữ pháp: ' + (R.nerr ? R.nerr + ' lỗi' : '0 lỗi ✔') + '</h3>' + (R.nerr ? errHtml(R.G) : '<p class="gp-ok">Không phát hiện lỗi ngữ pháp thường gặp.</p>') + '<p class="gp-mut">Máy chỉ bắt được các lỗi phổ biến (mạo từ, hoà hợp chủ–vị, thì, bị động, dạng động từ, dấu câu…).</p>';
+    if(window.WLEDGER){ if(!useAI) window.WLEDGER.record('body', text, R.G); var wp = h('div'); wp.innerHTML = window.WLEDGER.panelHtml(); fb.appendChild(wp); }
     out.appendChild(fb);
     var row = h('div', 'gp-row');
     if(R.pass) row.appendChild(btn('Đề tiếp theo ➜', 'ok', function(){ S.cur = pick(); tries = 0; shownModel = false; hintOn = false; save(); render(); try{ host.scrollIntoView({ block: 'start', behavior: 'smooth' }); }catch(e){} }));

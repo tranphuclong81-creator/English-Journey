@@ -257,12 +257,14 @@ function render(out,text,lesson,ai){
   tk.slice(0,5).forEach(function(t){h+='<button type="button" class="sc-btn sc-jump" data-jump="'+t+'">'+esc(root.GPG.TAGNAME[t]||'Grammar')+' · '+tc[t]+' lỗi ➜</button>';});h+='</div>';}
  h+='</div><p class="sc-note">Máy chỉ bắt được các lỗi phổ biến (mạo từ, hoà hợp chủ–vị, bị động, dạng động từ, dấu câu…). Em sửa bài rồi bấm <b>Tự chấm</b> lần nữa để xem điểm tăng.</p>';
  out.innerHTML=h;
+ var WL=root.WLEDGER||(root.parent&&root.parent.WLEDGER);
+ if(WL){WL.record('task1',text,Gm);var pd=document.createElement('div');pd.className='sc-wl';pd.innerHTML=WL.panelHtml();out.appendChild(pd);}
  if(ai&&root.AICORR){var A=root.AICORR,my=++rseq,g=out.querySelector('.sc-gram');A.css();
   var ld=document.createElement('div');ld.innerHTML=A.LOADING;g.insertBefore(ld.firstChild,g.firstChild);
   var hints=[];Gm.list.forEach(function(x){x.e.forEach(function(e){if(e.f)hints.push({f:e.f,m:e.m});});});
   A.run({text:text,kind:'task1',hints:hints}).then(function(r){if(my!==rseq||!g.isConnected)return;var l=g.querySelector('.ac-load');if(l)l.remove();
    if(!A.ok(r)){var nb=document.createElement('div');nb.innerHTML=A.html(r);g.insertBefore(nb.firstChild,g.firstChild);return;}
-   A.log(r,'task1');var n=A.count(r),tc2={};r.sentences.forEach(function(x){x.errors.forEach(function(e){if(e.t<=20)tc2[e.t]=(tc2[e.t]||0)+1;});});
+   A.log(r,'task1');var pw=out.querySelector('.sc-wl');if(pw&&WL)pw.innerHTML=WL.panelHtml();var n=A.count(r),tc2={};r.sentences.forEach(function(x){x.errors.forEach(function(e){if(e.t<=20)tc2[e.t]=(tc2[e.t]||0)+1;});});
    var gh='<div class="sc-h">🧩 2. Ngữ pháp ('+n+' lỗi trong '+r.sentences.length+' câu)</div>'+A.html(r);
    var k2=Object.keys(tc2).sort(function(a,b){return tc2[b]-tc2[a];});
    if(k2.length){gh+='<div class="sc-h">🎯 Luyện ngay điểm yếu của em</div><p class="sc-note" style="margin:0 0 6px">Bấm để mở Grammar Practice và luyện đúng chủ điểm em vừa sai:</p><div class="sc-jumps">';k2.slice(0,5).forEach(function(t){gh+='<button type="button" class="sc-btn sc-jump" data-jump="'+t+'">'+esc(root.GPG.TAGNAME[t]||'Grammar')+' · '+tc2[t]+' lỗi ➜</button>';});gh+='</div>';}

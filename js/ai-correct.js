@@ -14,7 +14,7 @@ var NUM = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 function num(i){ return i < NUM.length ? NUM.charAt(i) : '(' + (i + 1) + ')'; }
 
 var uid = 'guest';
-function setUid(u){ uid = u || 'guest'; }
+function setUid(u){ uid = u || 'guest'; try{ if(window.WLEDGER) window.WLEDGER.setUid(uid); }catch(e){} }
 
 /* ---------- gọi Claude ---------- */
 var smP = null;
@@ -162,6 +162,7 @@ function log(r, src){
     if(o.ex.length > 6) o.ex.length = 6;
   }); });
   if(!add) return; b.n += add;
+  try{ var WL = window.WLEDGER || (window.parent && window.parent.WLEDGER); if(WL) WL.recordAI(r, src); }catch(e){}
   try{ localStorage.setItem(bkKey(), JSON.stringify(b)); }catch(e){}
   try{ window.dispatchEvent(new CustomEvent('i8:errbook')); }catch(e){}
 }

@@ -89,3 +89,6 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 
 ### gram-plus mục 10: danh sách lỗi dự đoán (Task 1 + Task 2)
 Bộ test `gq/pred.js` (120 câu sai điển hình của học sinh Việt) + `predrun2.js`. Nhóm: how is X made, số lượng + danh từ số ít, is use to, used for + V, thừa chủ ngữ, trend adj/adv, from/to/between/and, at/in năm-tháng, double comparative, discuss about, one of my + số ít, other + số ít, she go/it have, I has, they was, in Facebook/on TV, return back, want to going, enjoy to, look forward to see, it is difficult learning, their/there, its/it's, loose/lose, weather/whether, to/too, make/do collocation, big different, the important of, noun-as-adj (is danger), 21th, boring/bored, i viết thường, +59 từ chính tả.
+
+### writing-ledger (sổ ngữ pháp từ bài viết)
+`js/writing-ledger.js` → `window.WLEDGER`: ghi mọi lỗi của bài Task 1 / body Task 2 / Claude sửa chi tiết theo chủ điểm (i8_wled_<uid>). Sau khi chấm hiện khối 📊 "Ngữ pháp của em qua N bài" (hay sai nhất / đã cải thiện / chưa sai lần nào). Grammar Practice: thẻ "Ngữ pháp từ bài viết của em", chế độ "Sửa lại câu em đã viết sai" (view `own`, kiểm tra bằng WXCHK._grammar), và PRACTICE MY WEAKNESS ưu tiên theo cả lỗi bài viết (đã sửa lỗi trọng số r/100 → r).
