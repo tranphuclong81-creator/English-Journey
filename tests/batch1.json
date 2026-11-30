@@ -1,0 +1,1782 @@
+[
+ {
+  "id": "B1-01",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Health",
+   "paragraph_purpose": "Nêu nguyên nhân béo phì",
+   "target_categories": [
+    "S-V agreement",
+    "Relative clauses",
+    "Gerund/Infinitive"
+   ]
+  },
+  "original": "Many people believes that fast food is the main cause of obesity. Fast foods contains a lot of sugar and fat. If people eats too much of it, they will gain weight quickly. Governments should ban advertisements which encourages children to eat unhealthy food. Doctors also advise people doing exercise regularly.",
+  "errors": [
+   {
+    "id": "B1-01-E1",
+    "sentence": "Many people believes that fast food is the main cause of obesity.",
+    "wrong": "people believes",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "\"people\" số nhiều → động từ không thêm -s.",
+    "corrected": "people believe",
+    "corrected_sentence": "Many people believe that fast food is the main cause of obesity.",
+    "detected": true,
+    "engine_rule": "people_sg",
+    "engine_suggestion": "many people believe"
+   },
+   {
+    "id": "B1-01-E2",
+    "sentence": "Fast foods contains a lot of sugar and fat.",
+    "wrong": "foods contains",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "\"fast foods\" số nhiều → contain.",
+    "corrected": "foods contain",
+    "corrected_sentence": "Fast foods contain a lot of sugar and fat.",
+    "detected": true,
+    "engine_rule": "pl_subj_vs",
+    "engine_suggestion": "foods contain"
+   },
+   {
+    "id": "B1-01-E3",
+    "sentence": "If people eats too much of it, they will gain weight quickly.",
+    "wrong": "people eats",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "\"people\" số nhiều → eat.",
+    "corrected": "people eat",
+    "corrected_sentence": "If people eat too much of it, they will gain weight quickly.",
+    "detected": true,
+    "engine_rule": "people_sg",
+    "engine_suggestion": "people eat"
+   },
+   {
+    "id": "B1-01-E4",
+    "sentence": "Governments should ban advertisements which encourages children to eat unhealthy food.",
+    "wrong": "which encourages",
+    "category": "Relative clauses",
+    "rule": "which + động từ theo danh từ trước",
+    "explanation_vi": "\"advertisements\" số nhiều → encourage.",
+    "corrected": "which encourage",
+    "corrected_sentence": "Governments should ban advertisements which encourage children to eat unhealthy food.",
+    "detected": true,
+    "engine_rule": "rel_pl_vs",
+    "engine_suggestion": "which encourage"
+   },
+   {
+    "id": "B1-01-E5",
+    "sentence": "Doctors also advise people doing exercise regularly.",
+    "wrong": "people doing",
+    "category": "Gerund/Infinitive",
+    "rule": "advise + O + to V",
+    "explanation_vi": "advise + tân ngữ + to V.",
+    "corrected": "people to do",
+    "corrected_sentence": "Doctors also advise people to do exercise regularly.",
+    "detected": true,
+    "engine_rule": "enc_obj_ing",
+    "engine_suggestion": "advise people to do"
+   }
+  ],
+  "corrected_paragraph": "Many people believe that fast food is the main cause of obesity. Fast foods contain a lot of sugar and fat. If people eat too much of it, they will gain weight quickly. Governments should ban advertisements which encourage children to eat unhealthy food. Doctors also advise people to do exercise regularly.",
+  "grammar_rules": [
+   "chủ ngữ số nhiều",
+   "which + động từ theo danh từ trước",
+   "advise + O + to V"
+  ],
+  "correct_counterexamples": [
+   "The advertisement which encourages children to eat sweets was banned.",
+   "Doctors advise people to exercise regularly."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-02",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Environment",
+   "paragraph_purpose": "Ô nhiễm không khí",
+   "target_categories": [
+    "Singular/Plural",
+    "S-V agreement",
+    "Modals"
+   ]
+  },
+  "original": "Air pollution is a serious problems in many big city. Cars and factories release harmful gases into the air. These gases causes breathing diseases. In order to reduce the pollution, people should to use public transport more often. Moreover, the government need to plant more trees.",
+  "errors": [
+   {
+    "id": "B1-02-E1",
+    "sentence": "Air pollution is a serious problems in many big city.",
+    "wrong": "serious problems",
+    "category": "Singular/Plural",
+    "rule": "a + danh từ số ít",
+    "explanation_vi": "\"a serious problem\" – a đi với số ít.",
+    "corrected": "serious problem",
+    "corrected_sentence": "Air pollution is a serious problem in many big city.",
+    "detected": true,
+    "engine_rule": "a_plural",
+    "engine_suggestion": "a serious problem"
+   },
+   {
+    "id": "B1-02-E2",
+    "sentence": "Air pollution is a serious problems in many big city.",
+    "wrong": "big city",
+    "category": "Singular/Plural",
+    "rule": "many + số nhiều",
+    "explanation_vi": "many + danh từ số nhiều.",
+    "corrected": "big cities",
+    "corrected_sentence": "Air pollution is a serious problems in many big cities.",
+    "detected": true,
+    "engine_rule": "many_sg",
+    "engine_suggestion": "many big cities"
+   },
+   {
+    "id": "B1-02-E3",
+    "sentence": "These gases causes breathing diseases.",
+    "wrong": "gases causes",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "\"these gases\" số nhiều → cause.",
+    "corrected": "gases cause",
+    "corrected_sentence": "These gases cause breathing diseases.",
+    "detected": true,
+    "engine_rule": "pl_subj_vs",
+    "engine_suggestion": "gases cause"
+   },
+   {
+    "id": "B1-02-E4",
+    "sentence": "In order to reduce the pollution, people should to use public transport more often.",
+    "wrong": "should to use",
+    "category": "Modals",
+    "rule": "modal + V nguyên mẫu",
+    "explanation_vi": "sau should không có to.",
+    "corrected": "should use",
+    "corrected_sentence": "In order to reduce the pollution, people should use public transport more often.",
+    "detected": true,
+    "engine_rule": "modal_to",
+    "engine_suggestion": "should use"
+   },
+   {
+    "id": "B1-02-E5",
+    "sentence": "Moreover, the government need to plant more trees.",
+    "wrong": "government need",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "\"the government\" số ít → needs.",
+    "corrected": "government needs",
+    "corrected_sentence": "Moreover, the government needs to plant more trees.",
+    "detected": true,
+    "engine_rule": "sg_subj_base",
+    "engine_suggestion": "government needs"
+   }
+  ],
+  "corrected_paragraph": "Air pollution is a serious problem in many big cities. Cars and factories release harmful gases into the air. These gases cause breathing diseases. In order to reduce the pollution, people should use public transport more often. Moreover, the government needs to plant more trees.",
+  "grammar_rules": [
+   "a + danh từ số ít",
+   "many + số nhiều",
+   "chủ ngữ số nhiều",
+   "modal + V nguyên mẫu",
+   "chủ ngữ số ít"
+  ],
+  "correct_counterexamples": [
+   "The government needs to plant more trees.",
+   "These gases cause breathing diseases."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-03",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Technology",
+   "paragraph_purpose": "Học sinh dùng điện thoại",
+   "target_categories": [
+    "S-V agreement",
+    "Modals"
+   ]
+  },
+  "original": "Nowadays, students spends too much time on social media. This make them tired and unable to concentrate in class. Some students even uses their phones during lessons. Teachers should took away phones when lessons start. Parents must also to limit the time their children spend online.",
+  "errors": [
+   {
+    "id": "B1-03-E1",
+    "sentence": "Nowadays, students spends too much time on social media.",
+    "wrong": "students spends",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "students số nhiều → spend.",
+    "corrected": "students spend",
+    "corrected_sentence": "Nowadays, students spend too much time on social media.",
+    "detected": true,
+    "engine_rule": "people_sg",
+    "engine_suggestion": "students spend"
+   },
+   {
+    "id": "B1-03-E2",
+    "sentence": "This make them tired and unable to concentrate in class.",
+    "wrong": "This make",
+    "category": "S-V agreement",
+    "rule": "this = số ít",
+    "explanation_vi": "this + V-s.",
+    "corrected": "This makes",
+    "corrected_sentence": "This makes them tired and unable to concentrate in class.",
+    "detected": true,
+    "engine_rule": "sv_pron_base",
+    "engine_suggestion": "this makes"
+   },
+   {
+    "id": "B1-03-E3",
+    "sentence": "Some students even uses their phones during lessons.",
+    "wrong": "even uses",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "some students → use.",
+    "corrected": "even use",
+    "corrected_sentence": "Some students even use their phones during lessons.",
+    "detected": true,
+    "engine_rule": "pl_subj_vs",
+    "engine_suggestion": "students even use"
+   },
+   {
+    "id": "B1-03-E4",
+    "sentence": "Teachers should took away phones when lessons start.",
+    "wrong": "should took",
+    "category": "Modals",
+    "rule": "modal + V nguyên mẫu",
+    "explanation_vi": "sau should dùng V nguyên mẫu.",
+    "corrected": "should take",
+    "corrected_sentence": "Teachers should take away phones when lessons start.",
+    "detected": true,
+    "engine_rule": "modal_past",
+    "engine_suggestion": "should take"
+   },
+   {
+    "id": "B1-03-E5",
+    "sentence": "Parents must also to limit the time their children spend online.",
+    "wrong": "also to limit",
+    "category": "Modals",
+    "rule": "modal + V nguyên mẫu",
+    "explanation_vi": "sau must không có to.",
+    "corrected": "also limit",
+    "corrected_sentence": "Parents must also limit the time their children spend online.",
+    "detected": true,
+    "engine_rule": "modal_to_gen",
+    "engine_suggestion": "must also limit"
+   }
+  ],
+  "corrected_paragraph": "Nowadays, students spend too much time on social media. This makes them tired and unable to concentrate in class. Some students even use their phones during lessons. Teachers should take away phones when lessons start. Parents must also limit the time their children spend online.",
+  "grammar_rules": [
+   "chủ ngữ số nhiều",
+   "this = số ít",
+   "modal + V nguyên mẫu"
+  ],
+  "correct_counterexamples": [
+   "This makes students tired.",
+   "Students spend a lot of time on social media."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-04",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Education",
+   "paragraph_purpose": "Học trực tuyến",
+   "target_categories": [
+    "S-V agreement",
+    "Singular/Plural",
+    "Modals"
+   ]
+  },
+  "original": "Online learning have become popular in recent years. Student can study at any time and at any place. However, they often lacks motivation, so many of them fails the exam. Teachers should provides more guidance for online learners.",
+  "errors": [
+   {
+    "id": "B1-04-E1",
+    "sentence": "Online learning have become popular in recent years.",
+    "wrong": "Online learning have",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ V-ing = số ít",
+    "explanation_vi": "cụm V-ing làm chủ ngữ → has.",
+    "corrected": "Online learning has",
+    "corrected_sentence": "Online learning has become popular in recent years.",
+    "detected": true,
+    "engine_rule": "gerund_subj_pl2",
+    "engine_suggestion": "has"
+   },
+   {
+    "id": "B1-04-E2",
+    "sentence": "Student can study at any time and at any place.",
+    "wrong": "Student can",
+    "category": "Singular/Plural",
+    "rule": "danh từ số ít thiếu mạo từ",
+    "explanation_vi": "student cần a/the hoặc dùng số nhiều.",
+    "corrected": "Students can",
+    "corrected_sentence": "Students can study at any time and at any place.",
+    "detected": true,
+    "engine_rule": "bare_subj_v",
+    "engine_suggestion": "the student"
+   },
+   {
+    "id": "B1-04-E3",
+    "sentence": "However, they often lacks motivation, so many of them fails the exam.",
+    "wrong": "often lacks",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ they",
+    "explanation_vi": "they → lack.",
+    "corrected": "often lack",
+    "corrected_sentence": "However, they often lack motivation, so many of them fails the exam.",
+    "detected": true,
+    "engine_rule": "pron_pl_s",
+    "engine_suggestion": "they often lack"
+   },
+   {
+    "id": "B1-04-E4",
+    "sentence": "However, they often lacks motivation, so many of them fails the exam.",
+    "wrong": "them fails",
+    "category": "S-V agreement",
+    "rule": "many of them → số nhiều",
+    "explanation_vi": "many of them → fail.",
+    "corrected": "them fail",
+    "corrected_sentence": "However, they often lacks motivation, so many of them fail the exam.",
+    "detected": true,
+    "engine_rule": "quant_of_vs",
+    "engine_suggestion": "fail"
+   },
+   {
+    "id": "B1-04-E5",
+    "sentence": "Teachers should provides more guidance for online learners.",
+    "wrong": "should provides",
+    "category": "Modals",
+    "rule": "modal + V nguyên mẫu",
+    "explanation_vi": "should + V.",
+    "corrected": "should provide",
+    "corrected_sentence": "Teachers should provide more guidance for online learners.",
+    "detected": true,
+    "engine_rule": "modal_s",
+    "engine_suggestion": "should provide"
+   }
+  ],
+  "corrected_paragraph": "Online learning has become popular in recent years. Students can study at any time and at any place. However, they often lack motivation, so many of them fail the exam. Teachers should provide more guidance for online learners.",
+  "grammar_rules": [
+   "chủ ngữ V-ing = số ít",
+   "danh từ số ít thiếu mạo từ",
+   "chủ ngữ they",
+   "many of them → số nhiều",
+   "modal + V nguyên mẫu"
+  ],
+  "correct_counterexamples": [
+   "Online learning has become popular.",
+   "Many of them fail the exam."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B2-05",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B2",
+   "task": "Task 2",
+   "topic": "Employment",
+   "paragraph_purpose": "Phụ nữ trong công việc",
+   "target_categories": [
+    "Tenses",
+    "Verb forms",
+    "Conditionals",
+    "Modals",
+    "Comparatives",
+    "Sentence structure"
+   ]
+  },
+  "original": "More women are working in the past decades. They have being treated equally with men in many jobs. If women will get higher positions, companies could benefits from their skills. Besides, women earn less money then men in some countries, that is unfair.",
+  "errors": [
+   {
+    "id": "B2-05-E1",
+    "sentence": "More women are working in the past decades.",
+    "wrong": "are working in the past decades",
+    "category": "Tenses",
+    "rule": "present perfect với khoảng thời gian đến nay",
+    "explanation_vi": "in the past decades → hiện tại hoàn thành.",
+    "corrected": "have been working in the past decades",
+    "corrected_sentence": "More women have been working in the past decades.",
+    "detected": true,
+    "engine_rule": "past_decades_pres",
+    "engine_suggestion": "have been working"
+   },
+   {
+    "id": "B2-05-E2",
+    "sentence": "They have being treated equally with men in many jobs.",
+    "wrong": "have being",
+    "category": "Verb forms",
+    "rule": "have + V3",
+    "explanation_vi": "have been, không phải being.",
+    "corrected": "have been",
+    "corrected_sentence": "They have been treated equally with men in many jobs.",
+    "detected": true,
+    "engine_rule": "have_being",
+    "engine_suggestion": "have been"
+   },
+   {
+    "id": "B2-05-E3",
+    "sentence": "If women will get higher positions, companies could benefits from their skills.",
+    "wrong": "women will get",
+    "category": "Conditionals",
+    "rule": "if + hiện tại đơn",
+    "explanation_vi": "mệnh đề if không dùng will.",
+    "corrected": "women get",
+    "corrected_sentence": "If women get higher positions, companies could benefits from their skills.",
+    "detected": true,
+    "engine_rule": "if_will",
+    "engine_suggestion": ""
+   },
+   {
+    "id": "B2-05-E4",
+    "sentence": "If women will get higher positions, companies could benefits from their skills.",
+    "wrong": "could benefits",
+    "category": "Modals",
+    "rule": "modal + V nguyên mẫu",
+    "explanation_vi": "could + V.",
+    "corrected": "could benefit",
+    "corrected_sentence": "If women will get higher positions, companies could benefit from their skills.",
+    "detected": true,
+    "engine_rule": "modal_s_gen",
+    "engine_suggestion": "could benefit"
+   },
+   {
+    "id": "B2-05-E5",
+    "sentence": "Besides, women earn less money then men in some countries, that is unfair.",
+    "wrong": "then men",
+    "category": "Comparatives",
+    "rule": "so sánh dùng than",
+    "explanation_vi": "than khác then.",
+    "corrected": "than men",
+    "corrected_sentence": "Besides, women earn less money than men in some countries, that is unfair.",
+    "detected": true,
+    "engine_rule": "then_than",
+    "engine_suggestion": "less money than"
+   },
+   {
+    "id": "B2-05-E6",
+    "sentence": "Besides, women earn less money then men in some countries, that is unfair.",
+    "wrong": ", that is unfair",
+    "category": "Sentence structure",
+    "rule": "comma splice",
+    "explanation_vi": "nối mệnh đề bằng which.",
+    "corrected": ", which is unfair",
+    "corrected_sentence": "Besides, women earn less money then men in some countries, which is unfair.",
+    "detected": true,
+    "engine_rule": "rel_comma_that",
+    "engine_suggestion": ""
+   }
+  ],
+  "corrected_paragraph": "More women have been working in the past decades. They have been treated equally with men in many jobs. If women get higher positions, companies could benefit from their skills. Besides, women earn less money than men in some countries, which is unfair.",
+  "grammar_rules": [
+   "present perfect với khoảng thời gian đến nay",
+   "have + V3",
+   "if + hiện tại đơn",
+   "modal + V nguyên mẫu",
+   "so sánh dùng than",
+   "comma splice"
+  ],
+  "correct_counterexamples": [
+   "If women get higher positions, companies could benefit.",
+   "Women earn less money than men in some countries."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-06",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Transportation",
+   "paragraph_purpose": "Giao thông công cộng",
+   "target_categories": [
+    "Modals",
+    "Countable/Uncountable",
+    "Prepositions",
+    "S-V agreement"
+   ]
+  },
+  "original": "The government should invests more in public transports. A lot of people can't afford to buy a car, so they depend of buses. Buses is cheaper than private cars, and they also reduce traffic jams. In addition, building more roads are not a good solution.",
+  "errors": [
+   {
+    "id": "B1-06-E1",
+    "sentence": "The government should invests more in public transports.",
+    "wrong": "should invests",
+    "category": "Modals",
+    "rule": "modal + V",
+    "explanation_vi": "should + V.",
+    "corrected": "should invest",
+    "corrected_sentence": "The government should invest more in public transports.",
+    "detected": true,
+    "engine_rule": "modal_s_gen",
+    "engine_suggestion": "should invest"
+   },
+   {
+    "id": "B1-06-E2",
+    "sentence": "The government should invests more in public transports.",
+    "wrong": "public transports",
+    "category": "Countable/Uncountable",
+    "rule": "transport không đếm được",
+    "explanation_vi": "public transport.",
+    "corrected": "public transport",
+    "corrected_sentence": "The government should invests more in public transport.",
+    "detected": true,
+    "engine_rule": "plural_unc2",
+    "engine_suggestion": ""
+   },
+   {
+    "id": "B1-06-E3",
+    "sentence": "A lot of people can't afford to buy a car, so they depend of buses.",
+    "wrong": "depend of",
+    "category": "Prepositions",
+    "rule": "depend on",
+    "explanation_vi": "depend on.",
+    "corrected": "depend on",
+    "corrected_sentence": "A lot of people can't afford to buy a car, so they depend on buses.",
+    "detected": true,
+    "engine_rule": "prep13",
+    "engine_suggestion": ""
+   },
+   {
+    "id": "B1-06-E4",
+    "sentence": "Buses is cheaper than private cars, and they also reduce traffic jams.",
+    "wrong": "Buses is",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "buses → are.",
+    "corrected": "Buses are",
+    "corrected_sentence": "Buses are cheaper than private cars, and they also reduce traffic jams.",
+    "detected": true,
+    "engine_rule": "people_sg",
+    "engine_suggestion": "buses are"
+   },
+   {
+    "id": "B1-06-E5",
+    "sentence": "In addition, building more roads are not a good solution.",
+    "wrong": "more roads are",
+    "category": "S-V agreement",
+    "rule": "V-ing làm chủ ngữ",
+    "explanation_vi": "building… → is.",
+    "corrected": "more roads is",
+    "corrected_sentence": "In addition, building more roads is not a good solution.",
+    "detected": true,
+    "engine_rule": "gerund_subj_pl2",
+    "engine_suggestion": "is"
+   }
+  ],
+  "corrected_paragraph": "The government should invest more in public transport. A lot of people can't afford to buy a car, so they depend on buses. Buses are cheaper than private cars, and they also reduce traffic jams. In addition, building more roads is not a good solution.",
+  "grammar_rules": [
+   "modal + V",
+   "transport không đếm được",
+   "depend on",
+   "chủ ngữ số nhiều",
+   "V-ing làm chủ ngữ"
+  ],
+  "correct_counterexamples": [
+   "Buses are cheaper than private cars.",
+   "Building more roads is not a good solution."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-07",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Society",
+   "paragraph_purpose": "Trò chơi điện tử",
+   "target_categories": [
+    "Gerund/Infinitive",
+    "S-V agreement",
+    "Singular/Plural",
+    "Pronouns"
+   ]
+  },
+  "original": "Nowadays, young people spend a lot of time to play video games. This habit make them lazy and not social. Some peoples think that games are harmful, but other believes that they help children relax. I agree with the second opinion because games are interesting for children.",
+  "errors": [
+   {
+    "id": "B1-07-E1",
+    "sentence": "Nowadays, young people spend a lot of time to play video games.",
+    "wrong": "time to play",
+    "category": "Gerund/Infinitive",
+    "rule": "spend time + V-ing",
+    "explanation_vi": "spend time + V-ing.",
+    "corrected": "time playing",
+    "corrected_sentence": "Nowadays, young people spend a lot of time playing video games.",
+    "detected": true,
+    "engine_rule": "spend_to",
+    "engine_suggestion": ""
+   },
+   {
+    "id": "B1-07-E2",
+    "sentence": "This habit make them lazy and not social.",
+    "wrong": "habit make",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "this habit → makes.",
+    "corrected": "habit makes",
+    "corrected_sentence": "This habit makes them lazy and not social.",
+    "detected": true,
+    "engine_rule": "sg_det_pl_verb",
+    "engine_suggestion": "this habit makes"
+   },
+   {
+    "id": "B1-07-E3",
+    "sentence": "Some peoples think that games are harmful, but other believes that they help children relax.",
+    "wrong": "Some peoples",
+    "category": "Singular/Plural",
+    "rule": "people đã là số nhiều",
+    "explanation_vi": "không thêm s.",
+    "corrected": "Some people",
+    "corrected_sentence": "Some people think that games are harmful, but other believes that they help children relax.",
+    "detected": true,
+    "engine_rule": "peoples",
+    "engine_suggestion": "people"
+   },
+   {
+    "id": "B1-07-E4",
+    "sentence": "Some peoples think that games are harmful, but other believes that they help children relax.",
+    "wrong": "other believes",
+    "category": "Pronouns",
+    "rule": "others = những người khác",
+    "explanation_vi": "others + V số nhiều.",
+    "corrected": "others believe",
+    "corrected_sentence": "Some peoples think that games are harmful, but others believe that they help children relax.",
+    "detected": true,
+    "engine_rule": "other_believes",
+    "engine_suggestion": "others believe"
+   }
+  ],
+  "corrected_paragraph": "Nowadays, young people spend a lot of time playing video games. This habit makes them lazy and not social. Some people think that games are harmful, but others believe that they help children relax. I agree with the second opinion because games are interesting for children.",
+  "grammar_rules": [
+   "spend time + V-ing",
+   "chủ ngữ số ít",
+   "people đã là số nhiều",
+   "others = những người khác"
+  ],
+  "correct_counterexamples": [
+   "Young people spend a lot of time playing video games.",
+   "Others believe that games help children relax."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-08",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Environment",
+   "paragraph_purpose": "Túi nhựa",
+   "target_categories": [
+    "S-V agreement",
+    "Gerund/Infinitive",
+    "Modals"
+   ]
+  },
+  "original": "Plastic bags are very harmful for the environment because they takes hundreds of years to decompose. Many animals dies after eating plastic. People should use reusable bags instead of use plastic bags. If we don't change our habits, the earth will became very polluted.",
+  "errors": [
+   {
+    "id": "B1-08-E1",
+    "sentence": "Plastic bags are very harmful for the environment because they takes hundreds of years to decompose.",
+    "wrong": "they takes",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ they",
+    "explanation_vi": "they + V nguyên mẫu.",
+    "corrected": "they take",
+    "corrected_sentence": "Plastic bags are very harmful for the environment because they take hundreds of years to decompose.",
+    "detected": true,
+    "engine_rule": "pron_pl_s",
+    "engine_suggestion": "they take"
+   },
+   {
+    "id": "B1-08-E2",
+    "sentence": "Many animals dies after eating plastic.",
+    "wrong": "animals dies",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "animals → die.",
+    "corrected": "animals die",
+    "corrected_sentence": "Many animals die after eating plastic.",
+    "detected": true,
+    "engine_rule": "people_sg",
+    "engine_suggestion": "animals die"
+   },
+   {
+    "id": "B1-08-E3",
+    "sentence": "People should use reusable bags instead of use plastic bags.",
+    "wrong": "instead of use",
+    "category": "Gerund/Infinitive",
+    "rule": "giới từ + V-ing",
+    "explanation_vi": "instead of + V-ing.",
+    "corrected": "instead of using",
+    "corrected_sentence": "People should use reusable bags instead of using plastic bags.",
+    "detected": true,
+    "engine_rule": "prep_base_v",
+    "engine_suggestion": "instead of using"
+   },
+   {
+    "id": "B1-08-E4",
+    "sentence": "If we don't change our habits, the earth will became very polluted.",
+    "wrong": "will became",
+    "category": "Modals",
+    "rule": "will + V nguyên mẫu",
+    "explanation_vi": "will + V.",
+    "corrected": "will become",
+    "corrected_sentence": "If we don't change our habits, the earth will become very polluted.",
+    "detected": true,
+    "engine_rule": "modal_past",
+    "engine_suggestion": "will become"
+   }
+  ],
+  "corrected_paragraph": "Plastic bags are very harmful for the environment because they take hundreds of years to decompose. Many animals die after eating plastic. People should use reusable bags instead of using plastic bags. If we don't change our habits, the earth will become very polluted.",
+  "grammar_rules": [
+   "chủ ngữ they",
+   "chủ ngữ số nhiều",
+   "giới từ + V-ing",
+   "will + V nguyên mẫu"
+  ],
+  "correct_counterexamples": [
+   "They take hundreds of years to decompose.",
+   "People should use reusable bags instead of using plastic bags."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-09",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 1",
+   "topic": "Line graph",
+   "paragraph_purpose": "Mô tả biểu đồ đường",
+   "target_categories": [
+    "S-V agreement",
+    "Tenses",
+    "Comparatives"
+   ]
+  },
+  "original": "The line graph show the percentage of people who used the internet in three countries from 2000 to 2010. In 2000, Japan had the highest percentage, which was 40%. The figure for Korea rise steadily and reached 70% in 2010. Meanwhile, the percentage in Vietnam were much lowest than the others.",
+  "errors": [
+   {
+    "id": "B1-09-E1",
+    "sentence": "The line graph show the percentage of people who used the internet in three countries from 2000 to 2010.",
+    "wrong": "graph show",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "the line graph → shows.",
+    "corrected": "graph shows",
+    "corrected_sentence": "The line graph shows the percentage of people who used the internet in three countries from 2000 to 2010.",
+    "detected": true,
+    "engine_rule": "sg_noun_base",
+    "engine_suggestion": "the line graph shows"
+   },
+   {
+    "id": "B1-09-E2",
+    "sentence": "The figure for Korea rise steadily and reached 70% in 2010.",
+    "wrong": "Korea rise",
+    "category": "Tenses",
+    "rule": "quá khứ đơn cho 2000-2010",
+    "explanation_vi": "dữ liệu quá khứ → rose.",
+    "corrected": "Korea rose",
+    "corrected_sentence": "The figure for Korea rose steadily and reached 70% in 2010.",
+    "detected": true,
+    "engine_rule": "trend_sg_base",
+    "engine_suggestion": "rose"
+   },
+   {
+    "id": "B1-09-E3",
+    "sentence": "Meanwhile, the percentage in Vietnam were much lowest than the others.",
+    "wrong": "Vietnam were",
+    "category": "S-V agreement",
+    "rule": "the percentage số ít",
+    "explanation_vi": "percentage → was.",
+    "corrected": "Vietnam was",
+    "corrected_sentence": "Meanwhile, the percentage in Vietnam was much lowest than the others.",
+    "detected": true,
+    "engine_rule": "sv_head_sg",
+    "engine_suggestion": ""
+   },
+   {
+    "id": "B1-09-E4",
+    "sentence": "Meanwhile, the percentage in Vietnam were much lowest than the others.",
+    "wrong": "much lowest than",
+    "category": "Comparatives",
+    "rule": "so sánh hơn khi có than",
+    "explanation_vi": "lower than.",
+    "corrected": "much lower than",
+    "corrected_sentence": "Meanwhile, the percentage in Vietnam were much lower than the others.",
+    "detected": true,
+    "engine_rule": "super_than",
+    "engine_suggestion": "much lower than"
+   }
+  ],
+  "corrected_paragraph": "The line graph shows the percentage of people who used the internet in three countries from 2000 to 2010. In 2000, Japan had the highest percentage, which was 40%. The figure for Korea rose steadily and reached 70% in 2010. Meanwhile, the percentage in Vietnam was much lower than the others.",
+  "grammar_rules": [
+   "chủ ngữ số ít",
+   "quá khứ đơn cho 2000-2010",
+   "the percentage số ít",
+   "so sánh hơn khi có than"
+  ],
+  "correct_counterexamples": [
+   "The line graph shows the percentage of internet users.",
+   "The figure for Korea rose steadily."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-10",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 1",
+   "topic": "Table",
+   "paragraph_purpose": "Mô tả bảng số liệu",
+   "target_categories": [
+    "S-V agreement",
+    "Comparatives",
+    "Singular/Plural"
+   ]
+  },
+  "original": "The table compare the number of tourists visiting five countries in 2019. France received the larger number of visitors, with 90 million. In contrast, Thailand attracted only 40 million tourist. The number of tourists in Spain were slightly higher than in the USA.",
+  "errors": [
+   {
+    "id": "B1-10-E1",
+    "sentence": "The table compare the number of tourists visiting five countries in 2019.",
+    "wrong": "table compare",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "the table → compares.",
+    "corrected": "table compares",
+    "corrected_sentence": "The table compares the number of tourists visiting five countries in 2019.",
+    "detected": true,
+    "engine_rule": "sg_noun_base",
+    "engine_suggestion": "the table compares"
+   },
+   {
+    "id": "B1-10-E2",
+    "sentence": "France received the larger number of visitors, with 90 million.",
+    "wrong": "the larger number",
+    "category": "Comparatives",
+    "rule": "so sánh nhất",
+    "explanation_vi": "the + largest.",
+    "corrected": "the largest number",
+    "corrected_sentence": "France received the largest number of visitors, with 90 million.",
+    "detected": true,
+    "engine_rule": "the_comp_of_many",
+    "engine_suggestion": "the largest number"
+   },
+   {
+    "id": "B1-10-E3",
+    "sentence": "In contrast, Thailand attracted only 40 million tourist.",
+    "wrong": "40 million tourist",
+    "category": "Singular/Plural",
+    "rule": "số đếm + danh từ số nhiều",
+    "explanation_vi": "40 million tourists.",
+    "corrected": "40 million tourists",
+    "corrected_sentence": "In contrast, Thailand attracted only 40 million tourists.",
+    "detected": true,
+    "engine_rule": "num_sg",
+    "engine_suggestion": "40 million tourists"
+   },
+   {
+    "id": "B1-10-E4",
+    "sentence": "The number of tourists in Spain were slightly higher than in the USA.",
+    "wrong": "Spain were",
+    "category": "S-V agreement",
+    "rule": "the number → số ít",
+    "explanation_vi": "the number … was.",
+    "corrected": "Spain was",
+    "corrected_sentence": "The number of tourists in Spain was slightly higher than in the USA.",
+    "detected": true,
+    "engine_rule": "sv_head_sg",
+    "engine_suggestion": ""
+   }
+  ],
+  "corrected_paragraph": "The table compares the number of tourists visiting five countries in 2019. France received the largest number of visitors, with 90 million. In contrast, Thailand attracted only 40 million tourists. The number of tourists in Spain was slightly higher than in the USA.",
+  "grammar_rules": [
+   "chủ ngữ số ít",
+   "so sánh nhất",
+   "số đếm + danh từ số nhiều",
+   "the number → số ít"
+  ],
+  "correct_counterexamples": [
+   "The table compares the number of tourists.",
+   "The number of tourists in Spain was slightly higher."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B2-11",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B2",
+   "task": "Task 1",
+   "topic": "Map",
+   "paragraph_purpose": "Mô tả bản đồ",
+   "target_categories": [
+    "Tenses",
+    "Passive",
+    "S-V agreement"
+   ]
+  },
+  "original": "The maps show how a village changed between 1990 and 2020. In 1990, there was a small farm in the north of the village. By 2020, the farm has been replaced by a supermarket. Also, a new road was building to connect the village with the town. A lot of houses is located near the river.",
+  "errors": [
+   {
+    "id": "B2-11-E1",
+    "sentence": "By 2020, the farm has been replaced by a supermarket.",
+    "wrong": "has been replaced",
+    "category": "Tenses",
+    "rule": "mốc quá khứ xác định",
+    "explanation_vi": "by 2020 (đã qua) → was replaced.",
+    "corrected": "was replaced",
+    "corrected_sentence": "By 2020, the farm was replaced by a supermarket.",
+    "detected": true,
+    "engine_rule": "past_year_perfect",
+    "engine_suggestion": "was replaced"
+   },
+   {
+    "id": "B2-11-E2",
+    "sentence": "Also, a new road was building to connect the village with the town.",
+    "wrong": "was building",
+    "category": "Passive",
+    "rule": "bị động quá khứ",
+    "explanation_vi": "was built.",
+    "corrected": "was built",
+    "corrected_sentence": "Also, a new road was built to connect the village with the town.",
+    "detected": true,
+    "engine_rule": "passive_ing",
+    "engine_suggestion": "was built"
+   },
+   {
+    "id": "B2-11-E3",
+    "sentence": "A lot of houses is located near the river.",
+    "wrong": "houses is",
+    "category": "S-V agreement",
+    "rule": "a lot of + số nhiều",
+    "explanation_vi": "houses → are.",
+    "corrected": "houses are",
+    "corrected_sentence": "A lot of houses are located near the river.",
+    "detected": true,
+    "engine_rule": "pl_subj_be",
+    "engine_suggestion": "houses are"
+   }
+  ],
+  "corrected_paragraph": "The maps show how a village changed between 1990 and 2020. In 1990, there was a small farm in the north of the village. By 2020, the farm was replaced by a supermarket. Also, a new road was built to connect the village with the town. A lot of houses are located near the river.",
+  "grammar_rules": [
+   "mốc quá khứ xác định",
+   "bị động quá khứ",
+   "a lot of + số nhiều"
+  ],
+  "correct_counterexamples": [
+   "A lot of houses are located near the river.",
+   "The farm was replaced by a supermarket."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-12",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 1",
+   "topic": "Process",
+   "paragraph_purpose": "Quy trình sản xuất trà",
+   "target_categories": [
+    "S-V agreement",
+    "Passive"
+   ]
+  },
+  "original": "The diagram show how tea is produced. First, the leaves is picked by workers. Then, they are dried in a large machine. After drying, the leaves cut into small pieces and mix with other ingredients. Finally, the tea packed in boxes and send to shops.",
+  "errors": [
+   {
+    "id": "B1-12-E1",
+    "sentence": "The diagram show how tea is produced.",
+    "wrong": "diagram show",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "the diagram → shows.",
+    "corrected": "diagram shows",
+    "corrected_sentence": "The diagram shows how tea is produced.",
+    "detected": true,
+    "engine_rule": "sg_noun_base",
+    "engine_suggestion": "the diagram shows"
+   },
+   {
+    "id": "B1-12-E2",
+    "sentence": "First, the leaves is picked by workers.",
+    "wrong": "leaves is picked",
+    "category": "S-V agreement",
+    "rule": "leaves số nhiều",
+    "explanation_vi": "leaves → are.",
+    "corrected": "leaves are picked",
+    "corrected_sentence": "First, the leaves are picked by workers.",
+    "detected": true,
+    "engine_rule": "sv_general_pl",
+    "engine_suggestion": "leaves are"
+   },
+   {
+    "id": "B1-12-E3",
+    "sentence": "After drying, the leaves cut into small pieces and mix with other ingredients.",
+    "wrong": "leaves cut",
+    "category": "Passive",
+    "rule": "quy trình dùng bị động",
+    "explanation_vi": "be + V3.",
+    "corrected": "leaves are cut",
+    "corrected_sentence": "After drying, the leaves are cut into small pieces and mix with other ingredients.",
+    "detected": true,
+    "engine_rule": "pv_noun_v3",
+    "engine_suggestion": "the leaves are cut"
+   },
+   {
+    "id": "B1-12-E4",
+    "sentence": "After drying, the leaves cut into small pieces and mix with other ingredients.",
+    "wrong": "and mix with",
+    "category": "Passive",
+    "rule": "song song bị động",
+    "explanation_vi": "and + V3.",
+    "corrected": "and mixed with",
+    "corrected_sentence": "After drying, the leaves cut into small pieces and mixed with other ingredients.",
+    "detected": true,
+    "engine_rule": "pv_and_bare",
+    "engine_suggestion": "and mixed"
+   },
+   {
+    "id": "B1-12-E5",
+    "sentence": "Finally, the tea packed in boxes and send to shops.",
+    "wrong": "tea packed",
+    "category": "Passive",
+    "rule": "thiếu be",
+    "explanation_vi": "is packed.",
+    "corrected": "tea is packed",
+    "corrected_sentence": "Finally, the tea is packed in boxes and send to shops.",
+    "detected": true,
+    "engine_rule": "pv_noun_v3",
+    "engine_suggestion": "the tea is packed"
+   },
+   {
+    "id": "B1-12-E6",
+    "sentence": "Finally, the tea packed in boxes and send to shops.",
+    "wrong": "and send",
+    "category": "Passive",
+    "rule": "song song bị động",
+    "explanation_vi": "and + V3.",
+    "corrected": "and sent",
+    "corrected_sentence": "Finally, the tea packed in boxes and sent to shops.",
+    "detected": true,
+    "engine_rule": "pv_and_bare",
+    "engine_suggestion": "and sent"
+   }
+  ],
+  "corrected_paragraph": "The diagram shows how tea is produced. First, the leaves are picked by workers. Then, they are dried in a large machine. After drying, the leaves are cut into small pieces and mixed with other ingredients. Finally, the tea is packed in boxes and sent to shops.",
+  "grammar_rules": [
+   "chủ ngữ số ít",
+   "leaves số nhiều",
+   "quy trình dùng bị động",
+   "song song bị động",
+   "thiếu be"
+  ],
+  "correct_counterexamples": [
+   "The leaves are picked by workers.",
+   "The tea is packed in boxes and sent to shops."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B2-13",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B2",
+   "task": "Task 2",
+   "topic": "Education",
+   "paragraph_purpose": "Bằng đại học",
+   "target_categories": [
+    "S-V agreement",
+    "Singular/Plural",
+    "Relative clauses"
+   ]
+  },
+  "original": "Some people think that university education is not necessary for everyone. They argues that skills are more important than degree. However, I believe that a degree give people more opportunities to find a good job. Moreover, graduates earns higher salaries than those who has no degree.",
+  "errors": [
+   {
+    "id": "B2-13-E1",
+    "sentence": "They argues that skills are more important than degree.",
+    "wrong": "They argues",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ they",
+    "explanation_vi": "they → argue.",
+    "corrected": "They argue",
+    "corrected_sentence": "They argue that skills are more important than degree.",
+    "detected": true,
+    "engine_rule": "pron_pl_s",
+    "engine_suggestion": "they argue"
+   },
+   {
+    "id": "B2-13-E2",
+    "sentence": "They argues that skills are more important than degree.",
+    "wrong": "than degree",
+    "category": "Singular/Plural",
+    "rule": "nói chung dùng số nhiều",
+    "explanation_vi": "degrees.",
+    "corrected": "than degrees",
+    "corrected_sentence": "They argues that skills are more important than degrees.",
+    "detected": true,
+    "engine_rule": "than_bare_sg",
+    "engine_suggestion": "than degrees"
+   },
+   {
+    "id": "B2-13-E3",
+    "sentence": "However, I believe that a degree give people more opportunities to find a good job.",
+    "wrong": "degree give",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "a degree → gives.",
+    "corrected": "degree gives",
+    "corrected_sentence": "However, I believe that a degree gives people more opportunities to find a good job.",
+    "detected": true,
+    "engine_rule": "sg_det_pl_verb",
+    "engine_suggestion": "a degree gives"
+   },
+   {
+    "id": "B2-13-E4",
+    "sentence": "Moreover, graduates earns higher salaries than those who has no degree.",
+    "wrong": "graduates earns",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "graduates → earn.",
+    "corrected": "graduates earn",
+    "corrected_sentence": "Moreover, graduates earn higher salaries than those who has no degree.",
+    "detected": true,
+    "engine_rule": "pl_subj_vs",
+    "engine_suggestion": "graduates earn"
+   },
+   {
+    "id": "B2-13-E5",
+    "sentence": "Moreover, graduates earns higher salaries than those who has no degree.",
+    "wrong": "who has no",
+    "category": "Relative clauses",
+    "rule": "who = those (số nhiều)",
+    "explanation_vi": "those who have.",
+    "corrected": "who have no",
+    "corrected_sentence": "Moreover, graduates earns higher salaries than those who have no degree.",
+    "detected": true,
+    "engine_rule": "rel_who_sg",
+    "engine_suggestion": "who have"
+   }
+  ],
+  "corrected_paragraph": "Some people think that university education is not necessary for everyone. They argue that skills are more important than degrees. However, I believe that a degree gives people more opportunities to find a good job. Moreover, graduates earn higher salaries than those who have no degree.",
+  "grammar_rules": [
+   "chủ ngữ they",
+   "nói chung dùng số nhiều",
+   "chủ ngữ số ít",
+   "chủ ngữ số nhiều",
+   "who = those (số nhiều)"
+  ],
+  "correct_counterexamples": [
+   "A degree gives people more opportunities.",
+   "Graduates earn higher salaries than those who have no degree."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-14",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Health",
+   "paragraph_purpose": "Tập thể dục",
+   "target_categories": [
+    "Possessives",
+    "Gerund/Infinitive",
+    "S-V agreement"
+   ]
+  },
+  "original": "Regular exercise is good for peoples health. It can reduce the risk of heart diseases and help people to sleeping better. Unfortunately, many people doesn't have enough time for do exercise. As a result, they suffer from stress and tiredness.",
+  "errors": [
+   {
+    "id": "B1-14-E1",
+    "sentence": "Regular exercise is good for peoples health.",
+    "wrong": "peoples health",
+    "category": "Possessives",
+    "rule": "sở hữu cách",
+    "explanation_vi": "people's.",
+    "corrected": "people's health",
+    "corrected_sentence": "Regular exercise is good for people's health.",
+    "detected": true,
+    "engine_rule": "peoples_poss",
+    "engine_suggestion": "people's health"
+   },
+   {
+    "id": "B1-14-E2",
+    "sentence": "It can reduce the risk of heart diseases and help people to sleeping better.",
+    "wrong": "people to sleeping",
+    "category": "Gerund/Infinitive",
+    "rule": "help + O + (to) V",
+    "explanation_vi": "help people sleep.",
+    "corrected": "people sleep",
+    "corrected_sentence": "It can reduce the risk of heart diseases and help people sleep better.",
+    "detected": true,
+    "engine_rule": "to_ing_gen",
+    "engine_suggestion": "to sleep"
+   },
+   {
+    "id": "B1-14-E3",
+    "sentence": "Unfortunately, many people doesn't have enough time for do exercise.",
+    "wrong": "people doesn't",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "people → don't.",
+    "corrected": "people don't",
+    "corrected_sentence": "Unfortunately, many people don't have enough time for do exercise.",
+    "detected": true,
+    "engine_rule": "pl_subj_neg",
+    "engine_suggestion": "people don't"
+   },
+   {
+    "id": "B1-14-E4",
+    "sentence": "Unfortunately, many people doesn't have enough time for do exercise.",
+    "wrong": "for do exercise",
+    "category": "Gerund/Infinitive",
+    "rule": "mục đích dùng to V",
+    "explanation_vi": "enough time to do.",
+    "corrected": "to do exercise",
+    "corrected_sentence": "Unfortunately, many people doesn't have enough time to do exercise.",
+    "detected": true,
+    "engine_rule": "noun_for_v",
+    "engine_suggestion": "enough time to do"
+   }
+  ],
+  "corrected_paragraph": "Regular exercise is good for people's health. It can reduce the risk of heart diseases and help people sleep better. Unfortunately, many people don't have enough time to do exercise. As a result, they suffer from stress and tiredness.",
+  "grammar_rules": [
+   "sở hữu cách",
+   "help + O + (to) V",
+   "chủ ngữ số nhiều",
+   "mục đích dùng to V"
+  ],
+  "correct_counterexamples": [
+   "Regular exercise is good for people's health.",
+   "Many people don't have enough time to exercise."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-15",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Technology",
+   "paragraph_purpose": "Trí tuệ nhân tạo",
+   "target_categories": [
+    "Modals",
+    "Passive",
+    "Relative clauses"
+   ]
+  },
+  "original": "Artificial intelligence is developing fast and it will changes many jobs. Some workers will lose their jobs because machines can does the same work faster. However, new jobs will also be create. People who learns new skills will have more chances.",
+  "errors": [
+   {
+    "id": "B1-15-E1",
+    "sentence": "Artificial intelligence is developing fast and it will changes many jobs.",
+    "wrong": "will changes",
+    "category": "Modals",
+    "rule": "will + V",
+    "explanation_vi": "will change.",
+    "corrected": "will change",
+    "corrected_sentence": "Artificial intelligence is developing fast and it will change many jobs.",
+    "detected": true,
+    "engine_rule": "modal_s_gen",
+    "engine_suggestion": "will change"
+   },
+   {
+    "id": "B1-15-E2",
+    "sentence": "Some workers will lose their jobs because machines can does the same work faster.",
+    "wrong": "can does",
+    "category": "Modals",
+    "rule": "can + V",
+    "explanation_vi": "can do.",
+    "corrected": "can do",
+    "corrected_sentence": "Some workers will lose their jobs because machines can do the same work faster.",
+    "detected": true,
+    "engine_rule": "modal_s",
+    "engine_suggestion": "can do"
+   },
+   {
+    "id": "B1-15-E3",
+    "sentence": "However, new jobs will also be create.",
+    "wrong": "be create",
+    "category": "Passive",
+    "rule": "will be + V3",
+    "explanation_vi": "be created.",
+    "corrected": "be created",
+    "corrected_sentence": "However, new jobs will also be created.",
+    "detected": true,
+    "engine_rule": "be_base2",
+    "engine_suggestion": ""
+   },
+   {
+    "id": "B1-15-E4",
+    "sentence": "People who learns new skills will have more chances.",
+    "wrong": "who learns",
+    "category": "Relative clauses",
+    "rule": "people → số nhiều",
+    "explanation_vi": "who learn.",
+    "corrected": "who learn",
+    "corrected_sentence": "People who learn new skills will have more chances.",
+    "detected": true,
+    "engine_rule": "rel_who_sg",
+    "engine_suggestion": "who learn"
+   }
+  ],
+  "corrected_paragraph": "Artificial intelligence is developing fast and it will change many jobs. Some workers will lose their jobs because machines can do the same work faster. However, new jobs will also be created. People who learn new skills will have more chances.",
+  "grammar_rules": [
+   "will + V",
+   "can + V",
+   "will be + V3",
+   "people → số nhiều"
+  ],
+  "correct_counterexamples": [
+   "It will change many jobs.",
+   "People who learn new skills will have more chances."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-16",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 2",
+   "topic": "Transportation",
+   "paragraph_purpose": "Ùn tắc giao thông",
+   "target_categories": [
+    "S-V agreement",
+    "Relative clauses",
+    "Singular/Plural",
+    "Conditionals"
+   ]
+  },
+  "original": "Traffic is a big problem in my country. There is too many motorbikes on the road. People who drives carelessly cause many accidents. To solve this problem, authorities should build more bridge and widen the roads. If they will do that, travelling time decrease.",
+  "errors": [
+   {
+    "id": "B1-16-E1",
+    "sentence": "There is too many motorbikes on the road.",
+    "wrong": "There is too many",
+    "category": "S-V agreement",
+    "rule": "there are + số nhiều",
+    "explanation_vi": "there are.",
+    "corrected": "There are too many",
+    "corrected_sentence": "There are too many motorbikes on the road.",
+    "detected": true,
+    "engine_rule": "there_is_pl",
+    "engine_suggestion": "there are"
+   },
+   {
+    "id": "B1-16-E2",
+    "sentence": "People who drives carelessly cause many accidents.",
+    "wrong": "who drives",
+    "category": "Relative clauses",
+    "rule": "people → số nhiều",
+    "explanation_vi": "who drive.",
+    "corrected": "who drive",
+    "corrected_sentence": "People who drive carelessly cause many accidents.",
+    "detected": true,
+    "engine_rule": "rel_who_sg",
+    "engine_suggestion": "who drive"
+   },
+   {
+    "id": "B1-16-E3",
+    "sentence": "To solve this problem, authorities should build more bridge and widen the roads.",
+    "wrong": "more bridge",
+    "category": "Singular/Plural",
+    "rule": "more + số nhiều",
+    "explanation_vi": "bridges.",
+    "corrected": "more bridges",
+    "corrected_sentence": "To solve this problem, authorities should build more bridges and widen the roads.",
+    "detected": true,
+    "engine_rule": "more_sg",
+    "engine_suggestion": "more bridges"
+   },
+   {
+    "id": "B1-16-E4",
+    "sentence": "If they will do that, travelling time decrease.",
+    "wrong": "they will do",
+    "category": "Conditionals",
+    "rule": "if + hiện tại",
+    "explanation_vi": "if they do.",
+    "corrected": "they do",
+    "corrected_sentence": "If they do that, travelling time decrease.",
+    "detected": true,
+    "engine_rule": "if_will",
+    "engine_suggestion": ""
+   },
+   {
+    "id": "B1-16-E5",
+    "sentence": "If they will do that, travelling time decrease.",
+    "wrong": "time decrease",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "time → decreases.",
+    "corrected": "time decreases",
+    "corrected_sentence": "If they will do that, travelling time decreases.",
+    "detected": true,
+    "engine_rule": "sg_noun_base_end",
+    "engine_suggestion": "time decreases"
+   }
+  ],
+  "corrected_paragraph": "Traffic is a big problem in my country. There are too many motorbikes on the road. People who drive carelessly cause many accidents. To solve this problem, authorities should build more bridges and widen the roads. If they do that, travelling time decreases.",
+  "grammar_rules": [
+   "there are + số nhiều",
+   "people → số nhiều",
+   "more + số nhiều",
+   "if + hiện tại",
+   "chủ ngữ số ít"
+  ],
+  "correct_counterexamples": [
+   "There are too many motorbikes on the road.",
+   "If they do that, travelling time will decrease."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B2-17",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B2",
+   "task": "Task 2",
+   "topic": "Government",
+   "paragraph_purpose": "Thư viện công cộng",
+   "target_categories": [
+    "Singular/Plural",
+    "Articles",
+    "Modals",
+    "S-V agreement"
+   ]
+  },
+  "original": "Governments should spend more money on public library. Library gives people free access to books and information. Without libraries, poor children would not had chance to read. Furthermore, a library help the community to be educated.",
+  "errors": [
+   {
+    "id": "B2-17-E1",
+    "sentence": "Governments should spend more money on public library.",
+    "wrong": "public library",
+    "category": "Singular/Plural",
+    "rule": "nói chung dùng số nhiều",
+    "explanation_vi": "public libraries.",
+    "corrected": "public libraries",
+    "corrected_sentence": "Governments should spend more money on public libraries.",
+    "detected": true,
+    "engine_rule": "np_missing_art_prep",
+    "engine_suggestion": "on public libraries"
+   },
+   {
+    "id": "B2-17-E2",
+    "sentence": "Library gives people free access to books and information.",
+    "wrong": "Library gives",
+    "category": "Articles",
+    "rule": "danh từ đếm được số ít cần mạo từ",
+    "explanation_vi": "Libraries (số nhiều chung).",
+    "corrected": "Libraries give",
+    "corrected_sentence": "Libraries give people free access to books and information.",
+    "detected": true,
+    "engine_rule": "bare_subj_v",
+    "engine_suggestion": "the library"
+   },
+   {
+    "id": "B2-17-E3",
+    "sentence": "Without libraries, poor children would not had chance to read.",
+    "wrong": "would not had chance",
+    "category": "Modals",
+    "rule": "would + V",
+    "explanation_vi": "would not have.",
+    "corrected": "would not have a chance",
+    "corrected_sentence": "Without libraries, poor children would not have a chance to read.",
+    "detected": true,
+    "engine_rule": "np_missing_art_vp",
+    "engine_suggestion": "had chances"
+   },
+   {
+    "id": "B2-17-E4",
+    "sentence": "Furthermore, a library help the community to be educated.",
+    "wrong": "a library help",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "a library → helps.",
+    "corrected": "a library helps",
+    "corrected_sentence": "Furthermore, a library helps the community to be educated.",
+    "detected": true,
+    "engine_rule": "sg_det_pl_verb",
+    "engine_suggestion": "a library helps"
+   }
+  ],
+  "corrected_paragraph": "Governments should spend more money on public libraries. Libraries give people free access to books and information. Without libraries, poor children would not have a chance to read. Furthermore, a library helps the community to be educated.",
+  "grammar_rules": [
+   "nói chung dùng số nhiều",
+   "danh từ đếm được số ít cần mạo từ",
+   "would + V",
+   "chủ ngữ số ít"
+  ],
+  "correct_counterexamples": [
+   "Libraries give people free access to books.",
+   "A library helps the community."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B2-18",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B2",
+   "task": "Task 2",
+   "topic": "Employment",
+   "paragraph_purpose": "Làm việc tại nhà",
+   "target_categories": [
+    "S-V agreement",
+    "Gerund/Infinitive",
+    "Modals",
+    "Countable/Uncountable"
+   ]
+  },
+  "original": "Working from home have both advantages and disadvantages. On the one hand, employees can save time and money because they don't need travel to the office. On the other hand, they may feels lonely and lose contact with colleagues. Companies should giving their staffs more support.",
+  "errors": [
+   {
+    "id": "B2-18-E1",
+    "sentence": "Working from home have both advantages and disadvantages.",
+    "wrong": "home have",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ V-ing = số ít",
+    "explanation_vi": "working → has.",
+    "corrected": "home has",
+    "corrected_sentence": "Working from home has both advantages and disadvantages.",
+    "detected": true,
+    "engine_rule": "gerund_subj_pl2",
+    "engine_suggestion": "has"
+   },
+   {
+    "id": "B2-18-E2",
+    "sentence": "On the one hand, employees can save time and money because they don't need travel to the office.",
+    "wrong": "need travel",
+    "category": "Gerund/Infinitive",
+    "rule": "need + to V",
+    "explanation_vi": "need to travel.",
+    "corrected": "need to travel",
+    "corrected_sentence": "On the one hand, employees can save time and money because they don't need to travel to the office.",
+    "detected": true,
+    "engine_rule": "need_bare",
+    "engine_suggestion": "need to travel"
+   },
+   {
+    "id": "B2-18-E3",
+    "sentence": "On the other hand, they may feels lonely and lose contact with colleagues.",
+    "wrong": "may feels",
+    "category": "Modals",
+    "rule": "may + V",
+    "explanation_vi": "may feel.",
+    "corrected": "may feel",
+    "corrected_sentence": "On the other hand, they may feel lonely and lose contact with colleagues.",
+    "detected": true,
+    "engine_rule": "modal_s",
+    "engine_suggestion": "may feel"
+   },
+   {
+    "id": "B2-18-E4",
+    "sentence": "Companies should giving their staffs more support.",
+    "wrong": "should giving",
+    "category": "Modals",
+    "rule": "should + V",
+    "explanation_vi": "should give.",
+    "corrected": "should give",
+    "corrected_sentence": "Companies should give their staffs more support.",
+    "detected": true,
+    "engine_rule": "modal_ing",
+    "engine_suggestion": "should giv"
+   },
+   {
+    "id": "B2-18-E5",
+    "sentence": "Companies should giving their staffs more support.",
+    "wrong": "staffs",
+    "category": "Countable/Uncountable",
+    "rule": "staff không thêm s",
+    "explanation_vi": "staff.",
+    "corrected": "staff",
+    "corrected_sentence": "Companies should giving their staff more support.",
+    "detected": true,
+    "engine_rule": "uncount_plural",
+    "engine_suggestion": "staff"
+   }
+  ],
+  "corrected_paragraph": "Working from home has both advantages and disadvantages. On the one hand, employees can save time and money because they don't need to travel to the office. On the other hand, they may feel lonely and lose contact with colleagues. Companies should give their staff more support.",
+  "grammar_rules": [
+   "chủ ngữ V-ing = số ít",
+   "need + to V",
+   "may + V",
+   "should + V",
+   "staff không thêm s"
+  ],
+  "correct_counterexamples": [
+   "Working from home has both advantages and disadvantages.",
+   "They don't need to travel to the office."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B1-19",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B1",
+   "task": "Task 1",
+   "topic": "Bar chart",
+   "paragraph_purpose": "Tiêu thụ năng lượng",
+   "target_categories": [
+    "S-V agreement",
+    "Singular/Plural"
+   ]
+  },
+  "original": "The bar chart gives information about the amount of energy consumed in four countries. The USA consumed the most energy, followed by China. The consumption in India was lower than China, but it were higher than Japan. The amount of energy used in Japan are the lowest. Overall, energy consumption in all country increased.",
+  "errors": [
+   {
+    "id": "B1-19-E1",
+    "sentence": "The consumption in India was lower than China, but it were higher than Japan.",
+    "wrong": "it were",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số ít",
+    "explanation_vi": "it → was.",
+    "corrected": "it was",
+    "corrected_sentence": "The consumption in India was lower than China, but it was higher than Japan.",
+    "detected": true,
+    "engine_rule": "it_were",
+    "engine_suggestion": "it was"
+   },
+   {
+    "id": "B1-19-E2",
+    "sentence": "The amount of energy used in Japan are the lowest.",
+    "wrong": "Japan are the",
+    "category": "S-V agreement",
+    "rule": "the amount → số ít",
+    "explanation_vi": "amount → is.",
+    "corrected": "Japan is the",
+    "corrected_sentence": "The amount of energy used in Japan is the lowest.",
+    "detected": true,
+    "engine_rule": "prop_of_sg",
+    "engine_suggestion": "is"
+   },
+   {
+    "id": "B1-19-E3",
+    "sentence": "Overall, energy consumption in all country increased.",
+    "wrong": "all country",
+    "category": "Singular/Plural",
+    "rule": "all + số nhiều",
+    "explanation_vi": "all countries.",
+    "corrected": "all countries",
+    "corrected_sentence": "Overall, energy consumption in all countries increased.",
+    "detected": true,
+    "engine_rule": "quant_sing",
+    "engine_suggestion": ""
+   }
+  ],
+  "corrected_paragraph": "The bar chart gives information about the amount of energy consumed in four countries. The USA consumed the most energy, followed by China. The consumption in India was lower than China, but it was higher than Japan. The amount of energy used in Japan is the lowest. Overall, energy consumption in all countries increased.",
+  "grammar_rules": [
+   "chủ ngữ số ít",
+   "the amount → số ít",
+   "all + số nhiều"
+  ],
+  "correct_counterexamples": [
+   "The amount of energy used in Japan is the lowest.",
+   "Energy consumption in all countries increased."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ },
+ {
+  "id": "B2-20",
+  "note": "Tình huống MÔ PHỎNG lỗi thường gặp của người học Việt Nam, không phải bài làm thật",
+  "student": {
+   "estimated_level": "B2",
+   "task": "Task 2",
+   "topic": "Society",
+   "paragraph_purpose": "Sống ở thành phố",
+   "target_categories": [
+    "S-V agreement",
+    "Singular/Plural",
+    "Modals"
+   ]
+  },
+  "original": "Nowadays, more and more people live in cities. They have access to better hospitals and schools, but they also face many problems. For example, house prices is very high and many peoples cannot afford it. Furthermore, the air in cities are often polluted. Therefore, I think the government should makes cities more livable.",
+  "errors": [
+   {
+    "id": "B2-20-E1",
+    "sentence": "For example, house prices is very high and many peoples cannot afford it.",
+    "wrong": "prices is",
+    "category": "S-V agreement",
+    "rule": "chủ ngữ số nhiều",
+    "explanation_vi": "prices → are.",
+    "corrected": "prices are",
+    "corrected_sentence": "For example, house prices are very high and many peoples cannot afford it.",
+    "detected": true,
+    "engine_rule": "pl_subj_be",
+    "engine_suggestion": "prices are"
+   },
+   {
+    "id": "B2-20-E2",
+    "sentence": "For example, house prices is very high and many peoples cannot afford it.",
+    "wrong": "many peoples",
+    "category": "Singular/Plural",
+    "rule": "people đã số nhiều",
+    "explanation_vi": "people.",
+    "corrected": "many people",
+    "corrected_sentence": "For example, house prices is very high and many people cannot afford it.",
+    "detected": true,
+    "engine_rule": "peoples",
+    "engine_suggestion": "people"
+   },
+   {
+    "id": "B2-20-E3",
+    "sentence": "Furthermore, the air in cities are often polluted.",
+    "wrong": "cities are often",
+    "category": "S-V agreement",
+    "rule": "the air → số ít",
+    "explanation_vi": "air → is.",
+    "corrected": "cities is often",
+    "corrected_sentence": "Furthermore, the air in cities is often polluted.",
+    "detected": true,
+    "engine_rule": "pp_head_pl",
+    "engine_suggestion": "is"
+   },
+   {
+    "id": "B2-20-E4",
+    "sentence": "Therefore, I think the government should makes cities more livable.",
+    "wrong": "should makes",
+    "category": "Modals",
+    "rule": "should + V",
+    "explanation_vi": "should make.",
+    "corrected": "should make",
+    "corrected_sentence": "Therefore, I think the government should make cities more livable.",
+    "detected": true,
+    "engine_rule": "modal_s",
+    "engine_suggestion": "should make"
+   }
+  ],
+  "corrected_paragraph": "Nowadays, more and more people live in cities. They have access to better hospitals and schools, but they also face many problems. For example, house prices are very high and many people cannot afford it. Furthermore, the air in cities is often polluted. Therefore, I think the government should make cities more livable.",
+  "grammar_rules": [
+   "chủ ngữ số nhiều",
+   "people đã số nhiều",
+   "the air → số ít",
+   "should + V"
+  ],
+  "correct_counterexamples": [
+   "House prices are very high in big cities.",
+   "The air in cities is often polluted."
+  ],
+  "false_positive_warning": "Các câu đối chứng ở trên có cấu trúc giống nhưng ĐÚNG; hệ thống không được báo lỗi."
+ }
+]

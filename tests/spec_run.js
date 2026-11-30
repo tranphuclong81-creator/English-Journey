@@ -1,4 +1,4 @@
-global.window=global;(0,eval)(require('fs').readFileSync(__dirname+'/../js/gram-plus.js','utf8'));
+global.window=global;['spell-dict.js','spell-valid.js'].forEach(f=>(0,eval)(require('fs').readFileSync(__dirname+'/../js/'+f,'utf8')));(0,eval)(require('fs').readFileSync(__dirname+'/../js/gram-plus.js','utf8'));
 const C=require('./spec_cases.js'),FP=require('./spec_fp.js');
 let tot=0,hit=0;const miss=[];
 for(const [id,p,txt,exp] of C){const es=GRAM_PLUS.check(txt,{process:!!p});const fs=es.map(e=>(e.f||'').toLowerCase());
