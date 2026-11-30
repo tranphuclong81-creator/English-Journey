@@ -1355,12 +1355,12 @@ function normalize(raw){ return String(raw).replace(/[\u2018\u2019\u00b4`]/g, "'
 
 function check(raw, opt){ opt = opt || {};
   var low = normalize(raw), out = [], seen = {};
-  function push(e){ var w = e.f.toLowerCase().split(' '); var k = e.t[0] + '|' + e.f.toLowerCase(); var k2 = e.t[0] + '|~' + w[w.length - 1]; if(seen[k] || (e.t[0] === 5 && seen[k2])) return; seen[k] = 1; seen[k2] = 1; out.push(e); }
+  function push(e){ if(e._a != null){ for(var oi = 0; oi < out.length; oi++){ var o = out[oi]; if(o._a != null && o._s === e._s && o._a < e._b && e._a < o._b && (o.t[0] === e.t[0] || (Math.min(o._b, e._b) - Math.max(o._a, e._a)) >= 0.8 * Math.min(o._b - o._a, e._b - e._a) && Math.min(o._b - o._a, e._b - e._a) >= 0.6 * Math.max(o._b - o._a, e._b - e._a))){ if(!o.x && e.x) out[oi] = e; return; } } } var w = e.f.toLowerCase().split(' '); var k = e.t[0] + '|' + e.f.toLowerCase(); var k2 = e.t[0] + '|~' + w[w.length - 1]; if(seen[k] || (e.t[0] === 5 && seen[k2])) return; seen[k] = 1; seen[k2] = 1; out.push(e); }
   var SENTS = low.match(/(?:[^.!?]|[.!?](?![\s]|$))+[.!?]*/g) || [low];
   SENTS = SENTS.map(function(x){ return x.trim(); }).filter(Boolean);
   (opt.process ? RULES.concat(PROC) : RULES).forEach(function(r){
    if(r.style && !opt.style) return;
-   SENTS.forEach(function(low){
+   SENTS.forEach(function(low, si){
     r.re.lastIndex = 0; var m, guard = 0;
     while((m = r.re.exec(low)) && guard++ < 50){
       if(m[0] === ''){ r.re.lastIndex++; continue; }
@@ -1370,7 +1370,7 @@ function check(raw, opt){ opt = opt || {};
       var f = ''; try{ f = (r.f ? r.f(m) : m[0]).trim(); }catch(e){ f = m[0].trim(); }
       var msg = ''; try{ msg = r.msg(m, c); }catch(e){ msg = 'Lỗi ngữ pháp: "' + f + '".'; }
       var xx = ''; try{ xx = r.x ? (r.x(m, c) || '') : ''; }catch(e){ xx = ''; }
-      push({ t: [r.t], m: msg, p: r.p, f: f, id: r.id, x: xx });
+      var fp = low.indexOf(f.toLowerCase(), Math.max(0, m.index - 1)); var ev = { t: [r.t], m: msg, p: r.p, f: f, id: r.id, x: xx }; if(fp >= 0 && fp < m.index + m[0].length + 1){ ev._s = si; ev._a = fp; ev._b = fp + f.length; } push(ev);
       if(r.re.lastIndex <= m.index) r.re.lastIndex = m.index + 1;
     }
    });
