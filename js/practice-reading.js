@@ -168,7 +168,7 @@
   function result(){
     var n = st.list.length, pct = Math.round(100 * st.ok / n);
     saveBest(st.mode + '|' + st.pf, st.ok, n);
-    try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', n: n, ok: st.ok } })); }catch(e){}
+    try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', t: 'r', n: n, ok: st.ok } })); }catch(e){}
     var msg = pct === 100 ? 'Trọn điểm! Em nhìn paraphrase rất tốt.' : pct >= 70 ? 'Tốt lắm, em nhận ra paraphrase khá nhanh.' : 'Cố lên! Làm lại các câu sai là cách nhớ nhanh nhất.';
     var h = '<div class="pr-res"><div class="pr-big">' + st.ok + '/' + n + '</div><p>' + msg + '</p></div>';
     if(st.miss.length){

@@ -398,7 +398,7 @@
       SESS.ok++; S.pr.ok++; S.pr.time += Math.round(secs); SESS.time += Math.round(secs); curStart = 0;
       var xp = first ? XP_FIRST : XP_FIX, gained = awardXp(q, xp);
       A.fb = null; A.last = '';
-      persist(); showCorrect(q, res, first, gained);
+      persist(); try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'gpq', id: q.id } })); }catch(e){} showCorrect(q, res, first, gained);
       return;
     }
     A.fb = { meaning: !!res.meaning, errors: res.errors.map(function(e){ return { t: e.t || [], m: e.m, f: e.f || '' }; }) };

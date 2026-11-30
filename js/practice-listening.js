@@ -125,7 +125,7 @@
   function res(){
     stopClip(); var n = st.list.length, sc = st.ok;
     saveBest(st.m + '|' + st.pf, sc, n); st.done = true;
-    try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', n: n, ok: sc } })); }catch(e){}
+    try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', t: 'l', n: n, ok: sc } })); }catch(e){}
     try{ if(window.I8_ACT) I8_ACT.practice(null); }catch(e){}
     var h = '<div class="pr-res"><div class="pr-big">' + sc + '/' + n + '</div><p>' + (sc === n ? 'Tuyệt vời, nghe paraphrase rất tốt!' : sc >= n * .7 ? 'Khá tốt, xem lại vài câu sai nhé.' : 'Nghe lại các câu sai để quen cách đề paraphrase nhé.') + '</p></div>';
     if(st.miss.length){

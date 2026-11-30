@@ -30,3 +30,8 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 
 ## Từ vựng: Phần 2 tự chấm
 - `js/weekly-vocab.js`: nút "Nộp & tự chấm" chấm từng câu dịch (từ gợi ý, ý chính so với đáp án, ngữ pháp bằng `WXCHK._grammar`), lỗi ngữ pháp có nút tắt sang Grammar Practice (`GP_JUMP`). Bài vẫn được lưu nếu đã đăng nhập.
+
+## Nhiệm vụ phụ XP (hệ thống) + biển báo XP
+- `js/daily-tasks.js` → `sysQuests()` có thêm: `rl` (Reading+Listening, 30 XP), `vx`/`vt` (bài tập từ vựng, 25/20), `gp10`/`gp25` (Grammar Practice, 25/40), `wl` (xong 1 bài Writing tương tác, 20), `ws1`/`ws3` (viết & tự chấm 1/3 bài, 25/50). Tự trao qua `award('q_s_<id>')`, mỗi nhiệm vụ một lần mỗi ngày.
+- Sự kiện `i8:sysact`: `gpq` (grammar-practice.js), `vocabex` (weekly-vocab.js), `wlesson` (weather.js, khi hiện màn hoàn thành), `wself` (self-check.js, ≥100 từ và ≥50% ý), `practice` có thêm `t:'r'|'l'`.
+- `js/xp-hints.js`: khung "🎁 … để nhận XP" ở bài tập từ vựng và ở Practice (Reading/Listening/Writing/Grammar Practice), đọc tiến độ từ `window.I8_SYSQ()`.

@@ -94,6 +94,7 @@
     b.confirm = false; b.btn.textContent = 'Nộp & tự chấm';
     var right = grade(b, answers);
     var tg = selfGradeTr(b);
+    try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'vocabex', g: right, t: tg.pass } })); }catch(e){}
     var msg = 'Đã tự chấm! Phần 1 em đúng ' + right + '/' + answers.length + ' · Phần dịch ' + tg.pass + '/' + tg.total + ' câu đạt.';
     b.st.textContent = msg; b.st.className = 'sb-status vx-st good';
     b.sec.querySelectorAll('.vx-key').forEach(function(k){ k.hidden = false; });

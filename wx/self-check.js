@@ -151,6 +151,7 @@ function render(out,text,lesson){
  var cov=C.ncov/C.ntot;
  var st=[C.intro,C.over,C.conn>=4,C.pass>=L.min,C.ordOk,!C.opinion],stn=st.filter(Boolean).length;
  var cScore=Math.round((cov*7+stn/st.length*3)*10)/10;if(W<150)cScore=Math.max(0,cScore-1);
+ try{window.dispatchEvent(new CustomEvent('i8:sysact',{detail:{k:'wself',id:lesson,ok:W>=100&&cov>=0.5}}));}catch(e){}
  var dens=Gm.pen/Math.max(1,W/100),gScore=Math.max(0,Math.min(10,Math.round((10-dens*1.2)*10)/10));
  var h='<div class="sc-scores"><div class="sc-sc '+cls(cScore)+'"><b>'+cScore.toFixed(1)+'</b><span>Giống hình · nội dung /10</span></div><div class="sc-sc '+cls(gScore)+'"><b>'+gScore.toFixed(1)+'</b><span>Ngữ pháp /10</span></div></div>';
  h+='<p class="sc-note">'+W+' từ'+(W<150?' · <b>chưa đủ 150 từ</b> (bị trừ 1 điểm nội dung)':' ✔')+'. Điểm chỉ để tham khảo — máy không thay được cô/thầy chấm.</p>';
