@@ -54,6 +54,16 @@ var LES={
   {k:'pack',g:13,l:'📦 đóng thùng',a:[/pack|box|carton|crate/],h:'They are packed into boxes.'},
   {k:'supermarket',g:14,l:'🏪 giao đến siêu thị',a:[/supermarket|shop|store|retail/],h:'They are delivered to supermarkets.'},
   {k:'eat',g:15,l:'🍔 ăn cùng hamburger, khoai tây chiên',a:[/eat|eaten|hamburger|burger|fries|consum/],h:'Finally, it is eaten with hamburgers and fries.'}]},
+ hydro:{min:4,steps:'nine stages',first:true,ideas:[
+  {k:'river',g:1,l:'🏞️ nước sông chảy vào hồ chứa cao (reservoir)',a:[/river|reservoir/],h:'First, water from a river flows into a high-level reservoir.'},
+  {k:'intake',g:2,l:'🚪 ban ngày cửa lấy nước (intake) được mở',a:[/intake|gate/],h:'During the day, the intake is opened.'},
+  {k:'pipe',g:3,l:'⬇️ nước chảy xuống ống đến trạm',a:[/pipe|flows? down|downhill|power station/],h:'The water flows down a pipe to the power station.'},
+  {k:'turbine',g:4,l:'🌀 nước làm tua-bin quay',a:[/turbine/],h:'The flowing water spins a turbine.'},
+  {k:'generator',g:5,l:'⚡ máy phát tạo ra điện',a:[/generator|electricity|generate/],h:'The turbine drives a generator, and electricity is produced.'},
+  {k:'grid',g:6,l:'🔌 điện truyền qua đường dây đến lưới quốc gia',a:[/grid|power lines?|transmit/],h:'The electricity is transmitted through power lines to the national grid.'},
+  {k:'night',g:7,l:'🌙 ban đêm cửa lấy nước được đóng',a:[/night/],h:'At night, the intake is closed.'},
+  {k:'reverse',g:8,l:'🔄 tua-bin đảo chiều (reversible)',a:[/revers|switch|backwards|opposite/],h:'The reversible turbines are then used to pump water.'},
+  {k:'pump',g:9,l:'⬆️ nước được bơm trở lại hồ cao',a:[/pump/],h:'Water is pumped back into the high-level reservoir.'}]},
  brick:{min:5,steps:'ten stages',nums:true,ideas:[
   {k:'dig',g:1,l:'🚜 đào đất sét (clay)',a:[/dig|dug|excavat|extract/,/clay/],h:'First, clay is dug up from the ground.'},
   {k:'grid',g:2,l:'⚙️ lọc qua lưới kim loại / cán (roller)',a:[/grid|roller|crush|ground|rolled|screen/],h:'Next, it is passed through a metal grid and rollers.'},
@@ -106,7 +116,7 @@ function content(text,L){
  var low=text.toLowerCase(),S=sentences(text),found=[],miss=[],pos=[];
  L.ideas.forEach(function(it){
   var ok=true,p0=-1;
-  it.a.forEach(function(re,i){var m=re.exec(low);if(!m)ok=false;else if(i===0){var g=new RegExp(re.source,'g'),x,last=m.index;while((x=g.exec(low))){last=x.index;if(x[0]==='')g.lastIndex++;}p0=last;}});
+  it.a.forEach(function(re,i){var m=re.exec(low);if(!m)ok=false;else if(i===0&&(L.first||it.f)){p0=m.index;}else if(i===0){var g=new RegExp(re.source,'g'),x,last=m.index;while((x=g.exec(low))){last=x.index;if(x[0]==='')g.lastIndex++;}p0=last;}});
   if(ok){found.push(it);pos.push({g:it.g,p:p0,it:it});}else miss.push(it);
  });
  var inv=0,pairs=0;
@@ -179,5 +189,5 @@ function mount(host,o){
  w.querySelector('.sc-btn').onclick=function(){render(out,String(o.getText()||''),o.lesson);try{out.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
  return {render:function(){render(out,String(o.getText()||''),o.lesson);}};}
 
-root.WXCHK={mount:mount,render:render,_grammar:grammar,_content:content,LES:LES};
+root.WXCHK={css:css,mount:mount,render:render,_grammar:grammar,_content:content,LES:LES};
 })(typeof window!=='undefined'?window:globalThis);

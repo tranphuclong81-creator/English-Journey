@@ -23,3 +23,10 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - `wx/ketchup.js` (bước 1–5 + dữ liệu), `wx/ketchup2.js` (6–10), `wx/ketchup3.js` (11–15 + bước ghép thứ tự); dùng `window.KTU` (tiện ích vẽ chai, xe, vật rơi có trọng lực).
 - Hình đề `wx/img/process-ketchup.jpg` hiển thị cuối trang viết (`imgBottom:true`).
 - Tự chấm: `LES.ketchup` trong `wx/self-check.js` (15 ý, tối thiểu 6 câu bị động).
+
+## Bài 6 · Trạm thủy điện (hydro)
+- `wx/hydro.js` (cấu hình, bộ vẽ chung `window.HYU`, giai đoạn 1–5), `wx/hydro2.js` (giai đoạn 6–9 + bước ghép thứ tự). Hình đề `wx/img/process-hydro.jpg` ở cuối trang viết.
+- Tự chấm: `LES.hydro` trong `wx/self-check.js` (9 ý, `first:true` = xét thứ tự theo lần nhắc đầu tiên).
+
+## Từ vựng: Phần 2 tự chấm
+- `js/weekly-vocab.js`: nút "Nộp & tự chấm" chấm từng câu dịch (từ gợi ý, ý chính so với đáp án, ngữ pháp bằng `WXCHK._grammar`), lỗi ngữ pháp có nút tắt sang Grammar Practice (`GP_JUMP`). Bài vẫn được lưu nếu đã đăng nhập.
