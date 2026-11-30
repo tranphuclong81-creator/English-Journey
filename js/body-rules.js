@@ -38,6 +38,7 @@ function sentenceRules(raw){
   var re4 = new RegExp('(?:^|[ ,])(?:([a-z]+) )?(' + NOUNS_P + ') (' + SVERB + ')\\b', 'g'), x;
   while(!gerund && (x = re4.exec(low))){
     var prev = low.slice(0, x.index + (x[0][0] === ' ' || x[0][0] === ',' ? 1 : 0)).trim().split(/\s+/).slice(-2);
+    if(low.slice(0, x.index).trim().split(/\s+/).slice(-7).indexOf('of') >= 0) continue;
     if(x[1] && PREP.test(x[1])) continue;
     if(prev.some(function(w){ return PREP.test(w); }) && !/^(that|which|who)$/.test(prev[prev.length - 1] || '')) continue;
     if(x[1] === 'that' && false) continue;

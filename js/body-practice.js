@@ -10,6 +10,9 @@
   var anchor = document.getElementById('practiceHostGP') || document.getElementById('practiceHostW');
   anchor.parentNode.insertBefore(host, anchor.nextSibling);
 
+  var st = document.createElement('style');
+  st.textContent = '.bd-part{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.bd-vi{margin:0!important;font-size:17px!important}.bd-tag{flex:0 0 78px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.04em;padding:4px 0;border-radius:99px;color:#fff;margin-top:3px}.bd-what{background:#7a4b22}.bd-why{background:#2f7ea8}.bd-how{background:#7a5bb5}.bd-example{background:#d98a1f}.bd-result{background:#2f9e5b}';
+  document.head.appendChild(st);
   function h(tag, cls, kids, attrs){
     var e = document.createElement(tag); if(cls) e.className = cls;
     if(attrs) Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
@@ -76,8 +79,11 @@
     var card = h('div', 'gp-card');
     card.appendChild(h('div', 'gp-row', [h('span', 'gp-dir', b.ic + ' ' + b.tp.toUpperCase()), S.done[b.id] ? h('span', 'gp-ok', '✔ đã đạt') : null]));
     card.appendChild(h('p', 'gp-mut', 'Đề Task 2: ' + b.q));
-    card.appendChild(h('div', 'gp-q', b.vi));
-    card.appendChild(h('p', 'gp-mut', 'Cấu trúc gợi ý: câu chủ đề → giải thích → ví dụ → câu kết nối lại đề. Tối thiểu ' + MIN_S + ' câu, khoảng 60–90 từ.'));
+    var ROLE = { What: ['WHAT', 'Nêu ý chính'], Why: ['WHY', 'Giải thích lý do'], How: ['HOW', 'Cách thức / diễn biến'], Example: ['EXAMPLE', 'Ví dụ cụ thể'], Result: ['RESULT', 'Kết quả / kết luận'] };
+    var box = h('div', 'bd-parts');
+    b.parts.forEach(function(p, i){ var r = b.ideas[i].r; box.appendChild(h('div', 'bd-part', [h('span', 'bd-tag bd-' + r.toLowerCase(), ROLE[r][0]), h('span', 'gp-q bd-vi', p)])); });
+    card.appendChild(box);
+    card.appendChild(h('p', 'gp-mut', 'Khung đoạn body: WHAT (ý chính) → WHY (lý do) → HOW (cách thức) → EXAMPLE (ví dụ) → RESULT (kết quả). Viết đủ 5 câu tương ứng, khoảng 60–90 từ.'));
     var det = h('details', null, [h('summary', null, '📖 Gợi ý từ vựng'), h('div', null, b.voc.map(function(v){ return h('div', 'gp-mut', '• ' + v); }))]);
     if(hintOn) det.open = true; det.addEventListener('toggle', function(){ hintOn = det.open; });
     card.appendChild(det);
@@ -118,10 +124,18 @@
       fb.appendChild(h('h3', 'gp-bad', 'Chưa đạt, em sửa rồi chấm lại nhé.'));
     }
     var list = '<ul style="list-style:none;padding:0;margin:6px 0">';
-    b.ideas.forEach(function(it, i){ list += '<li>' + (R.found[i] ? '✔ ' : '✘ ') + esc(it.l) + '</li>'; });
+    b.ideas.forEach(function(it, i){ list += '<li>' + (R.found[i] ? '✔ ' : '✘ ') + '<b>' + it.r.toUpperCase() + '</b>: ' + esc(it.l) + '</li>'; });
     list += '</ul>';
     var box = h('div'); box.innerHTML = '<p><b>' + R.W + ' từ · ' + R.sents + ' câu · đủ ' + R.nf + '/' + b.ideas.length + ' ý</b> (cần ≥ ' + MIN_IDEAS + ' ý)</p>' + list;
     fb.appendChild(box);
+    var low = text.toLowerCase(), SM = [
+      [/\b(because|since|this is because|the reason|due to|owing to|as a consequence of)\b/.test(low), 'WHY: có từ chỉ lý do', 'Thêm câu giải thích bằng This is because… / The reason is that…'],
+      [/\b(for example|for instance|such as|e\.g\.|a good example|to illustrate)\b/.test(low), 'EXAMPLE: có từ dẫn ví dụ', 'Thêm ví dụ cụ thể bằng For example, … / For instance, …'],
+      [/\b(as a result|therefore|consequently|thus|hence|this leads to|this results in|in turn|so that)\b/.test(low), 'RESULT: có từ chỉ kết quả', 'Kết đoạn bằng As a result, … / Therefore, …'],
+      [R.sents >= 5, 'Đủ 5 câu (What – Why – How – Example – Result)', 'Đoạn body nên có đủ 5 câu, mỗi câu một vai trò.']];
+    var sh = '<p><b>📐 Khung What – Why – How – Example – Result</b></p><ul style="list-style:none;padding:0;margin:6px 0">';
+    SM.forEach(function(x){ sh += '<li>' + (x[0] ? '✔ ' : '✘ ') + esc(x[1]) + (x[0] ? '' : '<br><small class="gp-mut">' + esc(x[2]) + '</small>') + '</li>'; });
+    var sb = h('div'); sb.innerHTML = sh + '</ul><p class="gp-mut"><small>Phần khung chỉ để gợi ý; đạt hay chưa vẫn dựa vào ý và ngữ pháp.</small></p>'; fb.appendChild(sb);
     var msgs = [];
     if(R.W < MIN_W) msgs.push('Đoạn còn ngắn: cần ít nhất ' + MIN_W + ' từ.');
     if(R.sents < MIN_S) msgs.push('Cần ít nhất ' + MIN_S + ' câu hoàn chỉnh (mỗi câu kết thúc bằng dấu chấm).');
