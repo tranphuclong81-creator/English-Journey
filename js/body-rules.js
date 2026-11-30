@@ -4,9 +4,9 @@
 (function(root){
 'use strict';
 var SING = ('animal turtle bag student child person country city company worker employee employer tradition festival skill job problem solution parent teacher university course lecture '+
- 'phone smartphone screen doctor patient consumer customer colleague candidate platform headline prison crime criminal village film habit benefit advantage disadvantage effect reason idea report '+
+ 'phone smartphone screen doctor patient consumer customer colleague candidate platform headline prison criminal village film habit benefit advantage disadvantage reason idea report '+
  'road vehicle street park gym price option vegetable drink bottle product factory machine website video game friend neighbour neighbor graduate citizen teenager adult youngster resident '+
- 'business owner manager leader member driver passenger tourist visitor writer artist player athlete scientist expert researcher bag lesson exam subject degree qualification university college '+
+ 'owner manager leader member driver passenger tourist visitor writer artist player athlete scientist expert researcher bag lesson exam subject degree qualification university college '+
  'hospital nurse firm brand shop supermarket market farmer pupil kid boy girl man woman').split(/\s+/);
 var IRR = {child:'children',person:'people',man:'men',woman:'women'};
 var SG = {}, PL = {};
