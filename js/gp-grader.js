@@ -128,6 +128,23 @@
     // gộp lỗi chung + riêng, mỗi chủ điểm trong 1 câu chỉ phạt 1 lần cho lỗi giống nhau
     var seen = {};
     gen.forEach(function(e){ E.push({ t: [e.t], m: e.m, p: e.p, f: e.f }); });
+    // bộ bắt lỗi mở rộng (js/gram-plus.js): bắt thêm MỌI lỗi cơ bản, không chỉ lỗi đầu tiên của từng kiểu
+    if(!res.exact && typeof window !== 'undefined' && window.GRAM_PLUS){
+      try{
+        window.GRAM_PLUS.check(raw, {}).forEach(function(e){
+          var f = String(e.f || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          var dup = false;
+          E.forEach(function(x){
+            var xf = String(x.f || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            if((x.t || []).some(function(tg){ return (e.t || []).indexOf(tg) >= 0; }) && (!f || !xf || xf.indexOf(f) >= 0 || f.indexOf(xf) >= 0)){
+              dup = true;
+              if(!x.fix && e.x && e.f){ x.fix = e.x; x.f = e.f; }   // lấy gợi ý sửa của bộ mở rộng cho lỗi đã có
+            }
+          });
+          if(!dup) E.push({ t: e.t || [], m: e.m, p: e.p == null ? 1 : Math.min(e.p, 2), f: e.f || '', fix: e.x || '' });
+        });
+      }catch(err){}
+    }
     var pen = 0;
     E.forEach(function(e){
       var key = e.t.join(',') + '|' + e.m;

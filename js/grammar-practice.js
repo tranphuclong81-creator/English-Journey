@@ -434,6 +434,12 @@
     else if(r.errors.length){
       var first = r.errors.filter(function(e){ return e.f; })[0];
       if(q.d === 've'){ b.appendChild(h('div', 'gp-mut', 'Chỗ sai được đánh dấu:')); b.appendChild(hlAnswer(A.last || '', first && first.f)); }
+      if(q.d === 've' && window.WXCHK && window.WXCHK._suggest){
+        try{
+          var fx = window.WXCHK._suggest(A.last || '', r.errors.map(function(e){ return { t: e.t, m: e.m, f: e.f, x: e.fix || '' }; }));
+          if(fx){ var fb2 = h('div', 'gp-fix'); fb2.style.cssText = 'background:#eefaf1;border:2px solid #9ad3a8;border-radius:8px;padding:6px 9px;margin:4px 0 6px'; fb2.innerHTML = '✏️ Gợi ý sửa: ' + fx; b.appendChild(fb2); }
+        }catch(e){}
+      }
       var seen = {};
       r.errors.forEach(function(e){ if(seen[e.m]) return; seen[e.m] = 1; var line = h('p', null, []); (e.t || []).forEach(function(tg){ line.appendChild(h('span', 'gp-chip', GPG.TAGNAME[tg] || '')); }); if(!(e.t || []).length) line.appendChild(h('span', 'gp-chip', 'Ý nghĩa')); line.appendChild(t(' ' + e.m)); b.appendChild(line); });
     }
