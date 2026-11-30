@@ -62,5 +62,5 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 
 ## Thi thật Reading / Listening (thử tuần 3)
 - Practice → Reading/Listening có thanh chọn **Thi thật** | **Luyện tập** (mặc định Luyện tập, giữ nguyên như cũ).
-- Thi thật: màn hình toàn trang như thi trên máy, đề full (Reading Cam 19 T2: 60 phút; Listening Cam 21 T3: audio một mạch ~29 phút + 2 phút kiểm tra), nộp xong mới chấm, band ước lượng. Kết quả lưu localStorage và `books/<uid>/exams` (chưa hiện trên bảng giáo viên).
+- Thi thật (class prefix `xm-`, KHÔNG dùng `.ex` vì trùng quick-vocab): màn hình toàn trang như thi trên máy, đề full (Reading Cam 19 T2: 60 phút; Listening Cam 21 T3: audio một mạch ~29 phút + 2 phút kiểm tra), nộp xong mới chấm, band ước lượng. Kết quả lưu localStorage và `books/<uid>/exams` (chưa hiện trên bảng giáo viên).
 - Code: `js/exam-mode.js` (engine), `js/exam-w3.js` (đăng ký đề; nội dung lấy từ DOM đề tuần 3). Thêm tuần mới = thêm 1 mục vào `I8_EXAMS`.
