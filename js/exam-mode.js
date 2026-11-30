@@ -30,7 +30,7 @@
 
   /* ---------- CSS ---------- */
   var css = '' +
-  '.xm-seg[hidden]{display:none!important}.xm-seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.xm-seg button{flex:1 1 180px;border:1.5px solid var(--line,#e2d6bd);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#2b2118);font:inherit;font-weight:800;font-size:15px;padding:10px 14px;cursor:pointer;text-align:left}.xm-seg button.on{border-color:#0a5a9c;box-shadow:0 0 0 2px rgba(10,90,156,.18)}' +
+  '.xm-entry{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:2px solid #0a5a9c;border-radius:14px;background:rgba(10,90,156,.08)}.xm-entry .xm-et{flex:1 1 240px;display:flex;flex-direction:column;gap:2px;font-size:14px}.xm-entry .xm-et b{font-size:16px}.xm-entry button{border:0;background:#0a5a9c;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:10px 18px;border-radius:10px;cursor:pointer}.xm-seg[hidden]{display:none!important}.xm-seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.xm-seg button{flex:1 1 180px;border:1.5px solid var(--line,#e2d6bd);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#2b2118);font:inherit;font-weight:800;font-size:15px;padding:10px 14px;cursor:pointer;text-align:left}.xm-seg button.on{border-color:#0a5a9c;box-shadow:0 0 0 2px rgba(10,90,156,.18)}' +
   '.xml{color:var(--ink,#2b2118)}.xml h2{font-size:22px;margin:0 0 4px}.xml p{margin:6px 0}.xml .mut{color:var(--ink-muted,#7a6a58);font-size:14px}' +
   '.xml-card{background:var(--surface,#fff);border:1.5px solid var(--line,#e2d6bd);border-radius:16px;padding:16px;margin:0 0 12px}.xml-card h3{margin:0 0 6px;font-size:18px}' +
   '.xml-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.xml-meta span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(10,90,156,.1);color:#0a5a9c}' +
@@ -354,6 +354,13 @@
   window.addEventListener('i8:reset', function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf('i8_exam_') === 0; }).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} });
   function boot(a){ uid = (a && a.myId) || 'guest'; db = a && a.db || null; canW = !!(a && a.canWrite && a.myId); if(mode === 'exam') renderLanding(); }
   if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(boot, function(){}); else boot({});
-  window.I8_EXAM_OPEN = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; if(c) startExam(c, false); };
+  window.I8_EXAM_OPEN = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; if(!c || cur) return; var sv = c.sk === 'r' ? loadSt(c.id) : null, left = sv && sv.t0 ? (sv.t0 + c.minutes * 60000 - Date.now()) : 0; startExam(c, left > 0); };
+  /* Lối vào ngay trong từng tuần (Weekly Roadmap): khung "Thi thật" ở đầu phần Reading / Listening */
+  EX.forEach(function(c){
+    if(!c.entry) return; var det = document.querySelector(c.entry); var body = det && det.querySelector('.sk-body'); if(!body || body.querySelector('.xm-entry')) return;
+    var box = h('div', 'xm-entry', '<div class="xm-et"><b>📝 Thi thật</b><span>' + esc(c.title) + ' · làm cả đề một lúc, ' + (c.sk === 'l' ? 'audio chạy một mạch như thi thật' : c.minutes + ' phút đếm ngược') + ', nộp xong mới biết điểm</span></div><button type="button">Vào thi thật</button>');
+    box.querySelector('button').addEventListener('click', function(){ window.I8_EXAM_OPEN(c.id); });
+    body.insertBefore(box, body.firstChild);
+  });
   apply();
 })();
