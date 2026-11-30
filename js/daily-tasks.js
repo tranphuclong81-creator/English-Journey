@@ -144,16 +144,16 @@
     var c = sysGet(day), g = ledger[day + '_q_s_'];
     function got(id, v, m){ return ledger[day + '_q_s_' + id] ? m : Math.min(m, v); }
     return [
-      { id: 'rv', ic: '🧠', t: 'Ôn từ vựng theo lịch', d: 'Trả lời đúng 5 từ ở phần Ôn tập trong Sổ từ vựng', cur: got('rv', c.rv, 5), max: 5, xp: 15 },
+      { id: 'rv', ic: '🧠', t: 'Ôn từ vựng theo lịch', d: 'Trả lời đúng 30 từ ở phần Ôn tập trong Sổ từ vựng', cur: got('rv', c.rv, 30), max: 30, xp: 15 },
       { id: 'pr', ic: '🎯', t: 'Một vòng Luyện tập', d: 'Làm xong 1 vòng Luyện tập (Reading hoặc Listening) và đúng từ 70%', cur: got('pr', c.pr, 1), max: 1, xp: 15 },
       { id: 'pr3', ic: '🔥', t: 'Ba vòng Luyện tập', d: 'Làm xong 3 vòng Luyện tập trong ngày, mỗi vòng đúng từ 70%', cur: got('pr3', c.pr, 3), max: 3, xp: 25 },
-      { id: 'gr', ic: '✏️', t: 'Làm một bài Ngữ pháp', d: 'Làm đủ và bấm Kiểm tra đáp án ở 1 bài Ngữ pháp', cur: got('gr', c.gr.length, 1), max: 1, xp: 20 },
+      { id: 'gr', ic: '✏️', t: 'Luyện tập viết', d: 'Làm đúng 5 câu khác nhau trong Practice → Writing → Grammar Practice', cur: got('gr', Math.min(5, c.gp.length), 5), max: 5, xp: 20 },
       { id: 'rl', ic: '📖', t: 'Reading và Listening', d: 'Practice: làm xong 1 vòng Reading VÀ 1 vòng Listening, mỗi vòng đúng từ 70%', cur: got('rl', (c.rl.r > 0 ? 1 : 0) + (c.rl.l > 0 ? 1 : 0), 2), max: 2, xp: 30 },
-      { id: 'vx', ic: '📚', t: 'Bài tập từ vựng: điền từ', d: 'Nộp & tự chấm bài tập từ vựng của tuần, Phần 1 đúng từ 14/20 câu', cur: got('vx', c.vx.g >= 14 ? 1 : 0, 1), max: 1, xp: 25 },
+      { id: 'vx', ic: '📚', t: 'Bài tập từ vựng: điền từ', d: 'Tự chấm bài tập từ vựng của tuần, Phần 1 đúng từ 14/20 câu', cur: got('vx', c.vx.g >= 14 ? 1 : 0, 1), max: 1, xp: 25 },
       { id: 'vt', ic: '🔤', t: 'Bài tập từ vựng: dịch câu', d: 'Trong Phần 2 (dịch), có ít nhất 5 câu được chấm là đạt', cur: got('vt', Math.min(5, c.vx.t), 5), max: 5, xp: 20 },
       { id: 'gp10', ic: '🧩', t: 'Grammar Practice: 10 câu đúng', d: 'Làm đúng 10 câu khác nhau trong Practice → Writing → Grammar Practice', cur: got('gp10', Math.min(10, c.gp.length), 10), max: 10, xp: 25 },
       { id: 'gp25', ic: '💪', t: 'Grammar Practice: 25 câu đúng', d: 'Làm đúng 25 câu khác nhau trong Grammar Practice (chuyên cần được thưởng lớn)', cur: got('gp25', Math.min(25, c.gp.length), 25), max: 25, xp: 40 },
-      { id: 'wl', ic: '🛠️', t: 'Một bài Writing tương tác', d: 'Làm xong tất cả giai đoạn của 1 bài Task 1 (Practice → Writing)', cur: got('wl', Math.min(1, c.wl.length), 1), max: 1, xp: 20 },
+      { id: 'wl', ic: '🛠️', t: 'Một bài Writing tương tác', d: 'Làm xong tất cả giai đoạn của 1 bài Task 1 (Practice → Writing)', cur: got('wl', Math.min(1, c.wl.length), 1), max: 1, xp: 10 },
       { id: 'ws1', ic: '📝', t: 'Viết & tự chấm 1 bài', d: 'Viết ít nhất 100 từ, nhắc đủ ít nhất nửa số ý trong hình, rồi bấm Tự chấm bài', cur: got('ws1', Math.min(1, c.ws.length), 1), max: 1, xp: 25 },
       { id: 'ws3', ic: '✍️', t: 'Viết nhiều bài', d: 'Viết & tự chấm 3 bài Task 1 khác nhau trong ngày (mỗi bài ≥100 từ, đủ ý)', cur: got('ws3', Math.min(3, c.ws.length), 3), max: 3, xp: 50 }
     ];

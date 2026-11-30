@@ -39,7 +39,7 @@
     function mode(){ if(hGP && !hGP.hidden) return 'gp'; if(hW && !hW.hidden) return 'w'; if(hL && !hL.hidden) return 'l'; return 'r'; }
     var M = { r: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Reading để nhận XP' }, l: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Listening để nhận XP' },
       w: { ids: ['wl', 'ws1', 'ws3'], title: 'Làm Writing để nhận XP' },
-      gp: { ids: ['gp10', 'gp25'], title: 'Làm Grammar Practice để nhận XP', note: 'Ngoài ra, mỗi câu đúng ngay lần đầu được +3 XP, câu sai nhưng sửa lại đúng được +1 XP (tối đa 20 câu có XP mỗi ngày).' } };
+      gp: { ids: ['gr', 'gp10', 'gp25'], title: 'Làm Grammar Practice để nhận XP', note: 'Ngoài ra, mỗi câu đúng ngay lần đầu được +3 XP, câu sai nhưng sửa lại đúng được +1 XP (tối đa 20 câu có XP mỗi ngày).' } };
     var cur = 'r', o = { ids: M.r.ids, title: M.r.title, note: M.r.note }; var box = add(o);
     skill.parentNode.insertBefore(box, skill.nextSibling);
     function sync(){ var m = mode(); if(m === cur) return; cur = m; o.ids = M[m].ids; o.title = M[m].title; o.note = M[m].note; paint(o); }

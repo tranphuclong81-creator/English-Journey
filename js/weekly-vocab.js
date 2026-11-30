@@ -1,5 +1,5 @@
 
-/* ---------- Từ vựng theo tuần: thẻ từ + bài tập (Phần 1 máy chấm, Phần 2 thầy chấm) ---------- */
+/* ---------- Từ vựng theo tuần: thẻ từ + bài tập (học sinh tự chấm cả hai phần, không gửi thầy) ---------- */
 (function(){
   var cards = document.querySelectorAll('section.vc'), exs = document.querySelectorAll('section.vx');
   if(!cards.length && !exs.length) return;
@@ -65,7 +65,7 @@
     function saveDraft(){ var o = {}; ins.forEach(function(i, k){ if(i.value) o['g' + k] = i.value; }); tas.forEach(function(t, k){ if(t.value) o['t' + k] = t.value; }); try{ localStorage.setItem(DK, JSON.stringify(o)); }catch(e){} }
     sec.addEventListener('input', function(ev){
       var i = ev.target.closest('.vx-in'); if(i){ i.classList.remove('ok', 'bad'); var r = i.parentNode.querySelector('.vx-res'); if(r) r.textContent = ''; }
-      saveDraft(); if(b.confirm){ b.confirm = false; b.btn.textContent = 'Nộp & tự chấm'; }
+      saveDraft(); if(b.confirm){ b.confirm = false; b.btn.textContent = 'Tự chấm bài'; }
     });
     var b = { wk: wk, sec: sec, ins: ins, tas: tas, btn: sec.querySelector('.vx-send'), st: sec.querySelector('.vx-st'), hist: sec.querySelector('.vx-hist'), confirm: false };
     b.btn.addEventListener('click', function(){ send(b); });
@@ -86,12 +86,12 @@
     var answers = b.ins.map(function(i){ return i.value.trim().slice(0, 60); });
     var en = b.tas.map(function(t){ return t.value.trim().slice(0, 600); });
     var empty = answers.filter(function(a){ return !a; }).length + en.filter(function(a){ return !a; }).length;
-    if(empty === answers.length + en.length){ b.st.textContent = 'Em làm bài rồi hãy nộp nhé.'; b.st.className = 'sb-status vx-st warn'; return; }
+    if(empty === answers.length + en.length){ b.st.textContent = 'Em làm bài rồi hãy chấm nhé.'; b.st.className = 'sb-status vx-st warn'; return; }
     if(empty && !b.confirm){
-      b.confirm = true; b.btn.textContent = 'Vẫn nộp';
-      b.st.textContent = 'Em còn ' + empty + ' câu bỏ trống. Làm nốt, hoặc bấm "Vẫn nộp".'; b.st.className = 'sb-status vx-st warn'; return;
+      b.confirm = true; b.btn.textContent = 'Vẫn chấm';
+      b.st.textContent = 'Em còn ' + empty + ' câu bỏ trống. Làm nốt, hoặc bấm "Vẫn chấm".'; b.st.className = 'sb-status vx-st warn'; return;
     }
-    b.confirm = false; b.btn.textContent = 'Nộp & tự chấm';
+    b.confirm = false; b.btn.textContent = 'Tự chấm bài';
     var right = grade(b, answers);
     var tg = selfGradeTr(b);
     try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'vocabex', g: right, t: tg.pass } })); }catch(e){}
@@ -100,10 +100,10 @@
     b.sec.querySelectorAll('.vx-key').forEach(function(k){ k.hidden = false; });
     if(!db){ b.st.textContent = msg + ' (Chưa đăng nhập nên bài chưa được lưu.)'; return; }
     b.btn.disabled = true;
-    db.collection('books/' + myId + '/vocabex').add({ week: b.wk, at: new Date().toISOString(), gap: { score: right, total: answers.length, ans: answers },
+    db.collection('books/' + myId + '/vocabex').add({ week: b.wk, at: new Date().toISOString(), self: true, gap: { score: right, total: answers.length, ans: answers },
       items: en.map(function(t, k){ return { n: String(k + 1), en: t }; }) }).then(function(){
-      b.btn.disabled = false; b.btn.textContent = 'Nộp & tự chấm lại';
-      b.st.textContent = msg + ' Bài đã được lưu.';
+      b.btn.disabled = false; b.btn.textContent = 'Tự chấm lại';
+      b.st.textContent = msg + ' Kết quả đã được lưu cho em xem lại (thầy không cần chấm).';
       try{ window.dispatchEvent(new CustomEvent('i8:submitted', { detail: { section: 'vocab' + b.wk } })); }catch(e){}
     }, function(){ b.btn.disabled = false; b.st.textContent = msg + ' (Chưa lưu được bài, em thử lại sau.)'; });
   }
@@ -170,7 +170,7 @@
       tk.slice(0, 5).forEach(function(t){ hh += '<button type="button" class="sc-btn sc-jump" data-jump="' + t + '">' + esc((window.GPG && GPG.TAGNAME && GPG.TAGNAME[t]) || 'Grammar') + ' · ' + tagN[t] + ' lỗi ➜</button>'; });
       hh += '</div>';
     } else if(pass === items.length) hh += '<p class="sc-note">Không phát hiện lỗi ngữ pháp thường gặp. Rất tốt! 🎉</p>';
-    else hh += '<p class="sc-note">Em xem từng câu bên trên, sửa rồi bấm <b>Nộp &amp; tự chấm</b> lần nữa.</p>';
+    else hh += '<p class="sc-note">Em xem từng câu bên trên, sửa rồi bấm <b>Tự chấm bài</b> lần nữa.</p>';
     sum.innerHTML = hh;
     return { pass: pass, total: items.length };
   }
@@ -186,9 +186,9 @@
       var mine = subs.filter(function(d){ return d.week === b.wk; }), keep = {};
       b.hist.querySelectorAll('details[data-fbk]').forEach(function(x){ keep[x.dataset.fbk] = x.open; });
       b.hist.textContent = '';
-      if(!mine.length){ b.hist.appendChild(el('p', 'sb-empty', 'Em chưa nộp lần nào.')); return; }
+      if(!mine.length){ b.hist.appendChild(el('p', 'sb-empty', 'Em chưa chấm lần nào.')); return; }
       b.sec.querySelectorAll('.vx-key').forEach(function(k){ k.hidden = false; });
-      if(b.btn.textContent === 'Nộp & tự chấm') b.btn.textContent = 'Nộp lại';
+      if(b.btn.textContent === 'Tự chấm bài') b.btn.textContent = 'Chấm lại';
       var last = mine[0];
       if(!b.ins.some(function(i){ return i.classList.contains('ok') || i.classList.contains('bad'); })){
         var cur = b.ins.map(function(i){ return i.value.trim(); });
@@ -203,7 +203,7 @@
         var sum = el('summary');
         sum.appendChild(el('span', 'att-score', 'Phần 1: ' + d.score1 + '/' + d.total1));
         sum.appendChild(el('span', 'att-when', fmtWhen(d.at)));
-        sum.appendChild(graded ? el('span', 'pill good', 'Phần dịch: ' + (d.score || 'đã chấm')) : el('span', 'pill', 'Đã nộp · em tự chấm'));
+        sum.appendChild(graded ? el('span', 'pill good', 'Phần dịch: ' + (d.score || 'đã chấm')) : el('span', 'pill', 'Đã tự chấm'));
         det.appendChild(sum);
         var wrong = d.ans.map(function(a, k){ return { k: k, a: a }; }).filter(function(x){
           var g = tr.gap[x.k]; return g && !String(g[1]).split('|').some(function(v){ return norm(v) === norm(x.a); });
@@ -229,7 +229,7 @@
   }
   window.CLS_AUTH.then(function(a){
     if(!a.db || !a.myId || !a.canWrite){
-      boxes.forEach(function(b){ b.hist.textContent = ''; b.hist.appendChild(el('p', 'sb-empty', 'Nộp bài chỉ được khi em mở trang bằng tài khoản thầy đã mời.')); });
+      boxes.forEach(function(b){ b.hist.textContent = ''; b.hist.appendChild(el('p', 'sb-empty', 'Lưu kết quả chỉ được khi em mở trang bằng tài khoản thầy đã mời.')); });
       return;
     }
     db = a.db; myId = a.myId;

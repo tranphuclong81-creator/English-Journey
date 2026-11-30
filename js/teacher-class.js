@@ -69,7 +69,7 @@
       }
     });
     st.essays = s.essays.length; st.waiting = 0; st.wr = {};
-    st.waitT = (s.trans || []).filter(function(x){ return !(x.score || x.comment); }).length + (s.vocabex || []).filter(function(x){ return !(x.score || x.comment); }).length;
+    st.waitT = (s.trans || []).filter(function(x){ return !(x.score || x.comment); }).length;
     st.waitS = 0;
     (s.spsub || []).forEach(function(x){ if(spState(s, x.week).waiting) st.waitS++; });
     s.essays.forEach(function(e){
@@ -574,7 +574,7 @@
         items.push({ key: 'tq/e/' + s.uid + '/' + e.id, stamp: e.at, when: e.at, week: e.week, hash: '#class', label: nm + ' · Writing Task ' + e.task, sub: 'Nộp bài viết · ' + fmtWhen(e.at) }); });
       (s.trans || []).forEach(function(x){ if(x.score || x.comment) return;
         items.push({ key: 'tq/t/' + s.uid + '/' + x.id, stamp: x.at, when: x.at, week: x.week, hash: '#class', label: nm + ' · Bài dịch ' + (SNQ[x.section] || x.section), sub: 'Nộp bài dịch · ' + fmtWhen(x.at) }); });
-      (s.vocabex || []).forEach(function(x){ if(x.score || x.comment) return;
+      (s.vocabex || []).forEach(function(x){ if(true) return;
         items.push({ key: 'tq/v/' + s.uid + '/' + x.id, stamp: x.at, when: x.at, week: x.week, hash: '#class', label: nm + ' · Bài tập từ vựng Tuần ' + x.week, sub: 'Phần 1 đúng ' + x.score1 + '/' + x.total1 + ' · ' + fmtWhen(x.at) }); });
     });
     window.I8_FBPUSH('teacher', items);
@@ -870,7 +870,7 @@
     rows.forEach(function(r){
       r.s.essays.forEach(function(x){ if(!(x.band || x.comment || x.link)) items.push({ kind: 'essay', s: r.s, x: x }); });
       (r.s.trans || []).forEach(function(x){ if(!(x.score || x.comment)) items.push({ kind: 'trans', s: r.s, x: x }); });
-      (r.s.vocabex || []).forEach(function(x){ if(!(x.score || x.comment)) items.push({ kind: 'vocab', s: r.s, x: x }); });
+      
     });
     items.sort(function(a, b){ return a.x.at < b.x.at ? -1 : 1; });
     document.getElementById('clsQn').textContent = items.length;
