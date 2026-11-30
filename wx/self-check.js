@@ -85,7 +85,7 @@ var IRR={make:'made',send:'sent',dig:'dug',weave:'woven',spin:'spun',take:'taken
 function pp(v){return IRR[v]||(/e$/.test(v)?v+'d':v+'ed');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function words(t){return (t.trim().match(/[A-Za-z0-9'’-]+/g)||[]);}
-function sentences(t){var out=[];t.split(/\n+/).forEach(function(p){p=p.replace(/\s+/g,' ').trim();if(!p)return;p.split(/(?<=[.!?])\s+/).forEach(function(s){s=s.trim();if(s)out.push(s);});});return out;}
+function sentences(t){var out=[];t=String(t).replace(/\r/g,'').replace(/[ \t]*\n[ \t]*(?=[a-z("'\u2018\u201c]?[a-z])/g,' ');t.split(/\n+/).forEach(function(p){p=p.replace(/\s+/g,' ').trim();if(!p)return;p.split(/(?<=[.!?])\s+/).forEach(function(s){s=s.trim();if(s)out.push(s);});});return out;}
 
 /* lỗi riêng của bài process (ngoài bộ lỏi chung của Grammar Practice) */
 function extra(raw,n){
