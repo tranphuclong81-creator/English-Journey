@@ -28,6 +28,10 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - `wx/hydro.js` (cấu hình, bộ vẽ chung `window.HYU`, giai đoạn 1–5), `wx/hydro2.js` (giai đoạn 6–9 + bước ghép thứ tự). Hình đề `wx/img/process-hydro.jpg` ở cuối trang viết.
 - Tự chấm: `LES.hydro` trong `wx/self-check.js` (9 ý, `first:true` = xét thứ tự theo lần nhắc đầu tiên).
 
+## Bài 7 · Sản xuất dầu dừa (coconut)
+- `wx/coconut.js` (cấu hình, bộ vẽ chung `window.CNU`, giai đoạn 1–6: hái, bóc vỏ, nạo, cân, phơi, ép), `wx/coconut2.js` (giai đoạn 7–11: hứng dầu, đun lắng cặn, lọc, đóng nắp, vận chuyển + bước ghép thứ tự). Hình đề `wx/img/process-coconut.jpg` ở cuối trang viết.
+- Tự chấm: `LES.coconut` trong `wx/self-check.js` (11 ý, thứ tự theo lần nhắc cuối của ý đầu).
+
 ## Từ vựng: Phần 2 tự chấm
 - `js/weekly-vocab.js`: nút "Nộp & tự chấm" chấm từng câu dịch (từ gợi ý, ý chính so với đáp án, ngữ pháp bằng `WXCHK._grammar`), lỗi ngữ pháp có nút tắt sang Grammar Practice (`GP_JUMP`). Bài vẫn được lưu nếu đã đăng nhập.
 

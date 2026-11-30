@@ -64,6 +64,18 @@ var LES={
   {k:'night',g:7,l:'🌙 ban đêm cửa lấy nước được đóng',a:[/night/],h:'At night, the intake is closed.'},
   {k:'reverse',g:8,l:'🔄 tua-bin đảo chiều (reversible)',a:[/revers|switch|backwards|opposite/],h:'The reversible turbines are then used to pump water.'},
   {k:'pump',g:9,l:'⬆️ nước được bơm trở lại hồ cao',a:[/pump/],h:'Water is pumped back into the high-level reservoir.'}]},
+ coconut:{min:6,steps:'eleven stages',ideas:[
+  {k:'harvest',g:1,l:'🌴 dừa chín được thu hoạch (harvested)',a:[/harvest|picked|gather/],h:'First, ripe coconuts are harvested from palm trees.'},
+  {k:'dehusk',g:2,l:'🥥 bóc vỏ xơ (dehusked / husks removed)',a:[/husk/],h:'Next, the coconuts are dehusked to remove the outer layer.'},
+  {k:'grate',g:3,l:'⚙️ cơm dừa được nạo (grated)',a:[/grat(ed|ing|er)|shred/],h:'The coconut flesh is then grated by a machine.'},
+  {k:'weigh',g:4,l:'⚖️ dừa nạo được cân (weighed)',a:[/weigh/],h:'The grated coconut is then weighed.'},
+  {k:'dry',g:5,l:'☀️ phơi khô dưới nắng (dried in the sun)',a:[/dried|drying|\bdry\b|in the sun|sunlight/],h:'After that, it is dried in the sun.'},
+  {k:'press',g:6,l:'🔨 ép bằng máy ép thủy lực (hydraulic press)',a:[/pressed|pressing|hydraulic|\bpress\b/],h:'Next, it is pressed in a hydraulic press.'},
+  {k:'extract',g:7,l:'🧪 dầu được chiết xuất, hứng vào bình (extracted, collected)',a:[/extract|collected|container|beaker/],h:'The oil is then extracted and collected in a container.'},
+  {k:'clarify',g:8,l:'🍲 đun để làm trong, loại tạp chất (clarified, impurities)',a:[/clarif|impurit|heated|boiled|\bpot\b/],h:'The oil is clarified in a pot, which removes impurities.'},
+  {k:'filter',g:9,l:'🧴 dầu được lọc dưới áp suất (filtered)',a:[/filter|funnel/],h:'Then, the oil is filtered under pressure.'},
+  {k:'package',g:10,l:'🍶 đóng gói vào chai và hũ (packaged)',a:[/packag|bottl|\bjars?\b/],h:'After that, the oil is packaged in bottles and jars.'},
+  {k:'ship',g:11,l:'🚚 vận chuyển trong thùng gỗ (shipped in crates)',a:[/ship|crate|transport|deliver/],h:'Finally, the packaged oil is shipped in wooden crates.'}]},
  brick:{min:5,steps:'ten stages',nums:true,ideas:[
   {k:'dig',g:1,l:'🚜 đào đất sét (clay)',a:[/dig|dug|excavat|extract/,/clay/],h:'First, clay is dug up from the ground.'},
   {k:'grid',g:2,l:'⚙️ lọc qua lưới kim loại / cán (roller)',a:[/grid|roller|crush|ground|rolled|screen/],h:'Next, it is passed through a metal grid and rollers.'},
