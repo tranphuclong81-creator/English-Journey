@@ -35,3 +35,10 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - `js/daily-tasks.js` → `sysQuests()` có thêm: `rl` (Reading+Listening, 30 XP), `vx`/`vt` (bài tập từ vựng, 25/20), `gp10`/`gp25` (Grammar Practice, 25/40), `wl` (xong 1 bài Writing tương tác, 20), `ws1`/`ws3` (viết & tự chấm 1/3 bài, 25/50). Tự trao qua `award('q_s_<id>')`, mỗi nhiệm vụ một lần mỗi ngày.
 - Sự kiện `i8:sysact`: `gpq` (grammar-practice.js), `vocabex` (weekly-vocab.js), `wlesson` (weather.js, khi hiện màn hoàn thành), `wself` (self-check.js, ≥100 từ và ≥50% ý), `practice` có thêm `t:'r'|'l'`.
 - `js/xp-hints.js`: khung "🎁 … để nhận XP" ở bài tập từ vựng và ở Practice (Reading/Listening/Writing/Grammar Practice), đọc tiến độ từ `window.I8_SYSQ()`.
+
+
+## Tự chấm Writing Task 1 — chống bắt oan (30/11)
+- Tách câu: xuống dòng giữa câu (dòng sau bắt đầu chữ thường/số, hoặc dòng trước kết thúc bằng , ; : hay từ nối) được nối lại; không cắt sau viết tắt (e.g., i.e., U.S., Dr.…); chỉ cắt trước chữ hoa/ngoặc kép; tiêu đề ngắn không dấu chấm và gạch đầu dòng được bỏ qua.
+- Bỏ báo oan: are dry/cool/separate (tính từ), a universal/unified/usable/utensil, an honorable/FBI/UN, "one of the bricks is", "the number of … is", "making bricks is", "First of all / Next to / As a result of / At the same time as", "If …, then …", tin can is, more good than harm, there are a lot of / one hundred, ngoặc kép cong của iPhone, câu kết thúc bằng ":".
+- Thêm bắt: thiếu dấu chấm làm dính hai câu ("…two days Then the clay…"), "sau dấu chấm viết thường" (tô sáng từ sai).
+- Bộ test (node, ngoài repo): câu đúng phải 0 lỗi, lỗi thật phải bị bắt đúng câu/đúng lời giải thích.

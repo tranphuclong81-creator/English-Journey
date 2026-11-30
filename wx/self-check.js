@@ -78,14 +78,30 @@ var LES={
 };
 var CONN=['first','firstly','then','next','after that','finally','subsequently','meanwhile','at the same time','as a result','once','following this','lastly','eventually','before','after','later','at the end'];
 var PASS=/\b(?:is|are|was|were|be|been)\s+(?:then\s+|also\s+|first\s+|later\s+|finally\s+|next\s+)?(?:[a-z]+ed|made|taken|sent|shown|put|kept|built|dug|spun|woven|broadcast|given|set|done|held|cut|used|passed|drawn|known|fed|laid|left|found|run|ground|sold|brought)\b/gi;
-var BASEV='plant|harvest|crush|filter|soften|make|send|dig|weave|spin|dry|cool|pack|stack|deliver|prepare|analyse|analyze|collect|record|use|produce|add|heat|fire|pass|push|take|show|give|build|transport|form|separate|process|turn';
+var BASEV='plant|harvest|crush|filter|soften|make|send|dig|weave|spin|pack|stack|deliver|prepare|analyse|analyze|collect|record|use|produce|add|heat|fire|pass|push|take|show|give|build|transport|form|process|turn';
 var BADPART='maked|sended|digged|weaved|spinned|builded|taked|gived|showed? up|putted|cutted';
 
 var IRR={make:'made',send:'sent',dig:'dug',weave:'woven',spin:'spun',take:'taken',show:'shown',give:'given',build:'built',dry:'dried'};
 function pp(v){return IRR[v]||(/e$/.test(v)?v+'d':v+'ed');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function words(t){return (t.trim().match(/[A-Za-z0-9'’-]+/g)||[]);}
-function sentences(t){var out=[];t=String(t).replace(/\r/g,'').replace(/[ \t]*\n[ \t]*(?=[a-z("'\u2018\u201c]?[a-z])/g,' ');t.split(/\n+/).forEach(function(p){p=p.replace(/\s+/g,' ').trim();if(!p)return;p.split(/(?<=[.!?])\s+/).forEach(function(s){s=s.trim();if(s)out.push(s);});});return out;}
+var ABBR=/\b(?:e\.g|i\.e|approx|vs|fig|figs|cf|mr|mrs|ms|dr|prof|st|u\.s|u\.k|u\.s\.a)\./gi;
+var JOINW=/\b(?:a|an|the|of|in|at|to|and|or|with|by|for|from|is|are|was|were|then|that|which|between)$/i;
+function sentences(t){var out=[],paras=[],prev=null;
+ String(t).replace(/\r/g,'').split('\n').forEach(function(L){
+  L=L.replace(/\s+/g,' ').trim();
+  if(!L){prev=null;return;}
+  /* xuống dòng giữa câu (dán từ nơi khác / bàn phím tự ngắt dòng): nối lại, không coi là hết câu */
+  if(prev!==null&&(/^[a-z\d]/.test(L)||/[,;:]$/.test(paras[prev])||JOINW.test(paras[prev])))paras[prev]+=' '+L;
+  else{paras.push(L);prev=paras.length-1;}
+ });
+ paras.forEach(function(p){
+  p=p.replace(ABBR,function(m){return m.replace(/\./g,'\u0002');});
+  p.split(/(?<=[.!?]["')”’]*)\s+(?=[A-Z"(\[“‘'])/).forEach(function(s){
+   s=s.replace(/\u0002/g,'.').replace(/^[-•*–—]+\s+/,'').trim();
+   if(s&&!(paras.length>1&&s===p&&s.split(' ').length<=6&&!/[.!?:)"\u201d]$/.test(s)))out.push(s);});
+ });
+ return out;}
 
 /* lỗi riêng của bài process (ngoài bộ lỏi chung của Grammar Practice) */
 function extra(raw,n){
@@ -95,9 +111,10 @@ function extra(raw,n){
  if((m=raw.toLowerCase().match(new RegExp('\\b(is|are|was|were) ('+BADPART+')\\b'))))add(12,'Dạng quá khứ phân từ chưa đúng: "'+m[2]+'" (make → made, send → sent, dig → dug, weave → woven, spin → spun).',2,m[0]);
  if((m=n.match(/\bthe (diagram|process|figure|picture|chart) (show|illustrate|describe|explain|present|give)\b/)))add(5,'"The '+m[1]+'" là số ít → động từ thêm -s: "'+m[2]+'s".',2,m[0]);
  if((m=n.match(/\b(the (?:process|diagram|bamboo|clay|pulp|yarn|fabric|air|rain|forecast|information|radar|satellite|buoy|computer|brick)) (are|were|have)\b/)))add(5,'"'+m[1]+'" là số ít → dùng is/was/has.',2,m[0]);
- if((m=n.match(/\b((?:the )?(?:strips|stems|fibres|fibers|winds|clouds|bricks|stages|steps|photos|pictures|results|clothes|bricks)) (is|was|has)\b/)))add(5,'"'+m[1]+'" là số nhiều → dùng are/were/have.',2,m[0]);
- if(/\w, (then|next|after that|finally|subsequently)\s+(the|a|an|it|they|all)\b/i.test(raw))add(20,'Không nối hai câu đầy đủ chỉ bằng dấu phẩy + "then/next…": hãy tách thành 2 câu, hoặc dùng ", and then …".',1,(raw.match(/\w, (then|next|after that|finally|subsequently)/i)||[''])[0]);
- if((m=raw.match(/^(first|next|finally|overall|meanwhile|subsequently|after that|as a result|at the same time|lastly)\s+(?!,)([a-z]+)/i)))add(20,'Sau từ nối "'+m[1]+'" ở đầu câu cần có dấu phẩy: "'+m[1]+', …".',1,m[1]);
+ if((m=n.match(/\b((?:the )?(?:strips|stems|fibres|fibers|winds|clouds|bricks|stages|steps|photos|pictures|results|clothes|bricks)) (is|was|has)\b/))&&!/(?:\b(?:of|each|every|either|neither|one)\s+|\b\w+ing\s+)(?:these |those |all |its |their |our |his |her |my |many |some )?$/.test(n.slice(0,m.index)))add(5,'"'+m[1]+'" là số nhiều → dùng are/were/have.',2,m[0]);
+ if(!/^(after|when|once|if|as|before|while|since|because|although|though|until|whenever|whether)\b/i.test(raw)&&/\w, (then|next|after that|finally|subsequently)\s+(the|a|an|it|they|all)\b/i.test(raw))add(20,'Không nối hai câu đầy đủ chỉ bằng dấu phẩy + "then/next…": hãy tách thành 2 câu, hoặc dùng ", and then …".',1,(raw.match(/\w, (then|next|after that|finally|subsequently)/i)||[''])[0]);
+ if((m=raw.match(/^(first|next|finally|overall|meanwhile|subsequently|after that|as a result|at the same time|lastly)\s+(?!,)(?!(?:of|to|as|and)\b)([a-z]+)/i)))add(20,'Sau từ nối "'+m[1]+'" ở đầu câu cần có dấu phẩy: "'+m[1]+', …".',1,m[1]);
+ if((m=raw.match(/[a-z0-9\u00b0%] (The|Then|Next|After|Finally|First|Firstly|Secondly|Thirdly|Subsequently|Meanwhile|Overall|Lastly|This|These|There|They|It|Once|When|If|Before|While|Because|However|Also|Afterwards|Eventually|Initially|At|In|On) (?=[a-z])/))&&!/[“"'‘(][^”"’)]*$/.test(raw.slice(0,m.index)))add(20,'Có vẻ thiếu dấu chấm: "'+m[1]+'" viết hoa ở giữa câu — nếu đó là câu mới thì phải kết thúc câu trước bằng dấu chấm.',1,m[1]);
  return E;}
 
 function grammar(text){
