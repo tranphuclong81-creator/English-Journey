@@ -30,7 +30,7 @@
 
   /* ---------- CSS ---------- */
   var css = '' +
-  '.xm-seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.xm-seg button{flex:1 1 180px;border:1.5px solid var(--line,#e2d6bd);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#2b2118);font:inherit;font-weight:800;font-size:15px;padding:10px 14px;cursor:pointer;text-align:left}.xm-seg button.on{border-color:#0a5a9c;box-shadow:0 0 0 2px rgba(10,90,156,.18)}' +
+  '.xm-seg[hidden]{display:none!important}.xm-seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.xm-seg button{flex:1 1 180px;border:1.5px solid var(--line,#e2d6bd);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#2b2118);font:inherit;font-weight:800;font-size:15px;padding:10px 14px;cursor:pointer;text-align:left}.xm-seg button.on{border-color:#0a5a9c;box-shadow:0 0 0 2px rgba(10,90,156,.18)}' +
   '.xml{color:var(--ink,#2b2118)}.xml h2{font-size:22px;margin:0 0 4px}.xml p{margin:6px 0}.xml .mut{color:var(--ink-muted,#7a6a58);font-size:14px}' +
   '.xml-card{background:var(--surface,#fff);border:1.5px solid var(--line,#e2d6bd);border-radius:16px;padding:16px;margin:0 0 12px}.xml-card h3{margin:0 0 6px;font-size:18px}' +
   '.xml-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.xml-meta span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(10,90,156,.1);color:#0a5a9c}' +
@@ -304,7 +304,9 @@
   var seg = document.createElement('div'); seg.className = 'xm-seg'; seg.setAttribute('role', 'tablist');
   var bExam = h('button', '', '📝 Thi thật<br><small style="font-weight:500">Đề full · đếm giờ · như thi trên máy</small>'), bPrac = h('button', 'on', '🎯 Luyện tập<br><small style="font-weight:500">Làm từng dạng bài, có giải thích</small>');
   bExam.type = bPrac.type = 'button'; seg.appendChild(bExam); seg.appendChild(bPrac);
-  hR.parentNode.insertBefore(seg, hX);
+  skillBar.parentNode.insertBefore(seg, skillBar.nextSibling);
+  function place(){ if(seg.previousElementSibling !== skillBar && skillBar.parentNode) skillBar.parentNode.insertBefore(seg, skillBar.nextSibling); }
+  try{ new MutationObserver(place).observe(skillBar.parentNode, { childList: true }); }catch(e){}
   var mode = 'prac';
   function skill(){ if(btnW && btnW.classList.contains('on')) return 'w'; var on = document.querySelector('.pr-sk.on'); return on && on.getAttribute('data-sk') === 'l' ? 'l' : 'r'; }
   function apply(){
