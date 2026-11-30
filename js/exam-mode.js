@@ -1,12 +1,9 @@
-/* Thi thật Reading / Listening — tab con "📝 Thi thật" | "🎯 Luyện tập" trong Practice.
+/* Thi thật Reading / Listening — nằm trong Weekly Roadmap: mở Reading/Listening của tuần → 2 ô "📝 Thi thật" (trái) | "🎯 Luyện tập" (phải). Practice không còn tab thi thật.
    Thi thật = giao diện như thi trên máy: đề full, đếm giờ, làm một mạch, nộp xong mới biết điểm.
    Đề đăng ký qua window.I8_EXAMS (xem js/exam-w3.js); nội dung câu hỏi lấy từ chính đề của tuần đó trong trang. */
 (function(){
   'use strict';
   var EX = window.I8_EXAMS = window.I8_EXAMS || [];
-  var hR = document.getElementById('practiceHost'), hL = document.getElementById('practiceHostL');
-  var skillBar = document.querySelector('.pr-skill'), btnW = document.getElementById('prSkW');
-  if(!hR || !hL || !skillBar) return;
 
   /* ---------- tiện ích ---------- */
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -235,17 +232,17 @@
       var tg = root.querySelector('.xm-tog'); if(tg) tg.style.display = 'none';
       var main = root.querySelector('.xm-main'); main.textContent = '';
       var byPart = D.parts.map(function(P, pi){ var g = G.filter(function(x){ return x.part === pi; }); return P.label + ': ' + g.filter(function(x){ return x.ok; }).length + '/' + g.length; });
+      var wrong = G.filter(function(x){ return !x.ok; });
       var res = h('div', 'xm-res');
       res.innerHTML = '<h2 style="margin:0 0 4px">Kết quả bài thi</h2><div class="mut" style="color:#555">' + esc(cfg.title) + (rec.auto ? ' · hết giờ nên bài tự nộp' : '') + '</div>' +
         '<div class="xm-score"><div class="xm-sc"><b>' + rec.score + '/' + rec.total + '</b><span>Số câu đúng</span></div><div class="xm-sc"><b>' + rec.band.toFixed(1) + '</b><span>Band ước lượng*</span></div><div class="xm-sc"><b>' + mmss(rec.secs) + '</b><span>' + (listen ? 'Thời gian nghe' : 'Thời gian làm') + '</span></div></div>' +
         '<p>' + esc(byPart.join('  ·  ')) + '</p><p class="xm-sent" style="color:#555;font-size:14px">' + (sent === 'sending' ? 'Đang gửi kết quả cho thầy…' : 'Kết quả được lưu trên máy này.') + '</p>' +
         '<p style="color:#555;font-size:13px">*Band quy đổi theo thang IELTS Academic ' + (listen ? 'Listening' : 'Reading') + ' phổ biến, chỉ để tham khảo.</p>' +
-        '<div class="xm-row" style="max-width:420px"><button type="button" class="go xm-close">Đóng</button><button type="button" class="xm-wrong">Chỉ xem câu sai</button></div>' +
-        '<table class="xm-tab"><thead><tr><th>Câu</th><th>Em chọn / viết</th><th>Đáp án</th></tr></thead><tbody>' +
-        G.map(function(x){ return '<tr class="' + (x.ok ? 'ok' : 'no') + '"><td>' + x.n + ' ' + (x.ok ? '✔' : '✘') + '</td><td>' + (x.given ? esc(x.given) : '<i style="color:#999">bỏ trống</i>') + '</td><td>' + esc(x.ans) + '</td></tr>'; }).join('') + '</tbody></table>';
+        '<div class="xm-wrongbox">' + (wrong.length ? '<b>Câu sai (' + wrong.length + ' câu):</b><div class="xm-wl">' + wrong.map(function(x){ return '<span class="xm-wn' + (x.given ? '' : ' blank') + '">' + x.n + '</span>'; }).join('') + '</div><p style="color:#555;font-size:13px;margin:8px 0 0">Ô viền nét đứt là câu em bỏ trống. Đáp án chi tiết không hiện ở đây: em vào <b>Luyện tập</b> của phần này để làm lại các câu sai và xem giải thích.</p>' : '<b style="color:#1e8e3e">Em đúng hết các câu. Tuyệt vời!</b>') + '</div>' +
+        '<div class="xm-row" style="max-width:460px"><button type="button" class="go xm-close">Đóng</button>' + (wrong.length ? '<button type="button" class="xm-prac">Vào Luyện tập làm lại</button>' : '') + '</div>';
       main.appendChild(res);
       res.querySelector('.xm-close').addEventListener('click', closeExam);
-      var only = false; res.querySelector('.xm-wrong').addEventListener('click', function(){ only = !only; this.textContent = only ? 'Xem tất cả câu' : 'Chỉ xem câu sai'; res.querySelectorAll('.xm-tab tbody tr.ok').forEach(function(r){ r.style.display = only ? 'none' : ''; }); });
+      var pb = res.querySelector('.xm-prac'); if(pb) pb.addEventListener('click', function(){ var id = cfg.id; closeExam(); setTimeout(function(){ if(window.I8_EXAM_PRACTICE) window.I8_EXAM_PRACTICE(id); }, 60); });
       root.querySelector('.xm-top .xm-quit').style.display = 'none';
       var clk = root.querySelector('.xm-clock'); clk.textContent = 'Đã nộp'; root.querySelector('.xm-cl').textContent = '';
     }
@@ -298,69 +295,57 @@
     });
   }
 
-  /* ---------- màn chờ (tab "Thi thật") ---------- */
-  var hX = document.createElement('div'); hX.id = 'practiceHostX'; hX.className = 'xml'; hX.hidden = true;
-  hR.parentNode.insertBefore(hX, hR);
-  var seg = document.createElement('div'); seg.className = 'xm-seg'; seg.setAttribute('role', 'tablist');
-  var bExam = h('button', '', '📝 Thi thật<br><small style="font-weight:500">Đề full · đếm giờ · như thi trên máy</small>'), bPrac = h('button', 'on', '🎯 Luyện tập<br><small style="font-weight:500">Làm từng dạng bài, có giải thích</small>');
-  bExam.type = bPrac.type = 'button'; seg.appendChild(bExam); seg.appendChild(bPrac);
-  skillBar.parentNode.insertBefore(seg, skillBar.nextSibling);
-  function place(){ if(seg.previousElementSibling !== skillBar && skillBar.parentNode) skillBar.parentNode.insertBefore(seg, skillBar.nextSibling); }
-  try{ new MutationObserver(place).observe(skillBar.parentNode, { childList: true }); }catch(e){}
-  var mode = 'prac';
-  function skill(){ if(btnW && btnW.classList.contains('on')) return 'w'; var on = document.querySelector('.pr-sk.on'); return on && on.getAttribute('data-sk') === 'l' ? 'l' : 'r'; }
-  function apply(){
-    var sk = skill(), isW = sk === 'w';
-    seg.hidden = isW;
-    if(isW){ if(!hX.hidden) hX.hidden = true; return; }
-    bExam.classList.toggle('on', mode === 'exam'); bPrac.classList.toggle('on', mode !== 'exam');
-    bExam.setAttribute('aria-selected', String(mode === 'exam')); bPrac.setAttribute('aria-selected', String(mode !== 'exam'));
-    if(mode === 'exam'){
-      if(!hR.hidden) hR.hidden = true; if(!hL.hidden) hL.hidden = true; if(hX.hidden) hX.hidden = false;
-      renderLanding();
-    }else{
-      if(!hX.hidden) hX.hidden = true;
-      var wantR = sk === 'r'; if(hR.hidden === wantR) hR.hidden = !wantR; if(hL.hidden === !wantR) hL.hidden = wantR;
-    }
+  /* ---------- 2 ô trong Weekly Roadmap: Thi thật (trái) | Luyện tập (phải) ---------- */
+  var tiles = {};
+  function lastLine(c){
+    var hs = hist(c.id), sv = c.sk === 'r' ? loadSt(c.id) : null, left = sv && sv.t0 ? Math.round((sv.t0 + c.minutes * 60000 - Date.now()) / 1000) : 0;
+    if(left > 0) return 'Em đang làm dở (còn ' + mmss(left) + ') · bấm để làm tiếp';
+    if(!hs.length) return 'Chưa thi lần nào';
+    var x = hs[hs.length - 1], d = new Date(x.at);
+    return 'Lần gần nhất: ' + x.score + '/' + x.total + ' câu · band ' + x.band.toFixed(1) + ' (' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ')' + (hs.length > 1 ? ' · đã thi ' + hs.length + ' lần' : '');
   }
-  var lastSk = '', lastMode = '';
-  function renderLanding(){
-    var sk = skill(); if(mode !== 'exam' || sk === 'w' || cur) return;
-    var list = EX.filter(function(e){ return e.sk === sk; });
-    var H = '<h2>📝 Thi thật ' + (sk === 'l' ? 'Listening' : 'Reading') + '</h2><p class="mut">Giao diện như thi trên máy: làm <b>cả đề một lúc</b>, có đồng hồ đếm ngược, nộp xong mới biết điểm. Không có gợi ý hay giải thích trong lúc làm.</p>';
-    if(!list.length) H += '<div class="xml-card"><p>Chưa có đề thi thật cho phần này. Thầy đang cập nhật.</p></div>';
-    list.forEach(function(c){
-      var sv = sk === 'r' ? loadSt(c.id) : null, left = sv && sv.t0 ? Math.round((sv.t0 + c.minutes * 60000 - Date.now()) / 1000) : 0;
-      var hs = hist(c.id).slice(-5).reverse();
-      H += '<div class="xml-card"><h3>' + esc(c.wkLabel || ('Tuần ' + c.wk)) + ' · ' + esc(c.title) + '</h3><div class="xml-meta"><span>' + esc(c.meta1) + '</span><span>' + esc(c.meta2) + '</span><span>40 câu</span></div><p class="mut">' + esc(c.note || '') + '</p>' +
-        (left > 0 ? '<p><b>Em đang làm dở bài này</b> (còn ' + mmss(left) + ').</p><button type="button" class="xml-btn" data-ex="' + c.id + '" data-r="1">Làm tiếp</button> <button type="button" class="xml-btn sec" data-ex="' + c.id + '">Làm lại từ đầu</button>' :
-          '<button type="button" class="xml-btn" data-ex="' + c.id + '">Bắt đầu thi</button>') +
-        (hs.length ? '<p style="margin-top:14px"><b>Các lần thi trước</b></p><table class="xml-hist"><tbody>' + hs.map(function(x){ var d = new Date(x.at); return '<tr><td>' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</td><td><b>' + x.score + '/' + x.total + '</b></td><td>Band ' + (+x.band).toFixed(1) + '</td><td>' + mmss(x.secs) + '</td></tr>'; }).join('') + '</tbody></table>' : '') + '</div>';
-    });
-    H += '<p class="mut">Các tuần khác sẽ được thêm dần.</p>';
-    hX.innerHTML = H;
+  function renderLanding(){ Object.keys(tiles).forEach(function(id){ var c = EX.filter(function(x){ return x.id === id; })[0], t = tiles[id]; if(c && t && t.sub) t.sub.textContent = lastLine(c); }); }
+  function setPrac(id, on){
+    var t = tiles[id]; if(!t) return;
+    t.body.classList.toggle('xm-pick', !on);
+    t.tPrac.classList.toggle('on', on); t.box.classList.toggle('compact', on);
   }
-  hX.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-ex]'); if(!b) return;
-    var c = EX.filter(function(x){ return x.id === b.getAttribute('data-ex'); })[0]; if(!c) return;
-    var resume = b.getAttribute('data-r') === '1'; if(!resume) saveSt(c.id, null);
-    startExam(c, resume);
-  });
-  bExam.addEventListener('click', function(){ mode = 'exam'; apply(); });
-  bPrac.addEventListener('click', function(){ mode = 'prac'; apply(); });
-  document.querySelectorAll('.pr-sk, #prSkW').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(apply, 0); setTimeout(apply, 80); }); });
-  try{ [hR, hL].forEach(function(x){ new MutationObserver(function(){ if(mode === 'exam') apply(); }).observe(x, { attributes: true, attributeFilter: ['hidden'] }); }); }catch(e){}
-  document.addEventListener('i8-prac-tab', function(){ setTimeout(apply, 0); });
-  window.addEventListener('i8:reset', function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf('i8_exam_') === 0; }).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} });
-  function boot(a){ uid = (a && a.myId) || 'guest'; db = a && a.db || null; canW = !!(a && a.canWrite && a.myId); if(mode === 'exam') renderLanding(); }
-  if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(boot, function(){}); else boot({});
+  window.I8_EXAM_PRACTICE = function(id){
+    var t = tiles[id]; if(!t) return;
+    if(!t.det.open) t.det.open = true;
+    setPrac(id, true);
+    try{ t.det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
+  };
   window.I8_EXAM_OPEN = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; if(!c || cur) return; var sv = c.sk === 'r' ? loadSt(c.id) : null, left = sv && sv.t0 ? (sv.t0 + c.minutes * 60000 - Date.now()) : 0; startExam(c, left > 0); };
-  /* Lối vào ngay trong từng tuần (Weekly Roadmap): khung "Thi thật" ở đầu phần Reading / Listening */
-  EX.forEach(function(c){
-    if(!c.entry) return; var det = document.querySelector(c.entry); var body = det && det.querySelector('.sk-body'); if(!body || body.querySelector('.xm-entry')) return;
-    var box = h('div', 'xm-entry', '<div class="xm-et"><b>📝 Thi thật</b><span>' + esc(c.title) + ' · làm cả đề một lúc, ' + (c.sk === 'l' ? 'audio chạy một mạch như thi thật' : c.minutes + ' phút đếm ngược') + ', nộp xong mới biết điểm</span></div><button type="button">Vào thi thật</button>');
-    box.querySelector('button').addEventListener('click', function(){ window.I8_EXAM_OPEN(c.id); });
-    body.insertBefore(box, body.firstChild);
-  });
-  apply();
+  window.addEventListener('i8:reset', function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf('i8_exam_') === 0; }).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} });
+  function boot(a){ uid = (a && a.myId) || 'guest'; db = a && a.db || null; canW = !!(a && a.canWrite && a.myId); renderLanding(); }
+  if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(boot, function(){}); else boot({});
+  /* Lối vào trong từng tuần (Weekly Roadmap) */
+  function mountTiles(){
+    EX.forEach(function(c){
+      if(!c.entry || tiles[c.id]) return; var det = document.querySelector(c.entry); var body = det && det.querySelector('.sk-body'); if(!body || body.querySelector('.xm-choose')) return;
+      var lis = c.sk === 'l', nm = lis ? 'Listening' : 'Reading';
+      var box = h('div', 'xm-choose');
+      box.innerHTML = '<button type="button" class="xm-tile t-exam"><span class="xt-ic">📝</span><b>Thi thật</b><span class="xt-d">' + esc(c.title) + ' · ' + (lis ? 'audio chạy một mạch, không tua lại' : c.minutes + ' phút đếm ngược') + ' · nộp xong biết số câu đúng và câu sai</span><span class="xt-s"></span></button>' +
+        '<button type="button" class="xm-tile t-prac"><span class="xt-ic">🎯</span><b>Luyện tập</b><span class="xt-d">Làm ' + nm + ' của tuần này từng phần, có đáp án và giải thích để sửa lại câu sai</span><span class="xt-s">Bấm để mở bài luyện tập</span></button>';
+      var tExam = box.querySelector('.t-exam'), tPrac = box.querySelector('.t-prac');
+      tiles[c.id] = { det: det, body: body, box: box, tPrac: tPrac, sub: tExam.querySelector('.xt-s') };
+      tExam.addEventListener('click', function(){ window.I8_EXAM_OPEN(c.id); });
+      tPrac.addEventListener('click', function(){ setPrac(c.id, !tPrac.classList.contains('on')); });
+      body.insertBefore(box, body.firstChild);
+      body.classList.add('xm-pick');
+      renderLanding();
+    });
+  }
+  var cssT = document.createElement('style'); cssT.textContent =
+    '.xm-choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}.xm-tile{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink,#2b2118);cursor:pointer;padding:16px;border-radius:16px;border:2.5px solid var(--line,#e2d6bd);background:var(--surface,#fff)}' +
+    '.xm-tile .xt-ic{font-size:28px;line-height:1}.xm-tile b{font-size:20px}.xm-tile .xt-d{font-size:14px;color:var(--ink-muted,#7a6a58);line-height:1.4}.xm-tile .xt-s{font-size:13px;font-weight:700;color:#0a5a9c;margin-top:2px}' +
+    '.xm-tile.t-exam{border-color:#0a5a9c;background:rgba(10,90,156,.08)}.xm-tile.t-prac{border-color:#1e8e3e;background:rgba(30,142,62,.08)}.xm-tile.t-prac .xt-s{color:#1e8e3e}.xm-tile.t-prac.on{background:#1e8e3e;color:#fff}.xm-tile.t-prac.on .xt-d,.xm-tile.t-prac.on .xt-s{color:#fff}' +
+    '.xm-tile:hover{filter:brightness(.97)}.xm-choose.compact .xm-tile{padding:10px 14px;flex-direction:row;align-items:center;gap:10px}.xm-choose.compact .xt-d{display:none}.xm-choose.compact .xt-ic{font-size:20px}.xm-choose.compact b{font-size:16px}.xm-choose.compact .xt-s{margin:0 0 0 auto}' +
+    '.sk-body.xm-pick>:not(.xm-choose){display:none!important}' +
+    '.xm-wrongbox{margin:14px 0;padding:14px;border:2px solid #e1e5ea;border-radius:12px;background:#fafbfc}.xm-wl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.xm-wn{min-width:40px;text-align:center;padding:6px 10px;border-radius:8px;background:#fdecea;border:2px solid #d93025;color:#b3261e;font-weight:800;font-size:16px}.xm-wn.blank{background:#fff;border-style:dashed}.xm-row button.xm-prac{background:#1e8e3e;color:#fff;border-color:#1e8e3e}' +
+    '@media (max-width:640px){.xm-choose{grid-template-columns:1fr}}';
+  document.head.appendChild(cssT);
+  mountTiles(); window.addEventListener('load', mountTiles); document.addEventListener('DOMContentLoaded', mountTiles);
+  document.addEventListener('toggle', function(e){ if(e.target && e.target.tagName === 'DETAILS'){ mountTiles(); renderLanding(); } }, true);
 })();

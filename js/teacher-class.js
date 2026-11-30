@@ -308,7 +308,8 @@
     var sk = window.I8_STREAK ? window.I8_STREAK(s.days) : { cur: 0, best: 0 };
     var wk = Object.keys(st.wr).sort();
     var more = [ 'Thuộc ' + st.mastered + ' từ · ' + st.week + ' từ ghi trong 7 ngày qua', 'Đọc: ' + rd, 'Chuỗi ngày học: ' + sk.cur + ' (dài nhất ' + sk.best + ') · Thành tựu: ' + s.ach + '/' + (window.I8_BADGE_COUNT || 0),
-                 'Viết: ' + (wk.length ? wk.map(function(k){ return k + ' ' + st.wr[k]; }).join(' · ') : 'chưa nộp') ];
+                 'Viết: ' + (wk.length ? wk.map(function(k){ return k + ' ' + st.wr[k]; }).join(' · ') : 'chưa nộp'),
+                 'Luyện viết (Practice): ' + ((s.wlog || []).length ? (s.wlog.length + ' lần chấm · hay sai: ' + (wlTop(s.wlog).slice(0, 3).map(function(x){ return wlTag(x.t); }).join(', ') || 'chưa có lỗi')) : 'chưa làm') ];
     sum.appendChild(mid);
     var pill = (st.waiting || st.waitT) ? el('button', 'pill accent pill-btn', (st.waiting + st.waitT) + ' bài chờ chấm →')
              : !st.started ? el('span', 'pill warn', 'Chưa bắt đầu')
@@ -451,6 +452,23 @@
       });
       dd.appendChild(el('h4', null, 'Reading'));
       if(!s.attempts.length) dd.appendChild(el('div', 'stu-empty', 'Chưa có.')); else s.attempts.forEach(function(a){ dd.appendChild(attemptEl(a)); });
+    });
+    fold('Luyện viết trong Practice (' + (s.wlog || []).length + ' lần chấm)', 'wlog', function(dd){
+      var L = s.wlog || [];
+      if(!L.length){ dd.appendChild(el('div', 'stu-empty', 'Em chưa chấm bài viết nào trong Practice (hoặc chưa đồng bộ).')); return; }
+      var tp = wlTop(L);
+      var sm = el('div', 'wl-sum'); sm.appendChild(el('b', null, 'Lỗi hay gặp nhất: '));
+      sm.appendChild(el('span', null, tp.length ? tp.map(function(x){ return wlTag(x.t) + ' (' + x.n + ')'; }).join(' · ') : 'chưa có lỗi nào'));
+      dd.appendChild(sm);
+      L.forEach(function(w){
+        var it = el('details', 'att'), su = el('summary');
+        su.appendChild(el('b', null, wlSrc(w.src)));
+        su.appendChild(el('span', null, ' · ' + fmtWhen(w.at) + ' · ' + w.words + ' từ · ' + (w.errs ? w.errs + ' lỗi ngữ pháp' : 'không có lỗi')));
+        it.appendChild(su);
+        if(w.top.length){ var ul = el('ul', 'wl-err'); w.top.forEach(function(t){ var li = el('li'); li.appendChild(el('small', null, wlTag(t.t) + ': ')); li.appendChild(document.createTextNode((t.f || '') + (t.x ? ' → ' + t.x : ''))); ul.appendChild(li); }); it.appendChild(ul); }
+        if(w.text) it.appendChild(el('div', 'wl-text', w.text));
+        dd.appendChild(it);
+      });
     });
     if(s.returns.length) fold('File chữa đã gửi trước đây · ' + s.returns.length, 'ret', function(dd){
       if(s.returns.length){ var rl2 = el('div', 'ret-sent'); s.returns.forEach(function(r){ rl2.appendChild(returnRow(s, r)); }); dd.appendChild(rl2); }
@@ -921,6 +939,17 @@
       started: String(x.started || ''), done: String(x.done || ''), at: String(x.at || ''), tries: +x.tries || 0,
       practiced: Array.isArray(x.practiced) ? x.practiced.map(String).slice(-20) : [] }; });
   }
+  function mapWL(snap, s){
+    s.wlog = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, at: String(x.at || ''), src: String(x.src || ''), text: String(x.text || '').slice(0, 2500), words: +x.words || 0, sents: +x.sents || 0, errs: +x.errs || 0,
+      tags: (x.tags && typeof x.tags === 'object') ? x.tags : {}, top: Array.isArray(x.top) ? x.top.slice(0, 10).map(function(t){ return { t: +(t && t.t) || 0, f: String((t && t.f) || ''), x: String((t && t.x) || '') }; }) : [] }; });
+  }
+  var WL_SRC = { body: 'Viết body Task 2', process: 'Task 1 process', t1: 'Task 1', gp: 'Grammar Practice', ai: 'Claude sửa chi tiết', own: 'Sửa lại câu cũ' };
+  function wlSrc(k){ return WL_SRC[k] || (k ? k : 'Writing'); }
+  function wlTag(t){ return (window.GPG && window.GPG.TAGNAME && window.GPG.TAGNAME[t]) || ({ 21: 'Spelling', 22: 'Word Choice' })[t] || ('Nhóm ' + t); }
+  function wlTop(list){
+    var tot = {}; list.forEach(function(w){ Object.keys(w.tags).forEach(function(t){ tot[t] = (tot[t] || 0) + (+w.tags[t] || 0); }); });
+    return Object.keys(tot).sort(function(a, b){ return tot[b] - tot[a]; }).slice(0, 5).map(function(t){ return { t: +t, n: tot[t] }; });
+  }
   function clsEvent(){ try{ window.dispatchEvent(new Event('i8:clsdata')); }catch(e){} }
   window.I8_CLS_DATA = function(){
     return Object.keys(students).map(function(uid){ var s = students[uid]; return { uid: uid, self: uid === myId, name: nameOf(uid), grammar: s.grammar || [] }; })
@@ -944,7 +973,7 @@
     var fb = (s.spfb || []).filter(function(x){ return x.week === wk; })[0] || null;
     return { sub: sb, fb: fb, waiting: !!(sb && (!fb || fb.at < sb.at)) };
   }
-  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 3, mapAct]];
+  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 3, mapAct]];
   var lastPull = 0, pullFail = 0;
   function pull(s){
     return Promise.all(PULLS.map(function(j){
@@ -989,7 +1018,7 @@
       snap.docs.forEach(function(d){
         ids[d.id] = 1;
         var s = students[d.id];
-        if(!s){ s = students[d.id] = { uid: d.id, joined: '', days: [], ach: 0, words: [], attempts: [], essays: [], returns: [], trans: [], vocabex: [], grammar: [], speaks: [], spfb: [], spsub: [], loadedW: false, loadedA: false, loadedE: false }; watch(s); }
+        if(!s){ s = students[d.id] = { uid: d.id, joined: '', days: [], ach: 0, words: [], attempts: [], essays: [], returns: [], trans: [], vocabex: [], grammar: [], wlog: [], speaks: [], spfb: [], spsub: [], loadedW: false, loadedA: false, loadedE: false }; watch(s); }
         var bx = d.data() || {};
         s.joined = String(bx.joined || '');
         s.name = typeof bx.name === 'string' ? bx.name.slice(0, 40) : '';

@@ -92,3 +92,8 @@ Bộ test `gq/pred.js` (120 câu sai điển hình của học sinh Việt) + `p
 
 ### writing-ledger (sổ ngữ pháp từ bài viết)
 `js/writing-ledger.js` → `window.WLEDGER`: ghi mọi lỗi của bài Task 1 / body Task 2 / Claude sửa chi tiết theo chủ điểm (i8_wled_<uid>). Sau khi chấm hiện khối 📊 "Ngữ pháp của em qua N bài" (hay sai nhất / đã cải thiện / chưa sai lần nào). Grammar Practice: thẻ "Ngữ pháp từ bài viết của em", chế độ "Sửa lại câu em đã viết sai" (view `own`, kiểm tra bằng WXCHK._grammar), và PRACTICE MY WEAKNESS ưu tiên theo cả lỗi bài viết (đã sửa lỗi trọng số r/100 → r).
+
+## Thi thật trong Weekly Roadmap + theo dõi Writing (30/11)
+- `js/exam-mode.js`: Practice không còn tab "Thi thật". Trong Weekly Roadmap, mở Reading/Listening của tuần có đề thi sẽ hiện 2 ô: **Thi thật** (trái) | **Luyện tập** (phải). Chọn Luyện tập mới mở bài của tuần. Nộp bài thi chỉ hiện số câu đúng, band ước lượng và **số câu sai** (không hiện đáp án); nút "Vào Luyện tập làm lại" mở ô Luyện tập. Tuần chưa có đề thi (Tuần 1, 2) vẫn hiện bài luyện tập như cũ.
+- `js/writing-ledger.js`: mỗi lần chấm bài viết trong Practice (body, Task 1 process, Claude sửa chi tiết) gửi tóm tắt (số từ, số lỗi, lỗi theo nhóm, vài lỗi tiêu biểu, nội dung bài) lên `books/<uid>/wlog`.
+- `js/teacher-class.js`: My Class có mục "Luyện viết trong Practice" cho từng em (lỗi hay gặp nhất, danh sách từng lần chấm).

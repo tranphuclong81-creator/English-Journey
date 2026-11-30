@@ -31,6 +31,24 @@ function addSub(b, k, src, sents, tags, n){
   if(i >= 0){ var o = b.subs[i]; Object.keys(tags).forEach(function(t){ o.tags[t] = Math.max(o.tags[t] || 0, tags[t]); }); o.errs = Math.max(o.errs, n); o.at = Date.now(); }
   else { b.subs.push({ k: k, src: src, at: Date.now(), sents: sents, errs: n, tags: tags }); if(b.subs.length > 60) b.subs.shift(); }
 }
+
+/* ---- gửi bản tóm tắt mỗi lần chấm lên Firestore books/<uid>/wlog để thầy xem trong My Class ---- */
+var _db = null, _cw = false, _q = [];
+function bootAuth(a){ _db = a && a.db || null; _cw = !!(a && a.canWrite && a.myId); if(a && a.myId && uid() === 'guest') _uid = a.myId; flushQ(); }
+function flushQ(){
+  if(!_db || !_cw){ return; }
+  var uu = uid(); if(!uu || uu === 'guest') return;
+  while(_q.length){ var d = _q.shift(); try{ var pr = _db.collection('books/' + uu + '/wlog').add(d); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} }
+}
+var _last = '', _lastAt = 0;
+function pushLog(d){
+  var key = d.src + '|' + d.text.slice(0, 200) + '|' + d.errs, nowT = Date.now(); if(key === _last && nowT - _lastAt < 120000) return; _last = key; _lastAt = nowT;
+  var par = parentL(); if(par && par.pushLog && par !== api){ par.pushLog(d); return; }
+  _q.push(d); if(_q.length > 30) _q.shift(); flushQ();
+}
+function mkLog(src, text, tags, n, sents, top){
+  return { at: new Date().toISOString(), src: String(src || ''), text: String(text || '').slice(0, 2500), words: String(text || '').trim().split(/\s+/).filter(Boolean).length, sents: sents || 0, errs: n || 0, tags: tags || {}, top: (top || []).slice(0, 10) };
+}
 /* G = { list:[{s, e:[{t,m,f,x}]}], count } — kết quả của WXCHK._grammar */
 function record(src, text, G){
   try{
@@ -43,6 +61,8 @@ function record(src, text, G){
     });
     addSub(b, k, src, G.count || G.list.length, tags, n);
     save(b);
+    var top = []; G.list.forEach(function(x){ (x.e || []).forEach(function(e){ if(top.length < 10) top.push({ t: (e.t && e.t[0]) || 0, f: String(e.f || '').slice(0, 60), x: String(e.x || '').slice(0, 80) }); }); });
+    pushLog(mkLog(src, text, tags, n, G.count || G.list.length, top));
   }catch(e){}
 }
 /* r = kết quả Claude: { sentences:[{s, fixed, errors:[{t, wrong, right, why, rule}]}] } */
@@ -57,6 +77,7 @@ function recordAI(r, src){
     });
     if(n) addSub(b, k, src || 'ai', r.sentences.length, tags, n);
     save(b);
+    if(n){ var top2 = []; r.sentences.forEach(function(x){ (x.errors || []).forEach(function(e){ if(top2.length < 10) top2.push({ t: e.t || 0, f: String(e.wrong || '').slice(0, 60), x: String(e.right || '').slice(0, 80) }); }); }); pushLog(mkLog(src || 'ai', r.sentences.map(function(x){ return x.s; }).join(' '), tags, n, r.sentences.length, top2)); }
   }catch(e){}
 }
 function own(){ return load().own.filter(function(x){ return !x.done; }); }
@@ -115,5 +136,6 @@ if(root.document && !root.__wlBound){
     if(J) J();
   });
 }
-root.WLEDGER = { setUid: setUid, uid: uid, record: record, recordAI: recordAI, stats: stats, own: own, ownAll: ownAll, markDone: markDone, panelHtml: panelHtml, css: css, tagName: tagName };
+var api = root.WLEDGER = { pushLog: pushLog, setUid: setUid, uid: uid, record: record, recordAI: recordAI, stats: stats, own: own, ownAll: ownAll, markDone: markDone, panelHtml: panelHtml, css: css, tagName: tagName };
+if(!parentL()){ var _tries = 0; (function waitAuth(){ try{ if(root.CLS_AUTH && root.CLS_AUTH.then){ root.CLS_AUTH.then(bootAuth, function(){}); return; } }catch(e){} if(_tries++ < 40) setTimeout(waitAuth, 500); })(); }
 })(typeof window !== 'undefined' ? window : globalThis);
