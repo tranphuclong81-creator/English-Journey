@@ -65,11 +65,13 @@
   /* ---------- dữ liệu học sinh ---------- */
   var uid = 'guest', db = null, canW = false, S, saveT = null, view = 'home', viewArg = null, root, bar, GPH;
   function key(){ return 'gp_v1_' + uid; }
-  function fresh(){ return { v: 1, at: '', tests: [], active: null, tag: {}, ptag: {}, pr: { n: 0, ok: 0, first: 0, time: 0, fixed: 0, sessions: 0 }, seen: {}, recent: [], xpq: {}, xpDay: {}, flags: [] }; }
+  function fresh(){ return { v: 1, at: '', tests: [], active: null, tag: {}, ptag: {}, pr: { n: 0, ok: 0, first: 0, time: 0, fixed: 0, sessions: 0 }, seen: {}, recent: [], pdone: {}, ser: 0, xpq: {}, xpDay: {}, flags: [] }; }
   function norm(x){
     var f = fresh(); x = x && typeof x === 'object' ? x : {};
     Object.keys(f).forEach(function(k){ if(x[k] == null) x[k] = f[k]; });
     Object.keys(f.pr).forEach(function(k){ if(x.pr[k] == null) x.pr[k] = f.pr[k]; });
+    /* học sinh cũ: coi các câu luyện gần đây là đã làm (cũ nhất) */
+    (x.recent || []).forEach(function(id, i){ if(x.pdone[id] == null) x.pdone[id] = -500 + i; });
     return x;
   }
   function loadLocal(){ try{ var x = JSON.parse(localStorage.getItem(key())); if(x && x.v === 1) return norm(x); }catch(e){} return fresh(); }
@@ -106,30 +108,59 @@
       var pool = BANK.filter(function(q){ return isFocus(q) === focus; });
       var fresh1 = pool.filter(function(q){ return !last[q.id]; });
       var src = fresh1.length >= n ? fresh1 : pool;
-      var rnd = shuffle(src).sort(function(a, b){ return (S.seen[a.id] || 0) - (S.seen[b.id] || 0); });
+      var cnt = function(q){ return (S.seen[q.id] || 0) + (S.pdone[q.id] != null ? 1 : 0); };
+      var rnd = shuffle(src).sort(function(a, b){ return cnt(a) - cnt(b); });
       // ưu tiên câu ít được làm nhất, giữ ngẫu nhiên trong cùng mức
       var grp = {}, order = [];
-      rnd.forEach(function(q){ var k = S.seen[q.id] || 0; if(!grp[k]){ grp[k] = []; order.push(k); } grp[k].push(q); });
+      rnd.forEach(function(q){ var k = cnt(q); if(!grp[k]){ grp[k] = []; order.push(k); } grp[k].push(q); });
       var out = []; order.sort(function(a, b){ return a - b; }).forEach(function(k){ out = out.concat(shuffle(grp[k])); });
       return out.slice(0, n).map(function(q){ return q.id; });
     }
     return shuffle(take(FOCUS_N, true).concat(take(TOTAL - FOCUS_N, false)));
   }
+  /* Luyện tập: mỗi học sinh có "sổ câu đã gặp" (S.pdone, S.seen). Câu đã làm KHÔNG hiện lại cho tới khi hết câu mới trong phạm vi đang luyện;
+     khi hết câu mới, chỉ mời lại câu làm LÂU NHẤT (và cách ít nhất GAP câu), có ghi chú "câu ôn lại". */
+  var GAP = 12, REPEAT_POOL = 4, LASTREP = false;
+  function isSeen(id){ return S.pdone[id] != null || (S.seen[id] || 0) > 0; }
+  function lastSer(id){ return S.pdone[id] != null ? S.pdone[id] : -1000; }
+  function markSeen(id){ S.ser = (S.ser || 0) + 1; S.pdone[id] = S.ser; }
+  function inTag(tg){ return BANK.filter(function(q){ return !tg || q.tags.indexOf(tg) >= 0; }); }
+  function freshIn(tg){ return inTag(tg).filter(function(q){ return !isSeen(q.id); }); }
+  function wpick(arr){
+    var w = arr.map(function(q){ return isFocus(q) ? 1.6 : 1; }), tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, acc = 0;
+    for(var i = 0; i < arr.length; i++){ acc += w[i]; if(r <= acc) return arr[i]; }
+    return arr[arr.length - 1];
+  }
+  function oldestIn(tg){
+    var all = inTag(tg).slice().sort(function(a, b){ return (lastSer(a.id) - lastSer(b.id)) || (Math.random() - 0.5); });
+    var far = all.filter(function(q){ return (S.ser || 0) - lastSer(q.id) >= GAP; });
+    var src = far.length ? far : all;
+    return src[Math.floor(Math.random() * Math.min(REPEAT_POOL, src.length))];
+  }
   function pickPractice(mode, forceTag){
-    var recent = S.recent.slice(-18);
-    var tags = []; for(var i = 1; i <= 20; i++) tags.push(i);
-    var tg;
-    if(forceTag){ tg = +forceTag; }
+    var tg = 0, q, f;
+    LASTREP = false;
+    if(forceTag) tg = +forceTag;
     else if(mode === 'weak'){
-      var w = tags.map(function(x){ var r = combinedRate(x); return (r == null ? 0.25 : Math.max(0.05, r / 100) + 0.05) * (x === 1 || x === 5 ? 2.5 : 1); });
-      var tot = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * tot, acc = 0; tg = 20;
-      for(var j = 0; j < w.length; j++){ acc += w[j]; if(r <= acc){ tg = tags[j]; break; } }
-    } else tg = Math.random() < 0.55 ? (Math.random() < 0.5 ? 1 : 5) : tags[Math.floor(Math.random() * 20)];
-    var dir = 've';
-    function find(d, useRecent){ return BANK.filter(function(q){ return (!d || q.d === d) && q.tags.indexOf(tg) >= 0 && (!useRecent || recent.indexOf(q.id) < 0); }); }
-    var c = find(dir, true); if(!c.length) c = find(null, true); if(!c.length) c = find(dir, false); if(!c.length) c = BANK.filter(function(q){ return recent.indexOf(q.id) < 0; });
-    if(!c.length) c = BANK;
-    return c[Math.floor(Math.random() * c.length)].id;
+      var tags = [], w = [];
+      for(var i = 1; i <= 20; i++){
+        if(!freshIn(i).length) continue;
+        var r = combinedRate(i); tags.push(i);
+        w.push((r == null ? 0.25 : Math.max(0.05, r / 100) + 0.05) * (i === 1 || i === 5 ? 2 : 1));
+      }
+      if(tags.length){
+        var tot = w.reduce(function(a, b){ return a + b; }, 0), x = Math.random() * tot, acc = 0; tg = tags[tags.length - 1];
+        for(var j = 0; j < w.length; j++){ acc += w[j]; if(x <= acc){ tg = tags[j]; break; } }
+      }
+    }
+    f = freshIn(tg);
+    if(f.length) q = wpick(f);
+    else {
+      LASTREP = true; q = oldestIn(tg);
+      if(!forceTag){ f = freshIn(0); if(f.length){ q = wpick(f); LASTREP = false; } }
+    }
+    markSeen(q.id);
+    return q.id;
   }
 
   /* ---------- hiển thị ---------- */
@@ -323,7 +354,7 @@
   var SESS = null, curStart = 0;
   function newSess(){ SESS = { n: 0, first: 0, ok: 0, xp: 0, time: 0, err: {}, opp: {}, t0: Date.now() }; }
   function rPMode(){
-    var w = h('div', 'gp-card', [h('h2', null, 'RANDOM PRACTICE'), h('p', 'gp-mut', 'Không giới hạn số câu. Mỗi lần một câu: sai thì sửa ngay rồi mới sang câu tiếp.')]);
+    var w = h('div', 'gp-card', [h('h2', null, 'RANDOM PRACTICE'), h('p', 'gp-mut', 'Không giới hạn số câu. Mỗi lần một câu: sai thì sửa ngay rồi mới sang câu tiếp.'), (function(){ var n = BANK.filter(function(q){ return isSeen(q.id); }).length; return h('p', 'gp-mut', '📚 Kho có ' + BANK.length + ' câu (thiên về Writing Task 1 & 2) · em đã gặp ' + n + ' câu · còn ' + (BANK.length - n) + ' câu mới. Câu đã làm sẽ không hiện lại cho tới khi em làm hết câu mới.'); })()]);
     var g = h('div', 'gp-grid');
     g.appendChild(h('div', 'gp-card', [h('h3', null, 'A. PRACTICE MY WEAKNESS'), h('p', 'gp-mut', 'Ưu tiên các chủ điểm em hay sai trong bài test và các câu luyện gần đây.'), btn('PRACTICE MY WEAKNESS', 'pri', function(){ startPractice('weak'); })]));
     g.appendChild(h('div', 'gp-card', [h('h3', null, 'B. FULL RANDOM PRACTICE'), h('p', 'gp-mut', 'Ngẫu nhiên trên 20 chủ điểm, nhưng ra nhiều hơn về hòa hợp chủ–vị và danh từ số ít / số nhiều.'), btn('FULL RANDOM PRACTICE', 'pri', function(){ startPractice('full'); })]));
@@ -331,10 +362,10 @@
     return w;
   }
   function startPractice(mode, forceTag){
-    newSess(); S.prAct = { mode: mode, ft: forceTag || 0, q: pickPractice(mode, forceTag), tries: 0, errTags: [], hadErr: false, shown: false };
+    newSess(); var nid = pickPractice(mode, forceTag); S.prAct = { mode: mode, ft: forceTag || 0, q: nid, rep: LASTREP, tries: 0, errTags: [], hadErr: false, shown: false };
     persist(); setView('practice');
   }
-  function nextPractice(){ var m = S.prAct ? S.prAct.mode : 'full', ft = S.prAct ? S.prAct.ft : 0; S.prAct = { mode: m, ft: ft, q: pickPractice(m, ft), tries: 0, errTags: [], hadErr: false, shown: false }; persist(); render(); try{ root.scrollIntoView({ block: 'start' }); }catch(e){} }
+  function nextPractice(){ var m = S.prAct ? S.prAct.mode : 'full', ft = S.prAct ? S.prAct.ft : 0; var nid = pickPractice(m, ft); S.prAct = { mode: m, ft: ft, q: nid, rep: LASTREP, tries: 0, errTags: [], hadErr: false, shown: false }; persist(); render(); try{ root.scrollIntoView({ block: 'start' }); }catch(e){} }
 
   function rPractice(){
     var A = S.prAct; if(!A){ return rPMode(); }
@@ -343,6 +374,7 @@
     curStart = curStart || Date.now();
     var w = h('div', 'gp-card');
     w.appendChild(h('div', 'gp-row', [h('b', null, A.ft ? '🎯 Luyện chủ điểm: ' + (GPG.TAGNAME[A.ft] || '') : A.mode === 'weak' ? '🎯 Luyện chủ điểm yếu' : '🎲 Random Practice'), h('span', 'gp-dir', dirLabel(q)), h('span', 'gp-mut', 'Đã làm ' + SESS.n + ' câu trong lượt này')]));
+    if(A.rep) w.appendChild(h('p', 'gp-mut', '🔁 Em đã làm hết câu mới ở phần này, nên hệ thống mời lại một câu em làm đã lâu.'));
     w.appendChild(h('div', 'gp-q', q.d === 've' ? q.vi : q.en));
     var ta = h('textarea', null, null, { placeholder: q.d === 've' ? 'Viết câu tiếng Anh...' : 'Dịch sang tiếng Việt...', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off' });
     if(A.last) ta.value = A.last;

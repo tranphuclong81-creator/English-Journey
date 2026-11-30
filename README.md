@@ -42,3 +42,10 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - Bỏ báo oan: are dry/cool/separate (tính từ), a universal/unified/usable/utensil, an honorable/FBI/UN, "one of the bricks is", "the number of … is", "making bricks is", "First of all / Next to / As a result of / At the same time as", "If …, then …", tin can is, more good than harm, there are a lot of / one hundred, ngoặc kép cong của iPhone, câu kết thúc bằng ":".
 - Thêm bắt: thiếu dấu chấm làm dính hai câu ("…two days Then the clay…"), "sau dấu chấm viết thường" (tô sáng từ sai).
 - Bộ test (node, ngoài repo): câu đúng phải 0 lỗi, lỗi thật phải bị bắt đúng câu/đúng lời giải thích.
+
+## Grammar Practice — kho câu & chống lặp (30/11)
+- Kho tăng từ 80 → 249 câu (`js/gp-bank2.js`, 169 câu mới thiên về Writing Task 1 & Task 2: process, map, biểu đồ xu hướng, mở bài, quan điểm, nguyên nhân – giải pháp, câu điều kiện, V-ing/to V, từ nối, dấu câu…). Mỗi chủ điểm ngữ pháp có ≥ 12 câu.
+- Mỗi câu mới đã được kiểm tra bằng `validate.js`: đáp án mẫu 10/10, cách viết đúng khác được chấm đúng, câu sai điển hình bị bắt đúng chủ điểm.
+- Chống lặp: học sinh có "sổ câu đã gặp" (`pdone`, `ser`). Câu đã làm không hiện lại cho tới khi hết câu mới trong phạm vi đang luyện; khi hết, chỉ mời lại câu làm lâu nhất (cách ≥ 12 câu) kèm ghi chú "câu ôn lại".
+- Test UI: 260 câu liên tục → 249 câu khác nhau trước khi có câu lặp đầu tiên.
+- Grader: không báo "many people is" sai khi chủ ngữ là mệnh đề "What worries many people is…".
