@@ -80,3 +80,9 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - Tag 21 = Spelling, 22 = Word Choice / Meaning (không có trong GPG.TAGNAME, không nhảy sang Grammar Practice).
 - wx/brick.html (iframe) nạp thêm `../js/ai-correct.js` và `../js/gram-plus.js`; ai-correct dùng `window.parent.claude` khi ở trong iframe.
 - `WXCHK._grammar(text, {process:true})` (Task 1) bật thêm luật bị động của động từ quy trình (`GRAM_PLUS.check(raw, {process:true})`: is/are + V nguyên mẫu, is + V-ing, "it mix" → "it is mixed", "and packaging"…). Đã bỏ giới hạn cũ "mỗi kiểu lỗi chỉ báo 2 lần cả bài"; câu bắt đầu bằng chữ thường giờ được tách câu đúng.
+
+
+### gram-plus mục 9 (bổ sung)
+- `sg_noun_base`: chủ ngữ số ít (process/machine/digger…) + động từ nguyên mẫu → thêm -s.
+- `equip_bare_subj` / `equip_bare_prep` / `repeat_art`: thiết bị/vật thiếu mạo từ; vật đã nhắc "a X" thì lần sau phải "the X".
+- `runon_pron` / `comma_splice_noun`: hai mệnh đề ghép liền hoặc nối bằng dấu phẩy → gợi ý and / which / tách câu.

@@ -653,6 +653,54 @@ RP('pv_how_sg', 1, '\\bhow ((?:' + 'brick|bottle|can|coconut|tomato|bean|seed|le
   function(m){ return 'Nói về sản phẩm nói chung → danh từ số nhiều + are: "how ' + m[1] + ' ' + m[2] + '" → "how ' + plural(m[1]) + ' are".'; },
   { f: function(m){ return m[0].split(' ').slice(0, 3).join(' '); }, x: function(m){ return 'how ' + plural(m[1]) + ' are'; }, skip: function(m){ return /s (is|are)/.test(m[0]) && m[2] === 'are'; } });
 
+/* ===== 9. chủ ngữ số ít + động từ nguyên mẫu; thiếu "the" trước thiết bị/vật đã nhắc; hai mệnh đề không có từ nối ===== */
+var SGN = 'process|stage|step|digger|bulldozer|excavator|conveyor belt|crusher|mixer|kiln|oven|furnace|machine|truck|lorry|tank|factory|press|mould|mold|filter|pump|turbine|generator|boiler|diagram|chart|graph|table|figure|production|procedure|method|system|tractor|harvester|grinder|roller|cutter';
+var SGV = 'begin|start|finish|end|move|carry|take|put|use|go|lead|involve|include|show|contain|consist|produce|heat|cool|dry|mix|shape|cut|press|break|crush|dig|transport|load|pour|fill|turn|pass|come|follow|continue|stop|give|require|need|have|do|make|help|allow|remove|separate|store|release|rise|fall|increase|decrease|remain|reach|represent|illustrate|describe|compare|display|present|indicate|provide|collect|wash|grind|squeeze|bake|fire|feed|send|deliver|spread|drop|lift|push|pull|stir|boil|melt|roll|slice|pack|wrap|sort|select|add|combine|convert|change|become|get|keep|run|work|operate|form|create';
+var EQ = 'digger|bulldozer|excavator|conveyor belt|crusher|mixer|kiln|oven|furnace|machine|truck|lorry|tank|factory|press|mould|mold|filter|pump|turbine|generator|boiler|reservoir|roller|cutter|grinder|tractor|harvester';
+var CLAUSE_B = '(?:^|[.!?;,] |\\b(?:and|then|that|because|when|while|where|after|before|once|which|but|so) )';
+function head(w){ return w.split(' ').pop(); }
+var SGV_SET = SET(SGV.replace(/\|/g, ' '));
+function notCompound(w){ return !w || FUNC_NEXT[w] || verbish(w) || /(?:s|ed)$/.test(w) || VERB_SET[w] || SGV_SET[w]; }
+R('sg_noun_base', 5, CLAUSE_B + '((?:(?:the|this|each|a|an|first|second|third|next|final|last|whole) )?(?:[a-z]+ )??(?:' + SGN + ')) (' + SGV + ')\\b',
+  function(m){ return '"' + head(m[1]) + '" là chủ ngữ SỐ ÍT (he/she/it) → động từ phải thêm -s/-es: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + base2third(m[2]) + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' ' + base2third(m[2]); } });
+R('equip_bare_subj', 3, CLAUSE_B + '(' + EQ + ') ([a-z]+)\\b',
+  function(m){ return 'Thiếu mạo từ: "' + m[1] + '" là danh từ đếm được số ít → cần "the ' + m[1] + '" (vật đã nhắc / đã xác định) hoặc "a ' + m[1] + '" (nhắc lần đầu).'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return 'the ' + m[1] + ' ' + m[2]; }, skip: function(m){ return !notCompound(m[2]); } });
+R('equip_bare_prep', 3, '\\b(to|into|in|on|onto|from|through|inside|at|with|using|by|via|near|across|along|towards|toward|of|off|onto) (' + EQ.replace('|factory', '') + ')\\b(?: ([a-z]+))?',
+  function(m){ return 'Thiếu mạo từ: "' + m[2] + '" là danh từ đếm được số ít → "' + m[1] + ' the ' + m[2] + '" (đã xác định) hoặc "' + m[1] + ' a ' + m[2] + '" (nhắc lần đầu).'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' the ' + m[2]; },
+    skip: function(m){ if(m[1] === 'by' && /^(machine|truck|lorry|tractor|harvester)$/.test(m[2])) return true; if(m[3] && !notCompound(m[3])) return true; return false; } });
+/* run-on: hai mệnh đề đầy đủ ghép liền, không có từ nối ("... with water it is shaped ...") */
+var RUN_SKIP = SET('and but so that which because if when while as then where how what why since once after before until whether than although though whereas unless whenever whose who whom to of for in on at by with from into or nor yet either neither both not also just only even still now here there');
+R('runon_pron', 10, '\\b([a-z]{3,}) (it|they) (is|are|was|were) (?:(?:then|also|next|finally|first|later|often|usually|generally) )?([a-z]{3,}(?:ed|en)|' + Object.keys(PV3).map(function(k){ return PV3[k]; }).join('|') + ')\\b',
+  function(m){ return 'Câu có 2 mệnh đề đầy đủ ("…' + m[1] + '" và "' + m[2] + ' ' + m[3] + ' ' + m[4] + '…") nhưng KHÔNG có từ nối. Cách sửa: (1) nối bằng and / and then; (2) dùng mệnh đề quan hệ ", which is …" khi mệnh đề sau nói về danh từ ngay trước; (3) tách thành 2 câu.'; },
+  { f: function(m){ return m[1] + ' ' + m[2] + ' ' + m[3]; }, x: function(m){ return m[1] + ', and ' + m[2] + ' ' + m[3]; },
+    skip: function(m, c){ if(RUN_SKIP[m[1]] || verbish(m[1]) || /(?:ing|ly)$/.test(m[1])) return true; var b = before(c), seg = b.split(/[.!?;]/).pop().trim(); if(SUBORD_START.test(seg + ' ')) return true; if(!/\b(is|are|was|were|has|have|had|can|will)\b|\b[a-z]{3,}ed\b/.test(seg)) return true; if(/\b(that|because|if|when|while|which|who|since|although|so)\b[^,]*$/.test(seg)) return true; if(/[a-z]+ing$/.test(seg.split(' ')[0] || '')) return true; return false; } });
+R('comma_splice_noun', 10, '\\b[a-z]{3,}, ((?:the|this|these|those) [a-z]+(?: [a-z]+)?) (is|are|was|were|has|have|can|will|[a-z]{3,}s|' + SGV + ')\\b',
+  function(m){ return 'Hai mệnh đề đầy đủ nối bằng dấu phẩy (comma splice). Cách sửa: (1) ", and then ' + m[1] + ' …"; (2) mệnh đề quan hệ ", which …" nếu nói thêm về danh từ trước; (3) tách thành 2 câu bằng dấu chấm.'; },
+  { f: function(m){ return ', ' + m[1] + ' ' + m[2]; }, x: function(m){ return ', and then ' + m[1] + ' ' + m[2]; },
+    skip: function(m, c){ var seg = before(c).split(/[.!?;]/).pop().trim(); var seg2 = seg.replace(/^(?:[a-z]+ly|first|second|third|next|then|finally|later|now|after that|at this point|at this stage|subsequently|initially|eventually|lastly|meanwhile),? /, ''); if(seg2.indexOf(',') >= 0) return true; if(SUBORD_START.test(seg2 + ' ') || /^(?:the more|the less)\b/.test(seg2)) return true; if(seg2.split(/\s+/).length < 3) return true; if(!new RegExp('\\b(is|are|was|were|has|have|had|can|will|may|must|' + SGV + ')\\b|\\b[a-z]{3,}(?:ed|s)\\b').test(seg2)) return true; if(/\b(because|if|when|while|although|though|since|unless|once|whenever|after|before|as soon as|which|who|that)\b[^,]*$/.test(seg2)) return true; if(/^[a-z]+ing\b/.test(seg2)) return true; if(/[a-z]{3,}s$/.test(m[2]) && !verbish(m[2])) return true; return false; } });
+/* vật đã nhắc bằng "a/an X" thì lần sau phải là "the X" */
+function repeatArt(low, push){
+  var re = new RegExp('\\b(?:a|an) (' + EQ + '|' + NOUN_ALL + ')\\b', 'g'), m, done = {};
+  while((m = re.exec(low))){
+    var N = m[1]; if(done[N]) continue; done[N] = 1;
+    var rest = low.slice(m.index + m[0].length), base = m.index + m[0].length;
+    var r2 = new RegExp('(^|[^a-z\'-])(' + N + ')(?![a-z\'-])', 'g'), k;
+    while((k = r2.exec(rest))){
+      var pos = k.index + k[1].length, pre = rest.slice(0, pos).replace(/\s+$/, ''), prevTok = (pre.match(/([a-z'-]+|[.,;!?])$/) || [''])[0];
+      var after = rest.slice(pos + N.length), nx = (after.match(/^ ([a-z'-]+)/) || ['', ''])[1];
+      var okPrev = !prevTok || /^[.,;!?]$/.test(prevTok) || /^(and|or|then|by|to|into|in|on|onto|from|through|with|using|of|at|via|that|which|because|when|while|after|before|until|near|inside|across|along|is|are|was|were|where|but|so)$/.test(prevTok);
+      if(!okPrev) continue;
+      if(nx && !notCompound(nx)) continue;
+      var pw = /^[.,;!?]$/.test(prevTok) ? '' : prevTok;
+      var f = (pw ? pw + ' ' : '') + N + (nx ? ' ' + nx : ''), x = (pw ? pw + ' ' : '') + 'the ' + N + (nx ? ' ' + nx : '');
+      push({ t: [3], m: '"' + N + '" đã nhắc ở trên ("a ' + N + '") → lần sau là vật đã xác định, phải dùng "the ' + N + '".', p: 2, f: f, id: 'repeat_art', x: x });
+    }
+  }
+}
+
 /* ---- gợi ý sửa tự động (x = đoạn thay cho f) ---- */
 function third2base(w){ return w.replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); }
 function base2third(w){ return w === 'have' ? 'has' : w === 'do' ? 'does' : w === 'go' ? 'goes' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|sh|ch|x|z|o)$/.test(w) ? w + 'es' : w + 's'; }
@@ -723,6 +771,7 @@ function check(raw, opt){ opt = opt || {};
       if(r.re.lastIndex <= m.index) r.re.lastIndex = m.index + 1;
     }
   });
+  try{ repeatArt(low, push); }catch(e){}
   var pm, rawS = String(raw);
   PROPER.lastIndex = 0;
   while((pm = PROPER.exec(rawS))){ if(pm[0] === pm[0].toLowerCase() && !/^(may)$/.test(pm[0])) push({ t: [20], m: 'Tên riêng / ngôn ngữ / quốc tịch / tháng phải viết hoa: "' + pm[0] + '" → "' + pm[0].charAt(0).toUpperCase() + pm[0].slice(1) + '".', p: 1, f: pm[0] }); }
