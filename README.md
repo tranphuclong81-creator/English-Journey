@@ -106,3 +106,10 @@ Bộ test `gq/pred.js` (120 câu sai điển hình của học sinh Việt) + `p
 - Section 13 (30/11): thiếu mạo từ trước danh từ ghép/đồ vật số ít: `art_comp_prep` (on radar screen → on the radar screen), `art_comp_verb` (establish synoptic chart → a synoptic chart).
 - Section 14 (30/11, bài body "public transportation"): `transportations` (không đếm được), `less_plural_any` (less + danh từ số nhiều → fewer), `lead_to_the_comp` (leading to the cleaner… → bỏ the), `clearer_air`, `perfect_and_base` (has built … and control → controlled), `amount_of_pl`, `number_of_unc`.
 - Section 15 (30/11): many/much/few/little + đếm được/không đếm được: `many_unc` (mở rộng ~70 danh từ không đếm được, bỏ qua danh từ ghép như "many food stalls"), `much_pl` (much/too much/how much + số nhiều → many), `much_more_pl`, `many_sg` (many/several/both… + danh từ số ít → số nhiều; "many time" → "many times"), `little_pl`.
+
+### Section 16 — bộ tình huống thực tế (IELTS Task 1/2)
+- Engine nay chạy **từng câu** (tách theo . ! ?) nên các luật neo `^` hoạt động ở MỌI câu, không chỉ câu đầu đoạn.
+- Luật mới: did/do + V2 bất quy tắc, don't ngôi 3, gerund làm chủ ngữ + V số nhiều, some/most/different + N số ít, thiếu mạo từ ở chủ ngữ/environment, chất liệu không đếm được + are, avoid/enjoy + to V, encourage + O + V-ing, prevent + O + to V, fragment (because/which/liên từ cuối câu), comma splice, thiếu động từ chính, because of + mệnh đề, not only … but also + modal, whose, đại từ quan hệ thừa, câu hỏi gián tiếp, adj/adv, the more … the …, điều kiện 3/wish/unless, they + V-s, help they → them, each of them have, more convenience, interesting → interested, mốc quá khứ/hiện tại/tương lai sai thì.
+- Luật phong cách (start_conj, contraction, informal, to_not) chuyển sang `style:true` → chỉ chạy khi `check(raw,{style:true})`; mặc định KHÔNG báo vì dự án chỉ chấm ngữ pháp.
+- Sửa lỗi gợi ý sai: "uses" → "use" (trước đây ra "u").
+- Bộ test: gq/spec_cases.js (22 đoạn, 94 lỗi) + spec_fp.js (18 câu đúng). Kết quả: 91/94, 0 báo oan.
