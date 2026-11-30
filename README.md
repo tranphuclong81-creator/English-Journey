@@ -65,3 +65,9 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - Thi thật (class prefix `xm-`, KHÔNG dùng `.ex` vì trùng quick-vocab): màn hình toàn trang như thi trên máy, đề full (Reading Cam 19 T2: 60 phút; Listening Cam 21 T3: audio một mạch ~29 phút + 2 phút kiểm tra), nộp xong mới chấm, band ước lượng. Kết quả lưu localStorage và `books/<uid>/exams` (chưa hiện trên bảng giáo viên).
 - Code: `js/exam-mode.js` (engine), `js/exam-w3.js` (đăng ký đề; nội dung lấy từ DOM đề tuần 3). Thêm tuần mới = thêm 1 mục vào `I8_EXAMS`.
 - Lối vào Thi thật cũng nằm ngay trong Weekly Roadmap tuần 3 (khung ở đầu mục Reading/Listening); cấu hình bằng `entry` trong `I8_EXAMS`.
+
+## Bắt lỗi ngữ pháp mở rộng (js/gram-plus.js)
+- `window.GRAM_PLUS.check(câu)` → danh sách lỗi `{t:[tag], m, p, f}`; mỗi luật quét MỌI vị trí trong câu (không dừng ở lỗi đầu tiên).
+- Được `WXCHK.grammar()` (wx/self-check.js) gọi và gộp với bộ chấm cũ (dedupe theo tag + đoạn lỗi) → dùng cho Task 1 process và "Viết body Task 2".
+- `body-practice.js` `errHtml` đánh dấu (mark) tất cả đoạn lỗi trong câu, hiển thị tối đa 60 lỗi.
+- Nguyên tắc: thà bỏ sót còn hơn bắt oan; không dùng regex lookbehind trong luật mới. Khi thêm luật: chạy lại kiểm tra trên bài mẫu đúng (BODY_BANK model, GP_BANK ref/acc) để chắc không báo oan.

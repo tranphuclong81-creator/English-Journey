@@ -51,11 +51,16 @@
   function errHtml(G){
     var out = '', shown = 0;
     G.list.forEach(function(x){
-      if(shown >= 12) return;
-      var sh = esc(x.s);
+      if(shown >= 60) return;
+      var sh = esc(x.s), marks = [];
       x.e.forEach(function(e){
-        if(e.f){ try{ var rx = new RegExp('(^|[^A-Za-z])(' + esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + ')(?![A-Za-z])', 'i'); if(!/<mark>/.test(sh)) sh = sh.replace(rx, '$1<mark>$2</mark>'); }catch(_){} }
+        if(!e.f) return;
+        try{
+          var rx = new RegExp('(^|[^A-Za-z\u0001])(' + esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + ')(?![A-Za-z])', 'i');
+          sh = sh.replace(rx, function(_, a, b){ marks.push(b); return a + '\u0001' + (marks.length - 1) + '\u0002'; });
+        }catch(_){}
       });
+      sh = sh.replace(/\u0001(\d+)\u0002/g, function(_, i){ return '<mark>' + marks[+i] + '</mark>'; });
       out += '<div class="gp-err"><blockquote>' + sh + '</blockquote>';
       x.e.forEach(function(e){
         shown++;

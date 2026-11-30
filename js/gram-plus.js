@@ -1,0 +1,603 @@
+/* Bộ bắt lỗi ngữ pháp mở rộng cho phần Writing (Task 1 process, Viết body Task 2...).
+   Mục tiêu: bắt được TOÀN BỘ các lỗi điển hình của học sinh Việt trong một câu (mỗi luật quét mọi vị trí, không dừng ở lỗi đầu tiên),
+   để học sinh sửa hết một lượt thay vì chấm đi chấm lại từng lỗi.
+   API: window.GRAM_PLUS.check(rawSentence) -> [{t:[tag], m:'giải thích', p:2, f:'đoạn bị lỗi'}]   (tag = số chủ điểm trong GPG.TAGNAME)
+   Nguyên tắc: thà bỏ sót còn hơn bắt oan; luật nào mơ hồ thì thêm điều kiện ngữ cảnh. */
+(function(root){
+'use strict';
+function A(s){ return s.split(/\s+/).filter(Boolean).join('|'); }
+function SET(s){ var o = {}; s.split(/\s+/).forEach(function(w){ if(w) o[w] = 1; }); return o; }
+
+/* ---------- từ vựng ---------- */
+/* danh từ đếm được thông dụng (số ít). Cố ý KHÔNG đưa vào danh từ hay dùng như không đếm được / thành ngữ không mạo từ
+   (education, life, society, history, time, experience, influence, action, change, progress, power, health, nature, school, university, hospital...). */
+var NOUN_ALL = A('animal turtle bird bag student child person country city company worker employee employer tradition festival skill job problem solution parent teacher course lecture ' +
+ 'phone smartphone screen doctor patient consumer customer colleague candidate platform criminal village film habit benefit advantage disadvantage reason idea report road vehicle street park gym ' +
+ 'option vegetable drink bottle product factory machine website video game friend neighbour neighbor graduate citizen teenager adult youngster resident owner manager leader member driver passenger ' +
+ 'tourist visitor writer artist player athlete scientist expert researcher lesson exam subject degree qualification firm brand shop supermarket farmer pupil kid boy girl man woman car bus train plane ' +
+ 'bike bicycle truck motorbike building house apartment room library museum gallery cinema theatre restaurant cafe hotel airport station bridge tunnel farm garden forest river lake mountain beach ' +
+ 'island planet star computer laptop tablet device gadget app program system network page article book newspaper magazine novel story song movie programme channel advertisement campaign message email ' +
+ 'letter photo picture image camera tool engine battery tree plant flower crop insect dog cat horse pig cow chicken lion tiger elephant whale dolphin bear monkey snake rabbit duck meal team club match ' +
+ 'event party meeting conference ceremony holiday trip journey tour vacation rule regulation policy tax penalty punishment sentence offender victim prisoner politician minister president mayor vote ' +
+ 'election career profession occupation salary wage interview application certificate diploma test assignment project essay presentation seminar workshop topic field area sector industry store mall ' +
+ 'bank account loan charge fee bill rate issue challenge difficulty obstacle threat hazard disaster injury illness disease virus infection symptom treatment medicine drug consequence ' +
+ 'factor element aspect feature characteristic trend difference similarity gap increase decrease rise decline improvement reduction method technique approach strategy plan scheme measure ' +
+ 'effort attempt goal aim target objective priority opportunity chance possibility alternative choice decision opinion belief concept theory theme argument claim statement mistake role cause way thing');
+var IRR_PL = { child: 'children', person: 'people', man: 'men', woman: 'women' };
+function plural(w){ return IRR_PL[w] || (/[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|x|z|ch|sh)$/.test(w) ? w + 'es' : w + 's'); }
+var NS = SET(NOUN_ALL.replace(/\|/g, ' ')), PLN = {};
+Object.keys(NS).forEach(function(w){ PLN[plural(w)] = w; });
+delete PLN.people; delete PLN.men; delete PLN.women;
+/* danh từ dùng sau động từ / giới từ mà thiếu mạo từ (loại các danh từ hay đi trong thành ngữ không mạo từ) */
+var NOUN_VP_EX = SET('plant drink plan vote visit holiday vacation school hospital college university prison town class account benefit theory medicine tax difficulty effect impact risk danger charge debt law accident example purpose view fact step country city company class office screen phone result cause way thing field area system program plan aim target test');
+var NOUN_VP = Object.keys(NS).filter(function(w){ return !NOUN_VP_EX[w]; }).join('|');
+var NOUN_VP_ADJ = '(?:(?:good|bad|great|big|small|large|new|old|young|serious|major|important|common|popular|healthy|different|useful|effective|particular|special|positive|negative|main|real|huge|wide|public|private|local|modern|cloth|plastic|single-use|fast|junk|reusable|electric|private|cheap|expensive|cheaper|better) )?';
+var LA_NP = '(?=\\s?[.,;:!?]|$|\\s(?:to|for|in|on|with|and|or|but|because|as|when|if|at|than|so|which|that|instead|rather|during|every|whose|since|while|are|is|can|will|may|should|must|could|would|has|have|does|do)\\b)';
+var VERBS_NP = A('have has had having need needs needed get gets got getting take takes took taking make makes made making find finds found finding use uses used using buy buys bought buying ' +
+ 'build builds built reduce reduces provide provides offer offers create creates solve solves ban bans choose chooses own owns read reads write writes watch watches play plays drive drives driving ride rides cook cooks ' +
+ 'visit visits attend attends join joins follow follows meet meets help helps hire hires train trains educate educates punish punishes protect protects encourage encourages support supports reward rewards ' +
+ 'avoid avoids pay pays sell sells keep keeps call ask asks love like hate prefer want see know become becomes became');
+var PREPS_NP = 'in|on|at|with|for|into|through|without|within';
+
+var BASE_V = SET('go come work study live travel stay walk eat sleep think learn buy sell make take get give find know see spend drive feel bring send choose lose die happen appear become exist ban solve ' +
+ 'protect prevent reduce improve provide require produce create encourage educate teach punish destroy replace restrict force consider accept expect recycle discard throw promote reward treat spread influence ' +
+ 'tell hold keep develop build pay help try ask meet leave start begin stop use need want like cause affect increase decrease change allow enable offer save waste damage harm limit control support follow join attend');
+var VERB_FOR_TO = SET('go come work study live travel stay walk eat sleep think learn buy sell make take get give find know see spend drive feel bring send choose lose do be have help try ask meet leave start begin stop use need want like cause affect increase decrease change allow save waste protect prevent reduce improve provide require produce create encourage educate teach punish destroy replace restrict consider accept expect recycle promote reward treat spread influence tell hold keep develop build pay limit control support follow join attend avoid reach achieve ensure solve ban');
+var BASE_V_SAFE = A('go come work live travel stay walk eat sleep think learn buy sell make take get give find know see spend drive feel bring send choose lose do happen appear become exist ban solve protect prevent ' +
+ 'reduce improve provide require produce create encourage educate teach punish destroy replace restrict recycle promote reward spread tell hold keep develop build pay help try meet leave start begin stop ' +
+ 'use cause affect increase decrease allow enable save limit control support follow join attend avoid reach achieve ensure have');
+var SV3 = A('is has does makes takes gives causes leads helps shows becomes affects increases reduces requires provides gets uses plays keeps brings creates improves needs wants allows encourages ' +
+ 'prevents protects produces spends costs seems tends remains continues loses lives works goes comes finds feels thinks knows sees');
+var PEOPLE_OBJ = A('them us him her me you people students children kids parents teenagers youngsters citizens workers employees others everyone drivers customers consumers users adults individuals residents ' +
+ 'passengers learners pupils members');
+var NOT_ING_VERB = SET('thing something anything everything nothing king ring spring string bring sing swing sting wing evening morning building ceiling feeling meaning clothing training ending beginning ' +
+ 'housing funding marketing advertising engineering farming shopping schooling painting banking accounting nursing gardening publishing learning reading spending planning heating wedding ' +
+ 'warning offering saving earnings savings findings surroundings belongings');
+
+/* chính tả sai thường gặp → đúng */
+var SPELL = { enviroment: 'environment', enviroments: 'environments', enviromental: 'environmental', environmet: 'environment', goverment: 'government', govenment: 'government', governmant: 'government',
+ goverments: 'governments', tecnology: 'technology', technolgy: 'technology', techonology: 'technology', develope: 'develop', developement: 'development', developping: 'developing',
+ importent: 'important', inportant: 'important', importan: 'important', differrent: 'different', diffrent: 'different', diffirent: 'different', difference_: '',
+ benifit: 'benefit', benifits: 'benefits', benefical: 'beneficial', advantge: 'advantage', disadvantge: 'disadvantage', becuase: 'because', becouse: 'because', beacause: 'because',
+ bacause: 'because', becasue: 'because', becaus: 'because', definately: 'definitely', definitly: 'definitely', recieve: 'receive', beleive: 'believe', belive: 'believe', freind: 'friend',
+ freinds: 'friends', thier: 'their', alot: 'a lot', acheive: 'achieve', acheivement: 'achievement', accomodation: 'accommodation', adress: 'address', agressive: 'aggressive',
+ basicly: 'basically', begining: 'beginning', buisness: 'business', bussiness: 'business', comunity: 'community', comunicate: 'communicate', comunication: 'communication',
+ commited: 'committed', concious: 'conscious', curiousity: 'curiosity', desparate: 'desperate', dissapear: 'disappear', dissapoint: 'disappoint', embarass: 'embarrass',
+ existance: 'existence', experiance: 'experience', familar: 'familiar', finaly: 'finally', foriegn: 'foreign', gaurd: 'guard', gratefull: 'grateful', happend: 'happened',
+ immediatly: 'immediately', independant: 'independent', intresting: 'interesting', interesing: 'interesting', knowlege: 'knowledge', knowlegde: 'knowledge', libary: 'library',
+ maintainance: 'maintenance', neccessary: 'necessary', necesary: 'necessary', neccesary: 'necessary', noticable: 'noticeable', occassion: 'occasion', occured: 'occurred',
+ occurence: 'occurrence', peice: 'piece', perfomance: 'performance', perfom: 'perform', posession: 'possession', prefered: 'preferred', priviledge: 'privilege', probaly: 'probably',
+ realy: 'really', reccomend: 'recommend', recomend: 'recommend', refered: 'referred', relevent: 'relevant', religous: 'religious', responsability: 'responsibility',
+ seperate: 'separate', similiar: 'similar', sincerly: 'sincerely', speach: 'speech', succesful: 'successful', sucess: 'success', suprise: 'surprise', tommorow: 'tomorrow',
+ tommorrow: 'tomorrow', truely: 'truly', untill: 'until', unfortunatly: 'unfortunately', usefull: 'useful', vegatable: 'vegetable', wierd: 'weird', writting: 'writing',
+ writen: 'written', peaple: 'people', peopel: 'people', peple: 'people', poeple: 'people', childern: 'children', chilren: 'children', contry: 'country', countrys: 'countries',
+ citys: 'cities', familys: 'families', familly: 'family', studing: 'studying', studyed: 'studied', healty: 'healthy', helthy: 'healthy', heathy: 'healthy', polution: 'pollution',
+ pollutuion: 'pollution', plastice: 'plastic', plasitc: 'plastic', recyle: 'recycle', recicle: 'recycle', educaton: 'education', eduction: 'education', educatoin: 'education',
+ tranport: 'transport', tranportation: 'transportation', transpotation: 'transportation', puclic: 'public', morden: 'modern', modren: 'modern', problen: 'problem', probelm: 'problem',
+ porblem: 'problem', solutoin: 'solution', soluton: 'solution', informaton: 'information', infomation: 'information', infromation: 'information', theirselves: 'themselves',
+ themself: 'themselves', thiefs: 'thieves', runing: 'running', geting: 'getting', stoping: 'stopping', swiming: 'swimming', sitted: 'sat', teached: 'taught', thinked: 'thought',
+ buyed: 'bought', spended: 'spent', goed: 'went', maked: 'made', taked: 'took', gived: 'gave', eated: 'ate', writed: 'wrote', rised: 'rose', growed: 'grew', knowed: 'knew', catched: 'caught',
+ payed: 'paid', beautifull: 'beautiful', carefull: 'careful', diferent: 'different', excercise: 'exercise', exersice: 'exercise', exercize: 'exercise', sience: 'science', scince: 'science',
+ healh: 'health', heath: 'health', lenght: 'length', wich: 'which', whitch: 'which', wheather: 'weather', wether: 'whether', diffcult: 'difficult', dificult: 'difficult', difficulity: 'difficulty',
+ comfortble: 'comfortable', confortable: 'comfortable', convinient: 'convenient', convenence: 'convenience', improvment: 'improvement', managment: 'management', goverance: 'governance',
+ accross: 'across', adventange: 'advantage', amoung: 'among', anual: 'annual', apparant: 'apparent', arguement: 'argument', artical: 'article', awfull: 'awful', behaviour_: '',
+ cheep: 'cheap', choise: 'choice', colleage: 'colleague', criticise_: '', diet_: '', effecive: 'effective', efective: 'effective', enviornment: 'environment', everyday_: '', facinating: 'fascinating',
+ fourty: 'forty', futher: 'further', gernerally: 'generally', harmfull: 'harmful', hieght: 'height', humman: 'human', increse: 'increase', inovation: 'innovation', intelligant: 'intelligent',
+ langauge: 'language', laguage: 'language', mesage: 'message', mobil: 'mobile', negetive: 'negative', nessesary: 'necessary', oppurtunity: 'opportunity', oppertunity: 'opportunity',
+ oppinion: 'opinion', paticular: 'particular', pernament: 'permanent', physicly: 'physically', populaton: 'population', preasure: 'pressure', pressue: 'pressure', proffesional: 'professional',
+ profesional: 'professional', publich: 'public', qualitiy: 'quality', reponsible: 'responsible', resourse: 'resource', resourses: 'resources', sentance: 'sentence', seriuos: 'serious',
+ sevices: 'services', shoud: 'should', shuold: 'should', socity: 'society', soceity: 'society', speacial: 'special', strenght: 'strength', surpport: 'support', suport: 'support',
+ temperture: 'temperature', thougth: 'thought', throught: 'through', togather: 'together', tomorow: 'tomorrow', traffice: 'traffic', trafic: 'traffic', univercity: 'university',
+ univeristy: 'university', unemployement: 'unemployment', unemploment: 'unemployment', vaccum: 'vacuum', varity: 'variety', waether: 'weather', welth: 'wealth', wich_: '' };
+Object.keys(SPELL).forEach(function(k){ if(!SPELL[k]) delete SPELL[k]; });
+var SPELL_RE = new RegExp('\\b(' + Object.keys(SPELL).join('|') + ')\\b', 'gi');
+
+var PAST_AS_PP = { went: 'gone', took: 'taken', wrote: 'written', ate: 'eaten', began: 'begun', saw: 'seen', did: 'done', drove: 'driven', knew: 'known', grew: 'grown', rose: 'risen', fell: 'fallen',
+ broke: 'broken', chose: 'chosen', spoke: 'spoken', drank: 'drunk', flew: 'flown', forgot: 'forgotten', hid: 'hidden', rode: 'ridden', stole: 'stolen', wore: 'worn', swam: 'swum',
+ sang: 'sung', gave: 'given', threw: 'thrown', drew: 'drawn', shook: 'shaken', woke: 'woken', froze: 'frozen', came: 'come', became: 'become', ran: 'run' };
+
+var COMP_ADJ = A('cheap big small fast high low large long old young easy hard happy healthy safe tall wide rich poor strong clean cold hot near quick slow short thin thick deep early late busy heavy nice simple wealthy');
+var COMP_FIX = { cheap: 'cheaper', big: 'bigger', small: 'smaller', fast: 'faster', high: 'higher', low: 'lower', large: 'larger', long: 'longer', old: 'older', young: 'younger', easy: 'easier',
+ hard: 'harder', happy: 'happier', healthy: 'healthier', safe: 'safer', tall: 'taller', wide: 'wider', rich: 'richer', poor: 'poorer', strong: 'stronger', clean: 'cleaner', cold: 'colder',
+ hot: 'hotter', near: 'nearer', quick: 'quicker', slow: 'slower', short: 'shorter', thin: 'thinner', thick: 'thicker', deep: 'deeper', early: 'earlier', late: 'later', busy: 'busier',
+ heavy: 'heavier', nice: 'nicer', simple: 'simpler', wealthy: 'wealthier' };
+var UNC_A = A('advice information equipment knowledge furniture homework luggage evidence traffic pollution money music news progress food water weather rubbish garbage noise permission accommodation vocabulary software feedback jewellery scenery machinery clothing');
+var PLURAL_A = A('people children men women police clothes goods ways years things reasons problems countries cities students jobs animals bags cars schools parents teachers friends families workers customers products ' +
+ 'companies governments benefits advantages disadvantages effects results ideas opinions laws rules rates prices costs taxes skills facilities activities subjects courses lessons exams degrees universities ' +
+ 'colleges hospitals doctors patients diseases illnesses habits choices options decisions factors causes solutions measures steps actions efforts programmes programs projects resources materials');
+
+/* ---------- luật ---------- */
+var RULES = [];
+function R(id, tag, src, msg, o){
+  o = o || {};
+  RULES.push({ id: id, t: tag, re: new RegExp(src, 'gi'), msg: msg, skip: o.skip, f: o.f, p: o.p == null ? 2 : o.p, raw: !!o.raw });
+}
+var FUNC_NEXT = SET('such like including especially etc is are was were and or but that which who to for of in on at with by from as than so because if when while has have had can will may should must could would does do did not also then be been being it they we he she there here this these those the a an their its his her our my your'); 
+function nextTok(c, m){ var t = c.low.slice(c.idx + m[0].length).replace(/^\s+/, ''); var w = (t.match(/^[a-z'\-]+/) || [''])[0]; return w; }
+var VERB_SET = SET('recommend argue say believe think suggest claim state agree disagree consider support oppose worry spoil introduce depend rely ' + Object.keys(BASE_V).join(' ') + ' ' + Object.keys(VERB_FOR_TO).join(' '));
+var NOUNISH_S = SET('works uses increases needs costs rises changes plays benefits results effects limits supports reports uses falls drops shows looks lives returns offers figures');
+function stem3(w){ return w.replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); }
+function verbish(w){ return !!(VERB_SET[w] || VERB_SET[stem3(w)] || /ed$/.test(w)); }
+function compoundNext(c, m){ var w = nextTok(c, m); return !!w && !FUNC_NEXT[w] && !verbish(w) && !/^(very|really|also|often|always|never|more|most|less|too|now|today|nowadays|still|just|only|even|already|usually|sometimes|generally|especially|particularly|currently|recently|easily|quickly|highly|extremely|greatly|badly|seriously|significantly)$/.test(w); }
+function before(c){ return c.low.slice(0, c.idx); }
+function prevWords(c, n){ return before(c).trim().split(/\s+/).slice(-n); }
+var SUBORD_START = /^(if|when|although|though|while|since|because|as|once|after|before|unless|whereas|whether|even|in order|by|with|to|for|on|in|at|during|despite|given|due|following|having|being|according|thanks|instead|besides|apart|aside|without|from|through|among|between|under|over|until|whenever|wherever|whatever|however|therefore|moreover|furthermore|thus|hence|nevertheless|overall|first|firstly|secondly|finally|next|then|today|nowadays|currently|recently|nowadays|in addition|for example|for instance|as a result|of course)\b/;
+
+/* ===== 1. chủ ngữ – động từ ===== */
+R('sv_indef', 5, '\\b(everyone|everybody|someone|somebody|anyone|nobody|everything|something|nothing|each|every [a-z]+) (are|were|have|do)\\b',
+  function(m){ return '"' + m[1] + '" là chủ ngữ số ít → dùng ' + ({ are: 'is', were: 'was', have: 'has', 'do': 'does' })[m[2]] + ', không dùng "' + m[2] + '".'; },
+  { skip: function(m, c){ return /\b(and|or|both|of|between)\s+(\w+\s+)?$/.test(before(c)); } });
+R('sv_oneof', 5, '(?:^|, |; )one of the ((?:[a-z]+ ){1,4})(are|were|have|do)\\b',
+  function(m){ return '"One of the …" → chủ ngữ chính là "one" (số ít) → dùng ' + ({ are: 'is', were: 'was', have: 'has', 'do': 'does' })[m[2]] + '.'; },
+  { skip: function(m){ return /\b(that|which|who|why|how|people|they|we|students|many|some|where|when|these|those|their|our)\b/.test(m[1]); } });
+R('sv_unc', 5, '\\b(information|education|technology|pollution|traffic|knowledge|advice|equipment|research|money|health|travel|transport|housing|unemployment|violence|poverty|corruption|obesity|inflation|software|homework|furniture|luggage|evidence|progress|music|food|water|electricity|energy|tourism|globalisation|globalization|advertising|crime) (are|were|have|do)\\b',
+  function(m){ return '"' + m[1] + '" là danh từ không đếm được / số ít → động từ số ít (' + ({ are: 'is', were: 'was', have: 'has', 'do': 'does' })[m[2]] + ').'; },
+  { skip: function(m, c){ var b = before(c), toks = b.trim().split(/\s+/).filter(Boolean); if(/\b(and|or|both|between|as well as|plus|including)\b/.test(toks.slice(-5).join(' '))) return true; if(toks.slice(-8).some(function(t){ return /^(of|for|in|on|about|from|with|by|between|to|regarding|among|into|through|during)$/.test(t); })) return true; if(/^(which|what|how|where|why|when|who|whom|whose|is|are|do|does|did|can|will)\b/.test(c.low)) return true; return false; } });
+R('sv_num_of', 5, '\\bthe number of (?:[a-z]+ ){1,2}?(are|were|have)\\b',
+  function(){ return '"the number of …" → chủ ngữ là "number" (số ít) → dùng is/was/has.'; },
+  { skip: function(m){ return /\b(who|that|which)\b/.test(m[0]); } });
+R('sv_a_num_of', 5, '\\ba (?:large |small |great |growing |increasing |huge )?number of (?:[a-z]+ ){1,2}?(is|was|has)\\b',
+  function(){ return '"a number of + danh từ số nhiều" → chủ ngữ số nhiều → dùng are/were/have.'; });
+R('sv_general_pl', 5, '\\b([a-z]{3,}[^s\\W])s (is|was|has|does)\\b',
+  function(m){ return '"' + m[1] + 's" là danh từ số nhiều → động từ số nhiều (' + ({ is: 'are', was: 'were', has: 'have', does: 'do' })[m[2]] + ', không phải "' + m[2] + '").'; },
+  { f: function(m){ return m[1] + 's ' + m[2]; },
+    skip: function(m, c){
+      var w = m[1] + 's';
+      if(/^(which|what|how|where|why|when|who|whom|whose|is|are|do|does|did|can|will)\b/.test(c.low)) return true;
+      if(/(us|is|ous)$/.test(w)) return true;
+      var cap = c.raw.match(new RegExp('\\b' + w.charAt(0).toUpperCase() + w.slice(1) + '\\b')); if(cap && cap.index > 0) return true;
+      if(/^(news|maths|physics|economics|politics|mathematics|athletics|ethics|statistics|series|species|means|gas|bus|lens|atlas|bias|canvas|chaos|focus|status|virus|campus|bonus|census|cosmos|pros|cons|its|his|hers|ours|yours|theirs|this|thus|plus|always|sometimes|perhaps|towards|afterwards|process|business|class|glass|success|address|crisis|analysis|basis|thesis|diabetes|measles|mumps|headquarters|works|goods|clothes|jeans|series|tennis|chess|lens|iris|pancreas|emphasis|hypothesis|stress|progress|access|illness|happiness|sickness|kindness|fitness|awareness|loneliness|darkness|weakness|laziness|business|dress|mess|press|guess|boss|loss|cross|moss|bass|mass|pass|lass)$/.test(w)) return true;
+      var b = before(c), toks = b.trim().split(/\s+/).filter(Boolean), last = toks[toks.length - 1] || '';
+      if(toks.slice(-6).some(function(t){ return /^(in|on|among|with|from|by|for|at|about|between|regarding|concerning|within|under|over|through|across|to|than|after|before|during|against|into|like)$/.test(t); })) return true;
+      if(/^(of|each|every|either|neither|one|any|the number|amount)$/.test(last)) return true;
+      if(toks.slice(-7).indexOf('of') >= 0) return true;
+      if(/^[a-z]+ing$/.test(toks[0] || '') && c.idx < 40 && !/^(the|a|an)$/.test(toks[0])) return true;
+      if(/^(in|on|at|for|with|from|by|to|about|than|like|as|per|into|during|after|before|through|without|within|under|over|among|between|against)$/.test(last) && !/^(that|which|who)$/.test(last)) { if(!/^(and|but|that|because|if|when|while|so|as|since|although)$/.test(toks[toks.length - 2] || '') && toks.length > 1) return true; }
+      if(/[a-z]{3,}s$/.test(last) && !/^(this|its|his|is|was|has|does|as|us|plus)$/.test(last)) return true;      // danh từ ghép: "bags problems is"
+      if(/^(that|which|who|whose|what)$/.test(last) && false) return true;
+      if(/\b(there|here|where|what|how|it|this|that|which|who)$/.test(last) && /^(is|was|has|does)$/.test(m[2])) return false;
+      return false;
+    } });
+R('sv_sing_base', 5, '(?:^|[,;] |\\b(?:and|that|because|if|when|while|but|as|since|although|though|so|whereas|which) )(technology|education|pollution|the internet|social media|the environment|tourism|unemployment|poverty|crime|obesity|traffic|globali[sz]ation|advertising|the economy|smoking|everyone|everybody|nobody|somebody|the world|health|another [a-z]+|each [a-z]+|every [a-z]+|the number of [a-z]+|the use of [a-z]+|the development of [a-z]+) (make|cause|help|lead|have|do|provide|bring|create|affect|improve|reduce|need|want|play|become|give|take|allow|require|spend|get|keep|encourage|prevent|protect|produce)\\b',
+  function(m){ return 'Chủ ngữ số ít "' + m[1] + '" → động từ thêm -s/-es: "' + m[2] + '" → "' + m[2].replace(/^have$/, 'has').replace(/^do$/, 'does').replace(/^go$/, 'goes').replace(/y$/, 'ies') + (/^(have|do|go)$/.test(m[2]) ? '' : (/(s|sh|ch|x|o)$/.test(m[2]) ? 'es' : (/y$/.test(m[2]) ? '' : 's'))) + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m){ return m[1] === 'this' && false; } });
+R('sv_pron_base', 5, '(?:^|[,;] |\\b(?:and|that|because|if|when|while|but|as|since|although|though|so|whereas|which) )(this|it|he|she) (make|lead|have|do|provide|bring|create|affect|improve|reduce|become|give|take|allow|require|spend|get|encourage|prevent|cause|help)\\b',
+  function(m){ return 'Chủ ngữ số ít "' + m[1] + '" → động từ thêm -s/-es: "' + m[2] + '" → "' + m[2].replace(/^have$/, 'has').replace(/^do$/, 'does').replace(/^go$/, 'goes').replace(/y$/, 'ies') + (/^(have|do|go)$/.test(m[2]) ? '' : (/(s|sh|ch|x|o)$/.test(m[2]) ? 'es' : (/y$/.test(m[2]) ? '' : 's'))) + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m){ return m[1] === 'this' && false; } });
+R('sv_miss_be', 5, '\\b(it|this|that|he|she|technology|education|which|everyone) (very|really|so|too|quite|extremely|more|less) (important|necessary|useful|good|bad|difficult|easy|dangerous|harmful|beneficial|popular|common|expensive|cheap|convenient|healthy|effective|essential|serious|hard|helpful|interesting|boring|safe)\\b',
+  function(m){ return 'Thiếu động từ to be: "' + m[1] + ' ' + m[2] + ' ' + m[3] + '" → "' + m[1] + ' is ' + m[2] + ' ' + m[3] + '".'; },
+  { skip: function(m, c){ return /\b(think|believe|find|consider|make|makes|made|feel|feels|found|keep|keeps|so|as|that|than|more|is|are|was|were|am|be|been|do|does|did|can|will|would|should|could|if|whether|how|why|what)$/.test(before(c).trim()) || /^(is|are|was|were|do|does|did|can|will|would|should|could)\b/.test(c.low); } });
+R('sv_miss_be2', 5, '\\b(problem|issue|situation|factor|reason|solution|pollution|obesity|unemployment|crime|trend|number|rate|cost|price|role|education|technology|internet|government|exam|test|food|life|job|work|traffic) (very|really|so|too|extremely) (important|necessary|useful|good|bad|difficult|easy|dangerous|harmful|beneficial|popular|common|expensive|cheap|convenient|healthy|effective|essential|serious|hard|helpful|stressful|high|low)\\b',
+  function(m){ return 'Thiếu động từ to be: "' + m[1] + ' ' + m[2] + ' ' + m[3] + '" → "' + m[1] + ' is ' + m[2] + ' ' + m[3] + '".'; });
+R('double_v', 8, '\\b(is|are|was|were|am) (can|will|should|must|may|might|could|would|does|do|did|has|have)\\b',
+  function(m){ return 'Hai động từ chia liền nhau: "' + m[1] + ' ' + m[2] + '" — bỏ một trong hai (hoặc "' + m[1] + ' able to" / "can be").'; },
+  { skip: function(m, c){ return /\b(what|who|which|that|how|where|why|there|here)\s*$/.test(before(c)) && false; } });
+R('double_modal', 8, '\\b(can|will|should|must|may|might|could|would) (can|will|should|must|may|might|could|would)\\b',
+  function(m){ return 'Hai động từ khuyết thiếu liền nhau: "' + m[1] + ' ' + m[2] + '" — chỉ dùng một.'; });
+R('can_able', 8, '\\b(can|could|will|must|should|may|might) able\\b',
+  function(m){ return '"' + m[1] + ' able" sai: dùng "' + m[1] + '" + V nguyên mẫu, hoặc "' + (/^(can|could)$/.test(m[1]) ? 'be able to' : m[1] + ' be able to') + '".'; });
+R('to_3sg', 6, '\\b(want|wants|need|needs|try|tries|help|helps|able|ought|have|has|had|going|used|decide|decided|hope|plan|allow|allows|enable|enables|encourage|encourages|important|necessary|essential|possible|easy|hard|difficult|better|way|chance|opportunity|ability|order|how) to (is|has|makes|takes|gives|causes|leads|helps|shows|becomes|affects|increases|reduces|requires|provides|gets|uses|plays|keeps|brings|creates|improves|does|goes)\\b',
+  function(m){ return 'Sau "to" dùng động từ nguyên mẫu: "to ' + m[2] + '" → "to ' + m[2].replace(/^(is)$/, 'be').replace(/^has$/, 'have').replace(/^does$/, 'do').replace(/^goes$/, 'go').replace(/ies$/, 'y').replace(/(ses|xes|ches|shes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1') + '".'; },
+  { skip: function(m){ return /^(uses|increases|shows|plays|keeps|gets|gives|takes|makes|needs|helps|plays)$/.test(m[2]) && /^(way|chance|opportunity|ability|order|how|better|going|used)$/.test(m[1]) && false; } });
+R('to_ed', 6, '\\b(want|wants|wanted|need|needs|try|tries|decide|decides|hope|plan|allow|allows|able|important|necessary|easy|hard|difficult|possible|way|order|how|going|have|has|had|used|ought|chance|opportunity) to ([a-z]{3,}ed)\\b',
+  function(m){ return 'Sau "to" dùng động từ nguyên mẫu, không chia -ed: "to ' + m[2] + '" → "to ' + m[2].replace(/(ied)$/, 'y').replace(/([^e])ed$/, '$1').replace(/ed$/, '') + '".'; },
+  { skip: function(m){ return /^(hundred|red|bed|speed|seed|weed|breed|feed|proceed|exceed|succeed|indeed|shed|sled|wicked|naked|crooked|rugged|wretched|beloved|sacred|learned|aged|blessed|talented|skilled|need|embed|bleed|tweed|reed|greed|deed|steed|heed|kneed|hatred|kindred)$/.test(m[2]); } });
+R('to_ing', 16, '\\b(want|wants|wanted|need|needs|needed|try|tries|decide|decides|hope|plan|able|ought|order|chance|opportunity|ability|how) to ([a-z]{3,}ing)\\b',
+  function(m){ return 'Sau "' + m[1] + ' to" dùng động từ nguyên mẫu, không dùng V-ing: "to ' + m[2] + '" → "to ' + m[2].replace(/ing$/, '').replace(/([^aeiou])\1$/, '$1') + '…".'; },
+  { skip: function(m){ return !!NOT_ING_VERB[m[2]]; } });
+R('v_ing_after', 16, '\\b(enjoy|enjoys|enjoyed|avoid|avoids|avoided|mind|minds|consider|considers|considered|suggest|suggests|suggested|finish|finishes|finished|keep|keeps|practi[cs]e|practices|risk|risks|admit|admits|deny|denies|postpone|quit|quits|dislike|dislikes|imagine|imagines|recommend|recommends|resist|miss|misses) to ([a-z]+)\\b',
+  function(m){ return 'Sau "' + m[1] + '" dùng V-ing (không dùng "to + V"): "' + m[1] + ' ' + m[2].replace(/^/, 'to ') + '" → "' + m[1] + ' ' + (/e$/.test(m[2]) && !/ee$/.test(m[2]) ? m[2].slice(0, -1) : m[2]) + 'ing".'; },
+  { skip: function(m){ return !BASE_V[m[2]]; } });
+R('v_ing_need', 16, '\\b(want|wants|wanted|hope|hopes|plan|plans|decide|decides|decided|learn|learns|manage|manages|afford|refuse|refuses|expect|expects|promise|wish|wishes|tend|tends|seem|seems|fail|fails|choose|chooses|agree|agrees|intend|attempt|threaten|would like) ([a-z]{3,}ing)\\b',
+  function(m){ return 'Sau "' + m[1] + '" dùng "to + V" (không dùng V-ing): "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' to ' + m[2].replace(/ing$/, '').replace(/([^aeiou])\1$/, '$1') + '…".'; },
+  { skip: function(m){ return !!NOT_ING_VERB[m[2]] || /^(plans|hopes|wishes|learns)$/.test(m[1]) && /^(training|building|housing|funding)$/.test(m[2]); } });
+R('make_to', 16, '\\b(make|makes|made|making|let|lets|letting) (' + PEOPLE_OBJ + ') to ([a-z]+)\\b',
+  function(m){ return 'Sau "' + m[1] + ' + ' + m[2] + '" dùng V nguyên mẫu, KHÔNG có "to": "' + m[1] + ' ' + m[2] + ' ' + m[3] + '…".'; },
+  { f: function(m){ return m[1] + ' ' + m[2] + ' to'; } });
+R('make_to2', 16, '\\b(make|makes|made|making|let|lets|letting) (their|his|her|our|my|your|the) (children|kids|students|parents|employees|workers|friends|people|teenagers|citizens) to ([a-z]+)\\b',
+  function(m){ return 'Sau "' + m[1] + ' + tân ngữ" dùng V nguyên mẫu, KHÔNG có "to".'; },
+  { f: function(m){ return m[1] + ' ' + m[2] + ' ' + m[3] + ' to'; } });
+R('allow_noto', 16, '\\b(allow|allows|allowed|enable|enables|enabled|encourage|encourages|encouraged|force|forces|forced|persuade|persuades|permit|permits|require|requires|required|cause|causes|caused|advise|advises|remind|reminds|invite|invites|expect|expects|want|wants|tell|tells|ask|asks|teach|teaches|train|trains|motivate|motivates|inspire|inspires|urge|urges|oblige|obliges|convince|convinces) (' + PEOPLE_OBJ + '|their [a-z]+|the [a-z]+s) (' + BASE_V_SAFE + ')\\b(?! to)',
+  function(m){ return 'Sau "' + m[1] + ' + ' + m[2] + '" cần "to + V": "' + m[1] + ' ' + m[2] + ' to ' + m[3] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2] + ' ' + m[3]; }, skip: function(m, c){ var nx = c.low.slice(c.idx + m[0].length).trim().split(/\s+/)[0] || ''; return /^(to|and|or)$/.test(nx) && false; } });
+R('look_fwd', 16, '\\blook(?:s|ing|ed)? forward to (go|see|hear|meet|work|have|get|visit|read|study|learn|do|make|take|be)\\b',
+  function(m){ return '"look forward to" + V-ing: "look forward to ' + m[1] + '" → "look forward to ' + m[1].replace(/e$/, '') + 'ing".'; });
+R('used_to_ing', 16, '\\bused to ([a-z]{3,}ing)\\b',
+  function(m){ return '"used to" (thói quen trong quá khứ) + V nguyên mẫu; "be used to" + V-ing: "used to ' + m[1] + '" cần xem lại.'; },
+  { skip: function(m, c){ return !!NOT_ING_VERB[m[1]] || /\b(be|am|is|are|was|were|get|got|become|became|being|been|getting|gets|not|never|get|become)\s+(?:\w+\s+)?$/.test(before(c)); } });
+R('very_verb', 17, '\\bvery (like|love|agree|enjoy|hate|prefer|understand|believe)\\b',
+  function(m){ return 'Không dùng "very" trước động từ: "very ' + m[1] + '" → "' + m[1] + ' … very much" / "really ' + m[1] + '".'; });
+R('suggest_obj', 16, '\\b(suggest|suggests|suggested|recommend|recommends|recommended) (me|us|him|her|them|you|people|students|children|parents|the government|governments|citizens|everyone) to ([a-z]+)\\b',
+  function(m){ return '"' + m[1] + '" không đi với "tân ngữ + to V": dùng "' + m[1] + ' that + S + (should) + V" hoặc "advise/encourage + O + to V".'; },
+  { f: function(m){ return m[1] + ' ' + m[2] + ' to'; }, skip: function(m){ return !BASE_V[m[3]] && !VERB_FOR_TO[m[3]]; } });
+R('for_v', 16, '\\bfor (improve|reduce|solve|achieve|prevent|increase|avoid|ensure|provide|reach|save|buy|get|find|keep|stop|protect|make|build|have|become|learn|study|work|live|travel|help|go|spend|earn|gain|develop|create|enjoy|relax|do) (?!(?:the|a|an|their|his|her|its|our|my|your|this|that|these|those|many|more|some|any|all|each|every|no|one|two|three)\\b)',
+  function(m){ return 'Chỉ mục đích: "for + V" sai → dùng "to + V" hoặc "for + V-ing": "for ' + m[1] + '" → "to ' + m[1] + '" / "for ' + m[1].replace(/e$/, '') + 'ing".'; },
+  { f: function(m){ return 'for ' + m[1]; }, skip: function(m, c){ var w = m[1]; if(/^(help|work|study|learn|keep|stop|find|go|get|save|buy|make|do|build|have|earn|gain|enjoy|relax|spend|live|travel|develop|create|become|protect|reach|provide)$/.test(w)){ var nx = c.low.slice(c.idx + m[0].length - 0); return !/^(?:[a-z]+ )?(the|a|an|their|his|her|its|our|my|your|this|that|these|those|many|more|some|any|all|each|every)\b|^[a-z]+ (?:the|a|an)\b/.test(nx) && !/^improve|reduce|solve|achieve|prevent|increase|avoid|ensure|reach/.test(w); } return false; } });
+R('reason_because', 10, '\\b(reason|reasons) (?:[a-z]+ )?(is|was|are|were) because\\b',
+  function(){ return '"The reason is because" thừa: dùng "The reason is that …" hoặc "This is because …".'; });
+R('in_order', 16, '\\bin order (?!to\\b|that\\b|for\\b|of\\b)([a-z]+)',
+  function(m){ return 'Thiếu "to": "in order to + V".'; });
+R('order_ing', 16, '\\b(?:in order|so as) to ([a-z]{3,}ing)\\b',
+  function(m){ return 'Sau "in order to / so as to" dùng V nguyên mẫu, không dùng V-ing.'; },
+  { skip: function(m){ return !!NOT_ING_VERB[m[1]]; } });
+
+/* ===== 2. thì & dạng động từ ===== */
+R('have_base', 7, '\\b(have|has|had|having) (go|do|take|make|get|give|see|begin|know|grow|find|think|write|eat|drive|learn|bring|keep|leave|lose|win|buy|spend)\\b(?! (?:a|an|the|some|any|no|many|more|little|much)\\b)',
+  function(m){ return 'Thì hiện tại hoàn thành: "' + m[1] + '" + V3 (quá khứ phân từ), không dùng V nguyên mẫu: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + (({ go: 'gone', do: 'done', take: 'taken', make: 'made', get: 'got/gotten', give: 'given', see: 'seen', come: 'come', become: 'become', begin: 'begun', know: 'known', grow: 'grown', find: 'found', think: 'thought', write: 'written', eat: 'eaten', drive: 'driven', learn: 'learned', bring: 'brought', put: 'put', keep: 'kept', leave: 'left', lose: 'lost', win: 'won', buy: 'bought', spend: 'spent' })[m[2]] || 'V3') + '".'; },
+  { skip: function(m, c){ return /\b(to|will|would|can|could|should|must|may|might|do|does|did|not|don't|doesn't)\s*$/.test(before(c).trim()) && /^(have|has)$/.test(m[1]) && /\b(to)\s*$/.test(before(c).trim()) === false && false; } });
+R('have_pastsimple', 7, '\\b(have|has|had|having) (' + Object.keys(PAST_AS_PP).join('|') + ')\\b',
+  function(m){ return '"' + m[1] + '" + V3 (quá khứ phân từ): "' + m[2] + '" → "' + PAST_AS_PP[m[2]] + '".'; },
+  { skip: function(m){ return /^(came|ran|become|did)$/.test(m[2]) && false; } });
+R('have_3sg', 7, '\\b(has|have) (makes|takes|goes|causes|gives|leads|helps|becomes|affects|increases|reduces|requires|provides|brings|creates|improves)\\b(?! (?:in|of|to)\\b)',
+  function(m){ return 'Thì hiện tại hoàn thành: "' + m[1] + '" + V3, không thêm -s: "' + m[1] + ' ' + m[2] + '" → dùng quá khứ phân từ.'; });
+R('be_base', 12, '\\b(is|are|was|were|be|been|being|am) (' + A('go come work live travel stay walk eat sleep think learn buy sell make take get give find know see spend drive feel bring send choose lose die happen appear become exist ban solve do have') + ')\\b(?! (?:to|up|out|off|about|on|in)\\b)',
+  function(m){ return 'Sau "' + m[1] + '" không dùng động từ nguyên mẫu: bị động → V3 ("' + m[1] + ' ' + (({ make: 'made', take: 'taken', give: 'given', find: 'found', buy: 'bought', sell: 'sold', send: 'sent', choose: 'chosen', lose: 'lost', know: 'known', see: 'seen', do: 'done', bring: 'brought', spend: 'spent', drive: 'driven', eat: 'eaten', get: 'got', have: 'had' })[m[2]] || m[2].replace(/e$/, '') + 'ed') + '"); tiếp diễn → V-ing ("' + m[1] + ' ' + m[2].replace(/e$/, '') + 'ing").'; },
+  { skip: function(m, c){ return /\b(to|that|which|who)\s*$/.test(before(c).trim()) && false; } });
+R('be_base2', 12, '\\b(is|are|was|were|be|been|being) (affect|solve|ban|reduce|improve|provide|require|protect|prevent|build|create|produce|encourage|allow|educate|teach|train|punish|destroy|replace|restrict|force|consider|accept|expect|recycle|discard|throw|promote|reward|treat|influence|tell|develop|limit|damage|waste|follow|join|attend|avoid|achieve|ensure|save)\\b(?! (?:to|up|out|off|about)\\b)',
+  function(m){ return 'Câu bị động = be + V3: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + (m[2].replace(/y$/, 'ied').replace(/([^aeiou])e$/, '$1ed').replace(/e$/, 'd').replace(/([^d])$/, function(x, y){ return /d$/.test(m[2].replace(/y$/, 'ied').replace(/e$/, 'd')) ? '' : 'ed'; }) || m[2] + 'ed') + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; } });
+R('intrans_passive', 12, '\\b(is|are|was|were|be|been) (happened|occurred|appeared|emerged|disappeared|existed|died|consisted|became|arrived|remained|belonged|depended|stayed|seemed)\\b',
+  function(m){ return '"' + m[2].replace(/ed$/, '') + '" là nội động từ, không dùng bị động: bỏ "' + m[1] + '" → "' + m[2].replace(/^became$/, 'became') + '".'; });
+R('is_verb_basic', 17, '\\b(am|is|are|was|were) (not )?(agree|disagree|think|know|believe|enjoy|prefer|understand|remember)\\b',
+  function(m){ return 'Không dùng "' + m[1] + '" trước động từ thường: "' + m[1] + ' ' + m[3] + '" → "' + (m[1] === 'am' ? 'I ' : '') + m[3] + '".'; });
+R('past_marker_present', 7, '\\b(?:yesterday|last (?:week|month|year|night|summer)|\\d+ (?:years?|months?|weeks?|days?) ago|ten years ago|in (?:19\\d\\d|20[01]\\d))\\b[^.;]{0,60}?\\b(is|are|has|have|do|does)\\b',
+  function(m){ return 'Có mốc thời gian quá khứ ("' + m[0].split(/\\b/)[0].slice(0, 20) + '…") → dùng thì quá khứ đơn (was/were/had/did…), không dùng "' + m[1] + '".'; },
+  { f: function(m){ return m[1]; }, skip: function(m, c){ return /\b(today|now|nowadays|currently|at present|still|these days|but|while|whereas|than|and now|compared|since|that|which|who|because)\b/.test(m[0]) || /^(?:since|for)\b/.test(c.low); } });
+R('pp_past_marker', 7, '\\b(has|have) (?:[a-z]+ed|gone|done|taken|made) (?:yesterday|last (?:week|month|year|night)|\\d+ (?:years?|months?|weeks?|days?) ago|in (?:19\\d\\d|20[01]\\d))\\b',
+  function(){ return 'Có mốc thời gian quá khứ xác định → dùng quá khứ đơn, không dùng hiện tại hoàn thành.'; });
+R('since_for', 7, '\\bsince (?:two|three|four|five|six|seven|eight|nine|ten|\\d+|many|several|a few) (?:years|months|weeks|days|hours|decades|centuries)\\b',
+  function(){ return '"since" + mốc thời điểm; "for" + khoảng thời gian → "for five years".'; });
+R('for_year', 7, '\\bfor (?:19\\d\\d|20[012]\\d)\\b',
+  function(){ return '"for" + khoảng thời gian; "since" + mốc thời điểm → "since 2010".'; });
+R('if_will', 18, '(?:^|, |\\. )(?:if|unless) ((?:[a-z\']+ ){1,8}?)(will|would)\\b(?! (?:like|mind|prefer|be willing|rather|please|care|be so kind))',
+  function(m){ return 'Mệnh đề "if/unless" không dùng "' + m[2] + '": dùng hiện tại đơn (If + S + V(s), S + will + V).'; },
+  { f: function(m){ return m[0].replace(/^(?:, |\. )/, '').trim(); }, skip: function(m, c){ return /,/.test(m[1]) || /\b(then|and)\b/.test(m[1]) && false; } });
+R('when_will', 18, '^(?:when|as soon as|before|after|until|once) ((?:[a-z\']+ ){1,6}?)will\\b',
+  function(m){ return 'Mệnh đề thời gian không dùng "will": dùng hiện tại đơn để nói về tương lai.'; },
+  { f: function(m){ return m[0]; }, skip: function(m){ return /,/.test(m[1]) || /^when will\b/.test(m[0]); } });
+R('unless_not', 18, '\\bunless ((?:[a-z]+ ){1,6}?)(not|never|no)\\b',
+  function(){ return '"unless" đã mang nghĩa phủ định (= if … not): không dùng thêm "not".'; },
+  { f: function(m){ return m[0]; }, skip: function(m){ return /,/.test(m[1]); } });
+R('should_of', 8, '\\b(should|would|could|must|might) of\\b',
+  function(m){ return '"' + m[1] + ' of" sai → "' + m[1] + ' have".'; });
+R('did_not_ed', 6, '\\b(did not|didn\'t|do not|don\'t|does not|doesn\'t) ([a-z]{3,}(?:ed|s))\\b',
+  function(m){ return 'Sau "' + m[1] + '" dùng V nguyên mẫu: "' + m[2] + '" → nguyên mẫu.'; },
+  { skip: function(m){ return !/^(went|had|made|took|got|saw|came|studied|worked|lived|used|needed|wanted|gave|found|knew|thought|told|wrote|ate|began|rose|fell|grew|became|goes|does|has|makes|takes|gets|comes|wants|needs|likes|uses|works|lives|gives|finds|knows|thinks|says|seems|looks|helps|plays|causes|leads|affects|reduces|increases|provides|requires|keeps|brings|creates|improves|studied|worked|lived|used|needed|wanted|looked|helped|played|caused|tried|asked|started|stopped|learned|moved|decided|believed|agreed)$/.test(m[2]) || /^(does not|doesn't)$/.test(m[1]) && /s$/.test(m[2]) === false; } });
+
+/* ===== 3. danh từ, mạo từ, lượng từ ===== */
+R('quant_sing', 1, '\\b(many|several|various|numerous|few|a few|both|these|those|two|three|four|five|six|seven|eight|nine|ten|hundreds of|thousands of|millions of|dozens of|a lot of|lots of|a number of|a large number of|a great number of|an increasing number of|a growing number of|a variety of|a range of|a wide range of|plenty of|all of the|all the|all) ' + NOUN_VP_ADJ + '(' + Object.keys(NS).join('|') + ')\\b(?!\\s*(?:of|[-\'’]|care|labour|labor|abuse|safety|protection|rights|development|education|support|friendly|oriented|based|related|centre|center|card|number|group|team|world|government|status|market|rate|price|health|service|services|policy|programme|program|system|training|skills?|industry|business|company|bag|bags|user|users|worker|workers|student|students|teacher|teachers|parent|parents|friend|friends|owner|owners|manager|managers|leader|leaders|member|members))',
+  function(m){ var n = m[2]; return '"' + m[1] + '" đi với danh từ đếm được SỐ NHIỀU: "' + n + '" → "' + plural(n) + '".'; },
+  { f: function(m){ return m[0].trim(); }, skip: function(m, c){ if(compoundNext(c, m)) return true; if(/^(all|all the|all of the)$/.test(m[1]) && !/^(student|child|animal|worker|person|bag|car|friend|parent|teacher|country|city|job|problem|product|reason|factor|benefit|advantage|disadvantage|skill|idea|way|thing)$/.test(m[2])) return true; return false; } });
+R('a_plural', 1, '\\b(a|an|each|every|another|one) ' + '(?:(?:good|bad|great|big|small|large|new|old|young|serious|major|important|common|popular|healthy|different|useful|effective|particular|special|positive|negative|main|real|huge|wide) )?' + '(' + Object.keys(PLN).join('|') + '|' + PLURAL_A + ')\\b(?!\\s*(?:of\\b|[-\'’]))',
+  function(m){ var w = m[2]; var one = PLN[w] || ({ people: 'person', children: 'child', men: 'man', women: 'woman' })[w]; return '"' + m[1] + '" đi với danh từ SỐ ÍT: "' + w + '"' + (one ? ' → "' + one + '"' : '') + '.'; },
+  { f: function(m){ return m[0].trim(); }, skip: function(m, c){ if(/^(one)$/.test(m[1]) && /\b(of|no|every|each|at|in)\s*$/.test(before(c)) ) return true; if(m[2] === 'people' || m[2] === 'police' || m[2] === 'goods' || m[2] === 'clothes') return m[2] !== 'clothes' && m[2] !== 'goods' ? true : false; return /^(a|an)$/.test(m[1]) && /\b(number|lot|variety|range|series|couple|group|set|pair|majority|minority)$/.test(before(c).trim().split(/\s+/).slice(-1)[0] || '') && false; } });
+R('a_uncount', 2, '\\b(a|an|each|every|another) (' + UNC_A + ')\\b',
+  function(m){ return '"' + m[2] + '" là danh từ không đếm được → không dùng "' + m[1] + '" (dùng "a piece of ' + m[2] + '" / bỏ "' + m[1] + '").'; },
+  { skip: function(m, c){ return compoundNext(c, m); } });
+R('uncount_plural', 2, '\\b(researches|traffics|pollutions|accommodations|feedbacks|softwares|wealths|moneys|rubbishes|garbages|advices|informations|equipments|furnitures|knowledges|homeworks|luggages|evidences|progresses|musics|weathers|behaviours|behaviors|scenerys|machineries)\\b',
+  function(m){ return '"' + m[1] + '" là danh từ không đếm được, không thêm -s.'; });
+R('irreg_pl', 1, '\\b(mens|womens|childrens|peoples|childs|mans|womans|foots|tooths|mouses|persons)\\b(?![\'’])',
+  function(m){ return 'Dạng số nhiều không đúng: "' + m[1] + '" → ' + ({ mens: 'men', womens: 'women', childrens: 'children', peoples: 'people', childs: 'children', mans: 'men', womans: 'women', foots: 'feet', tooths: 'teeth', mouses: 'mice', persons: 'people' })[m[1]] + '.'; },
+  { skip: function(m){ return m[1] === 'persons' || m[1] === 'peoples'; } });
+R('num_of_sing', 1, '\\b(?:the|a) (?:large |small |great |growing |increasing |huge |total )?(?:number|variety|range|majority|minority|group|series|total) of (?:(?:the|these|those|their|our|its) )?(' + Object.keys(NS).join('|') + ')\\b(?!\\s*(?:of\\b|[-\'’]))',
+  function(m){ return '"number/variety/range… of" + danh từ SỐ NHIỀU: "' + m[1] + '" → "' + plural(m[1]) + '".'; },
+  { f: function(m){ return m[0].replace(/^(?:the|a) /, ''); } });
+R('one_of_sing', 1, '\\bone of (?:the |these |those |their |our )?(?:(?:most|best|biggest|main|major|key|top|leading|largest|greatest|worst|common) )?(?:(?:important|serious|effective|common|popular|beneficial|harmful|significant|useful|powerful|dangerous|efficient|big|good|bad|great|major) )?(' + Object.keys(NS).join('|') + ')\\b(?!\\s*(?:of\\b|[-\'’]|s\\b))',
+  function(m){ return '"one of the …" + danh từ SỐ NHIỀU: "' + m[1] + '" → "' + plural(m[1]) + '".'; },
+  { f: function(m){ return m[0].replace(/^one of /, ''); } });
+R('other_sing', 1, '\\b(others|another) (' + Object.keys(PLN).join('|') + ')\\b',
+  function(m){ return m[1] === 'others' ? '"others" là đại từ, không đi trước danh từ → dùng "other + danh từ số nhiều".' : '"another" + danh từ SỐ ÍT: "' + m[2] + '" → "' + PLN[m[2]] + '" (hoặc "other ' + m[2] + '").'; });
+R('this_pl', 15, '\\b(this) (' + Object.keys(PLN).join('|') + ')\\b(?!\\s+(?:of|[-\'’]))',
+  function(m){ return '"this" đi với danh từ số ít: "this ' + m[2] + '" → "these ' + m[2] + '" / "this ' + PLN[m[2]] + '".'; },
+  { skip: function(m, c){ return /\b(that|which)\s*$/.test(before(c)) || /\b(people|police|goods|clothes|news)\b/.test(m[2]); } });
+R('these_sing', 15, '\\b(these|those) (' + Object.keys(NS).join('|') + ')\\b(?!\\s*(?:of|[-\'’]|s\\b|care|labour))',
+  function(m){ return '"' + m[1] + '" đi với danh từ số nhiều: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + plural(m[2]) + '" / "' + (m[1] === 'these' ? 'this' : 'that') + ' ' + m[2] + '".'; },
+  { skip: function(m, c){ return true; } });
+R('less_pl', 4, '\\bless (people|students|children|jobs|cars|accidents|animals|friends|books|hours|problems|trees|countries|cities|families|workers|tourists|crimes|things|opportunities|choices|options|times|days|years|items|products|goods|bags|teachers|parents)\\b',
+  function(m){ return 'Danh từ đếm được số nhiều → dùng "fewer": "less ' + m[1] + '" → "fewer ' + m[1] + '".'; });
+R('np_missing_art_vp', 3, '\\b(' + VERBS_NP + ') ' + NOUN_VP_ADJ + '(' + NOUN_VP + ')\\b' + LA_NP,
+  function(m){ return 'Danh từ đếm được số ít "' + m[2] + '" sau "' + m[1] + '" cần có mạo từ (a / the…) hoặc dùng số nhiều ("' + plural(m[2]) + '").'; },
+  { f: function(m){ return m[0].trim().replace(/[.,;:!?]$/, ''); }, skip: function(m, c){ var w = m[2]; var nx = c.low.slice(c.idx + m[0].length).trim().split(/\s+/)[0] || ''; if(/^(a|an|the|this|that|these|those|my|your|his|her|its|our|their|each|every|another|one|any|some|no|such|more|most|many|much|other|both|all|several|few|little|own)\b/.test(m[1] === w ? '' : '') ) return true; return false; } });
+R('np_missing_art_prep', 3, '\\b(' + PREPS_NP + ') ' + NOUN_VP_ADJ + '(' + NOUN_VP + ')\\b' + LA_NP,
+  function(m){ return 'Danh từ đếm được số ít "' + m[2] + '" sau "' + m[1] + '" cần có mạo từ (a / the…) hoặc dùng số nhiều ("' + plural(m[2]) + '").'; },
+  { f: function(m){ return m[0].trim().replace(/[.,;:!?]$/, ''); } });
+R('affect_effect_v', 17, '\\b(will|can|could|may|might|would|should|must|to|not|does|do|did|also) effect (the|our|people|their|his|her|its|many|all|on?)\\b',
+  function(m){ return '"effect" là danh từ; động từ "ảnh hưởng" là "affect": "' + m[1] + ' affect…".'; });
+R('affect_effect_n', 17, '\\b(an|the|negative|positive|bad|good|serious|major|harmful|adverse|great|big|huge|significant|direct|side) affects?( on| of| in| to)\\b',
+  function(m){ return '"affect" là động từ; danh từ "tác động" là "effect": "' + m[1] + ' effect' + m[2] + '".'; });
+R('affect_to', 14, '\\b(affect|affects|affected|affecting) (to|on)\\b',
+  function(m){ return '"affect" là ngoại động từ, không cần giới từ: "affect ' + m[2] + ' …" → "affect …".'; });
+R('effect_to', 14, '\\b(effects?|impacts?) (to|for)\\b',
+  function(m){ return '"' + m[1] + '" đi với "on": "' + m[1] + ' on …" (không dùng "' + m[2] + '").'; });
+R('adj_noun_form', 17, '\\b(is|are|was|were|be|become|becomes|became|very|so|too|extremely|really|quite) (danger|benefit|harm|health|beauty|success|pollute|safety|importance|care|economy|difference|science)\\b(?!\\s+(?:of|to|for|in|on|and))',
+  function(m){ var fx = { danger: 'dangerous', benefit: 'beneficial', harm: 'harmful', health: 'healthy', beauty: 'beautiful', success: 'successful', pollute: 'polluted', safety: 'safe', importance: 'important', care: 'careful', economy: 'economic', difference: 'different', science: 'scientific' }; return 'Sai từ loại: sau "' + m[1] + '" cần tính từ → "' + m[2] + '" → "' + fx[m[2]] + '".'; },
+  { skip: function(m, c){ return /\b(a|an|the)$/.test(before(c).trim()); } });
+R('different_noun', 17, '\\b(a|the|big|main|major|huge|clear|great|obvious|significant|key) different (between|in|of)\\b',
+  function(m){ return 'Sai từ loại: danh từ là "difference": "' + m[1] + ' difference ' + m[2] + '".'; });
+R('enough_adj', 11, '\\benough (good|big|large|strong|safe|old|young|rich|clean|cheap|fast|careful|early|late|wide|high|serious|educated|skilled|qualified|expensive|healthy|comfortable|important|easy|hard)(?=\\s(?:to|for|and|but|or|that)\\b|[.,;])',
+  function(m){ return '"enough" đứng SAU tính từ: "enough ' + m[1] + '" → "' + m[1] + ' enough".'; });
+R('more_adj', 11, '\\b(more|most) (' + COMP_ADJ + ')\\b(?![-\'’])(?!\\s*(?:people|time|money|and more))',
+  function(m){ return 'Tính từ ngắn dùng -er/-est: "' + m[1] + ' ' + m[2] + '" → "' + (m[1] === 'more' ? COMP_FIX[m[2]] : 'the ' + COMP_FIX[m[2]].replace(/er$/, 'est').replace(/ier$/, 'iest')) + '".'; },
+  { skip: function(m, c){ var nx = c.low.slice(c.idx + m[0].length).trim().split(/\s+/)[0] || ''; return m[1] === 'most' || /^(hard|late|early|long|high|low|near|slow|fast|quick|deep|short|clean|cold|hot|old|young|large|small|big)$/.test(m[2]) && /^(people|time|money|than|and|is|are|working|-)/.test(nx) === false && /^(hard|long|high|low|late|early|fast|deep|near|slow|quick|clean|old|young|large|small|big|cold|hot|short)$/.test(m[2]) && /^(to|as|for|in|on|of|with|by|that|which|who)$/.test(nx) === false ? false : /^(people|time|money|work|attention|effort|than)$/.test(nx) && false; } });
+R('then_than', 11, '\\b(more|less|better|worse|higher|lower|bigger|smaller|larger|easier|cheaper|faster|older|younger|longer|stronger|harder|happier|healthier|safer|taller|wider|richer|poorer|fewer|greater|further|rather|other|different|fun|important|expensive|convenient|effective|useful|popular|common|dangerous|serious|difficult|beneficial|harmful) then\\b',
+  function(m){ return 'So sánh dùng "than" (không phải "then"): "' + m[1] + ' than".'; });
+R('as_than', 11, '\\bas (good|bad|big|large|small|high|low|long|old|young|easy|hard|cheap|fast|important|expensive|popular|common|serious|much|many) than\\b',
+  function(m){ return 'So sánh bằng: "as … as" (không dùng "than").'; });
+R('prefer_than', 11, '\\bprefer (?:[a-z]+ ){0,5}?than\\b',
+  function(){ return '"prefer A to B" (hoặc "would rather A than B"), không dùng "prefer … than".'; },
+  { f: function(m){ return m[0].replace(/^prefer /, '').split(' ').slice(-1)[0] === 'than' ? 'than' : m[0]; }, skip: function(m){ return /\brather\b/.test(m[0]); } });
+R('to_much', 4, '\\b(is|are|was|were|be|been|eat|eats|spend|spends|drink|drinks|sleep|sleeps|watch|watches|worry|worries|talk|talks|cost|costs) to (much|many)\\b(?! (?:of|people|[a-z]+s|different|more)\\b)',
+  function(m){ return '"to much/many" sai → "too much/too many" (quá nhiều).'; },
+  { f: function(m){ return 'to ' + m[2]; } });
+R('alot', 4, '\\b(alot|a lots of|a lots|lots of of|a lot of of)\\b',
+  function(m){ return '"' + m[1] + '" sai → "a lot of" / "lots of" (alot không tồn tại).'; });
+R('most_of_pl', 15, '\\b(most|many|some|all|few|several|both) of (people|students|children|teenagers|parents|workers|countries|cities|youngsters|adults|men|women|them|us)\\b',
+  function(m){ return '"' + m[1] + ' of" + danh từ cần "the/these/their": "' + m[1] + ' of the ' + m[2] + '" (hoặc bỏ "of": "' + m[1] + ' ' + m[2] + '").'; },
+  { skip: function(m){ return /^(them|us)$/.test(m[2]) || m[1] === 'both' && false; } });
+R('a_lot_adj', 4, '\\b(a|an) (lot|number) (?!of\\b)(?:[a-z]+)',
+  function(m){ return '"a ' + m[2] + '" phải đi với "of": "a ' + m[2] + ' of …".'; },
+  { skip: function(m, c){ var nx = c.low.slice(c.idx + m[0].length).trim().split(/\s+/)[0] || ''; return true; } });
+R('rel_which_people', 13, '\\b(people|person|man|woman|children|students|teachers|workers|parents|those|everyone|anyone|someone|doctors|drivers|citizens|users|youngsters|adults|individuals|customers|consumers|teenagers|employees|friends|children) which\\b',
+  function(m){ return 'Đại từ quan hệ chỉ NGƯỜI dùng "who/that": "' + m[1] + ' which" → "' + m[1] + ' who".'; });
+R('rel_who_things', 13, '\\b(things?|problems?|ways?|bags|products|cars|countries|cities|places|reasons|machines|plastic|technology|pollution|factories|schools|jobs|companies|governments|effects|results|animals|cars) who\\b',
+  function(m){ return 'Đại từ quan hệ chỉ VẬT dùng "which/that": "' + m[1] + ' who" → "' + m[1] + ' which".'; });
+R('rel_comma_that', 13, '[a-z], that (is|are|was|were|has|have|can|will|makes|causes|leads|helps|gives|allows|means|provides)\\b',
+  function(m){ return 'Mệnh đề quan hệ không xác định (có dấu phẩy) dùng "which", không dùng "that": ", which ' + m[1] + '…".'; },
+  { f: function(m){ return ', that ' + m[1]; }, skip: function(m, c){ return /\bit (is|was|has been)\b/.test(c.low) || /^(not|only)\b/.test(c.low); } });
+R('all_what', 13, '\\b(all|everything|something|anything|nothing|the thing|the only thing) what\\b',
+  function(m){ return '"' + m[1] + ' what" sai → "' + m[1] + ' that".'; });
+R('rel_which_pronoun', 13, '\\bwhich (?:is |are |was |were )?(?:it|they) (is|are|was|were|can|will|has|have)\\b',
+  function(){ return 'Thừa đại từ sau "which": "which" đã thay cho chủ ngữ.'; },
+  { skip: function(m){ return true; } });
+
+/* ===== 4. giới từ & cụm cố định ===== */
+var PREP_FIX = [
+ ['discuss about', 'discuss', 'Động từ "discuss" không cần giới từ: "discuss about X" → "discuss X".'],
+ ['mention about', 'mention', '"mention" không cần giới từ: "mention X".'],
+ ['emphasi[sz]e on', 'emphasize', '"emphasize" không cần giới từ: "emphasize X" (hoặc "put emphasis on X").'],
+ ['return back', 'return', '"return" đã có nghĩa "quay lại" → bỏ "back".'],
+ ['explain about', 'explain', '"explain" không cần "about": "explain X".'],
+ ['describe about', 'describe', '"describe" không cần "about".'],
+ ['contact to', 'contact', '"contact" không cần "to": "contact X".'],
+ ['reach to', 'reach', '"reach" không cần "to": "reach X".'],
+ ['enter to', 'enter', '"enter" không cần "to": "enter X".'],
+ ['marry with', 'marry', '"marry" không cần "with": "marry X".'],
+ ['resemble to', 'resemble', '"resemble" không cần "to".'],
+ ['attend to (?:the )?(?:class|school|lesson|meeting|course|university|college)', 'attend', '"attend" không cần "to": "attend a class".'],
+ ['listen (?:the |to the )?(?:music|radio|songs?|news|podcasts?|teachers?)', 'listen to', '"listen" đi với "to": "listen to music".'],
+ ['depend(?:s|ed|ing)? (?:of|in|from|to)\\b', 'depend on', '"depend" đi với "on": "depend on".'],
+ ['rely(?:ing)? (?:in|at|of|to)\\b', 'rely on', '"rely" đi với "on".'],
+ ['relies (?:in|at|of|to)\\b', 'relies on', '"rely" đi với "on".'],
+ ['focus(?:es|ed|ing)? (?:in|at|about|to)\\b', 'focus on', '"focus" đi với "on".'],
+ ['concentrate (?:in|at|to|about)\\b', 'concentrate on', '"concentrate" đi với "on".'],
+ ['interested (?:on|at|about|with|to)\\b', 'interested in', '"interested" đi với "in".'],
+ ['different with\\b', 'different from', '"different" đi với "from" (hoặc "to"), không dùng "with".'],
+ ['similar with\\b', 'similar to', '"similar" đi với "to".'],
+ ['capable to\\b', 'capable of', '"capable" đi với "of" + V-ing.'],
+ ['responsible of\\b', 'responsible for', '"responsible" đi với "for".'],
+ ['participate (?:at|to|on)\\b', 'participate in', '"participate" đi với "in".'],
+ ['suffer(?:s|ed|ing)? of\\b', 'suffer from', '"suffer" đi với "from".'],
+ ['consist (?:in|from)\\b', 'consist of', '"consist" đi với "of".'],
+ ['graduate (?:university|college|school|high school)\\b', 'graduate from', '"graduate" đi với "from".'],
+ ['pay attention (?:on|at|about|for)\\b', 'pay attention to', '"pay attention" đi với "to".'],
+ ['arrive(?:s|d)? to\\b', 'arrive at/in', '"arrive" đi với "at/in", không dùng "to".'],
+ ['go to home\\b', 'go home', '"go home" (không có "to").'],
+ ['contribute(?:s|d)? (?:for|in)\\b', 'contribute to', '"contribute" đi với "to".'],
+ ['contributing (?:for|in)\\b', 'contributing to', '"contribute" đi với "to".'],
+ ['lack(?:s|ed)? (?:in|for|from)\\b', 'lack of', '"lack" đi với "of" (hoặc ngoại động từ "lack X").'],
+ ['in the other hand\\b|in other hand\\b|on other hand\\b', 'on the other hand', '"On the other hand" (giới từ "on", có "the").'],
+ ['besides of\\b', 'besides', '"besides" không đi với "of".'],
+ ['despite of\\b', 'despite', '"despite" không đi với "of" (in spite of / despite).'],
+ ['in spite (?!of)', 'in spite of', '"in spite of" cần có "of".'],
+ ['in term of\\b|in terms (?!of)', 'in terms of', '"in terms of" (có "s" và "of").'],
+ ['in conclude\\b|in the conclusion\\b|at the conclusion\\b', 'in conclusion', '"In conclusion" (hoặc "To conclude").'],
+ ['according to me\\b|according me\\b', 'in my opinion', 'Không nói "according to me": dùng "In my opinion".'],
+ ['at nowadays\\b|in nowadays\\b|in the nowadays\\b|the nowadays\\b', 'nowadays', '"nowadays" đứng một mình, không có giới từ/mạo từ phía trước.'],
+ ['at the present\\b', 'at present', '"at present" (không có "the").'],
+ ['in the future time\\b', 'in the future', '"in the future".'],
+ ['beside that\\b', 'besides that', '"besides" (thêm s) mới có nghĩa "ngoài ra".'],
+ ['and etc\\b', 'etc.', '"etc." đã có nghĩa "và…", không dùng "and etc."'],
+ ['in my point of views?\\b|in my view point\\b', 'in my opinion', 'Dùng "In my opinion" hoặc "From my point of view".'],
+ ['in my opinion,? i (?:think|believe|feel|agree)\\b', 'In my opinion', '"In my opinion, I think" bị lặp ý: chỉ dùng một trong hai.'],
+ ['as we know that\\b', 'as we know', '"As we know" (bỏ "that").']
+];
+PREP_FIX.forEach(function(x, i){
+  R('prep' + i, 14, '\\b(?:' + x[0] + ')', function(m){ return x[2]; }, { f: function(m){ return m[0].trim(); } });
+});
+
+/* ===== 5. cấu trúc câu & liên từ ===== */
+R('although_but', 10, '^(?:although|though|even though|even if) [^.]*?, but\\b',
+  function(){ return '"Although … , but …" sai: chỉ dùng MỘT trong hai (Although … , S + V / S + V, but …).'; },
+  { f: function(){ return ', but'; } });
+R('because_so', 10, '^(?:because|since|as) [^.]*?, so\\b',
+  function(){ return '"Because … , so …" sai: chỉ dùng MỘT trong hai (Because … , S + V / … so …).'; },
+  { f: function(){ return ', so'; }, skip: function(m){ return /^as\b/.test(m[0]) && false; } });
+R('because_of_clause', 10, '\\b(because of|due to|owing to|thanks to) (it|they|he|she|we|people|there|this|that|i|you) (is|are|was|were|have|has|can|will|do|does|make|makes|cause|causes)\\b',
+  function(m){ return '"' + m[1] + '" + danh từ/V-ing; trước một mệnh đề (S + V) phải dùng "because": "because ' + m[2] + ' ' + m[3] + '…".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; } });
+R('despite_clause', 10, '\\b(despite|in spite of) (it|they|he|she|we|there|this|that|i|you) (is|are|was|were|have|has|can|will|do|does)\\b',
+  function(m){ return '"' + m[1] + '" + danh từ/V-ing, không + mệnh đề: dùng "although + S + V".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; } });
+R('comma_splice_adv', 20, '\\b[a-z]{3,}, (however|therefore|moreover|furthermore|nevertheless|consequently|thus|hence),? (?:the|a|an|it|they|we|he|she|this|these|those|people|there|many|some|more|i)\\b',
+  function(m){ return 'Hai mệnh đề đầy đủ không nối bằng dấu phẩy + "' + m[1] + '": tách thành 2 câu (dùng dấu chấm) hoặc dùng dấu chấm phẩy (;) trước "' + m[1] + '".'; },
+  { f: function(m){ return ', ' + m[1]; }, skip: function(m, c){ var w = before(c).trim().split(/\s+/); return w.length < 6 || SUBORD_START.test(c.low) && /,/.test(before(c)) === false; } });
+R('adv_no_punct', 20, '[a-z] (however|moreover|furthermore|nevertheless|consequently|therefore) (?:the|a|an|it|they|we|he|she|this|these|those|people|there|many|some|i|students|children)\\b',
+  function(m){ return 'Trước "' + m[1] + '" cần dấu chấm hoặc dấu chấm phẩy, sau "' + m[1] + '" cần dấu phẩy.'; },
+  { f: function(m){ return m[1]; }, skip: function(m, c){ return /[,;]$/.test(before(c).trim()) || /^(however|therefore)\b/.test(c.low) && c.idx < 3; } });
+R('comma_splice_pron', 20, '\\b[a-z]{3,}, (it|this|they|he|she|we|these|those|people|there|students|children|parents) (is|are|was|were|can|will|should|must|may|might|could|would|has|have|had|does|do|did|make|makes|lead|leads|cause|causes|take|takes|get|gets|become|becomes|need|needs|want|wants|use|uses|help|helps|provide|provides|give|gives|prefer|think|believe|feel|spend|spends|show|shows)\\b',
+  function(m){ return 'Lỗi nối câu bằng dấu phẩy (comma splice): hai mệnh đề đầy đủ cần "and/but/so/because", hoặc tách thành 2 câu: ", ' + m[1] + ' ' + m[2] + '…".'; },
+  { f: function(m){ return ', ' + m[1] + ' ' + m[2]; }, skip: function(m, c){
+      var b = before(c), first = c.low.split(/\s+/)[0] || '';
+      if(/^(but |and |so )?([a-z]+ing|to|in|on|at|as|for|with|by|from|after|before|during|under|over|through|given|despite|according|due|owing|instead|besides|without|within|between|among|across|about|regarding|because|if|when|while)\b/.test(c.low)) return true;
+      if(b.indexOf(',') >= 0 || /^[a-z]+ly\b|^(later|then|now|today|once|first|next|finally|thus|hence|also|still|yet|even)\b/.test(c.low) || /^to\b|\bin order to\b/.test(c.low)) return true;
+      if(/\b(because|if|when|while|although|though|since|unless|once|whenever|after|before|as soon as|with|by|through|during|without|despite)\b[^,]*$/.test(b)) return true;
+      if(SUBORD_START.test(c.low) || /^the (more|less|better|worse|higher|lower|bigger|smaller|larger|easier|harder)\b/.test(c.low) || /^(this|that|these|those)\b/.test(c.low) && false) return true;
+      if(!/\b(is|are|was|were|can|will|should|must|may|might|could|would|has|have|had|does|do|did|make|makes|lead|leads|cause|causes|take|takes|get|gets|become|becomes|need|needs|want|wants|use|uses|help|helps|provide|provides|give|gives|prefer|think|believe|feel|spend|spends|show|shows|[a-z]+s)\b/.test(b)) return true;
+      if(b.trim().split(/\s+/).length < 3) return true;
+      var segs = b.split(',');
+      if(segs.length > 1 && SUBORD_START.test(segs[segs.length - 2].trim() + ' ')) return false;
+      return false; } });
+R('frag_because', 10, '^(because|although|though|whereas|even though|even if) [^,]+$',
+  function(m){ return 'Câu bắt đầu bằng "' + m[1] + '" mà không có mệnh đề chính: thiếu dấu phẩy + mệnh đề chính, hoặc nối vào câu trước (câu chưa hoàn chỉnh).'; },
+  { f: function(m){ return m[1]; }, skip: function(m, c){ return c.low.split(/\s+/).length < 4; } });
+R('no_subject_adj', 9, '^(is|are|was|were|can|will|should|must) (very |really |so |quite )?(important|necessary|good|bad|difficult|easy|possible|true|clear|better|essential|beneficial|harmful|hard|dangerous|obvious|helpful|useful)\\b',
+  function(m){ return 'Thiếu chủ ngữ: "' + m[1].charAt(0).toUpperCase() + m[1].slice(1) + ' ' + m[3] + '…" → "It ' + m[1] + ' ' + m[3] + '…".'; },
+  { f: function(m){ return m[1] + ' ' + (m[2] || '') + m[3]; } });
+R('no_subject_have', 9, '^(have|has) (many|a|an|some|several|much|a lot|lots|numerous|various)\\b',
+  function(m){ return 'Thiếu chủ ngữ: "' + m[1] + ' ' + m[2] + '…" nghĩa là "có" → "There ' + (m[2] === 'a' || m[2] === 'an' || m[2] === 'much' ? 'is' : 'are') + ' ' + m[2] + '…".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; } });
+R('there_have', 9, '\\bthere (have|has) (many|a|an|some|several|much|a lot of|lots of|numerous|various|no|few|two|three|four|five)\\b',
+  function(m){ return '"there have/has" sai → "there is/are" (có…).'; });
+R('there_is_pl', 5, '\\bthere (is|was) (many|several|few|numerous|various|two|three|four|five|six|a lot of|lots of|a number of|a variety of|a range of)\\b',
+  function(m){ return '"there ' + m[1] + ' ' + m[2] + '" → dùng "there ' + (m[1] === 'is' ? 'are' : 'were') + '" với danh từ số nhiều.'; },
+  { skip: function(m, c){ return /\b(a lot of|lots of)\b/.test(m[2]) && /\b(of)\s+(?:the\s+)?(?:information|money|food|water|traffic|pollution|time|noise|evidence|research|knowledge|advice|work|homework|waste|rubbish|energy|space|stress|pressure|crime|violence|damage|progress|stuff)\b/.test(c.low.slice(c.idx)); } });
+R('start_conj', 20, '^(and|but|so) (?!that\\b)',
+  function(m){ return 'Văn viết học thuật không bắt đầu câu bằng "' + m[1] + '": dùng "In addition, / However, / Therefore, …".'; },
+  { f: function(m){ return m[1]; }, p: 1 });
+R('contraction', 20, '\\b(?:don\'t|doesn\'t|can\'t|won\'t|isn\'t|aren\'t|wasn\'t|weren\'t|haven\'t|hasn\'t|didn\'t|couldn\'t|shouldn\'t|wouldn\'t|it\'s|that\'s|there\'s|i\'m|they\'re|we\'re|you\'re|i\'ve|we\'ve|they\'ve|let\'s|what\'s)\\b',
+  function(m){ return 'Tránh viết tắt trong bài viết học thuật: "' + m[0] + '" → viết đầy đủ (' + ({ "don't": 'do not', "doesn't": 'does not', "can't": 'cannot', "won't": 'will not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "didn't": 'did not', "couldn't": 'could not', "shouldn't": 'should not', "wouldn't": 'would not', "it's": 'it is', "that's": 'that is', "there's": 'there is', "i'm": 'I am', "they're": 'they are', "we're": 'we are', "you're": 'you are', "i've": 'I have', "we've": 'we have', "they've": 'they have', "let's": 'let us', "what's": 'what is' })[m[0]] + ').'; },
+  { p: 1 });
+R('informal', 20, '\\b(stuff|guys|gonna|wanna|gotta|kinda|sorta|yeah|awesome|tons of|a bunch of|big deal|lots of stuff)\\b',
+  function(m){ return 'Từ quá thân mật cho bài viết học thuật: "' + m[1] + '" → dùng từ trang trọng hơn.'; },
+  { p: 1 });
+R('sp_before_punct', 20, '[a-z0-9] [,.;:!?](?:\\s|$)',
+  function(){ return 'Không có khoảng trắng trước dấu câu (. , ; : ! ?).'; },
+  { f: function(m){ return m[0].trim(); }, p: 1, skip: function(m, c){ return /\d [.,]\d/.test(m[0]) ; } });
+R('intro_comma', 20, '^(however|therefore|moreover|furthermore|in addition|for example|for instance|in conclusion|on the other hand|as a result|in contrast|consequently|nevertheless|additionally|besides|similarly|firstly|secondly|thirdly|lastly|thus|hence|in summary|to conclude|in short|of course|in fact|unfortunately|fortunately) (?!,)(?=[a-z])',
+  function(m){ return 'Sau từ nối "' + m[1] + '" ở đầu câu cần có dấu phẩy: "' + m[1].charAt(0).toUpperCase() + m[1].slice(1) + ', …".'; },
+  { f: function(m){ return m[1]; }, p: 1, skip: function(m, c){ return /^(thus|hence|besides|similarly|additionally|lastly)\b/.test(c.low) && /^(thus|hence)\b/.test(c.low) === false && false; } });
+R('spelling', 17, '\\b(' + Object.keys(SPELL).join('|') + ')\\b',
+  function(m){ return 'Sai chính tả: "' + m[1] + '" → "' + SPELL[m[1].toLowerCase()] + '".'; },
+  { skip: function(){ return false; } });
+
+
+/* ===== 6. bổ sung: modal/to/giới từ + dạng động từ sai ===== */
+var V3S = A('saves makes takes causes leads helps gives becomes reduces requires provides brings creates improves allows encourages prevents protects produces keeps gets finds knows goes comes spends wastes damages harms affects increases');
+var V3S_TO = A('saves makes takes causes leads helps gives becomes reduces requires provides brings creates improves allows encourages prevents protects produces keeps gets finds knows goes comes');
+var VERB_ONLY = A('invest improve reduce solve achieve prevent avoid ensure join attend play enjoy build protect find make take get give buy sell eat drive live stay do be have go see meet send choose reach provide encourage educate teach punish destroy replace consider accept recycle promote reward spread develop pay keep leave start begin stop');
+var PEOPLE_PL = A('people children students teenagers parents workers citizens adults youngsters employees customers consumers drivers users individuals residents tourists experts scientists teachers doctors farmers companies governments countries cities families friends animals jobs cars problems benefits advantages disadvantages effects results factors reasons skills');
+R('modal_s', 8, '\\b(can|could|will|would|should|must|may|might|shall|do|does|did|cannot|not) (' + V3S + ')\\b',
+  function(m){ var b = m[2].replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); return 'Sau "' + m[1] + '" dùng động từ nguyên mẫu (không thêm -s): "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + b + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ return m[1] === 'not' && !/\b(can|could|will|would|should|must|may|might|do|does|did)\s*$/.test(before(c).trim()) && false; } });
+R('modal_to', 8, '\\b(can|could|will|would|should|must|may|might|shall) to (' + A('be do have make take get go use protect reduce improve solve ban keep give find ensure provide') + ')\\b',
+  function(m){ return 'Sau "' + m[1] + '" KHÔNG dùng "to": "' + m[1] + ' ' + m[2] + '".'; },
+  { f: function(m){ return m[1] + ' to'; } });
+R('modal_to_any', 8, '\\b(should|must|could|would|might) to ([a-z]{3,})\\b',
+  function(m){ return 'Sau "' + m[1] + '" KHÔNG dùng "to": "' + m[1] + ' ' + m[2] + '".'; },
+  { f: function(m){ return m[1] + ' to'; } });
+R('modal_ing', 8, '\\b(can|could|will|would|should|must|may|might|shall) (?:not |never |also |always |often )?([a-z]{3,}ing)\\b',
+  function(m){ return 'Sau "' + m[1] + '" dùng động từ nguyên mẫu, không dùng V-ing: "' + m[2] + '" → "' + m[2].replace(/ing$/, '').replace(/([^aeiou])\1$/, '$1') + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[0].slice(m[1].length + 1); }, skip: function(m){ return !!NOT_ING_VERB[m[2]] || /^(being)$/.test(m[2]) && false; } });
+R('modal_past', 8, '\\b(can|could|will|would|should|must|may|might|shall|to) (lost|went|took|made|got|gave|saw|came|did|found|knew|thought|wrote|began|became|ran|grew|spent|bought|brought|taught|chose|worse)\\b',
+  function(m){ return 'Sau "' + m[1] + '" dùng động từ nguyên mẫu, không dùng quá khứ: "' + m[2] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ return m[2] === 'worse' || m[1] === 'to' && /\b(due|owing|according|compared|similar|thanks|key|solution|access|response|addition|reference|next|prior|close|relevant|contrary)\s*$/.test(before(c).trim()); } });
+R('to_s_verb', 6, '\\bto (' + V3S_TO + ')\\b',
+  function(m){ return 'Sau "to" dùng động từ nguyên mẫu: "to ' + m[1] + '" → bỏ -s.'; },
+  { f: function(m){ return 'to ' + m[1]; }, skip: function(m, c){ return /\b(due|owing|according|compared|similar|thanks|key|solution|access|response|addition|reference|attention|leads?|contributes?|contributed|related|relating|limited|exposed|committed|devoted|dedicated|opposed|object|objects|next)\s*$/.test(before(c).trim()); } });
+R('to_ing_gen', 16, '\\b(help|helps|helped|helping|chance|chances|opportunity|opportunities|try|tries|tried|want|wants|wanted|need|needs|needed|like|likes|learn|learns|able|important|necessary|easy|hard|difficult|possible|ability|decide|decides|decided|plan|plans|hope|hopes|how|children|students|people|them|us|him|her|teenagers|parents|everyone|time|way|ways|enough|better|best|good|useful|essential|vital|crucial|encourage|encourages|encouraged|allow|allows|allowed|enable|enables|force|forces|forced|ask|asks|asked|tell|tells|told|advise|advises|persuade|persuades|inspire|inspires) to ([a-z]{3,}ing)\\b',
+  function(m){ return 'Sau "to" dùng động từ nguyên mẫu, không dùng V-ing: "to ' + m[2] + '" → "to ' + m[2].replace(/ing$/, '').replace(/([^aeiou])\1$/, '$1') + '".'; },
+  { f: function(m){ return 'to ' + m[2]; }, skip: function(m){ return !!NOT_ING_VERB[m[2]]; } });
+R('prep_bare_verb', 16, '\\b(by|instead of|without|after|before|of|about|from|for|than|while|on|in|at) (' + VERB_ONLY + ')\\b(?= (?:the|a|an|their|his|her|its|our|my|your|more|less|many|much|some|any|all|clubs|people|students|friends|children|[a-z]+s)\\b|[.,;]|$)',
+  function(m){ return 'Sau giới từ "' + m[1] + '" dùng V-ing: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + (/[^aeiou][aeiou][^aeiouwxy]$/.test(m[2]) && m[2].length <= 4 ? m[2] + m[2].slice(-1) : m[2].replace(/e$/, '')) + 'ing".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ return /^(in|at|on|of|from|about)$/.test(m[1]) && /^(be|do|have|make|take|get|give|go|see|find|keep|meet|send|buy|sell|eat|drive|live|stay|play|pay|stop|start|leave|begin)$/.test(m[2]) || /\b(how|what|where|when|why|who|whether|not|to|can|will|would|should|must|may|might|could|do|does|did|let|lets|make|makes|made|help|helps|see|hear|watch|and|or|but)\s*$/.test(before(c).trim()) && /^(by|about|from|for|than|while|on|in|at|of)$/.test(m[1]) && false || /\b(the|a|an|this|that|these|those|my|your|his|her|their|our|its)\s*$/.test(before(c).trim()); } });
+R('prefer_bare', 16, '\\bprefer (live|work|study|stay|eat|buy|use|play|travel|spend) (?=in|at|on|with|a|an|the|to|alone|outside|abroad|online|from|by|near)',
+  function(m){ return '"prefer" + V-ing hoặc "to + V": "prefer ' + m[1] + '" → "prefer ' + m[1].replace(/e$/, '') + 'ing / prefer to ' + m[1] + '".'; },
+  { f: function(m){ return 'prefer ' + m[1]; } });
+R('to_missing', 16, '\\b(need|needs|needed|want|wants|wanted|hope|hopes|plan|plans|decide|decides|decided|try|tries|tried|tend|tends|manage|manages|managed|refuse|refuses|expect|expects|promise|promises|agree|agrees|afford|fail|fails|choose|chooses|ought) (' + VERB_ONLY + ')\\b(?= (?:the|a|an|their|his|her|its|our|my|your|more|less|many|much|some|any|all|people|students|them|us|it)\\b)',
+  function(m){ return 'Sau "' + m[1] + '" cần "to + V": "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' to ' + m[2] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ return /\b(to|that|the|a|an|will|can|would|should|must|may|might|could|do|does|did)\s*$/.test(before(c).trim()) && /^(need|needs|plan|plans|try|tries|hope|hopes|promise|promises|agree|agrees|decide)$/.test(m[1]) && /\b(the|a|an)\s*$/.test(before(c).trim()); } });
+R('spend_to', 16, '\\bspend(?:s|ing)? (?:a lot of |much |most of their |too much |more |most of his |most of her )?(?:time|money|hours|days|years) to (play|watch|use|study|work|read|do|surf|chat|browse|scroll|talk|learn|travel|shop)\\b',
+  function(m){ return '"spend time + V-ing" (không dùng "to V"): "to ' + m[1] + '" → "' + m[1].replace(/e$/, '') + 'ing".'; },
+  { f: function(m){ return 'to ' + m[1]; } });
+R('pronoun_s_base', 5, '\\b(it|he|she) (?:also |always |often |usually |sometimes |even |really |just |still |only |not |never )?(help|make|cause|lead|have|do|take|give|bring|allow|require|provide|need|want|become|improve|reduce|increase|affect|play|show|keep|get|use|save|waste|create|encourage|prevent|protect|produce|spend|seem|tend|remain|continue|mean|contain|depend|rely|result|involve|offer|cost|lose|go|come|know|think|feel|say|look)\\b(?! (?:to|that|as)\\b)',
+  function(m){ return 'Chủ ngữ "' + m[1] + '" (ngôi 3 số ít) → động từ thêm -s/-es: "' + m[0].split(' ').slice(-1)[0] + '" → "' + m[0].split(' ').slice(-1)[0].replace(/^have$/, 'has').replace(/^do$/, 'does').replace(/^go$/, 'goes').replace(/y$/, 'ies').replace(/^(.*[^s])$/, function(x){ return /(ies|s|oes|has|does)$/.test(x) ? x : (/(sh|ch|x|ss)$/.test(x) ? x + 'es' : x + 's'); }) + '".'; },
+  { f: function(m){ return m[0]; }, skip: function(m, c){ return /\b(let|make|makes|made|help|helps|see|sees|watch|hear|that|than|and|or|to|will|would|can|could|should|must|may|might|do|does|did|not|if|whether|how|what|why|where|when|who|which|because|so|then|but|although|though|while|since|as|unless|until|before|after|once|than|like)\s*$/.test(before(c).trim()) && /^(let|make|makes|made|help|helps|see|sees|watch|hear|to|will|would|can|could|should|must|may|might|do|does|did|not)$/.test(before(c).trim().split(/\s+/).pop()) || /\b(the|a|an|that|this|these|those|each|every|some|any|no)\s*$/.test(before(c).trim()) && false; } });
+R('people_sg', 5, '\\b(' + Object.keys(PLN).join('|') + '|people|police|children|men|women|many people|most people|some people|other people|young people|old people|a lot of people|all people|these people|those people|few people|parents|students|teenagers|workers|citizens|adults|youngsters|drivers|customers|consumers|users|experts|scientists|teachers|doctors|farmers|companies|governments|countries|cities|families|friends|animals|employers|employees|residents|tourists|individuals|researchers|critics|supporters|opponents|youths|kids|learners|pupils|graduates|patients|athletes|players|writers|politicians|leaders|managers|members|owners|neighbours|neighbors|criminals|offenders|victims|authorities) (is|has|was|does|[a-z]{3,}s|believes|argues|says|thinks|spends|makes|takes|gives|wants|needs|likes|prefers|feels|tends|uses|lives|works|goes|comes|finds|knows|sees|gets|becomes|causes|leads|helps|provides|requires|chooses|loses|suffers|pays|buys|loves|hates|enjoys|claims|suggests|states|agrees|disagrees|considers|supports|opposes|worries|travels|studies|plays|watches|reads|writes|learns|teaches|stays|keeps|brings|builds|creates|earns|spends|wastes|damages|harms|affects|increases|reduces|prevents|protects|produces|encourages|allows|enables|forces|offers|avoids|decides|expects|hopes|plans|tries|asks|tells|shows|moves|joins|meets|follows|leaves|starts|stops|begins|ends|runs)\\b',
+  function(m){ var v = m[2]; var fx = ({ is: 'are', has: 'have', was: 'were', does: 'do' })[v] || v.replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); return 'Chủ ngữ số nhiều "' + m[1] + '" → động từ số nhiều: "' + v + '" → "' + fx + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){
+      if(!/^(is|has|was|does)$/.test(m[2]) && (!verbish(m[2]) || NOUNISH_S[m[2]] || /^(its|this|plus|always|sometimes|perhaps|thus|gas|bias|class|business|process|access|success|stress|progress|address|focus|bonus|virus|status|campus|lens|crisis|basis|analysis|series|species|news|physics|economics|politics|mathematics|maths|athletics|ethics|statistics|means)$/.test(m[2]))) return true;
+      var b = before(c).trim(), toks = b.split(/\s+/).filter(Boolean), last = toks[toks.length - 1] || '';
+      if(/^(which|what|how|where|why|when|who|whom|whose|is|are|do|does|did|can|will|to)\b/.test(c.low) || (/^[a-z]+ing\b/.test(c.low) && !NOT_ING_VERB[c.low.split(' ')[0]] && c.idx < 60)) return true;
+      if(toks.slice(-7).some(function(t){ return /^(in|on|among|with|from|by|for|at|about|between|regarding|concerning|within|under|over|through|across|to|than|after|before|during|against|into|like|that|which|of)$/.test(t); }) && !/^(many|most|some|young|other|few|all)\s/.test(m[1])) return true;
+      if(/^(of|each|every|either|neither|one|any|the number|amount|and|or|with|by|from|that|which|whose|than)$/.test(last) && /^(of|each|every|either|neither|one|any)$/.test(last)) return true;
+      if(toks.slice(-6).indexOf('of') >= 0 && !/^(many|most|some|few|all|these|those|young|old|other|a lot of)/.test(m[1])) return true;
+      if(/^(in|on|at|for|with|from|by|to|about|like|as|per|into|during|after|before|through|without|within|under|over|among|between|against)$/.test(last) && !/^(many|most|some|young)/.test(m[1]) && false) return true;
+      return false; } });
+R('rel_who_sg', 5, '\\b(people|children|students|parents|workers|teachers|adults|teenagers|citizens|drivers|users|customers|employers|employees|youngsters|those|friends|doctors|experts|companies|governments|countries|animals|things|jobs|cars|bags|products|factories|schools|problems|solutions|benefits|reasons|ways|methods|laws|rules|policies|programmes|programs) (who|that|which) (is|has|was|does|loses|needs|wants|prefers|tends|lives|works|likes|spends|makes|takes|causes|leads|helps|provides|requires|gives|uses|plays|believes|thinks|feels|comes|goes|gets|finds|knows|seems|continues|remains|keeps|brings|creates|improves|reduces|increases|affects|damages|harms|allows|encourages|prevents|protects|produces|breaks|commits|suffers|pays|buys|sells|owns|drives|smokes|drinks|eats|studies|travels|learns|teaches|trains|earns)\\b',
+  function(m){ var v = m[3]; var fx = ({ is: 'are', has: 'have', was: 'were', does: 'do' })[v] || v.replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); return 'Sau "' + m[2] + '" thay cho "' + m[1] + '" (số nhiều) → động từ số nhiều: "' + v + '" → "' + fx + '".'; },
+  { f: function(m){ return m[2] + ' ' + m[3]; }, skip: function(m){ return m[1] === 'those' && false; } });
+R('sing_start_noun', 1, '^(' + Object.keys(NS).join('|') + ') (should|can|must|will|may|might|could|would|who|which|is|has|does|need|needs|do|have)\\b',
+  function(m){ return 'Danh từ đếm được số ít "' + m[1] + '" đứng đầu câu cần mạo từ (a/the…) hoặc dùng số nhiều ("' + plural(m[1]) + '").'; },
+  { f: function(m){ return m[1]; }, skip: function(m){ return /^(this|that|reason|way|thing|cause|effect|fact|result)$/.test(m[1]); } });
+R('different_sing', 1, '\\b(from|in|between|among|with|to|for|about|of) different (' + Object.keys(NS).join('|') + ')\\b(?!\\s*(?:of\\b|[-\'’]|s\\b))',
+  function(m){ return '"different" + danh từ số nhiều khi nói chung: "different ' + m[2] + '" → "different ' + plural(m[2]) + '".'; },
+  { f: function(m){ return 'different ' + m[2]; } });
+R('many_unc', 4, '\\b(many|a few|few|several|these|those) (harm|damage|pollution|traffic|money|information|education|advice|equipment|knowledge|evidence|research|homework|progress|furniture|luggage|rubbish|garbage|noise|stress|pressure|crime|violence|waste|food|water)\\b(?!\\s*(?:s\\b))',
+  function(m){ return '"' + m[2] + '" là danh từ không đếm được → không dùng "' + m[1] + '" (dùng "much / a lot of / a little").'; });
+R('plural_unc2', 2, '\\b(transports|entertainments|sciences|jobss|informations|advices|furnitures|equipments|knowledges|educations|healths|happinesses|evidencess)\\b',
+  function(m){ return '"' + m[1] + '" dạng sai/không đếm được: bỏ -s ("' + m[1].replace(/s$/, '') + '").'; },
+  { skip: function(m){ return m[1] === 'sciences' || m[1] === 'rised'; } });
+R('a_adj_pl', 1, '\\ba (?:[a-z]+ )?(resources|skills|benefits|facilities|opportunities|chances|activities|ideas|habits|laws|rules|jobs|ways|problems|reasons|results|effects|solutions|measures|choices|options)\\b(?! (?:of|that|which))',
+  function(m){ return '"a" đi với danh từ số ít: "' + m[1] + '" → "' + m[1].replace(/ies$/, 'y').replace(/s$/, '') + '".'; },
+  { f: function(m){ return m[0]; }, skip: function(m, c){ return /^a (lot|number|variety|range|series|couple|few|wide|great|large|growing|huge|small|total|vast|good|bad|total)\b/.test(m[0]) && /^(a (?:wide|great|large|growing|huge|small|good|bad|vast|total) (?:variety|range|number|amount|deal))/.test(c.low.slice(c.idx)) || /^a (lot|number|variety|range|series|couple|few)\b/.test(m[0]) || /\b(variety|range|number|series|couple|lot|total|group|set|pair|majority|minority|amount|deal)\s+of\b/.test(c.low.slice(c.idx - 20, c.idx + m[0].length)); } });
+R('the_econ', 17, '\\bthe economic\\b(?! (?:growth|development|crisis|situation|system|impact|benefits?|activity|activities|conditions|problems?|policy|policies|reasons?|status|factors?|damage|cost|costs|recession|downturn|stability|progress|power|performance|reform|reforms|inequality|opportunities|pressure|burden|changes?|issues?|aspects?|sectors?|hardship|difficulties|health|prosperity|success|benefit|well-being|wellbeing|incentives?|security|strength|output|future|environment|and|or|but|,))',
+  function(){ return '"the economic" là tính từ: dùng danh từ "the economy" (hoặc "economic + danh từ").'; },
+  { f: function(){ return 'the economic'; } });
+R('the_abstract', 3, '\\b(of|with|in|from|about|for) the (technology|tourism|pollution|unemployment|poverty|globali[sz]ation|education|happiness)(?= ?[,.;]| (?:people|we|students|children|everyone|many|more|all|and|nowadays))',
+  function(m){ return 'Danh từ trừu tượng nói chung không dùng "the": "' + m[1] + ' the ' + m[2] + '" → "' + m[1] + ' ' + m[2] + '".'; },
+  { f: function(m){ return 'the ' + m[2]; } });
+R('be_become', 7, '\\b(is|are|was|were|am|be|been) become\\b',
+  function(m){ return '"' + m[1] + ' become" sai: dùng "become(s)" hoặc "have/has become" ("are becoming").'; });
+R('be_base3', 12, '\\b(is|are|was|were|be|been|being) (teach|tell|write|hold|keep|leave|pay|speak|break|steal|understand|forbid|grow|draw|forget|throw|lose|win|build|hide|wear|feed|sell|buy|send)\\b(?! (?:to|up|out|off|about|on|in)\\b)(?! (?:the|a|an|their|his|her|its|my|your|our)\\b)',
+  function(m){ return 'Câu bị động = be + V3 (quá khứ phân từ), không dùng nguyên mẫu: "' + m[1] + ' ' + m[2] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; } });
+R('sv_head_pl', 5, '\\b(advantages|disadvantages|benefits|effects|reasons|causes|problems|results|impacts|consequences|ways|methods|solutions|dangers|risks|aims|goals|features|characteristics|differences|similarities|reasons|factors|signs|symptoms|issues|challenges|needs|rights|duties|responsibilities|skills|habits|conditions|types|kinds|examples|steps|measures|strategies) of ((?:[a-z]+ ){1,6}?)(is|was|has|does)\\b',
+  function(m){ return 'Chủ ngữ chính là "' + m[1] + '" (số nhiều) → động từ số nhiều: "' + m[3] + '" → "' + ({ is: 'are', was: 'were', has: 'have', does: 'do' })[m[3]] + '".'; },
+  { f: function(m){ return m[3]; }, skip: function(m, c){ return /\b(that|which|who|whose|there|here|where|when|what|how|why|because|if|and|or|but|while|as|so|then|than|it|this|he|she)\b|,/.test(m[2]) || /\b(one|each|some|many|most|none|any|either|neither|all) of (the |these |those |their |our )?(?:[a-z]+ ){0,3}$/.test(before(c)) || /^(one|each)\b/.test(c.low); } });
+R('sv_head_sg', 5, '\\b(?:the |a )(food|number|rate|price|cost|use|quality|level|amount|lack|importance|development|growth|increase|rise|decline|spread|impact|effect|percentage|proportion|cause|reason|price|population|popularity|availability|age|height|speed|size|safety|health) (?:of|in|on|at|for|with|by|from) ((?:[a-z]+ ){1,6}?)(are|were|have)\\b',
+  function(m){ return 'Chủ ngữ chính là "' + m[1] + '" (số ít) → động từ số ít: "' + m[3] + '" → "' + ({ are: 'is', were: 'was', have: 'has' })[m[3]] + '".'; },
+  { f: function(m){ return m[3]; }, skip: function(m, c){ return /\b(that|which|who|whose|there|here|where|when|what|how|why|because|if|and|or|but|while|as|so|then|than|they|these|those|people|we)\b|,/.test(m[2]) || /\b(of|in|on|at|regarding|about|with|from|for|by|to|and|between|among|that|which|concerning)\s*$/.test(before(c).trim()); } });
+R('rate_have', 5, '\\b(rate|number|level|price|cost|amount|percentage|proportion|population|quality|use|figure|total) (have|are|were|do)\\b(?! (?:to|you|we|they|people))',
+  function(m){ return 'Chủ ngữ "' + m[1] + '" số ít → "' + ({ have: 'has', are: 'is', were: 'was', 'do': 'does' })[m[2]] + '" (không dùng "' + m[2] + '").'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ return /\b(of|the|and|or|these|those|many|all)\s*$/.test(before(c).trim()) && /\b(of|many|all|these|those|and|or)\s*$/.test(before(c).trim()) || /\b(that|which|who|what|where|how|why)\s*$/.test(before(c).trim()); } });
+R('unc_noun_base', 5, '\\b(pollution|education|technology|information|traffic|unemployment|poverty|obesity|violence|tourism|corruption|globali[sz]ation|inflation|congestion|crime|stress|smoking|waste|energy|water|health|knowledge|money|software|research|evidence) (make|cause|help|lead|have|do|provide|bring|create|affect|improve|reduce|increase|need|become|give|take|allow|require|use|show|play|keep|harm|damage|encourage|prevent|protect|produce|contribute|result|remain|become|spread|rise|grow|fall)\\b(?! (?:to|more|less)\\b(?! (?:a|an|the)))',
+  function(m){ return 'Chủ ngữ không đếm được / số ít "' + m[1] + '" → động từ thêm -s: "' + m[2] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ var b = before(c).trim(), last = b.split(/\s+/).pop() || ''; return !( /^(the|air|water|noise|plastic|environmental|social|traffic|noise|this|that|and|or|,|)$/.test(last) || b === '' || /[,;]$/.test(b) ) || /^(and|or)$/.test(last) && false || /\b(to|can|will|would|should|must|may|might|could|do|does|did|not|and|or|of|help|helps|reduce|prevent|stop|fight|tackle|solve|improve|increase|cause|causes|about|for|with|by|from|through|against|without|on|in|at|than|like|using|use|uses|used)\s*$/.test(b); } });
+R('gerund_subj_base', 5, '^(?:[a-z]+ing)(?: [a-z]+){0,6}? (make|cause|help|lead|have|do|provide|bring|create|affect|improve|reduce|increase|give|take|allow|require|save|keep|protect|produce|encourage|prevent|harm|damage|become|play|seem|show|cost|waste)\\b(?= (?:the|a|an|their|his|her|its|our|my|your|more|less|many|much|some|any|all|people|students|them|us|it|children|time|money|you|me|him|serious|big|great|good|bad|huge|very|our)\\b)',
+  function(m){ return 'Chủ ngữ là cụm V-ing (số ít) → động từ thêm -s: "' + m[1] + '" → "' + m[1].replace(/^have$/, 'has').replace(/^do$/, 'does').replace(/y$/, 'ies').replace(/^(.*[^s])$/, function(x){ return /(ies|has|does)$/.test(x) ? x : (/(sh|ch|x|ss)$/.test(x) ? x + 'es' : x + 's'); }) + '".'; },
+  { f: function(m){ return m[1]; }, skip: function(m){ var w = m[0].split(' '); return w.length < 2 || /,/.test(m[0]) || /\b(that|which|who|and|or|they|we|people|students|children|parents|workers|many|some|these|those|are|is|can|will|to|for|of|in|on|at|by|with)\b/.test(w.slice(1, -1).join(' ')) && !/\b(of|in|on|for|a|the|foreign|new|more|their|his|her)\b/.test(w.slice(1, -1).join(' ')); } });
+R('sg_subj_base', 5, '^(?:the |a |an )?(?:[a-z]+ ){0,2}?(language|waste|home|work|exercise|internet|life|school|money|time|travel|food|water|smoking|music|sport|sports|reading|health|nature|study|studying|teacher|student|government|company|child|person|parent) (make|cause|help|lead|have|do|provide|bring|create|affect|improve|reduce|increase|give|take|allow|require|save|keep|protect|produce|encourage|prevent|harm|damage|become|play|seem|show|cost|waste|need|want|use|get)\\b(?= (?:the|a|an|their|his|her|its|our|my|your|more|less|many|much|some|any|all|people|students|them|us|it|children|time|money|you|me|him|serious|big|great|good|bad|huge|very|our)\\b)',
+  function(m){ return 'Chủ ngữ số ít "' + m[1] + '" → động từ thêm -s: "' + m[2] + '" → "' + m[2].replace(/^have$/, 'has').replace(/^do$/, 'does').replace(/y$/, 'ies').replace(/^(.*[^s])$/, function(x){ return /(ies|has|does)$/.test(x) ? x : (/(sh|ch|x|ss)$/.test(x) ? x + 'es' : x + 's'); }) + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, skip: function(m, c){ return c.idx > 2 && !/^(the|a|an) /.test(c.low) && false; } });
+R('past_marker_base', 7, '\\b(?:yesterday|last (?:week|month|year|night|summer|decade|century)|\\d+ (?:years?|months?|weeks?|days?|decades?) ago|in (?:19\\d\\d|20[01]\\d))\\b,? [^.;,]{0,70}? (increase|rise|fall|decrease|grow|decline|drop|go|come|become|take|make|get|use|buy|spend|cost|rise|think|believe|prefer|travel|study|live|work|use|want|need|have|are|is)\\b(?! (?:to|up|by)\\b(?!\\s*\\d))',
+  function(m){ return 'Có mốc thời gian quá khứ → dùng thì quá khứ đơn: "' + m[1] + '" → V2 (quá khứ).'; },
+  { f: function(m){ return m[1]; }, skip: function(m, c){ var w = m[0].split(' '); var k = m[0].lastIndexOf(m[1]); var pre = m[0].slice(0, k).trim().split(/\s+/).pop() || ''; return /^(to|will|would|can|could|should|must|may|might|did|not|and|or|that|which|who|of|in|for|from|by|with|the|a|an|their|his|her|its|our|more|less|many|much|some|any|all|no|every|each|other|this|these|those|such|use|cost|rise|fall|drop|growth|increase|decrease|decline|go|come|take|make|get|has|have|had|be|been|being|is|are|was|were|am|than|as|but|because|if|when|while|so|still|also|even|just|only|now)$/.test(pre) && !/^(people|students|children|parents|workers|tourists|companies|prices|rates|numbers|figures|sales|costs|wages|salaries|governments|countries)$/.test(pre) || /\b(today|now|nowadays|currently|at present|still|these days|than|compared|since|that|which|who|because|while)\b/.test(m[0]); } });
+
+/* chữ hoa (dùng câu gốc) */
+var PROPER = /\b(vietnam|vietnamese|english|american|america|asia|asian|europe|european|china|chinese|japan|japanese|korea|korean|london|hanoi|australia|australian|french|france|germany|german|singapore|thailand|india|indian|russia|russian|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|facebook|youtube|tiktok|google)\b/g;
+
+function normalize(raw){ return String(raw).replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase(); }
+
+function check(raw){
+  var low = normalize(raw), out = [], seen = {};
+  function push(e){ var w = e.f.toLowerCase().split(' '); var k = e.t[0] + '|' + e.f.toLowerCase(); var k2 = e.t[0] + '|~' + w[w.length - 1]; if(seen[k] || (e.t[0] === 5 && seen[k2])) return; seen[k] = 1; seen[k2] = 1; out.push(e); }
+  RULES.forEach(function(r){
+    r.re.lastIndex = 0; var m, guard = 0;
+    while((m = r.re.exec(low)) && guard++ < 50){
+      if(m[0] === ''){ r.re.lastIndex++; continue; }
+      var c = { low: low, idx: m.index, raw: raw };
+      var skip = false; try{ skip = r.skip && r.skip(m, c); }catch(e){ skip = true; }
+      if(skip) continue;
+      var f = ''; try{ f = (r.f ? r.f(m) : m[0]).trim(); }catch(e){ f = m[0].trim(); }
+      var msg = ''; try{ msg = r.msg(m, c); }catch(e){ msg = 'Lỗi ngữ pháp: "' + f + '".'; }
+      push({ t: [r.t], m: msg, p: r.p, f: f, id: r.id });
+      if(r.re.lastIndex <= m.index) r.re.lastIndex = m.index + 1;
+    }
+  });
+  var pm, rawS = String(raw);
+  PROPER.lastIndex = 0;
+  while((pm = PROPER.exec(rawS))){ if(pm[0] === pm[0].toLowerCase() && !/^(may)$/.test(pm[0])) push({ t: [20], m: 'Tên riêng / ngôn ngữ / quốc tịch / tháng phải viết hoa: "' + pm[0] + '" → "' + pm[0].charAt(0).toUpperCase() + pm[0].slice(1) + '".', p: 1, f: pm[0] }); }
+  return out;
+}
+root.GRAM_PLUS = { check: check, _rules: RULES };
+})(typeof window !== 'undefined' ? window : globalThis);

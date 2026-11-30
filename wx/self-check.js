@@ -135,6 +135,11 @@ function grammar(text){
   var n=G.normEn(raw),E=G.generic?G.generic(raw,n,{punct:true}):[];
   var X=[];E.forEach(function(e){X.push({t:[e.t],m:e.m,p:e.p,f:e.f});});
   extra(raw,n).forEach(function(e){X.push(e);});
+  /* bộ bắt lỗi mở rộng (js/gram-plus.js): quét mọi vị trí trong câu, bỏ lỗi trùng với lỗi đã có */
+  if(root.GRAM_PLUS){var GP=[];try{GP=root.GRAM_PLUS.check(raw)||[];}catch(_){GP=[];}
+   GP.forEach(function(e){var f=(e.f||'').toLowerCase().trim();
+    var dup=X.some(function(o){var g=(o.f||'').toLowerCase().trim();return o.m===e.m||(f&&g&&(f.indexOf(g)>=0||g.indexOf(f)>=0)&&o.t[0]===e.t[0]);});
+    if(!dup)X.push({t:e.t,m:e.m,p:e.p,f:e.f});});}
   var mine=[];
   X.forEach(function(e){var key=e.t.join(',')+'|'+e.m;if(seen[key]>=2)return;seen[key]=(seen[key]||0)+1;mine.push(e);pen+=e.p;});
   if(mine.length)res.push({s:raw,e:mine});
