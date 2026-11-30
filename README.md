@@ -17,3 +17,9 @@ Chưa có trong repo: audio và video (quá nặng). `index.html` là bản chí
 
 ## Tự chấm bài Writing (wx/self-check.js)
 Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với hình (các ý/bước, thứ tự, mở bài, overview, từ nối, bị động) và (2) ngữ pháp, dùng `GPG.generic` của `js/gp-grader.js` + vài lỗi riêng của bài process. Chạy offline. Áp dụng cho weather, rain, bamboo (qua `wxMount` opts.selfCheck) và brick (`wx/brick.html`).
+
+
+## Bài 5 · Sốt cà chua (ketchup)
+- `wx/ketchup.js` (bước 1–5 + dữ liệu), `wx/ketchup2.js` (6–10), `wx/ketchup3.js` (11–15 + bước ghép thứ tự); dùng `window.KTU` (tiện ích vẽ chai, xe, vật rơi có trọng lực).
+- Hình đề `wx/img/process-ketchup.jpg` hiển thị cuối trang viết (`imgBottom:true`).
+- Tự chấm: `LES.ketchup` trong `wx/self-check.js` (15 ý, tối thiểu 6 câu bị động).

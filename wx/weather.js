@@ -569,7 +569,7 @@ function wxMount(root,opts){opts=opts||{};var C=opts.cfg||WX_WEATHER,STEPS=C.ste
  function reveal(quiet){var s=STEPS[cur];if(quiet&&s.act){clr();svg.innerHTML='';setP(svg,'act');s.act(mkApi(true));}$('taskBox').classList.add('hide');$('reveal').classList.remove('hide');$('enS').innerHTML=s.en;$('viS').textContent=s.vi;
   var kv=(C.kv&&C.kv[cur])||[0,1];$('vocab').innerHTML=kv.map(function(i){var v=s.vocab[i];return v?'<div class="cell"><b>'+v[0]+'</b> = '+v[1]+'</div>':'';}).join('');
   if(quiet&&s.seq){setP(svg,s.seq.map(function(q){return q[1];}).join(' '));}
-  if(quiet&&s.order){svg.innerHTML=defs()+s.orderScene(C.order.length);setP(svg,'p1 p2');}
+  if(quiet&&s.order&&!s.act){svg.innerHTML=defs()+s.orderScene(C.order.length);setP(svg,'p1 p2');}
   if(quiet&&s.multi)setP(svg,s.multi.map(function(m){return m[1];}).join(' ')+(s.multiSeq?' p2':''));if(quiet&&s.quiz)setP(svg,'p1 p2 p3');
   if(!quiet){var d=$('reveal');if(d.scrollIntoView)try{d.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}}
  $('skip').onclick=function(){clr();done[cur]=true;$('next').disabled=false;paintMap();reveal(true);};
@@ -584,7 +584,8 @@ function wxMount(root,opts){opts=opts||{};var C=opts.cfg||WX_WEATHER,STEPS=C.ste
  var recEl=$('rec');function showFin(){clr();S('play').classList.add('hide');S('fin').classList.remove('hide');recEl.innerHTML='';STEPS.forEach(function(s){var li=document.createElement('li');li.innerHTML=s.en;recEl.appendChild(li);});if(S('fin').scrollIntoView)try{S('fin').scrollIntoView({block:'start'});}catch(e){}}
  $('again').onclick=function(){done=[];S('fin').classList.add('hide');S('write').classList.add('hide');S('play').classList.remove('hide');go(0);};
  $('frame').innerHTML=C.frame.map(function(t){return '<li>'+t+'</li>';}).join('');
- $('diag').innerHTML=C.img?'<img class="wimg" alt="'+C.title+'" src="'+C.img+'">':wxFlowSvg(STEPS.filter(function(s){return !s.order;}).map(function(s){return [s.ic,s.e];}));
+ if(C.imgBottom){var dg0=$('diag');$('wact').parentNode.appendChild(dg0);dg0.style.marginTop='16px';}
+ $('diag').innerHTML=C.img?(C.imgBottom?'<div style="font-weight:900;font-size:15px;margin:2px 0 2px">🖼️ Hình đề bài (nhìn hình khi viết)</div>':'')+'<img class="wimg" alt="'+C.title+'" src="'+C.img+'">':wxFlowSvg(STEPS.filter(function(s){return !s.order;}).map(function(s){return [s.ic,s.e];}));
  var ta=$('ta'),wc=$('wc');try{ta.value=localStorage.getItem(key)||'';}catch(e){}
  function count(){var n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' từ'+(n>=150?' ✔':' (cần ≥150)');wc.className='wc'+(n>=150?' ok':'');return n;}
  ta.addEventListener('input',function(){count();try{localStorage.setItem(key,ta.value);$('saved').textContent='Đã lưu nháp trên máy';}catch(e){}if(opts.onDraft)opts.onDraft(ta.value);});count();
@@ -754,7 +755,7 @@ window.wxMount=wxMount;window.WX_WEATHER=WX_WEATHER;window.WX_RAIN=WX_RAIN;windo
   var host=document.getElementById('practiceHostW'),btn=document.getElementById('prSkW');
   if(!host||!btn)return;
   var bar=btn.parentNode,box=null;
-  var LESSONS=[{id:'brick',ic:'🧱',t:'Bài 1 · Nhà máy gạch',s:'Brick factory',d:'Chạy 10 cái máy để hiểu cách làm gạch, rồi viết bài'},{id:'weather',ic:'🌦️',t:'Bài 2 · Dự báo thời tiết',s:'Cơ quan Khí tượng Úc',d:'Chơi qua các giai đoạn rồi viết bài'},{id:'rain',ic:'🏜️',t:'Bài 3 · Sa mạc bóng mưa',s:'Rain-shadow deserts',d:'Xem gió ẩm biến thành sa mạc, rồi viết bài'},{id:'bamboo',ic:'🎋',t:'Bài 4 · Vải làm từ tre',s:'Bamboo fabric',d:'Đi từ cây tre đến quần áo, rồi viết bài'}];
+  var LESSONS=[{id:'brick',ic:'🧱',t:'Bài 1 · Nhà máy gạch',s:'Brick factory',d:'Chạy 10 cái máy để hiểu cách làm gạch, rồi viết bài'},{id:'weather',ic:'🌦️',t:'Bài 2 · Dự báo thời tiết',s:'Cơ quan Khí tượng Úc',d:'Chơi qua các giai đoạn rồi viết bài'},{id:'rain',ic:'🏜️',t:'Bài 3 · Sa mạc bóng mưa',s:'Rain-shadow deserts',d:'Xem gió ẩm biến thành sa mạc, rồi viết bài'},{id:'bamboo',ic:'🎋',t:'Bài 4 · Vải làm từ tre',s:'Bamboo fabric',d:'Đi từ cây tre đến quần áo, rồi viết bài'},{id:'ketchup',ic:'🍅',t:'Bài 5 · Làm sốt cà chua',s:'Ketchup production',d:'15 giai đoạn từ cà chua ngoài đồng đến chai sốt, rồi viết bài'}];
   function list(){
     host.textContent='';
     var h=document.createElement('div');h.style.cssText='margin:6px 0 10px;font-weight:800;font-size:18px';h.textContent='✍️ Chọn bài Writing';host.appendChild(h);
@@ -778,7 +779,7 @@ window.wxMount=wxMount;window.WX_WEATHER=WX_WEATHER;window.WX_RAIN=WX_RAIN;windo
       return;
     }
     box=document.createElement('div');host.appendChild(box);
-    wxMount(box,{cfg:({weather:window.WX_WEATHER,rain:window.WX_RAIN,bamboo:window.WX_BAMBOO})[L.id],selfCheck:L.id});
+    wxMount(box,{cfg:({weather:window.WX_WEATHER,rain:window.WX_RAIN,bamboo:window.WX_BAMBOO,ketchup:window.WX_KETCHUP})[L.id],selfCheck:L.id});
   }
   function other(){return bar.querySelectorAll('.pr-sk');}
   btn.addEventListener('click',function(){
