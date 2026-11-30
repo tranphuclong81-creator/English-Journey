@@ -1008,6 +1008,9 @@ IR('into_sg', 1, '\\b(cut|cuts|sliced|slice|chopped|chop|divided|divide|broken|b
 IR('with_temperature', 3, '\\b(with|at) (temperature)\\b(?! of\\b)',
   function(m){ return 'Thiếu mạo từ: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' a ' + m[2] + ' of …" (vd: "at a temperature of 200°C", "under high pressure").'; },
   { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' a ' + m[2] + ' of'; } });
+IR('adj_temperature', 3, '\\b(with|at|under|in|to|from) ((?:very |extremely |fairly )?(?:high|low|extreme|moderate|constant|certain|specific|particular|hot|cold|warm|different|stable|steady|suitable|right|proper|controlled|fixed|same)) temperature\\b(?!s)',
+  function(m){ return 'Thiếu mạo từ: "temperature" (nhiệt độ cụ thể) là danh từ số ít đếm được → "' + m[1] + ' a ' + m[2] + ' temperature" (hoặc "at ' + m[2] + ' temperatures" nếu nói chung chung).'; },
+  { f: function(m){ return m[1] + ' ' + m[2] + ' temperature'; }, x: function(m){ return m[1] + ' a ' + m[2] + ' temperature'; } });
 IR('remove_in', 14, '\\b(remove|removes|removed|removing|get rid of|gets rid of|filter|filters|filtered|filtering) (?:the |all |any )?(dirt|stones|impurities|rocks|unwanted materials|waste|air|water|dust|sand|particles|rubbish) in\\b',
   function(m){ return 'Giới từ sau "remove … ": tách thứ gì RA KHỎI cái gì → "from": "' + m[0] + '" → "' + m[0].replace(/ in$/, ' from') + ' the …".'; },
   { f: function(m){ return m[0]; }, x: function(m){ return m[0].replace(/ in$/, ' from'); } });
