@@ -109,7 +109,7 @@ function sentences(t){var out=[],paras=[],prev=null;
  });
  paras.forEach(function(p){
   p=p.replace(ABBR,function(m){return m.replace(/\./g,'\u0002');});
-  p.split(/(?<=[.!?]["')”’]*)\s+(?=[A-Z"(\[“‘'])/).forEach(function(s){
+  p.split(/(?<=[a-z]{2}[.!?]["')”’]*|[.!?]["')”’]*(?=\s+[A-Z"(\[“‘']))\s+(?=[A-Za-z"(\[“‘'])/).forEach(function(s){
    s=s.replace(/\u0002/g,'.').replace(/^[-•*–—]+\s+/,'').trim();
    if(s&&!(paras.length>1&&s===p&&s.split(' ').length<=6&&!/[.!?:)"\u201d]$/.test(s)))out.push(s);});
  });
@@ -129,19 +129,19 @@ function extra(raw,n){
  if((m=raw.match(/[a-z0-9\u00b0%] (The|Then|Next|After|Finally|First|Firstly|Secondly|Thirdly|Subsequently|Meanwhile|Overall|Lastly|This|These|There|They|It|Once|When|If|Before|While|Because|However|Also|Afterwards|Eventually|Initially|At|In|On) (?=[a-z])/))&&!/[“"'‘(][^”"’)]*$/.test(raw.slice(0,m.index)))add(20,'Có vẻ thiếu dấu chấm: "'+m[1]+'" viết hoa ở giữa câu — nếu đó là câu mới thì phải kết thúc câu trước bằng dấu chấm.',1,m[1]);
  return E;}
 
-function grammar(text){
+function grammar(text,o){o=o||{};
  var G=root.GPG,S=sentences(text),res=[],pen=0,seen={};
  S.forEach(function(raw){
   var n=G.normEn(raw),E=G.generic?G.generic(raw,n,{punct:true}):[];
   var X=[];E.forEach(function(e){X.push({t:[e.t],m:e.m,p:e.p,f:e.f});});
   extra(raw,n).forEach(function(e){X.push(e);});
   /* bộ bắt lỗi mở rộng (js/gram-plus.js): quét mọi vị trí trong câu, bỏ lỗi trùng với lỗi đã có */
-  if(root.GRAM_PLUS){var GP=[];try{GP=root.GRAM_PLUS.check(raw)||[];}catch(_){GP=[];}
-   GP.forEach(function(e){var f=(e.f||'').toLowerCase().trim();
-    var dup=X.some(function(o){var g=(o.f||'').toLowerCase().trim();return o.m===e.m||(f&&g&&(f.indexOf(g)>=0||g.indexOf(f)>=0)&&o.t[0]===e.t[0]);});
-    if(!dup)X.push({t:e.t,m:e.m,p:e.p,f:e.f});});}
+  if(root.GRAM_PLUS){var GP=[];try{GP=root.GRAM_PLUS.check(raw,{process:!!o.process})||[];}catch(_){GP=[];}
+   var X0=X.slice();GP.forEach(function(e){var f=(e.f||'').toLowerCase().trim();
+    var dup=X0.some(function(o){var g=(o.f||'').toLowerCase().trim();return o.m===e.m||(f&&g&&(f.indexOf(g)>=0||g.indexOf(f)>=0)&&o.t[0]===e.t[0]);});
+    if(!dup)X.push({t:e.t,m:e.m,p:e.p,f:e.f,x:e.x||''});});}
   var mine=[];
-  X.forEach(function(e){var key=e.t.join(',')+'|'+e.m;if(seen[key]>=2)return;seen[key]=(seen[key]||0)+1;mine.push(e);pen+=e.p;});
+  var ss={};X.forEach(function(e){var key=e.t.join(',')+'|'+e.m+'|'+(e.f||'');if(ss[key])return;ss[key]=1;mine.push(e);pen+=e.p;});
   if(mine.length)res.push({s:raw,e:mine});
  });
  return {list:res,pen:pen,count:S.length};}
@@ -155,6 +155,9 @@ function autoX(e,f){
  if(/dùng are\/were\/have/.test(m)){var d={is:'are',was:'were',has:'have'}[last.toLowerCase()];return d?j(d):'';}
  if(/dùng is\/was\/has/.test(m)){var d2={are:'is',were:'was',have:'has'}[last.toLowerCase()];return d2?j(d2):'';}
  var q=m.match(/động từ thêm -s: "(\w+)"/);if(q&&q[1].toLowerCase().indexOf(last.toLowerCase())===0)return j(q[1]);
+ if(/phải dùng "a", không dùng "an"/.test(m)&&/^an$/i.test(w[0]))return w[0].replace(/n$/i,'')+' '+w.slice(1).join(' ');
+ if(/phải dùng "an", không dùng "a"/.test(m)&&/^a$/i.test(w[0])&&w.length>1)return w[0]+'n '+w.slice(1).join(' ');
+ if(/viết hoa/.test(m)&&w.length===1&&/^[a-z]/.test(f))return f.charAt(0).toUpperCase()+f.slice(1);
  if(/Lặp từ/.test(m)&&w.length===2&&w[0].toLowerCase()===w[1].toLowerCase())return w[0];
  if(/Sau từ nối "[^"]+" ở đầu câu cần có dấu phẩy/.test(m)&&w.length===1)return f+',';
  if(/phân từ chưa đúng/.test(m)&&PPFIX[last.toLowerCase()])return j(PPFIX[last.toLowerCase()]);
@@ -170,10 +173,10 @@ function suggest(raw,errs){
   var f=(e.f||'').trim();if(!f)return;var r=e.x||autoX(e,f);
   if(!r&&e.m){var re=/"([^"]+)"\s*→\s*"([^"]+)"/g,mm,fl=f.toLowerCase();
    while((mm=re.exec(e.m))){var l=mm[1].toLowerCase();if(l===fl){r=mm[2];break;}if(fl.indexOf(l)>=0&&l.length>2){f=mm[1];r=mm[2];break;}}}
-  if(!r||/ \/ |…|\(/.test(r)||r.toLowerCase()===f.toLowerCase())return;
+  if(!r||/ \/ |…|\(/.test(r)||r===f)return;
   try{var rx=new RegExp('(^|[^A-Za-z])('+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![A-Za-z])','i');
    if(!rx.test(cur))return;
-   cur=cur.replace(rx,function(a,b,c){var rr=r;if(/^[A-Z]/.test(c)&&/^[a-z]/.test(rr))rr=rr.charAt(0).toUpperCase()+rr.slice(1);return b+rr;});n++;}catch(_){}
+   var before=cur;cur=cur.replace(rx,function(a,b,c){var rr=r;if(/^[A-Z]/.test(c)&&/^[a-z]/.test(rr))rr=rr.charAt(0).toUpperCase()+rr.slice(1);return b+rr;});if(cur!==before)n++;}catch(_){}
  });
  if(endDot&&!/[.!?]["')”’]*$/.test(cur.trim())){cur=cur.replace(/\s+$/,'')+'.';n++;}
  if(!n||cur===orig)return '';
@@ -211,7 +214,7 @@ function css(){if(document.getElementById('wx-sc-css'))return;var s=document.cre
  '.sc-h{font-weight:900;font-size:16px;margin:16px 0 6px}.sc-ul{list-style:none;margin:0;padding:0}.sc-ul li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;margin:5px 0;border-radius:10px;border:2px solid #e1cfa6;background:#fff;line-height:1.45;font-size:14.5px}'+
  '.sc-ul li.ok{border-color:#9ad3a8;background:#eefaf1}.sc-ul li.no{border-color:#f0b4ab;background:#fff3f1}.sc-ul li i{font-style:normal;flex:0 0 auto;font-weight:900}.sc-ul li small{display:block;color:#6b5a45;font-size:13px}'+
  '.sc-err{border:2px solid #f0b4ab;background:#fff8f6;border-radius:10px;padding:9px 11px;margin:7px 0;font-size:14.5px;line-height:1.5}.sc-err .s{font-style:italic;margin-bottom:4px}.sc-err mark{background:#ffe08a;padding:0 2px;border-radius:3px}'+
- '.sc-jumps{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sc-jump{background:#fff;font-size:14.5px;padding:8px 14px;min-height:40px;text-align:left}.sc-err button.t{border:0;cursor:pointer;font-family:inherit}.sc-err .t{display:inline-block;font-size:11.5px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px}.sc-fix{background:#eefaf1;border:2px solid #9ad3a8;border-radius:8px;padding:6px 9px;margin:4px 0 6px;font-size:14.5px}.sc-fix b{background:#c9f0d3;padding:0 2px;border-radius:3px}.sc-note{font-size:13.5px;color:#6b5a45;margin:10px 0 0}.sc-good{border:2px solid #9ad3a8;background:#eefaf1;border-radius:10px;padding:10px 12px;font-weight:700}';
+ '.sc-jumps{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sc-jump{background:#fff;font-size:14.5px;padding:8px 14px;min-height:40px;text-align:left}.sc-err button.t{border:0;cursor:pointer;font-family:inherit}.sc-err .t{display:inline-block;font-size:11.5px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px}.sc-fix{background:#eefaf1;border:2px solid #9ad3a8;border-radius:8px;padding:6px 9px;margin:4px 0 6px;font-size:14.5px}.sc-fix b,.sc-err b{display:inline;margin:0;background:#c9f0d3;padding:0 2px;border-radius:3px}.sc-note{font-size:13.5px;color:#6b5a45;margin:10px 0 0}.sc-good{border:2px solid #9ad3a8;background:#eefaf1;border-radius:10px;padding:10px 12px;font-weight:700}';
  document.head.appendChild(s);}
 
 function cls(v){return v>=7.5?'g':v>=5?'m':'b';}
@@ -220,7 +223,7 @@ function render(out,text,lesson,ai){
  var L=LES[lesson];if(!L){out.textContent='';return;}
  var W=words(text).length;
  if(W<30){out.innerHTML='<div class="sc-err">Bài mới có <b>'+W+'</b> từ. Em viết thêm (ít nhất khoảng 100–150 từ) rồi bấm chấm lại nhé.</div>';return;}
- var C=content(text,L),Gm=root.GPG?grammar(text):{list:[],pen:0,count:0};
+ var C=content(text,L),Gm=root.GPG?grammar(text,{process:true}):{list:[],pen:0,count:0};
  var cov=C.ncov/C.ntot;
  var st=[C.intro,C.over,C.conn>=4,C.pass>=L.min,C.ordOk,!C.opinion],stn=st.filter(Boolean).length;
  var cScore=Math.round((cov*7+stn/st.length*3)*10)/10;if(W<150)cScore=Math.max(0,cScore-1);

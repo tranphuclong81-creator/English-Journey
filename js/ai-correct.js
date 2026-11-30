@@ -18,7 +18,8 @@ function setUid(u){ uid = u || 'guest'; }
 
 /* ---------- gọi Claude ---------- */
 var smP = null;
-function sampleFn(){ if(!smP) smP = (window.claude && typeof window.claude.use === 'function') ? Promise.resolve(window.claude.use('sample')).catch(function(){ return null; }) : Promise.resolve(null); return smP; }
+function host(){ var c = window.claude; if(c && typeof c.use === 'function') return c; try{ if(window.parent && window.parent !== window && window.parent.claude && typeof window.parent.claude.use === 'function') return window.parent.claude; }catch(e){} return null; }
+function sampleFn(){ if(!smP){ var c = host(); smP = c ? Promise.resolve(c.use('sample')).catch(function(){ return null; }) : Promise.resolve(null); } return smP; }
 
 var TAGLIST = '1 Singular/Plural (s/es of nouns), 2 Countable/Uncountable, 3 Articles (a/an/the/missing article), 4 Quantifiers (many/much/few/less…), 5 Subject–Verb Agreement (incl. missing -s/-es on verbs), ' +
  '6 Verb Forms (modal + V, to + V, V-ing after prepositions, wrong past participle), 7 Tenses (wrong tense, mixed present/past), 8 Modal Verbs, 9 Basic Sentence Structure (missing subject/verb, fragments, illogical subject, word order), ' +
@@ -176,7 +177,7 @@ function reminder(maxN){
 function css(){
   if(document.getElementById('ac-css')) return;
   var s = document.createElement('style'); s.id = 'ac-css';
-  s.textContent = '.ac{margin:10px 0;text-align:left;color:var(--ink,#2b2118)}.ac-head{font-weight:900;font-size:16px;margin:0 0 8px}' +
+  s.textContent = '.ac b,.ac s,.ac-rem b,.ac-rem s{display:inline;margin:0}.ac{margin:10px 0;text-align:left;color:var(--ink,#2b2118)}.ac-head{font-weight:900;font-size:16px;margin:0 0 8px}' +
    '.ac-s{border:2px solid #f0b4ab;background:#fff8f6;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.55;font-size:15px}' +
    '.ac-orig{font-style:italic;margin-bottom:6px}.ac-sn{font-style:normal;font-size:12px;font-weight:800;background:#2b2118;color:#fff;border-radius:99px;padding:1px 8px}' +
    '.ac-m{background:#ffe08a;border-radius:3px;padding:0 2px;font-style:normal}.ac-m sup{color:#c0392b;font-weight:900;margin-left:1px}' +

@@ -32,7 +32,7 @@ delete PLN.people; delete PLN.men; delete PLN.women;
 var NOUN_VP_EX = SET('plant drink plan vote visit holiday vacation school hospital college university prison town class account benefit theory medicine tax difficulty effect impact risk danger charge debt law accident example purpose view fact step country city company class office screen phone result cause way thing field area system program plan aim target test');
 var NOUN_VP = Object.keys(NS).filter(function(w){ return !NOUN_VP_EX[w]; }).join('|');
 var NOUN_VP_ADJ = '(?:(?:good|bad|great|big|small|large|new|old|young|serious|major|important|common|popular|healthy|different|useful|effective|particular|special|positive|negative|main|real|huge|wide|public|private|local|modern|cloth|plastic|single-use|fast|junk|reusable|electric|private|cheap|expensive|cheaper|better) )?';
-var LA_NP = '(?=\\s?[.,;:!?]|$|\\s(?:to|for|in|on|with|and|or|but|because|as|when|if|at|than|so|which|that|instead|rather|during|every|whose|since|while|are|is|can|will|may|should|must|could|would|has|have|does|do)\\b)';
+var LA_NP = '(?=\\s?[.,;:!?]|$|\\s(?:to|for|in|on|with|and|or|but|because|as|when|if|at|than|so|which|that|instead|rather|during|every|whose|since|while|are|is|can|will|may|should|must|could|would|has|have|does|do|whenever|wherever|anytime|anywhere|everyday|online|regularly|carefully|easily|without|from|by|after|before|until|there|here|together)\\b)';
 var VERBS_NP = A('have has had having need needs needed get gets got getting take takes took taking make makes made making find finds found finding use uses used using buy buys bought buying ' +
  'build builds built reduce reduces provide provides offer offers create creates solve solves ban bans choose chooses own owns read reads write writes watch watches play plays drive drives driving ride rides cook cooks ' +
  'visit visits attend attends join joins follow follows meet meets help helps hire hires train trains educate educates punish punishes protect protects encourage encourages support supports reward rewards ' +
@@ -88,7 +88,7 @@ var SPELL = { enviroment: 'environment', enviroments: 'environments', enviroment
  profesional: 'professional', publich: 'public', qualitiy: 'quality', reponsible: 'responsible', resourse: 'resource', resourses: 'resources', sentance: 'sentence', seriuos: 'serious',
  sevices: 'services', shoud: 'should', shuold: 'should', socity: 'society', soceity: 'society', speacial: 'special', strenght: 'strength', surpport: 'support', suport: 'support',
  temperture: 'temperature', thougth: 'thought', throught: 'through', togather: 'together', tomorow: 'tomorrow', traffice: 'traffic', trafic: 'traffic', univercity: 'university',
- univeristy: 'university', unemployement: 'unemployment', unemploment: 'unemployment', vaccum: 'vacuum', varity: 'variety', waether: 'weather', welth: 'wealth', wich_: '' };
+ univeristy: 'university', universitie: 'university', universitys: 'universities', univercities: 'universities', countrysied: 'countryside', contryside: 'countryside', countryside_: '', flexable: 'flexible', flexibel: 'flexible', flexiblity: 'flexibility', conveniant: 'convenient', convinience: 'convenience', lession: 'lesson', lessions: 'lessons', computor: 'computer', studdent: 'student', studens: 'students', stuents: 'students', teacher_: '', anywere: 'anywhere', everywere: 'everywhere', whereever: 'wherever', thier_: '', alway: 'always', usally: 'usually', ussually: 'usually', especialy: 'especially', espacially: 'especially', expecially: 'especially', oppotunity: 'opportunity', opportunites: 'opportunities', unemployement: 'unemployment', unemploment: 'unemployment', vaccum: 'vacuum', varity: 'variety', waether: 'weather', welth: 'wealth', wich_: '' };
 Object.keys(SPELL).forEach(function(k){ if(!SPELL[k]) delete SPELL[k]; });
 var SPELL_RE = new RegExp('\\b(' + Object.keys(SPELL).join('|') + ')\\b', 'gi');
 
@@ -574,11 +574,94 @@ R('past_marker_base', 7, '\\b(?:yesterday|last (?:week|month|year|night|summer|d
   { f: function(m){ return m[1]; }, skip: function(m, c){ var w = m[0].split(' '); var k = m[0].lastIndexOf(m[1]); var pre = m[0].slice(0, k).trim().split(/\s+/).pop() || ''; return /^(to|will|would|can|could|should|must|may|might|did|not|and|or|that|which|who|of|in|for|from|by|with|the|a|an|their|his|her|its|our|more|less|many|much|some|any|all|no|every|each|other|this|these|those|such|use|cost|rise|fall|drop|growth|increase|decrease|decline|go|come|take|make|get|has|have|had|be|been|being|is|are|was|were|am|than|as|but|because|if|when|while|so|still|also|even|just|only|now)$/.test(pre) && !/^(people|students|children|parents|workers|tourists|companies|prices|rates|numbers|figures|sales|costs|wages|salaries|governments|countries)$/.test(pre) || /\b(today|now|nowadays|currently|at present|still|these days|than|compared|since|that|which|who|because|while)\b/.test(m[0]); } });
 
 
+
+
+/* ===== 8. bổ sung từ bài thật của học sinh ===== */
+var ADJ2N = { flexible: 'flexibility', convenient: 'convenience', beneficial: 'benefit', important: 'importance', different: 'difference', popular: 'popularity', healthy: 'health', independent: 'independence',
+ responsible: 'responsibility', creative: 'creativity', confident: 'confidence', efficient: 'efficiency', productive: 'productivity', comfortable: 'comfort', successful: 'success', happy: 'happiness',
+ free: 'freedom', safe: 'safety', dangerous: 'danger', harmful: 'harm', useful: 'use', stressful: 'stress', lonely: 'loneliness', available: 'availability', accessible: 'access', difficult: 'difficulty' };
+R('adj_as_noun', 17, '\\b(a|an|the|big|great|huge|lots of|a lot of|some|good|real|significant) (?:(?:big|great|huge|lot of|real|good) )?(' + Object.keys(ADJ2N).join('|') + ')(?= (?:for|to|of|in|on)\\b|\\s?[,.;]|$)',
+  function(m){ return 'Sau "' + m[1] + '" cần DANH TỪ, không dùng tính từ: "' + m[2] + '" → "' + ADJ2N[m[2]] + '".'; },
+  { f: function(m){ return m[2]; }, x: function(m){ return ADJ2N[m[2]]; }, skip: function(m, c){ return /^(the|a|an|more|less|much|very)$/.test(m[1]) && /\b(is|are|was|were|be|been|become|becomes|seem|seems|feel|feels|look|looks|get|gets|make|makes|made|keep|keeps|find|finds|remain|remains|stay|stays)\s*$/.test(before(c).trim()) || m[1] === 'the' && /^(different|important|popular)$/.test(m[2]) || /^(many|more|less|some)$/.test(m[1]) && /^(different)$/.test(m[2]); } });
+R('in_internet', 14, '\\b(in|at) (the internet|internet|online|social media)\\b',
+  function(m){ return '"Trên mạng" dùng giới từ "on": "' + m[0] + '" → "on ' + (m[2] === 'internet' ? 'the internet' : m[2]) + '".'; },
+  { x: function(m){ return 'on ' + (m[2] === 'internet' ? 'the internet' : m[2]); }, skip: function(m){ return m[2] === 'online'; } });
+R('go_to_adv', 14, '\\b(go|goes|going|went|gone|travel|travels|travelling|traveling|come|comes|coming|came|move|moves|moving|return|returns|returning|get|gets|getting) to (anywhere|somewhere|everywhere|nowhere|home|abroad|overseas|there|here|downtown)\\b',
+  function(m){ return '"' + m[2] + '" là trạng từ chỉ nơi chốn, không cần "to": "' + m[0] + '" → "' + m[1] + ' ' + m[2] + '".'; },
+  { x: function(m){ return m[1] + ' ' + m[2]; } });
+R('want_to_noverb', 16, '\\b(want|wants|wanted|like|likes|need|needs|would like) to (anytime|any time|anywhere|everywhere|whenever|wherever|now|today|tomorrow|everyday|every day|always|often|there|here|more|much)\\b',
+  function(m){ return 'Sau "' + m[1] + ' to" phải có động từ nguyên mẫu (ví dụ: want to study), "' + m[2] + '" không phải động từ.'; },
+  { f: function(m){ return m[1] + ' to'; } });
+R('redund_time', 22, '\\b(whenever|anytime|any time)\\b[^.;]{0,40}?\\b(anytime|any time|whenever|at any time)\\b',
+  function(m){ return 'Lặp ý: "' + m[1] + '" và "' + m[2] + '" cùng nghĩa "bất cứ lúc nào" — chỉ giữ một.'; },
+  { f: function(m){ return m[2]; } });
+R('thing_human', 9, '\\b(application|applications|app|apps|technology|technologies|computer|computers|phone|phones|smartphone|smartphones|internet|machine|machines|website|websites|platform|platforms|software|device|devices|tablet|tablets|lesson|lessons|course|courses|book|books|this method|this way|this flexibility) (?:can |could |will |may |might |should |must |cannot |also |easily )?(watch|learn|study|think|feel|enjoy|attend|decide|understand|listen|practise|practice|remember|choose)\\b(?! (?:to|from)\\b)',
+  function(m){ return 'Chủ ngữ sai nghĩa: "' + m[1] + '" (vật) không thể tự "' + m[2] + '" — người làm hành động là học sinh/người dùng. Viết lại: "Thanks to ' + m[1] + ', students can ' + m[2] + ' …" hoặc "' + m[1] + ' allows/helps students to ' + m[2] + ' …".'; },
+  { f: function(m){ return m[0]; } });
+R('verb_subject', 16, '(?:^|, |\\b(?:because|that|so|and|but|while|although|if) )(study|learn|work|live|travel|read|play|exercise|cook|shop|swim|walk|cycle) (?:(?:in|on|at|abroad|online|from|with|alone|hard|by|in the|on the)\\b[^,.;]{0,30}? )?(can|could|might|may|will|would|should|must|is|was|has|helps|makes|brings|gives|provides|allows|do not|does not|don\'t|doesn\'t|need|needs|might)\\b',
+  function(m){ return 'Chủ ngữ là một hoạt động → dùng V-ing: "' + m[1] + '" → "' + (m[1].replace(/e$/, '').replace(/^(swim|shop)$/, function(x){ return x + x.slice(-1); })) + 'ing" (hoặc dùng người làm: "students…").'; },
+  { f: function(m){ return m[0].slice(0, m[0].indexOf(m[1]) + m[1].length).replace(/^, /, '').trim(); }, x: function(m){ var pre = m[0].slice(0, m[0].indexOf(m[1])).replace(/^, /, '').trim(); if(/^(do not|don't|need|needs|does not|doesn't)$/.test(m[2])) return (pre ? pre + ' ' : '') + (m[1] === 'study' || m[1] === 'learn' || m[1] === 'read' ? 'students' : 'people'); return (pre ? pre + ' ' : '') + m[1].replace(/e$/, '').replace(/^(swim|shop)$/, function(x){ return x + x.slice(-1); }) + 'ing'; },
+    skip: function(m, c){ var t = m[0].replace(/^, |^\w+ /, ''); return /\b(a|the|this|my|our|their|his|her|its|one|each|every|recent|new|further|such|that)\s*$/.test(before(c).trim()) && false || /^(?:, )?$/.test('') && /^(work|play|exercise|study)$/.test(m[1]) && /\b(the|a|this|that|their|our|his|her|my|hard|good|much|more)\s+$/.test(c.low.slice(0, c.idx + m[0].indexOf(m[1]))); } });
+R('fragment_end', 9, '(?:^|, |\\b(?:so|and|but|then|therefore|thus) )(?:(?:many|most|some|a lot of|lots of|all) )?(people|students|children|they|we|i|everyone|many|most|some|users|learners) (like|likes|love|loves|enjoy|enjoys|prefer|prefers|choose|chooses|use|uses|need|needs|want|wants|have|has|make|makes|bring|brings|get|gets)\\s*[.!?]?$',
+  function(m){ return 'Câu chưa hoàn chỉnh: "' + m[2] + '" cần tân ngữ (ví dụ: "' + m[2] + ' it" / "' + m[2] + ' this way of learning") và câu phải kết thúc bằng dấu chấm.'; },
+  { f: function(m){ return m[2]; }, x: function(m){ return m[2] + ' it.'; }, skip: function(m, c){ return /\b(as|if|what|whatever|whenever|wherever|when|where|how|than|which|that|whom|who)\b(?:\s+\w+){0,2}\s*$/.test(before(c)); } });
+R('art_unique', 3, '\\b(in|from|to|into|on|around|across|of) (countryside|world|environment|sea|ocean|sky|sun|moon|atmosphere|city centre|city center|economy)\\b',
+  function(m){ return 'Danh từ chỉ vật duy nhất / nơi chung cần "the": "' + m[0] + '" → "' + m[1] + ' the ' + m[2] + '".'; },
+  { x: function(m){ return m[1] + ' the ' + m[2]; }, skip: function(m, c){ var nx = c.low.slice(c.idx + m[0].length).trim().split(/\s+/)[0] || ''; if(nx && !FUNC_NEXT[nx.replace(/[^a-z]/g, '')] && /^[a-z]/.test(nx)) return true; return /^(of|is|are)$/.test(nx) && /^(future|past)$/.test(m[2]) || /^(pollution|protection|problems?|issues?|policy|policies|spending|sector|services?|transport|health|life|areas?|friendly|growth|crisis|news|leaders?|officials?|agencies|level|population|cup|war|record|class|market|trade|bank|levels?)$/.test(nx) || /^(public)$/.test(m[2]) && /^(in)$/.test(m[1]); } });
+
+/* ===== 7. bài QUY TRÌNH (Task 1 process): bị động của động từ quy trình — chỉ chạy khi check(raw, {process:true}) ===== */
+var PV3 = { dig: 'dug', mix: 'mixed', shape: 'shaped', heat: 'heated', cool: 'cooled', package: 'packaged', pack: 'packed', deliver: 'delivered', place: 'placed', put: 'put', cut: 'cut',
+ crush: 'crushed', filter: 'filtered', soften: 'softened', spin: 'spun', weave: 'woven', plant: 'planted', harvest: 'harvested', dry: 'dried', burn: 'burned', fire: 'fired', bake: 'baked',
+ sort: 'sorted', wash: 'washed', peel: 'peeled', boil: 'boiled', pump: 'pumped', store: 'stored', transport: 'transported', collect: 'collected', pour: 'poured', press: 'pressed',
+ grind: 'ground', roll: 'rolled', separate: 'separated', add: 'added', remove: 'removed', sell: 'sold', send: 'sent', make: 'made', produce: 'produced', process: 'processed', grow: 'grown',
+ pick: 'picked', clean: 'cleaned', squeeze: 'squeezed', extract: 'extracted', ferment: 'fermented', mould: 'moulded', mold: 'molded', cast: 'cast', load: 'loaded', ship: 'shipped',
+ export: 'exported', treat: 'treated', purify: 'purified', cook: 'cooked', chop: 'chopped', crack: 'cracked', split: 'split', feed: 'fed', turn: 'turned', convert: 'converted',
+ refine: 'refined', distribute: 'distributed', test: 'tested', check: 'checked', inspect: 'inspected', label: 'labelled', bottle: 'bottled', freeze: 'frozen', melt: 'melted', blend: 'blended',
+ stir: 'stirred', chill: 'chilled', stack: 'stacked', pass: 'passed', carry: 'carried', move: 'moved', lift: 'lifted', dump: 'dumped', spray: 'sprayed', sprinkle: 'sprinkled', cover: 'covered',
+ fill: 'filled', seal: 'sealed', weigh: 'weighed', measure: 'measured', record: 'recorded', send_: '', gather: 'gathered', grate: 'grated', slice: 'sliced', dehydrate: 'dehydrated',
+ sieve: 'sieved', strain: 'strained', steam: 'steamed', roast: 'roasted', smoke: 'smoked', salt: 'salted', sweeten: 'sweetened', flavour: 'flavoured', flavor: 'flavored', can_: '',
+ pasteurise: 'pasteurised', pasteurize: 'pasteurized', compress: 'compressed', drill: 'drilled', release: 'released', analyse: 'analysed', analyze: 'analyzed', broadcast: 'broadcast',
+ dig_: '', mine: 'mined', quarry: 'quarried', fertilise: 'fertilised', fertilize: 'fertilized', irrigate: 'irrigated', bury: 'buried', recycle: 'recycled', discard: 'discarded', throw: 'thrown',
+ rinse: 'rinsed', soak: 'soaked', dip: 'dipped', coat: 'coated', paint: 'painted', polish: 'polished', print: 'printed', wrap: 'wrapped', tie: 'tied', bind: 'bound', sew: 'sewn', knit: 'knitted', dye: 'dyed' };
+Object.keys(PV3).forEach(function(k){ if(!PV3[k] || /_$/.test(k)) delete PV3[k]; });
+var PVB = Object.keys(PV3).join('|');
+function pvIng(w){ var m = /^([a-z]+?)(?:ing)$/.exec(w); if(!m) return ''; var st = m[1]; var c = [st, st + 'e', st.replace(/([^aeiou])\1$/, '$1')]; for(var i = 0; i < c.length; i++) if(PV3[c[i]]) return c[i]; return ''; }
+function pvBaseOf(w){ if(PV3[w]) return w; var c = [w.replace(/ies$/, 'y'), w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ed$/, ''), w.replace(/ed$/, 'e'), w.replace(/([^aeiou])\1ed$/, '$1')]; for(var i = 0; i < c.length; i++) if(PV3[c[i]]) return c[i]; return ''; }
+var PROC = [];
+function RP(id, tag, src, msg, o){ var n = RULES.length; R(id, tag, src, msg, o); PROC.push(RULES.pop()); }
+RP('pv_be_base', 12, '\\b(is|are|was|were|be|been|being) (?:then |also |first |next |later |carefully |gradually |finally )?(' + PVB + ')\\b(?! (?:to|of|for)\\b)',
+  function(m){ return 'Quy trình dùng bị động = be + V3: "' + m[2] + '" → "' + PV3[m[2]] + '".'; },
+  { f: function(m){ return m[0]; }, x: function(m){ return m[0].replace(new RegExp(m[2] + '$'), PV3[m[2]]); },
+    skip: function(m, c){ if(PV3[m[2]] === m[2]) return true; return /^(dry|cool|clean|fire|test|mine|process|mould|mold|turn|feed|cast|split|put|cut|broadcast)$/.test(m[2]) && /^(dry|cool|clean)$/.test(m[2]) && /\b(enough|very|too|completely|fully)\s*$/.test(before(c).trim()) || /^(test|fire|process|mine|turn)$/.test(m[2]) && /\b(a|the)\s*$/.test(before(c)); } });
+RP('pv_be_ing', 12, '\\b(is|are|was|were) ([a-z]{3,}ing)\\b',
+  function(m){ var b = pvIng(m[2]); return 'Trong bài quy trình, vật bị tác động → dùng bị động (be + V3), không dùng V-ing: "' + m[0] + '" → "' + m[1] + ' ' + PV3[b] + '".'; },
+  { f: function(m){ return m[0]; }, x: function(m){ return m[1] + ' ' + PV3[pvIng(m[2])]; }, skip: function(m, c){ return !pvIng(m[2]) || /\b(being)\s*$/.test(before(c)) || /\b(people|workers|farmers|the farmer|the worker|machines?|a machine|the machine|they|we|he|she)\s*$/.test(before(c).trim()); } });
+RP('pv_and_ing', 12, '\\b(?:is|are|was|were) (?:[a-z]+,? ){1,3}(and|or|then) ([a-z]{3,}ing)\\b',
+  function(m){ var b = pvIng(m[2]); return 'Hai động từ bị động nối bằng "' + m[1] + '" phải cùng dạng V3: "' + m[2] + '" → "' + PV3[b] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' ' + PV3[pvIng(m[2])]; }, skip: function(m){ return !pvIng(m[2]); } });
+RP('pv_and_base', 12, '\\b(?:is|are|was|were) (?:[a-z]+ed|' + Object.keys(PV3).map(function(k){ return PV3[k]; }).join('|') + ') (and|or) (' + PVB + ')\\b(?! (?:the|a|an|it|them)\\b)',
+  function(m){ return 'Hai động từ bị động nối bằng "' + m[1] + '" phải cùng dạng V3: "' + m[2] + '" → "' + PV3[m[2]] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' ' + PV3[m[2]]; } });
+RP('pv_active', 12, '\\b(it|they|these|the mixture|the clay|the bricks?|the product|the products|the material|the liquid|the pulp|the fibres|the fibers|the yarn|the fabric|the water|the seeds?|the fruit|the beans|the leaves|the tomatoes|the coconuts?|the milk|the juice|the sugar|the paste|the dough|the wood|the paper|the glass|the cans?|the bottles?|the stems|the strips) (?:then |also |first |next |later |finally |immediately |carefully )?([a-z]{3,})\\b(?! (?:to|from|into|in|out|up|through)\\b(?! (?:a|an|the)\\b))',
+  function(m){ var b = pvBaseOf(m[2]); return 'Trong bài quy trình, "' + m[1] + '" là vật bị tác động → dùng bị động: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + (/^(they|these|the bricks|the products|the fibres|the fibers|the seeds|the beans|the leaves|the tomatoes|the coconuts|the cans|the bottles|the stems|the strips)$/.test(m[1]) ? 'are' : 'is') + ' ' + PV3[b] + '".'; },
+  { f: function(m){ return m[0]; }, x: function(m){ var b = pvBaseOf(m[2]); return m[1] + ' ' + (/^(they|these|the bricks|the products|the fibres|the fibers|the seeds|the beans|the leaves|the tomatoes|the coconuts|the cans|the bottles|the stems|the strips)$/.test(m[1]) ? 'are' : 'is') + ' ' + m[0].slice(m[1].length + 1, m[0].length - m[2].length) + PV3[b]; },
+    skip: function(m, c){ var b = pvBaseOf(m[2]); if(!b) return true; if(/ed$/.test(m[2]) && /\b(is|are|was|were|be|been|being|has|have|had)\s*$/.test(before(c))) return true; if(/^(grow|grows|grew|turn|turns|cool|cools|dry|dries|melt|melts|boil|boils|move|moves|pass|passes|roll|rolls|spin|spins|split|splits|crack|cracks|ferment|ferments|freeze|freezes|feed|feeds|fill|fills|release|releases|test|tests|check|checks|process|processes|make|makes|produce|produces|carry|carries|send|sends|cut|cuts|mix|mixes)$/.test(m[2]) && /^(it|they|which|this|these)$/.test(m[1]) && /^(grow|grows|turn|turns|cool|cools|dry|dries|melt|melts|boil|boils|move|moves|pass|passes|roll|rolls|spin|spins|crack|cracks|ferment|ferments|freeze|freezes|release|releases)$/.test(m[2])) return true; if(/\b(the|a|an|of|is|are)\s*$/.test(before(c).trim()) && /^(this|these|which)$/.test(m[1])) return true; return false; } });
+RP('pv_to_cust', 3, '\\b(to|for) (customer|consumer|shop|supermarket|factory|market|store|retailer|warehouse|kiln|oven|machine|tank|container)\\b',
+  function(m){ return 'Danh từ đếm được số ít "' + m[2] + '" cần mạo từ (a/the) hoặc dùng số nhiều ("' + plural(m[2]) + '").'; },
+  { f: function(m){ return m[0]; }, x: function(m){ return m[1] + ' ' + plural(m[2]); } });
+RP('pv_how_sg', 1, '\\bhow ((?:' + 'brick|bottle|can|coconut|tomato|bean|seed|leaf|cup|bag|box|chair|table|toy|car|cake|cookie|biscuit|tile|pot|vase|jar|candle|book|newspaper|tyre|tire|shoe|pencil|cigarette|chocolate bar' + '))s? (is|are) ([a-z]+)\\b',
+  function(m){ return 'Nói về sản phẩm nói chung → danh từ số nhiều + are: "how ' + m[1] + ' ' + m[2] + '" → "how ' + plural(m[1]) + ' are".'; },
+  { f: function(m){ return m[0].split(' ').slice(0, 3).join(' '); }, x: function(m){ return 'how ' + plural(m[1]) + ' are'; }, skip: function(m){ return /s (is|are)/.test(m[0]) && m[2] === 'are'; } });
+
 /* ---- gợi ý sửa tự động (x = đoạn thay cho f) ---- */
 function third2base(w){ return w.replace(/ies$/, 'y').replace(/(ses|xes|ches|shes|oes)$/, function(x){ return x.slice(0, -2); }).replace(/([^s])s$/, '$1'); }
 function base2third(w){ return w === 'have' ? 'has' : w === 'do' ? 'does' : w === 'go' ? 'goes' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|sh|ch|x|z|o)$/.test(w) ? w + 'es' : w + 's'; }
 var BE_PL = { is: 'are', was: 'were', has: 'have', does: 'do' }, BE_SG = { are: 'is', were: 'was', have: 'has', 'do': 'does' };
+var PAST2BASE = { lost: 'lose', went: 'go', took: 'take', made: 'make', got: 'get', gave: 'give', saw: 'see', came: 'come', did: 'do', found: 'find', knew: 'know', thought: 'think', wrote: 'write', began: 'begin', became: 'become', ran: 'run', grew: 'grow', spent: 'spend', bought: 'buy', brought: 'bring', taught: 'teach', chose: 'choose' };
+function npPlural(m){ return m[0].trim().replace(/[.,;:!?]$/, '').replace(new RegExp(m[2] + '$'), plural(m[2])); }
 var FIXES = {
+  modal_past: function(m){ return PAST2BASE[m[2]] ? m[1] + ' ' + PAST2BASE[m[2]] : ''; },
+  np_missing_art_vp: npPlural, np_missing_art_prep: npPlural,
   modal_s: function(m){ return m[1] + ' ' + third2base(m[2]); },
   to_s_verb: function(m){ return 'to ' + third2base(m[1]); },
   modal_to: function(m){ return m[1] + ' ' + m[2]; },
@@ -623,10 +706,10 @@ var PROPER = /\b(vietnam|vietnamese|english|american|america|asia|asian|europe|e
 
 function normalize(raw){ return String(raw).replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase(); }
 
-function check(raw){
+function check(raw, opt){ opt = opt || {};
   var low = normalize(raw), out = [], seen = {};
   function push(e){ var w = e.f.toLowerCase().split(' '); var k = e.t[0] + '|' + e.f.toLowerCase(); var k2 = e.t[0] + '|~' + w[w.length - 1]; if(seen[k] || (e.t[0] === 5 && seen[k2])) return; seen[k] = 1; seen[k2] = 1; out.push(e); }
-  RULES.forEach(function(r){
+  (opt.process ? RULES.concat(PROC) : RULES).forEach(function(r){
     r.re.lastIndex = 0; var m, guard = 0;
     while((m = r.re.exec(low)) && guard++ < 50){
       if(m[0] === ''){ r.re.lastIndex++; continue; }
