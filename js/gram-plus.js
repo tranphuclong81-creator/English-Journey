@@ -89,6 +89,7 @@ var SPELL = { nowdays: 'nowadays', nowaday: 'nowadays', knowledges: 'knowledge',
  sevices: 'services', shoud: 'should', shuold: 'should', socity: 'society', soceity: 'society', speacial: 'special', strenght: 'strength', surpport: 'support', suport: 'support',
  temperture: 'temperature', thougth: 'thought', throught: 'through', togather: 'together', tomorow: 'tomorrow', traffice: 'traffic', trafic: 'traffic', univercity: 'university',
  univeristy: 'university', universitie: 'university', universitys: 'universities', univercities: 'universities', countrysied: 'countryside', contryside: 'countryside', countryside_: '', flexable: 'flexible', flexibel: 'flexible', flexiblity: 'flexibility', conveniant: 'convenient', convinience: 'convenience', lession: 'lesson', lessions: 'lessons', computor: 'computer', studdent: 'student', studens: 'students', stuents: 'students', teacher_: '', anywere: 'anywhere', everywere: 'everywhere', whereever: 'wherever', thier_: '', alway: 'always', usally: 'usually', ussually: 'usually', especialy: 'especially', espacially: 'especially', expecially: 'especially', oppotunity: 'opportunity', opportunites: 'opportunities', unemployement: 'unemployment', unemploment: 'unemployment', vaccum: 'vacuum', varity: 'variety', waether: 'weather', welth: 'wealth', wich_: '' };
+SPELL.stacket = 'stacked'; SPELL.stackted = 'stacked'; SPELL.strucks = 'trucks'; SPELL.struck_ = ''; SPELL.packge = 'package'; SPELL.packaget = 'packaged'; SPELL.transfered = 'transferred'; SPELL.heatted = 'heated'; SPELL.cuted = 'cut'; SPELL.puted = 'put'; SPELL.baked_ = '';
 Object.keys(SPELL).forEach(function(k){ if(!SPELL[k]) delete SPELL[k]; });
 var SPELL_RE = new RegExp('\\b(' + Object.keys(SPELL).join('|') + ')\\b', 'gi');
 
@@ -951,6 +952,69 @@ var FIXES = {
 RULES.forEach(function(r){ if(FIXES[r.id] && !r.x) r.x = FIXES[r.id]; });
 
 /* chữ hoa (dùng câu gốc) */
+/* ===== 11. another / other / others, after-before + V-ing, the next step, danh từ số nhiều sau into, thiếu "be" ở process ===== */
+var ADJ_NP = SET('new other extra different similar unwanted useless harmful useful important big small large bad good major minor common various special dangerous natural raw solid hard heavy waste additional further more same certain several unnecessary unneeded unusual typical rare wet dry hot cold fresh clean dirty tiny huge');
+var PL_EXTRA = /(?:ials|ments|tions|sions|ities|ances|ences|ures|ages|ables|ers|ors|ingredients|items|objects|substances|impurities|particles|chemicals|stones|rocks|parts|ideas|ways|methods|steps|stages|things|people|factors|reasons|points|areas|places|countries|cities|animals|species_)$/;
+var NOT_PL = SET('is was has does goes makes takes gives needs uses means seems looks helps shows becomes comes always sometimes perhaps process class business news series species physics economics politics mathematics gas bus lens glass grass pass mass boss loss success access stress progress address'); 
+function isPlNoun(w){ if(NOT_PL[w] || /(ss|us|is|ics|ous)$/.test(w)) return false; return !!PLN[w] || PL_EXTRA.test(w); }
+function singularize(w){ if(/ies$/.test(w)) return w.slice(0, -3) + 'y'; if(/(ches|shes|xes|sses|zes)$/.test(w)) return w.slice(0, -2); return w.replace(/s$/, ''); }
+IR('another_pl', 1, '\\banother ((?:[a-z]+ )?)([a-z]{3,}s)\\b',
+  function(m){ var np = m[1] + singularize(m[2]); return '"another" chỉ đi với danh từ SỐ ÍT đếm được: "another ' + m[1] + m[2] + '" → "another ' + np + '". Muốn nói "những … khác" (số nhiều) dùng "other ' + m[1] + m[2] + '" (không có "an").'; },
+  { f: function(m){ return 'another ' + m[1] + m[2]; }, x: function(m){ return 'other ' + m[1] + m[2]; },
+    skip: function(m){ var a = m[1].trim(); if(a && !ADJ_NP[a] && !/(ed|ful|ous|less|able|ible)$/.test(a)) return true; if(/^(seed|need|speed|bed|feed|weed|shed)$/.test(a)) return true; return !isPlNoun(m[2]); } });
+IR('other_sing', 1, '\\b(and|many|some|several|various|all|any|few|including|with|of|as well as) other ((?:[a-z]+ )?)(material|step|stage|ingredient|substance|impurity|object|item|waste|part|thing|factor|reason|method|way|problem|animal|product|person|country|machine|tool|process|solution|benefit|advantage|disadvantage|effect|activity|skill|issue|' + Object.keys(NS).join('|') + ')\\b(?!s|\\w)',
+  function(m){ return '"other" đứng một mình đi với danh từ SỐ NHIỀU: "other ' + m[2] + m[3] + '" → "other ' + m[2] + plural(m[3]) + '" (hoặc "another ' + m[2] + m[3] + '" nếu chỉ một cái nữa).'; },
+  { f: function(m){ return m[1] + ' other ' + m[2] + m[3]; }, x: function(m){ return m[1] + ' other ' + m[2] + plural(m[3]); },
+    skip: function(m, c){ var a = m[2].trim(); if(!!a && !ADJ_NP[a] && !/(ed|ful|ous|less|able|ible)$/.test(a)) return true; var nx = c.low.slice(m.index + m[0].length).match(/^ ([a-z]+)/); return !!(nx && !/^(is|are|was|were|can|will|has|have|had|and|or|to|in|of|for|that|which|as|by|with|from|on|at|such|like|but|than|also|may|should|could|would|must|does|do|did|be|been|so|because|when|while|if|then|after|before|during|through|into|are)$/.test(nx[1])); } });
+IR('others_noun', 15, '\\b(the )?others ((?:(?:unwanted|useless|harmful|different|new|similar|small|large|other|useful|important|various) )?)(' + Object.keys(PLN).join('|') + '|materials|ingredients|substances|impurities|items|objects|particles|chemicals|stones|steps|stages|parts|methods|ways|things|factors|reasons|points)\\b',
+  function(m){ return '"others" là đại từ (thay cho danh từ), không đứng trước danh từ: "others ' + m[2] + m[3] + '" → "other ' + m[2] + m[3] + '" (dùng "others" khi KHÔNG có danh từ phía sau: "some … others …").'; },
+  { f: function(m){ return 'others ' + m[2] + m[3]; }, x: function(m){ return 'other ' + m[2] + m[3]; } });
+IR('other_pronoun', 15, '\\b(?:some|many|most|few|several|a few) [a-z ]{0,25}?(?:,|while|whereas|and|but) other (are|were|have|can|do|prefer|think|believe|say|want|use|choose)\\b',
+  function(m){ return 'Đại từ chỉ "những người/vật khác" ở số nhiều là "others" (không có "other" một mình): "other ' + m[1] + '" → "others ' + m[1] + '".'; },
+  { f: function(m){ return 'other ' + m[1]; }, x: function(m){ return 'others ' + m[1]; } });
+IR('another_uncount', 2, '\\banother (information|advice|equipment|furniture|money|knowledge|homework|luggage|traffic|pollution|water|clay|sand|dirt|rubbish|evidence|research|progress|news|software|machinery|waste|damage|food|air|soil|energy|electricity|heat)\\b',
+  function(m){ return '"' + m[1] + '" là danh từ KHÔNG đếm được nên không dùng "another": "another ' + m[1] + '" → "more ' + m[1] + '" / "other ' + m[1] + '" / "another piece/source of ' + m[1] + '".'; },
+  { f: function(m){ return 'another ' + m[1]; }, x: function(m){ return 'more ' + m[1]; } });
+IR('the_another', 15, '\\b(the another|another the|another other|other another|an other|the others? another)\\b',
+  function(m){ return 'Dùng thừa/trùng từ hạn định: "' + m[1] + '" → chỉ chọn một: "another" (một cái nữa) hoặc "the other" (cái còn lại) hoặc "other + số nhiều".'; },
+  { x: function(m){ return /an other/.test(m[1]) ? 'another' : /the another/.test(m[1]) ? 'another' : 'another'; } });
+/* after / before / while / without + V-ing */
+var NOUNISH_V = SET('work use change increase decrease rise return study test start end finish rest drink play practice walk talk visit plan answer call care control cost cut_ look mind move need order own party place point process rain record request research result review rule run score search show sign sleep smoke stay stop store support talk touch train travel trip turn view wait watch water way wish');
+IR('after_base', 16, '\\b(after|before|while|without|upon) (?:then |also |first )?([a-z]{3,})\\b(?= (?:the|a|an|this|that|these|those|[a-z]+ (?:in|to|from|into|with|on|by)\\b|[a-z]+ ?[,.;]|[a-z]+$|[a-z]+ and\\b|it|them|its|their|all))',
+  function(m){ var b = m[2]; return 'Sau "' + m[1] + '" dùng V-ing (hoặc một mệnh đề đủ chủ ngữ + động từ): "' + m[1] + ' ' + b + '" → "' + m[1] + ' ' + ing(b) + '" (vd: "' + m[1] + ' ' + ing(b) + ' …" hoặc "' + m[1] + ' the clay is …").'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' ' + ing(m[2]); },
+    skip: function(m){ var w = m[2]; return NOUNISH_V[w] || !isBase(w) || /ing$/.test(w); } });
+var ED_NOT = SET('limited related based advanced developed educated experienced skilled qualified trained married retired used interested concerned named called required needed unwanted');
+IR('after_ed', 16, '\\b(after|before|while|without|upon) ([a-z]{3,}ed)\\b(?= (?:the|a|an|this|that|these|those|it|them|its|their|all|[a-z]+ (?:in|to|from|into|with)\\b|[a-z]+ ?[,.;]))',
+  function(m){ var base = m[2].replace(/ied$/, 'y').replace(/ed$/, ''); if(!isBase(base)) base = m[2].replace(/d$/, ''); return 'Sau "' + m[1] + '" dùng V-ing, không dùng quá khứ "' + m[2] + '": "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' ' + ing(base) + '" (hoặc "' + m[1] + ' the … was ' + m[2] + '").'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ var base = m[2].replace(/ied$/, 'y').replace(/ed$/, ''); if(!isBase(base)) base = m[2].replace(/d$/, ''); return m[1] + ' ' + ing(base); },
+    skip: function(m){ var w = m[2]; if(ED_NOT[w]) return true; var b = w.replace(/ied$/, 'y').replace(/ed$/, ''); return !(isBase(b) || isBase(w.replace(/d$/, ''))); } });
+/* các bước: the next step / first stage ... */
+IR('step_art_start', 3, '(?:^|[.!?;] |, )((?:first|second|third|fourth|fifth|next|last|final|following|previous) (?:step|stage|phase))(,)?(?= |$)',
+  function(m){ var ph = m[1]; return 'Thiếu mạo từ: "' + ph + '" là danh từ đếm được số ít → cần "the": ' + (m[2] ? '"In the ' + ph + ', …"' : '"The ' + ph + ' is …"') + ' (hoặc dùng "Next," / "Then," cho gọn).'; },
+  { f: function(m){ return m[1]; }, x: function(m, c){ return m[2] ? 'in the ' + m[1] : 'the ' + m[1]; } });
+IR('step_art_prep', 3, '\\b(in|at|during|from|after|before|for) ((?:first|second|third|fourth|fifth|next|last|final|following|previous) (?:step|stage|phase))\\b',
+  function(m){ return 'Thiếu mạo từ: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' the ' + m[2] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' the ' + m[2]; } });
+IR('step_no_comma', 9, '\\b(in )?the ((?:first|second|third|fourth|fifth|next|last|final|following) (?:step|stage|phase)) (?!is\\b|was\\b|are\\b|were\\b|will\\b|involves\\b|includes\\b|requires\\b|can\\b|should\\b|of\\b|in\\b|after\\b|before\\b|to\\b|for\\b|which\\b|that\\b|begins\\b|starts\\b|ends\\b|and\\b|or\\b|but\\b|has\\b|had\\b|comes\\b|came\\b|consists\\b|shows\\b|then\\b|also\\b|here\\b|where\\b|when\\b|by\\b|as\\b|on\\b|with\\b|at\\b|from\\b|may\\b|must\\b|would\\b|could\\b|means\\b|takes\\b|took\\b|uses\\b|used\\b|uses\\b|[,.;]|$)([a-z]+)',
+  function(m){ var base = 'the ' + m[2]; return 'Thiếu giới từ / dấu phẩy: "' + (m[1] || '') + base + ' ' + m[3] + '…" — cụm "the ' + m[2] + '" là trạng ngữ nên cần "In" và dấu phẩy: "In the ' + m[2] + ', ' + m[3] + '…" (hoặc "The ' + m[2] + ' is …").'; },
+  { f: function(m){ return (m[1] || '') + 'the ' + m[2] + ' ' + m[3]; }, x: function(m){ return 'in the ' + m[2] + ', ' + m[3]; } });
+/* danh từ chung chung sau into */
+var INTO_SG = 'brick|piece|slice|strip|block|chunk|cube|part|section|layer|bar|ring|sheet|stick|bit|particle|grain|pellet|flake|fragment|portion|segment|shape|ball|loaf|bottle|tile|panel|plank|board|roll|bag|fibre|fiber|thread|crumb|cake|lump|disc|disk|bundle|batch|pack|tablet|capsule|can|cup|container|box|jar|wafer|wedge|cutlet|fillet|stripe|square|cylinder|sphere|rectangle|triangle|pot|mould|mold|sausage|noodle|bean|seed|chip|dice|cutting';
+IR('into_sg', 1, '\\b(cut|cuts|sliced|slice|chopped|chop|divided|divide|broken|break|split|splits|shaped|shape|formed|form|made|make|pressed|press|rolled|roll|molded|moulded|mould|mold|crushed|ground|torn|processed|transformed|converted|packed|pack|packaged|turned|turn|cutting|slicing|chopping|dividing|pressing|moulding|molding|shaping|forming|pressed) (?:up )?(?:in|into) (?:(?:small|thin|thick|large|big|different|equal|even|similar|several|many|various|rectangular|square|round|long|short) )?(' + INTO_SG + ')\\b(?! (?:shape|form|size|mould|mold|of|and then)\\b)(?!-)',
+  function(m){ return 'Khi nói chung chung về nhiều sản phẩm (chia/cắt/ép THÀNH …) danh từ phải ở SỐ NHIỀU: "' + m[1] + ' into ' + m[2] + '" → "' + m[1] + ' into ' + plural(m[2]) + '" (hoặc "into a ' + m[2] + '" nếu chỉ MỘT cái).'; },
+  { f: function(m){ return m[1] + ' into ' + m[2]; }, x: function(m){ return m[1] + ' into ' + plural(m[2]); },
+    skip: function(m, c){ return /\b(into|in) (a|an|the|one|each|every)\b/.test(c.low.slice(m.index, m.index + m[0].length + 4)); } });
+IR('with_temperature', 3, '\\b(with|at) (temperature)\\b(?! of\\b)',
+  function(m){ return 'Thiếu mạo từ: "' + m[1] + ' ' + m[2] + '" → "' + m[1] + ' a ' + m[2] + ' of …" (vd: "at a temperature of 200°C", "under high pressure").'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[1] + ' a ' + m[2] + ' of'; } });
+IR('remove_in', 14, '\\b(remove|removes|removed|removing|get rid of|gets rid of|filter|filters|filtered|filtering) (?:the |all |any )?(dirt|stones|impurities|rocks|unwanted materials|waste|air|water|dust|sand|particles|rubbish) in\\b',
+  function(m){ return 'Giới từ sau "remove … ": tách thứ gì RA KHỎI cái gì → "from": "' + m[0] + '" → "' + m[0].replace(/ in$/, ' from') + ' the …".'; },
+  { f: function(m){ return m[0]; }, x: function(m){ return m[0].replace(/ in$/, ' from'); } });
+RP('pv_missing_be', 12, '(?:^|[.!?;] |, )(?:(?:after that|then|next|finally|first|second|third|at this stage|after this|later)(?:,)? )?(the |these |those )?(clay|sand|water|dirt|mixture|bricks?|raw materials?|materials?|ingredients?|dough|liquid|paste|pulp|product|products|milk|juice|sugar|fruit|beans?|seeds?|logs?|trunks?|wood|paper|glass|bottles?|cans?) (moved|transported|sent|added|mixed|heated|cooled|stored|packed|packaged|washed|dried|baked|fired|pressed|crushed|poured|collected|delivered|removed|filtered|carried|dumped|loaded|unloaded|sorted|cleaned|boiled|fried|roasted|ground|milled|squeezed) (to|into|in|from|on|by|at|for|through|with|and|up|out|together)\\b',
+  function(m){ var plural_ = /s$/.test(m[2]) && !/^(glass|dirt)$/.test(m[2]); var be = (m[1] && /^(these|those)/.test(m[1])) || plural_ ? 'were' : 'was'; return 'Quy trình dùng BỊ ĐỘNG = be + V3 — thiếu "' + be + '": "' + (m[1] || '') + m[2] + ' ' + m[3] + '" → "' + (m[1] || '') + m[2] + ' ' + be + ' ' + m[3] + '".'; },
+  { f: function(m){ return (m[1] || '') + m[2] + ' ' + m[3]; }, x: function(m){ var plural_ = /s$/.test(m[2]) && !/^(glass|dirt)$/.test(m[2]); var be = (m[1] && /^(these|those)/.test(m[1])) || plural_ ? 'were' : 'was'; return (m[1] || '') + m[2] + ' ' + be + ' ' + m[3]; } });
+
 var PROPER = /\b(vietnam|vietnamese|english|american|america|asia|asian|europe|european|china|chinese|japan|japanese|korea|korean|london|hanoi|australia|australian|french|france|germany|german|singapore|thailand|india|indian|russia|russian|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|facebook|youtube|tiktok|google)\b/g;
 
 function normalize(raw){ return String(raw).replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase(); }
