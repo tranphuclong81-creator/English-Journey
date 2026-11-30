@@ -58,3 +58,9 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - Chống lặp: học sinh có "sổ câu đã gặp" (`pdone`, `ser`). Câu đã làm không hiện lại cho tới khi hết câu mới trong phạm vi đang luyện; khi hết, chỉ mời lại câu làm lâu nhất (cách ≥ 12 câu) kèm ghi chú "câu ôn lại".
 - Test UI: 260 câu liên tục → 249 câu khác nhau trước khi có câu lặp đầu tiên.
 - Grader: không báo "many people is" sai khi chủ ngữ là mệnh đề "What worries many people is…".
+
+
+## Thi thật Reading / Listening (thử tuần 3)
+- Practice → Reading/Listening có thanh chọn **Thi thật** | **Luyện tập** (mặc định Luyện tập, giữ nguyên như cũ).
+- Thi thật: màn hình toàn trang như thi trên máy, đề full (Reading Cam 19 T2: 60 phút; Listening Cam 21 T3: audio một mạch ~29 phút + 2 phút kiểm tra), nộp xong mới chấm, band ước lượng. Kết quả lưu localStorage và `books/<uid>/exams` (chưa hiện trên bảng giáo viên).
+- Code: `js/exam-mode.js` (engine), `js/exam-w3.js` (đăng ký đề; nội dung lấy từ DOM đề tuần 3). Thêm tuần mới = thêm 1 mục vào `I8_EXAMS`.
