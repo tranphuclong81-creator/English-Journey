@@ -611,7 +611,7 @@ R('art_unique', 3, '\\b(in|from|to|into|on|around|across|of) (countryside|world|
   { x: function(m){ return m[1] + ' the ' + m[2]; }, skip: function(m, c){ var nx = c.low.slice(c.idx + m[0].length).trim().split(/\s+/)[0] || ''; if(nx && !FUNC_NEXT[nx.replace(/[^a-z]/g, '')] && /^[a-z]/.test(nx)) return true; return /^(of|is|are)$/.test(nx) && /^(future|past)$/.test(m[2]) || /^(pollution|protection|problems?|issues?|policy|policies|spending|sector|services?|transport|health|life|areas?|friendly|growth|crisis|news|leaders?|officials?|agencies|level|population|cup|war|record|class|market|trade|bank|levels?)$/.test(nx) || /^(public)$/.test(m[2]) && /^(in)$/.test(m[1]); } });
 
 /* ===== 7. bài QUY TRÌNH (Task 1 process): bị động của động từ quy trình — chỉ chạy khi check(raw, {process:true}) ===== */
-var PV3 = { dig: 'dug', mix: 'mixed', shape: 'shaped', heat: 'heated', cool: 'cooled', package: 'packaged', pack: 'packed', deliver: 'delivered', place: 'placed', put: 'put', cut: 'cut',
+var PV3 = { input: 'inputted', dig: 'dug', mix: 'mixed', shape: 'shaped', heat: 'heated', cool: 'cooled', package: 'packaged', pack: 'packed', deliver: 'delivered', place: 'placed', put: 'put', cut: 'cut',
  crush: 'crushed', filter: 'filtered', soften: 'softened', spin: 'spun', weave: 'woven', plant: 'planted', harvest: 'harvested', dry: 'dried', burn: 'burned', fire: 'fired', bake: 'baked',
  sort: 'sorted', wash: 'washed', peel: 'peeled', boil: 'boiled', pump: 'pumped', store: 'stored', transport: 'transported', collect: 'collected', pour: 'poured', press: 'pressed',
  grind: 'ground', roll: 'rolled', separate: 'separated', add: 'added', remove: 'removed', sell: 'sold', send: 'sent', make: 'made', produce: 'produced', process: 'processed', grow: 'grown',
@@ -1018,6 +1018,88 @@ RP('pv_missing_be', 12, '(?:^|[.!?;] |, )(?:(?:after that|then|next|finally|firs
   function(m){ var plural_ = /s$/.test(m[2]) && !/^(glass|dirt)$/.test(m[2]); var be = (m[1] && /^(these|those)/.test(m[1])) || plural_ ? 'were' : 'was'; return 'Quy trình dùng BỊ ĐỘNG = be + V3 — thiếu "' + be + '": "' + (m[1] || '') + m[2] + ' ' + m[3] + '" → "' + (m[1] || '') + m[2] + ' ' + be + ' ' + m[3] + '".'; },
   { f: function(m){ return (m[1] || '') + m[2] + ' ' + m[3]; }, x: function(m){ var plural_ = /s$/.test(m[2]) && !/^(glass|dirt)$/.test(m[2]); var be = (m[1] && /^(these|those)/.test(m[1])) || plural_ ? 'were' : 'was'; return (m[1] || '') + m[2] + ' ' + be + ' ' + m[3]; } });
 
+/* ===== 12. the space / chủ ngữ số ít + cụm giới từ + động từ nguyên mẫu / at the time / in under / chính tả tự động ===== */
+IR('the_space', 3, '\\b(in|from|into|to|through|across|of|into|out of|beyond) the space\\b(?! (?:between|of|provided|above|below|around|where|for|under|inside|beside|left|available|station|shuttle|agency|programme|program|race|age|exploration|ship|travel|industry|bar|suit|telescope|centre|center|mission|craft|flight|rocket|science|probe|that|which|needed|required|allowed|each|next|beneath|behind|in front|within|on|at|by|with|around))',
+  function(m){ return '"space" (không gian VŨ TRỤ) nói chung không dùng "the": "' + m[1] + ' the space" → "' + m[1] + ' space" ("in space"). "the space" chỉ dùng khi nói một khoảng trống CỤ THỂ mà ai cũng biết (vd: "park in the space").'; },
+  { f: function(m){ return m[1] + ' the space'; }, x: function(m){ return m[1] + ' space'; } });
+var PP_HEAD_NOT = SET('number lot couple variety range series group set majority minority total kind type sort bunch pair handful rest half part percentage proportion percent amount majority plenty mass host variety array');
+var PP_IRR = SET('people children men women police staff data media criteria phenomena');
+var PP_VERBS = A('take make collect send detect use show record provide give have measure produce monitor observe capture store process transmit receive carry help cause lead play need want go come work run move see get become keep allow enable follow contain include involve require release travel orbit find look turn start begin change affect support protect improve reduce increase decrease create build buy sell read write watch teach learn live die grow fall rise drop stay serve act feel think believe know say tell ask answer meet join leave bring put set hold open close cut break fix test check study explain describe discuss mention appear remain exist matter count cost depend rely tend');
+var PP_NOUNISH = SET('use show record need help cause lead play work run move look travel change support increase decrease produce process watch cut check matter count answer order plan turn start stay act fix break set drop rise fall cost test study find hold open close release store capture serve return mention');
+IR('sv_pp_base', 5, '\\b(a|an|each|every|one|the|this|that) ([a-z]{3,}) (?:in|on|at|from|near|under|inside|above|below|over|beside|behind|with|among|between|within|around|across|along|outside) (?:(?:the|a|an|this|that|its|their|his|her|our|my|your|some|any|many) )?((?:[a-z-]+ ){0,2}?)(' + PP_VERBS + ')\\b(?! (?:to|from|of|in|on|at|for|by|up|out|off|over|down|with)\\b(?! the))',
+  function(m){ var v = m[4]; return 'Chủ ngữ chính là "' + m[1] + ' ' + m[2] + '" (SỐ ÍT, bỏ cụm giới từ phía sau) → động từ phải thêm -s/-es: "' + v + '" → "' + base2third(v) + '".'; },
+  { f: function(m){ return m[0].split(' ').slice(-2).join(' '); }, x: function(m){ var w = m[0].split(' ').slice(-2); return w[0] + ' ' + base2third(m[4]); },
+    skip: function(m, c){
+      var det = m[1], head = m[2], gap = m[3].trim(), v = m[4];
+      if(PP_HEAD_NOT[head] || PP_IRR[head] || /s$/.test(head) && !/(ss|us|is)$/.test(head)) return true;
+      if(/^(the|this|that)$/.test(det) && !NS[head]) return true;
+      if(/(^| )(to|and|or|but|that|which|who|whom|whose|may|might|can|could|will|would|should|must|is|are|was|were|has|have|had|do|does|did|not|so|because|if|when|while|as|than|then|also|just|often|always|never|usually|often|there|here|it|they|we|he|she|you|i)( |$)/.test(gap)) return true;
+      var gw = gap ? gap.split(' ') : [];
+      var GN = function(w){ return !!NS[w] || /^(school|university|hospital|home|space|sea|ground|world|area|country|town|village|office|class|college|kitchen|street|sky|air|water|river|lake|ocean|market|bank|park)$/.test(w); };
+      if(PP_NOUNISH[v] && !(gw.length && GN(gw[gw.length - 1]))) return true;
+      if(gw.length === 2 && !GN(gw[1])) return true;
+      if(/\b(to|that|which|who|can|will|may|might|must|should|would|could|and|or|not|did|does|do|let|make|makes|made|help|helps|if|whether|what|how|why|when|where|than|as)\s$/.test(c.low.slice(Math.max(0, m.index - 12), m.index))) return true;
+      return false; } });
+IR('at_the_time', 17, '(?:^|[.!?;:] |, |\\band |\\bbut )(at the time)(?= ?,)|\\b(in the same time)\\b',
+  function(m){ return m[2] ? '"in the same time" sai → "at the same time" (cùng lúc).' : 'Muốn nói "cùng lúc / đồng thời" → "at the same time". "At the time" = vào thời điểm đó trong QUÁ KHỨ (vd: "At the time, I was a student").'; },
+  { f: function(m){ return m[1] || m[2]; }, x: function(m){ return m[2] ? 'at the same time' : 'at the same time'; } });
+IR('double_prep_loc', 14, '\\b(in|on|at) (under|above|below|beneath|behind|beside|inside|outside|near|underneath)\\b',
+  function(m){ return 'Hai giới từ liền nhau: "' + m[1] + ' ' + m[2] + '" → bỏ "' + m[1] + '": "' + m[2] + '" (vd: "a radar under the ground").'; },
+  { f: function(m){ return m[1] + ' ' + m[2]; }, x: function(m){ return m[2]; } });
+IR('under_land', 17, '\\b(under|beneath|below|in) the (land|earth)\\b(?! (?:and|or|of|owned|used))',
+  function(m){ return 'Nói "dưới mặt đất / lòng đất" → "under the ground" (hoặc "underground"): "' + m[1] + ' the ' + m[2] + '" chưa tự nhiên.'; },
+  { f: function(m){ return m[1] + ' the ' + m[2]; }, x: function(m){ return (m[1] === 'in' ? 'under' : m[1]) + ' the ground'; },
+    skip: function(m){ return m[1] === 'in' || m[2] === 'earth' && m[1] !== 'under'; } });
+
+/* chính tả tự động: từ không có trong từ điển lớp nhưng sai đúng 1 ký tự so với một từ phổ biến */
+var DICT = null, DRANK = null, VALID = null;
+function dictInit(){
+  if(DICT && VALID) return true;
+  var raw = root.I8_DICT, vl = root.I8_VALID; if(!raw || !vl) return false;
+  var arr = raw.split(' '); DICT = {}; DRANK = {};
+  for(var i = 0; i < arr.length; i++){ DICT[arr[i]] = 1; DRANK[arr[i]] = i; }
+  VALID = {}; var prev = '', re = /(\d)([a-z]*)/g, m;
+  while((m = re.exec(vl))){ prev = prev.slice(0, +m[1]) + m[2]; VALID[prev] = 1; }
+  return true;
+}
+var STEMS = [['ies', 'y'], ['ied', 'y'], ['ing', ''], ['ing', 'e'], ['ed', ''], ['ed', 'e'], ['es', ''], ['s', ''], ['d', ''], ['ly', ''], ['er', ''], ['ers', ''], ['ers', 'er'], ['est', ''], ['ment', ''], ['ments', ''], ['ness', ''], ['ful', ''], ['ity', ''], ['al', ''], ['ally', 'al'], ['ion', 'e'], ['ions', 'e'], ['ation', 'e'], ['ations', 'e']];
+function known(w){
+  if(DICT[w]) return true;
+  for(var i = 0; i < STEMS.length; i++){ var sfx = STEMS[i][0]; if(w.length > sfx.length + 2 && w.slice(-sfx.length) === sfx){ var b = w.slice(0, -sfx.length) + STEMS[i][1]; if(DICT[b]) return true; if(b.length > 2 && b.charAt(b.length - 1) === b.charAt(b.length - 2) && DICT[b.slice(0, -1)]) return true; } }
+  if(w.slice(-3) === 'ing' || w.slice(-2) === 'ed'){ var st = w.replace(/(ing|ed)$/, ''); if(st.length > 3 && st.charAt(st.length - 1) === st.charAt(st.length - 2) && DICT[st.slice(0, -1)]) return true; }
+  return false;
+}
+var AL = 'abcdefghijklmnopqrstuvwxyz';
+function edits1(w){
+  var out = [], i, j;
+  for(i = 0; i < w.length; i++) out.push(w.slice(0, i) + w.slice(i + 1));
+  for(i = 0; i < w.length - 1; i++) out.push(w.slice(0, i) + w.charAt(i + 1) + w.charAt(i) + w.slice(i + 2));
+  for(i = 0; i < w.length; i++) for(j = 0; j < 26; j++) out.push(w.slice(0, i) + AL.charAt(j) + w.slice(i + 1));
+  for(i = 0; i <= w.length; i++) for(j = 0; j < 26; j++) out.push(w.slice(0, i) + AL.charAt(j) + w.slice(i));
+  return out;
+}
+function dialectNorm(x){ return x.replace(/ou/g, 'o').replace(/z/g, 's').replace(/ll/g, 'l').replace(/ae/g, 'e').replace(/re\b/g, 'er').replace(/ph/g, 'f'); }
+var SPELL_SKIP = SET('wifi youtube tiktok facebook google zalo vietnam smartphone smartphones online offline internet email blog app apps website websites login logout wellbeing gonna wanna'); 
+function spellAuto(raw, push, seenWords){
+  if(!dictInit()) return;
+  var rr = String(raw), re = /(^|[^A-Za-z'’-])([A-Za-z]{6,16})(?![A-Za-z'’-])/g, m, guard = 0;
+  while((m = re.exec(rr)) && guard++ < 400){
+    var orig = m[2], w = orig.toLowerCase(); if(SPELL_SKIP[w] || SPELL[w] || seenWords[w]) continue;
+    if(orig.charAt(0) !== orig.charAt(0).toLowerCase() && m.index > 0 && !/[.!?]\s*$/.test(rr.slice(0, m.index + m[1].length))) continue; // tên riêng giữa câu
+    if(orig === orig.toUpperCase()) continue;
+    if(VALID[w] || known(w)) continue;
+    var best = null, cand = edits1(w), i;
+    for(i = 0; i < cand.length; i++){ var c = cand[i]; if(c.length < 5) continue; if(DICT[c]){ if(best === null || DRANK[c] < DRANK[best]) best = c; } }
+    if(best === null){ // dạng biến đổi: thử sửa phần gốc (vd informtions)
+      for(i = 0; i < STEMS.length && best === null; i++){ var sf = STEMS[i][0]; if(w.length > sf.length + 5 && w.slice(-sf.length) === sf){ var stem = w.slice(0, -sf.length), cs = edits1(stem); for(var k = 0; k < cs.length; k++){ if(cs[k].length >= 5 && DICT[cs[k] + STEMS[i][1]]){ best = cs[k] + sf; break; } } } }
+    }
+    if(!best) continue;
+    if(dialectNorm(best) === dialectNorm(w) || best.charAt(0) !== w.charAt(0) && w.length < 7) continue;
+    seenWords[w] = 1;
+    push({ t: [17], m: 'Sai chính tả: "' + orig + '" → "' + best + '".', p: 2, f: orig, id: 'spell_auto', x: best });
+  }
+}
+
 var PROPER = /\b(vietnam|vietnamese|english|american|america|asia|asian|europe|european|china|chinese|japan|japanese|korea|korean|london|hanoi|australia|australian|french|france|germany|german|singapore|thailand|india|indian|russia|russian|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|facebook|youtube|tiktok|google)\b/g;
 
 function normalize(raw){ return String(raw).replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -1040,6 +1122,7 @@ function check(raw, opt){ opt = opt || {};
     }
   });
   try{ repeatArt(low, push); }catch(e){}
+  try{ spellAuto(raw, push, {}); }catch(e){}
   try{ var rr = String(raw), im, ire = /(^|[\s"(,;:.])i(?=[\s',.!?;:])/g; while((im = ire.exec(rr))){ if(im[1] === '(' ) continue; var nxt = rr.slice(im.index + im[0].length).trim().split(/\s+/)[0] || ''; push({ t: [20], m: 'Đại từ "I" (tôi) luôn viết HOA: "i ' + nxt + '" → "I ' + nxt + '".', p: 1, f: ('i ' + nxt).trim(), id: 'lower_i', x: ('I ' + nxt).trim() }); } }catch(e){}
   var pm, rawS = String(raw);
   PROPER.lastIndex = 0;
