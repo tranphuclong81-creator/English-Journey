@@ -1100,6 +1100,20 @@ function spellAuto(raw, push, seenWords){
   }
 }
 
+/* ===== 13. thiếu mạo từ trước cụm danh từ ghép / đồ vật số ít (on radar screen, establish synoptic chart) ===== */
+var HEAD_EQ = 'screen|chart|map|diagram|forecast|station|tower|machine|tank|belt|tube|pipe|chamber|bureau|office|building|factory|device|sensor|camera|dish|antenna|balloon|ship|plane|truck|model|report|oven|kiln|furnace|roller|crusher|mixer|cutter|conveyor|computer|server|monitor|display|network|database|system|program|programme|telescope|thermometer|barometer|gauge|detector|transmitter|receiver|signal|graph|table|plan|diagram|layout';
+var NOT_MOD = SET('the a an this that these those my your his her its our their each every some any many much no one two three four five six seven eight nine ten all both another other such what which whose several few more most less least same own first last next final main only another via per');
+var VERB_MAKE = 'establish|draw|create|produce|prepare|compile|build|construct|generate|issue|plot|install|launch|design|develop|publish|operate';
+var DET_NEED = '(?!(?:the|a|an|this|that|these|those|my|your|his|her|its|our|their|each|every|some|any|no|another|one|two|three|its|such)\\b)';
+IR('art_comp_prep', 3, '\\b(on|in|at|by|from|into|to|onto|through|using|with|via|inside|within|near|behind|above|below|under) ' + DET_NEED + '((?:[a-z]{3,}-)?[a-z]{3,}) (' + HEAD_EQ + ')\\b' + LA_NP,
+  function(m){ var art = /^[aeiou]/.test(m[2]) ? 'an' : 'a'; return 'Thiếu mạo từ: "' + m[2] + ' ' + m[3] + '" là danh từ đếm được SỐ ÍT → cần "the" (đã xác định) hoặc "' + art + '" (nhắc lần đầu): "' + m[1] + ' ' + m[2] + ' ' + m[3] + '" → "' + m[1] + ' the ' + m[2] + ' ' + m[3] + '".'; },
+  { f: function(m){ return m[1] + ' ' + m[2] + ' ' + m[3]; }, x: function(m){ return m[1] + ' the ' + m[2] + ' ' + m[3]; },
+    skip: function(m){ var mod = m[2]; if(NOT_MOD[mod] || /s$/.test(mod) && !/(ss|us|is)$/.test(mod) || /(ing|ed|ly)$/.test(mod) && /^(by|using)$/.test(m[1]) && false) return true; if(/^(computer|data|information|science|studies|mass|social|public|social)$/.test(mod) && m[3] === 'system' || mod === 'computer' && /^(science|program|programme|system|network|screen)$/.test(m[3]) && false) return true; if(mod === m[3]) return true; if(/^(real|full|half|good|bad|great|more|less|much|very|so|too|how|what|that|than|then|also|just|even|still|only|both|either|neither|not|its|it)$/.test(mod)) return true; return false; } });
+IR('art_comp_verb', 3, '\\b(' + VERB_MAKE + ')(?:s|d|ed|ing)? ' + DET_NEED + '((?:[a-z]{3,}-)?[a-z]{3,} )?(chart|map|diagram|forecast|model|report|graph|table|plan|device|sensor|camera|machine|system|program|programme|network|database|layout|screen|station|tower)\\b' + LA_NP,
+  function(m){ var w = (m[2] || '').trim(), art = /^[aeiou]/.test(w || m[3]) ? 'an' : 'a'; return 'Thiếu mạo từ: "' + (w ? w + ' ' : '') + m[3] + '" là danh từ đếm được SỐ ÍT → "' + art + ' ' + (w ? w + ' ' : '') + m[3] + '" (hoặc "the …" nếu đã xác định).'; },
+  { f: function(m){ return m[1] + ' ' + (m[2] || '') + m[3]; }, x: function(m){ var w = (m[2] || '').trim(), art = /^[aeiou]/.test(w || m[3]) ? 'an' : 'a'; return m[1] + ' ' + art + ' ' + (w ? w + ' ' : '') + m[3]; },
+    skip: function(m){ var w = (m[2] || '').trim(); return !!w && (NOT_MOD[w] || /s$/.test(w) && !/(ss|us|is)$/.test(w) || /^(and|or|but|also|then|new|more|the)$/.test(w)); } });
+
 var PROPER = /\b(vietnam|vietnamese|english|american|america|asia|asian|europe|european|china|chinese|japan|japanese|korea|korean|london|hanoi|australia|australian|french|france|germany|german|singapore|thailand|india|indian|russia|russian|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|facebook|youtube|tiktok|google)\b/g;
 
 function normalize(raw){ return String(raw).replace(/[\u2018\u2019\u00b4`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase(); }
