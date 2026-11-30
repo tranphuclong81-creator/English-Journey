@@ -86,3 +86,6 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - `sg_noun_base`: chủ ngữ số ít (process/machine/digger…) + động từ nguyên mẫu → thêm -s.
 - `equip_bare_subj` / `equip_bare_prep` / `repeat_art`: thiết bị/vật thiếu mạo từ; vật đã nhắc "a X" thì lần sau phải "the X".
 - `runon_pron` / `comma_splice_noun`: hai mệnh đề ghép liền hoặc nối bằng dấu phẩy → gợi ý and / which / tách câu.
+
+### gram-plus mục 10: danh sách lỗi dự đoán (Task 1 + Task 2)
+Bộ test `gq/pred.js` (120 câu sai điển hình của học sinh Việt) + `predrun2.js`. Nhóm: how is X made, số lượng + danh từ số ít, is use to, used for + V, thừa chủ ngữ, trend adj/adv, from/to/between/and, at/in năm-tháng, double comparative, discuss about, one of my + số ít, other + số ít, she go/it have, I has, they was, in Facebook/on TV, return back, want to going, enjoy to, look forward to see, it is difficult learning, their/there, its/it's, loose/lose, weather/whether, to/too, make/do collocation, big different, the important of, noun-as-adj (is danger), 21th, boring/bored, i viết thường, +59 từ chính tả.
