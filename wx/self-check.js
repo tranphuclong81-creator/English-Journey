@@ -64,6 +64,16 @@ var LES={
   {k:'night',g:7,l:'🌙 ban đêm cửa lấy nước được đóng',a:[/night/],h:'At night, the intake is closed.'},
   {k:'reverse',g:8,l:'🔄 tua-bin đảo chiều (reversible)',a:[/revers|switch|backwards|opposite/],h:'The reversible turbines are then used to pump water.'},
   {k:'pump',g:9,l:'⬆️ nước được bơm trở lại hồ cao',a:[/pump/],h:'Water is pumped back into the high-level reservoir.'}]},
+ sand:{min:5,steps:'nine stages',ideas:[
+  {k:'pour',g:1,l:'💧 nước chưa xử lý được đổ vào thùng (untreated water, poured)',a:[/untreated|poured|pour/],h:'First, untreated water is poured into a container at the top.'},
+  {k:'tap',g:2,l:'🚰 nước chảy qua vòi vào bộ lọc cát (tap)',a:[/\btap\b/],h:'The water then flows through a tap into the sand filter.'},
+  {k:'inlet',g:3,l:'📥 nước vào bộ lọc qua miệng inlet',a:[/inlet|enters?|entering/],h:'It enters the filter through an inlet at the top.'},
+  {k:'sand',g:4,l:'🏖️ đi qua lớp cát, giữ lại bụi bẩn (layer of sand, traps dirt)',a:[/\bsand\b/],h:'Next, the water passes down through a layer of sand, which traps dirt.'},
+  {k:'stones',g:5,l:'🪨 đi qua lớp sỏi nhỏ (tiny stones)',a:[/stones?|gravel|pebbles?/],h:'After that, it moves through a layer of tiny stones.'},
+  {k:'holes',g:6,l:'🕳️ được gom bởi ống có lỗ (pipe with holes, collected)',a:[/holes?|collected|perforated/],h:'The water is then collected by a pipe with holes at the bottom.'},
+  {k:'outlet',g:7,l:'➡️ rời bộ lọc qua ống xả (outlet pipe)',a:[/outlet pipe|leaves|exits?|flows out/],h:'It leaves the filter through an outlet pipe.'},
+  {k:'storage',g:8,l:'🛢️ ống dẫn nước đã lọc đến thùng chứa (storage container)',a:[/storage|stored|carries|carried/],h:'A pipe carries the filtered water to a storage container.'},
+  {k:'bucket',g:9,l:'🪣 lấy nước qua vòi vào xô (outlet tap, bucket)',a:[/bucket|outlet tap/],h:'Finally, the water is taken through an outlet tap into a bucket.'}]},
  coconut:{min:6,steps:'eleven stages',ideas:[
   {k:'harvest',g:1,l:'🌴 dừa chín được thu hoạch (harvested)',a:[/harvest|picked|gather/],h:'First, ripe coconuts are harvested from palm trees.'},
   {k:'dehusk',g:2,l:'🥥 bóc vỏ xơ (dehusked / husks removed)',a:[/husk/],h:'Next, the coconuts are dehusked to remove the outer layer.'},
