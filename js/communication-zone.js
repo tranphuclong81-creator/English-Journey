@@ -40,29 +40,29 @@
 
 
   /* ===== lịch sử bài tập đã nộp (Vocabulary, Reading, Listening, Speaking): lưu câu hỏi, đáp án của học sinh, đúng/sai ===== */
-  var HIST = {}, hiT = 0;
-  function hiKey(){ return 'i8-gt-hist-' + (me || 'anon'); }
-  function hiLoad(){ try{ var x = JSON.parse(localStorage.getItem(hiKey()) || '{}'); if(x && typeof x === 'object') Object.keys(x).forEach(function(k){ if(!HIST[k] || String(HIST[k].at) < String(x[k].at)) HIST[k] = x[k]; }); }catch(e){} }
-  function hiId(f, wk, lb){ return 'h_' + f + '_' + wk + '_' + String(lb || '0'); }
-  function hiFlush(ids){
-    try{ localStorage.setItem(hiKey(), JSON.stringify(HIST)); }catch(e){}
-    clearTimeout(hiT);
-    hiT = setTimeout(function(){
-      if(!db || !me || isOwner) return;
-      var o = {}; Object.keys(HIST).forEach(function(k){ o[k] = HIST[k]; });
-      try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('history').set(JSON.parse(JSON.stringify(o)), { merge: true })).catch(function(){}); }catch(e){}
-    }, 900);
+  var ATT = [], ATTID = {};
+  function hiKey(){ return 'i8-gt-hist2-' + (me || 'anon'); }
+  function hiAdd(a){ if(!a || !a.id || ATTID[a.id]) return false; ATTID[a.id] = 1; ATT.push(a); return true; }
+  function hiLoad(){
+    try{ var x = JSON.parse(localStorage.getItem(hiKey()) || '[]'); if(x && x.forEach) x.forEach(hiAdd); }catch(e){}
+    try{ var o = JSON.parse(localStorage.getItem('i8-gt-hist-' + (me || 'anon')) || '{}'); Object.keys(o || {}).forEach(function(k){ var v = o[k]; if(v && v.f) hiAdd({ id: k + '@' + v.at, f: v.f, wk: +v.wk, lb: String(v.lb || ''), ok: v.ok, tot: v.tot, rows: v.rows || [], at: v.at }); }); }catch(e){}
   }
+  function hiStore(){ try{ localStorage.setItem(hiKey(), JSON.stringify(ATT)); }catch(e){} }
+  /* mỗi lần nộp là một bản riêng (không ghi đè), nên học sinh nộp bao nhiêu lần cũng được giữ lại */
   function hiSave(f, wk, lb, ok, tot, rows){
-    var id = hiId(f, wk, lb), old = HIST[id];
-    HIST[id] = { f: f, wk: +wk, lb: String(lb || ''), ok: ok, tot: tot, rows: rows || [], at: new Date().toISOString(), n: ((old && old.n) || 0) + 1 };
-    hiFlush();
+    var at = new Date().toISOString(), id = 'h_' + Date.now() + '_' + f + '_' + wk + '_' + String(lb || '0');
+    var a = { id: id, f: f, wk: +wk, lb: String(lb || ''), ok: ok, tot: tot, rows: rows || [], at: at };
+    hiAdd(a); hiStore();
+    if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc(id).set(JSON.parse(JSON.stringify(a)))).catch(function(){}); }catch(e){} }
   }
-  function hiMerge(d){
-    if(!d) return; var ch = false;
-    Object.keys(d).forEach(function(k){ if(/^h_/.test(k) && d[k] && (!HIST[k] || String(HIST[k].at) < String(d[k].at))){ HIST[k] = d[k]; ch = true; } });
-    if(ch){ try{ localStorage.setItem(hiKey(), JSON.stringify(HIST)); }catch(e){} }
-    return ch;
+  function hiMergeSnap(snap){
+    var ch = false;
+    try{ snap.docs.forEach(function(d){
+      var v = d.data ? d.data() : null; if(!v) return;
+      if(/^h_/.test(d.id) && v.f){ if(hiAdd(v)) ch = true; }
+      else if(d.id === 'history'){ Object.keys(v).forEach(function(k){ var x = v[k]; if(/^h_/.test(k) && x && x.f && hiAdd({ id: k + '@' + x.at, f: x.f, wk: +x.wk, lb: String(x.lb || ''), ok: x.ok, tot: x.tot, rows: x.rows || [], at: x.at })) ch = true; }); }
+    }); }catch(e){}
+    if(ch) hiStore(); return ch;
   }
   /* chụp lại một câu hỏi cùng đáp án học sinh đã chọn/điền */
   function snapNode(node){
@@ -479,7 +479,7 @@
       send.addEventListener('click', function(){
         if(t.value.trim().length < 20){ msg.textContent = 'Please write a little more before sending.'; return; }
         var o = {}; o['w' + n + '_' + i] = { text: t.value, at: new Date().toISOString() };
-        PROG.wr[n] = 1; saveProg(); subLocal('w' + n + '_' + i, o['w' + n + '_' + i]);
+        PROG.wr[n] = 1; saveProg(); subLocal('w' + n + '_' + i, o['w' + n + '_' + i]); hiSave('w', n, i, 0, 0, [{ t: w.title + ' (' + (t.value.trim().match(/\S+/g) || []).length + ' words)\n\n' + t.value, ok: 1, fb: '' }]);
         if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('writing').set(o, { merge: true })).then(function(){ msg.textContent = 'Sent to your teacher ✓'; }, function(){ msg.textContent = 'Could not send. Please try again.'; }); }catch(e){ msg.textContent = 'Could not send. Please try again.'; } }
         else msg.textContent = 'Saved on this device ✓';
         sysact(1, 1); task('writing');
@@ -547,7 +547,7 @@
       WN.forEach(function(n){
         var d = W[n], p = weekProg(n);
         var rows = [['🔤 Vocabulary', PROG.gap[n]], ['📖 Reading', PROG.rd[n]], ['🎧 Listening', PROG.ls[n]]];
-        var any = Object.keys(HIST).some(function(k){ return HIST[k] && +HIST[k].wk === n; }) || rows.some(function(r){ return r[1]; }) || PROG.sp[n] || (d.writing || []).some(function(w, i){ return sub['w' + n + '_' + i] || drafts['w' + n + '_' + i]; });
+        var any = ATT.some(function(h){ return +h.wk === n; }) || rows.some(function(r){ return r[1]; }) || PROG.sp[n] || (d.writing || []).some(function(w, i){ return sub['w' + n + '_' + i] || drafts['w' + n + '_' + i]; });
         var sec = el('section', 'card fd-sec');
         var top = el('div', 'fd-u-top'); top.appendChild(el('span', 'fd-u-n', 'Week ' + n)); top.appendChild(ring(p.pct, 40)); sec.appendChild(top);
         sec.appendChild(el('h3', null, d.topic));
@@ -572,21 +572,32 @@
           bar.appendChild(tg); bar.appendChild(cp); bar.appendChild(el('span', 'gt-cnt', wcount(txt) + ' words')); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Rewrite in Week ' + n));
           box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
         });
-        var NAMES = { gap: '🔤 Vocabulary · Fill in the gaps', tr: '🔤 Vocabulary · Translation', rd: '📖 Reading questions', ls: '🎧 Listening', lg: '🎧 Listening · Gap-fill', sp: '🗣️ Speaking' };
-        var hs = Object.keys(HIST).map(function(k){ return HIST[k]; }).filter(function(h){ return h && +h.wk === n; });
-        var ORD = ['gap', 'tr', 'rd', 'ls', 'lg', 'sp']; hs.sort(function(a, b){ return ORD.indexOf(a.f) - ORD.indexOf(b.f) || String(a.lb).localeCompare(String(b.lb)); });
-        hs.forEach(function(h){
+        var NAMES = { gap: '🔤 Vocabulary · Fill in the gaps', tr: '🔤 Vocabulary · Translation', rd: '📖 Reading questions', ls: '🎧 Listening', lg: '🎧 Listening · Gap-fill', sp: '🗣️ Speaking', w: '✍️ Writing' };
+        var ORD = ['gap', 'tr', 'rd', 'ls', 'lg', 'sp', 'w'], groups = {};
+        ATT.forEach(function(h){ if(+h.wk !== n) return; var g = h.f + '|' + h.lb; (groups[g] = groups[g] || []).push(h); });
+        Object.keys(groups).sort(function(x, y){ var a = x.split('|'), b = y.split('|'); return ORD.indexOf(a[0]) - ORD.indexOf(b[0]) || a[1].localeCompare(b[1]); }).forEach(function(g){
+          var list = groups[g].slice().sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); }), h0 = list[0];
+          var best = list.reduce(function(m, h){ return h.tot && (!m || h.ok / h.tot > m.ok / m.tot) ? h : m; }, null);
           var box = el('div', 'gt-sub'); box.style.cssText = 'margin-top:12px;border-top:1px solid rgba(128,128,128,.25);padding-top:10px';
-          var line = el('div'); line.appendChild(el('b', null, (NAMES[h.f] || h.f) + (h.f === 'ls' ? ' · Part ' + (+h.lb + 1) : '')));
-          var sc = el('span', 'fd-chip' + (h.f === 'sp' || (h.tot && h.ok / h.tot >= 0.8) ? ' ok' : ''), h.f === 'sp' ? 'Practised ' + fmtD(h.at) : h.ok + '/' + h.tot + ' · ' + fmtD(h.at) + (h.n > 1 ? ' · try ' + h.n : '')); sc.style.marginLeft = '8px'; line.appendChild(sc); box.appendChild(line);
+          var line = el('div'); line.appendChild(el('b', null, (NAMES[h0.f] || h0.f) + (h0.f === 'ls' ? ' · Part ' + (+h0.lb + 1) : h0.f === 'w' ? ' ' + (+h0.lb + 1) : '')));
+          var sc = el('span', 'fd-chip' + (h0.f === 'sp' || h0.f === 'w' || (best && best.ok / best.tot >= 0.8) ? ' ok' : ''), (h0.f === 'sp' || h0.f === 'w' ? '' : 'Best ' + (best ? best.ok + '/' + best.tot + ' · ' : '')) + list.length + (list.length > 1 ? ' attempts' : ' attempt')); sc.style.marginLeft = '8px'; line.appendChild(sc); box.appendChild(line);
           var body = el('div'); body.hidden = true; body.style.margin = '8px 0';
-          (h.rows || []).forEach(function(r, ri){
-            var q = el('div', 'gt-q ' + (h.f === 'sp' ? '' : r.ok ? 'gt-ok' : 'gt-bad')); q.style.cssText = 'white-space:pre-wrap;margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(128,128,128,.1)';
-            q.appendChild(document.createTextNode((ri + 1) + '. ' + r.t)); if(r.fb) q.appendChild(el('div', 'gt-fb', r.fb)); body.appendChild(q);
+          list.forEach(function(h, li){
+            var at = el('div'); at.style.cssText = 'margin:8px 0;padding:6px 0;border-bottom:1px dashed rgba(128,128,128,.25)';
+            var hd = el('div'); hd.appendChild(el('b', null, '#' + (list.length - li) + ' · ' + (function(d){ return isNaN(d) ? String(h.at).slice(0, 10) : d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); })(new Date(h.at))));
+            if(h.f !== 'sp' && h.f !== 'w') hd.appendChild(el('span', 'fd-chip' + (h.tot && h.ok / h.tot >= 0.8 ? ' ok' : ''), h.ok + '/' + h.tot)); hd.lastChild.style.marginLeft = '8px'; at.appendChild(hd);
+            var det = el('div'); det.hidden = true;
+            (h.rows || []).forEach(function(r, ri){
+              var q = el('div', 'gt-q ' + (h.f === 'sp' || h.f === 'w' ? '' : r.ok ? 'gt-ok' : 'gt-bad')); q.style.cssText = 'white-space:pre-wrap;margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(128,128,128,.1)';
+              q.appendChild(document.createTextNode(h.f === 'w' ? r.t : (ri + 1) + '. ' + r.t)); if(r.fb) q.appendChild(el('div', 'gt-fb', r.fb)); det.appendChild(q);
+            });
+            if(!(h.rows || []).length) det.appendChild(el('p', 'fd-note', 'No detail was saved for this one.'));
+            var tg2 = el('button', 'fd-btn ghost', 'Show my answers'); tg2.type = 'button'; tg2.style.marginTop = '6px';
+            tg2.addEventListener('click', function(){ det.hidden = !det.hidden; tg2.textContent = det.hidden ? 'Show my answers' : 'Hide'; });
+            at.appendChild(tg2); at.appendChild(det); body.appendChild(at);
           });
-          if(!(h.rows || []).length) body.appendChild(el('p', 'fd-note', 'No detail was saved for this one.'));
-          var bar = el('div', 'gt-bar'), tg = el('button', 'fd-btn ghost', 'Show my answers'); tg.type = 'button';
-          tg.addEventListener('click', function(){ body.hidden = !body.hidden; tg.textContent = body.hidden ? 'Show my answers' : 'Hide'; });
+          var bar = el('div', 'gt-bar'), tg = el('button', 'fd-btn ghost', 'Show all attempts'); tg.type = 'button';
+          tg.addEventListener('click', function(){ body.hidden = !body.hidden; tg.textContent = body.hidden ? 'Show all attempts' : 'Hide'; });
           bar.appendChild(tg); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Do it again')); box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
         });
         var go = A('#gt/week-' + n, 'fd-go', 'Review Week ' + n + ' →'); go.style.display = 'inline-block'; go.style.marginTop = '12px'; sec.appendChild(go);
@@ -675,7 +686,7 @@
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('drafts').get()).then(function(sn){ drMerge(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('progress').get()).then(function(sn){ mergeProg(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     hiLoad();
-    if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('history').get()).then(function(sn){ if(hiMerge(sn && sn.data ? sn.data() : null)){ last = ''; route(); } }, function(){}); }catch(e){} }
+    if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').get()).then(function(sn){ if(hiMergeSnap(sn)){ last = ''; route(); } }, function(){}); }catch(e){} }
     last = ''; route();
   });
   loadLocal(); loadSeedN(); route();
