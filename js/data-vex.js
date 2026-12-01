@@ -394,16 +394,11 @@ GT_WEEKS[3] = {
     sheet: {"idioms": [["cost an arm and a leg", "rất đắt", "This phone costs an arm and a leg.", "What is something that costs an arm and a leg? Would you buy it?", "Món gì rất đắt (điện thoại, giày, túi), giá khoảng bao nhiêu, bạn có mua không, vì sao."], ["my cup of tea", "đúng gu của tôi", "Bright colours are not my cup of tea.", "What kind of clothes are your cup of tea?", "Bạn thích đồ kiểu nào (đơn giản, thể thao, màu tối) và không thích kiểu nào."], ["fit like a glove", "vừa khít như in", "This shirt fits me like a glove.", "Do you have clothes that fit like a glove? Tell me about them.", "Món đồ nào vừa người nhất, mua ở đâu, mặc vào thấy thoải mái thế nào."], ["dress up", "ăn diện", "I dress up for parties.", "When do you dress up? What do you wear?", "Dịp nào bạn ăn diện (tiệc, đám cưới, đi chơi), bạn mặc gì và đi với ai."], ["shop till you drop", "mua sắm đến mệt nhoài", "My sister loves to shop till she drops.", "Do you like to shop till you drop? Where do you go shopping?", "Bạn thích đi mua sắm không, đi đâu (chợ, trung tâm thương mại), đi với ai, mua gì."]], "cols": [["try on clothes", "mặc thử quần áo"], ["buy something on sale", "mua đồ đang giảm giá"], ["wear casual clothes", "mặc quần áo thường ngày"], ["too big / too small", "quá rộng / quá chật"], ["pay by card / in cash", "trả bằng thẻ / tiền mặt"]]}
   },
   writing: [
-    {title:"Đoạn văn về phong cách của bạn", prompt:"Viết một đoạn văn ngắn (khoảng 60–80 từ) mô tả phong cách ăn mặc của bạn.", ph:"Bạn viết đoạn văn vào đây…",
-     steps:[["Câu mở đầu","Phong cách bạn thích <span class=\"en\">(My style is simple and casual…)</span>."],
-            ["2–3 câu tiếp","Bạn thường mặc gì đi làm, đi chơi cuối tuần <span class=\"en\">(At work I wear formal clothes… On weekends I wear comfortable…)</span>."],
-            ["1–2 câu","Thói quen mua sắm <span class=\"en\">(I go shopping once a month / I always try on clothes before I buy / I buy things on sale…)</span>."],
-            ["Câu kết","Thời trang có quan trọng với bạn không, vì sao."]]},
-    {title:"Tin nhắn hỏi ý kiến bạn", prompt:"Viết một tin nhắn ngắn (khoảng 40–50 từ) gửi bạn thân, nhờ góp ý bộ đồ bạn định mặc đi đám cưới (giả sử có gửi kèm ảnh).", ph:"Bạn viết tin nhắn vào đây…",
-     steps:[["Lời chào","<span class=\"en\">Hi [name]!</span>"],
-            ["Kể chuyện","Bạn sắp đi đám cưới và mới mua đồ <span class=\"en\">(I'm going to a wedding on Sunday. I just bought a new outfit.)</span>."],
-            ["Hỏi ý kiến","<span class=\"en\">Does it look good on me? Is it too casual?</span>"],
-            ["Kết","<span class=\"en\">Thanks! Reply soon :)</span>"]]}
+    {title:"Writing quy trình: Mua quần áo online", prompt:"Viết một đoạn văn ngắn (khoảng 60–80 từ) mô tả các bước mua quần áo trên mạng. Quy trình gồm 6 bước: (1) open the shop website → (2) choose the item, size and colour → (3) add it to the cart → (4) pay online → (5) wait for the delivery → (6) try on the clothes, then keep them or send them back. Dùng các từ chỉ thứ tự để nối các bước, và dùng ít nhất 3 từ của tuần này (clothes, try on, outfit, on sale, go shopping…).", ph:"Bạn viết đoạn văn vào đây…",
+     steps:[["Câu mở đầu","Giới thiệu quy trình <span class=\"en\">(Buying clothes online is easy. There are six steps.)</span>."],
+            ["Bước 1–3","Dùng từ chỉ thứ tự <span class=\"en\">(First, … Next, … Then, …)</span>. Động từ ở thì hiện tại đơn: <span class=\"en\">you open, you choose, you add</span>."],
+            ["Bước 4–6","Tiếp tục nối các bước <span class=\"en\">(After that, … When it arrives, … Finally, …)</span>."],
+            ["Câu kết","Một lời khuyên nhỏ <span class=\"en\">(Always check the size before you pay. / Remember to read the return rules.)</span>."]]}
   ]
 };
 
