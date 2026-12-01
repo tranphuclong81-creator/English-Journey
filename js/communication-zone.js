@@ -37,6 +37,11 @@
     clearTimeout(saveT);
     saveT = setTimeout(function(){ if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('progress').set(JSON.parse(JSON.stringify(PROG)))).catch(function(){}); }catch(e){} } }, 800);
   }
+
+  /* ===== bài đã nộp: bản lưu trên máy để học sinh xem lại ===== */
+  function subKey(){ return 'i8-gt-sub-' + (me || 'anon'); }
+  function subLoad(){ try{ return JSON.parse(localStorage.getItem(subKey()) || '{}') || {}; }catch(e){ return {}; } }
+  function subLocal(k, rec){ var o = subLoad(); o[k] = rec; try{ localStorage.setItem(subKey(), JSON.stringify(o)); }catch(e){} }
   /* ===== bản nháp Writing: tự lưu lên máy chủ, không cần bấm nộp ===== */
   var DR = {}, drT = 0;
   function drFlush(){
@@ -431,7 +436,7 @@
       send.addEventListener('click', function(){
         if(t.value.trim().length < 20){ msg.textContent = 'Please write a little more before sending.'; return; }
         var o = {}; o['w' + n + '_' + i] = { text: t.value, at: new Date().toISOString() };
-        PROG.wr[n] = 1; saveProg();
+        PROG.wr[n] = 1; saveProg(); subLocal('w' + n + '_' + i, o['w' + n + '_' + i]);
         if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('writing').set(o, { merge: true })).then(function(){ msg.textContent = 'Sent to your teacher ✓'; }, function(){ msg.textContent = 'Could not send. Please try again.'; }); }catch(e){ msg.textContent = 'Could not send. Please try again.'; } }
         else msg.textContent = 'Saved on this device ✓';
         sysact(1, 1); task('writing');
@@ -483,6 +488,62 @@
     }
     show(STEP);
   }
+
+  function drawMine(){
+    view.textContent = '';
+    view.appendChild(head('My Class', 'All the work you have done and sent. Open any week to look at it again and review.'));
+    var host = el('div'); view.appendChild(host);
+    function fmtD(x){ return x ? String(x).slice(0, 10) : ''; }
+    function render(sub, drafts){
+      host.textContent = '';
+      var nSub = Object.keys(sub).length, nDone = 0; WN.forEach(function(n){ if(weekProg(n).pct >= 100) nDone++; });
+      var sm = el('div', 'fd-chips'); sm.style.margin = '0 0 14px';
+      sm.appendChild(el('span', 'fd-chip ok', '✍️ ' + nSub + ' writing sent'));
+      sm.appendChild(el('span', 'fd-chip' + (nDone ? ' ok' : ''), '✅ ' + nDone + '/' + WN.length + ' weeks complete'));
+      host.appendChild(sm);
+      WN.forEach(function(n){
+        var d = W[n], p = weekProg(n);
+        var rows = [['🔤 Vocabulary', PROG.gap[n]], ['📖 Reading', PROG.rd[n]], ['🎧 Listening', PROG.ls[n]]];
+        var any = rows.some(function(r){ return r[1]; }) || PROG.sp[n] || (d.writing || []).some(function(w, i){ return sub['w' + n + '_' + i] || drafts['w' + n + '_' + i]; });
+        var sec = el('section', 'card fd-sec');
+        var top = el('div', 'fd-u-top'); top.appendChild(el('span', 'fd-u-n', 'Week ' + n)); top.appendChild(ring(p.pct, 40)); sec.appendChild(top);
+        sec.appendChild(el('h3', null, d.topic));
+        if(!any){ sec.appendChild(el('p', 'fd-note', 'Nothing here yet. ')); sec.appendChild(A('#gt/week-' + n, 'fd-go', 'Start Week ' + n + ' →')); host.appendChild(sec); return; }
+        var ch = el('div', 'fd-chips');
+        rows.forEach(function(r){ var v = r[1]; ch.appendChild(el('span', 'fd-chip' + (v && v[1] && v[0] / v[1] >= 0.8 ? ' ok' : ''), r[0] + ' ' + (v ? v[0] + '/' + v[1] : '–'))); });
+        ch.appendChild(el('span', 'fd-chip' + (PROG.sp[n] ? ' ok' : ''), '🗣️ Speaking ' + (PROG.sp[n] ? 'done' : '–')));
+        sec.appendChild(ch);
+        (d.writing || []).forEach(function(w, i){
+          var k = 'w' + n + '_' + i, r = sub[k], dr = drafts[k];
+          if(!r && !(dr && dr.text)) return;
+          var box = el('div', 'gt-sub'); box.style.cssText = 'margin-top:12px;border-top:1px solid rgba(128,128,128,.25);padding-top:10px';
+          var wcount = function(t){ return (String(t).trim().match(/\S+/g) || []).length; };
+          var line = el('div'); line.appendChild(el('b', null, '✍️ Writing ' + (i + 1) + ' · ' + w.title));
+          line.appendChild(el('span', 'fd-chip' + (r ? ' ok' : ''), r ? 'Sent ' + fmtD(r.at) : 'Draft · not sent')); line.lastChild.style.marginLeft = '8px'; box.appendChild(line);
+          var txt = (r || dr).text; box.appendChild(el('div', 'gt-note', w.prompt));
+          var body = el('div', 'gt-wrrow-text', txt); body.style.cssText = 'white-space:pre-wrap;margin:8px 0;padding:10px;border-radius:10px;background:rgba(128,128,128,.1)'; body.hidden = true;
+          var bar = el('div', 'gt-bar'), tg = el('button', 'fd-btn ghost', 'Show my writing'); tg.type = 'button';
+          tg.addEventListener('click', function(){ body.hidden = !body.hidden; tg.textContent = body.hidden ? 'Show my writing' : 'Hide'; });
+          var cp = el('button', 'fd-btn ghost', 'Copy'); cp.type = 'button';
+          cp.addEventListener('click', function(){ function ok(){ cp.textContent = 'Copied ✓'; setTimeout(function(){ cp.textContent = 'Copy'; }, 1500); } try{ navigator.clipboard.writeText(txt).then(ok, function(){}); }catch(e){} });
+          bar.appendChild(tg); bar.appendChild(cp); bar.appendChild(el('span', 'gt-cnt', wcount(txt) + ' words')); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Rewrite in Week ' + n));
+          box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
+        });
+        var go = A('#gt/week-' + n, 'fd-go', 'Review Week ' + n + ' →'); go.style.display = 'inline-block'; go.style.marginTop = '12px'; sec.appendChild(go);
+        host.appendChild(sec);
+      });
+    }
+    var sub = subLoad(), drafts = {};
+    try{ WN.forEach(function(n){ ((W[n].writing) || []).forEach(function(w, i){ var t = localStorage.getItem('i8-gt-wr-' + (me || 'anon') + '-' + n + '-' + i); if(t && t.trim()) drafts['w' + n + '_' + i] = { text: t, at: '' }; }); }); }catch(e){}
+    render(sub, drafts);
+    if(db && me && !isOwner){
+      try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('writing').get()).then(function(sn){
+        var o = sn && sn.data ? sn.data() || {} : {}, ch = false;
+        Object.keys(o).forEach(function(k){ if(/^w\d+_\d+$/.test(k) && o[k] && o[k].text){ if(!sub[k] || String(sub[k].at) < String(o[k].at)){ sub[k] = o[k]; ch = true; subLocal(k, o[k]); } } });
+        if(ch && /^gt\/class/.test((location.hash || '').replace(/^#/, ''))) render(sub, drafts);
+      }, function(){}); }catch(e){}
+    }
+  }
   function drawClass(){
     view.textContent = ''; view.appendChild(head('Communication class', 'Only the teacher can see this page. Students\' submitted writing appears in the Writing column.'));
     var host = el('div'); view.appendChild(host); host.appendChild(el('p', 'fd-note', 'Loading…'));
@@ -530,7 +591,6 @@
   [['road', '#gt', 'Roadmap'], ['words', '#words', 'My Vocabulary'], ['room', '#room', 'Study Room'], ['class', '#gt/class', 'My Class']].forEach(function(d){
     var a = A(d[1], 'tab'); a.appendChild(el('span', null, d[2])); TAB[d[0]] = a; gtTabs.appendChild(a);
   });
-  TAB['class'].hidden = true;
   var fdt = document.getElementById('fdTabs'); (fdt || tabsIelts).parentNode.insertBefore(gtTabs, (fdt || tabsIelts).nextSibling);
   var last = '';
   function route(){
@@ -540,9 +600,9 @@
     if(!/^gt(\/|$)/.test(h)){ last = ''; return; }
     if(h === last) return; last = h;
     var m = /^gt\/week-(\d+)$/.exec(h);
-    if(h === 'gt/class' && isOwner) drawClass();
+    if(h === 'gt/class') (isOwner ? drawClass : drawMine)();
     else if(m){ drawWeek(+m[1]); window.scrollTo(0, 0); }
-    else { if(h === 'gt/class'){ location.replace('#gt'); return; } drawRoad(); }
+    else drawRoad();
   }
   window.addEventListener('hashchange', function(){ setTimeout(route, 0); });
   window.addEventListener('i8:zone', function(){ last = ''; });
@@ -553,7 +613,6 @@
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('forms').get()).then(function(sn){ fmMerge(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('drafts').get()).then(function(sn){ drMerge(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('progress').get()).then(function(sn){ mergeProg(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
-    if(isOwner) TAB['class'].hidden = false;
     last = ''; route();
   });
   loadLocal(); loadSeedN(); route();
