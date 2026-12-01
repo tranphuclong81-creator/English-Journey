@@ -14,6 +14,11 @@
         { t: 'Speech Topic Generator', d: 'Web tạo đề tài ngẫu nhiên để luyện nói ứng khẩu; bấm để lấy đề rồi nói liền, không chuẩn bị trước.', url: 'https://speechtopicgen.com/' }
       ] }
     ] },
+    { skill: 'Reading', groups: [
+      { name: 'Video', items: [
+        { t: 'Video Reading', d: 'Xem video trên YouTube về Reading (bấm để mở).', url: 'https://youtu.be/CMBAWlMIEwc', ic: 'VIDEO' }
+      ] }
+    ] },
     { skill: 'Writing', groups: [
       { name: 'Task 1', items: [
         { t: 'Hướng dẫn chung: Line · Bar · Table · Pie', d: 'Bố cục 4 đoạn dùng cho cả 4 dạng biểu đồ, cách viết Overview và chia nhóm tăng/giảm.', id: '1vcR6keg-rzySeHUp5KFDK8_j7WGkIXQx' },
@@ -43,7 +48,7 @@
         var a = document.createElement('a'); a.className = 'doc-card';
         a.href = it.url || ('https://drive.google.com/file/d/' + it.id + '/view'); a.target = '_blank'; a.rel = 'noopener';
         a.innerHTML = '<span class="doc-ic" aria-hidden="true">PDF</span><span class="doc-tx"><b></b><span></span></span><span class="doc-go">Mở ↗</span>';
-        if(it.url) a.querySelector('.doc-ic').textContent = 'WEB'; a.querySelector('b').textContent = it.t; a.querySelector('.doc-tx span').textContent = it.d;
+        if(it.url) a.querySelector('.doc-ic').textContent = it.ic || 'WEB'; a.querySelector('b').textContent = it.t; a.querySelector('.doc-tx span').textContent = it.d;
         list.appendChild(a);
       });
       gd.appendChild(list); inner.appendChild(gd);
