@@ -110,7 +110,8 @@
     Object.keys(ses).forEach(function(k){ if((ses[k] || 0) > (hiS[k] || 0)) hiS[k] = ses[k]; });
     Object.keys(hiS).forEach(function(k){ if((ses[k] || 0) < hiS[k]) ses[k] = hiS[k]; });
   }
-  function reload(){ var x = ls('i8-rm2-st'); if(x && typeof x === 'object') Object.keys(st).forEach(function(k){ if(k in x) st[k] = x[k]; }); log = ls('i8-rm2-log') || log; ses = ls('i8-rm2-ses') || ses; keepHigh(); }
+  function reload(){ var pl = st.left, pr = st.running, pm = st.mode, ps = st.since, x = ls('i8-rm2-st'); if(x && typeof x === 'object') Object.keys(st).forEach(function(k){ if(k in x) st[k] = x[k]; });
+    if(pr && st.running && pm === st.mode && ps === st.since && st.left > pl) st.left = pl; /* đồng hồ đang chạy chỉ được giảm: bản lưu cũ từ tab khác không được kéo giờ lên lại */ log = ls('i8-rm2-log') || log; ses = ls('i8-rm2-ses') || ses; keepHigh(); }
   function status(){ return !st.seated ? 'off' : (st.mode === 'break' || st.pending) ? 'break' : 'focus'; }
 
   /* ---- đồng bộ với cả lớp qua cơ sở dữ liệu sẵn có ---- */
@@ -264,7 +265,7 @@
           st.running = false; st.idleP = true; note = 'Em không bấm, gõ hay cuộn gì trong 5 phút nên đồng hồ tự dừng. Chạm vào trang là chạy tiếp.';
           // 5 phút ngồi im đó chỉ tính 1 phút đầu: trả lại phần còn lại
           var back = Math.max(0, (Math.min(now, endA) - (lastAct + 60000)) - c) / 1000, k = dayKey();
-          back = Math.min(back, log[k] || 0); if(back > 0){ log[k] -= back; hi[k] = log[k]; st.left += back; }
+          back = Math.min(back, log[k] || 0); if(back > 0){ log[k] -= back; hi[k] = log[k]; } /* chỉ trừ giờ học đã xác thực; KHÔNG cộng ngược vào đồng hồ để số phút không bao giờ tự nhảy lên */
         }
       }
       var use = Math.min(c / 1000, st.left); st.left -= use; addFocus(use); ls('i8-rm2-log', log);
