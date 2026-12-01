@@ -38,6 +38,44 @@
     saveT = setTimeout(function(){ if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('progress').set(JSON.parse(JSON.stringify(PROG)))).catch(function(){}); }catch(e){} } }, 800);
   }
 
+
+  /* ===== lịch sử bài tập đã nộp (Vocabulary, Reading, Listening, Speaking): lưu câu hỏi, đáp án của học sinh, đúng/sai ===== */
+  var HIST = {}, hiT = 0;
+  function hiKey(){ return 'i8-gt-hist-' + (me || 'anon'); }
+  function hiLoad(){ try{ var x = JSON.parse(localStorage.getItem(hiKey()) || '{}'); if(x && typeof x === 'object') Object.keys(x).forEach(function(k){ if(!HIST[k] || String(HIST[k].at) < String(x[k].at)) HIST[k] = x[k]; }); }catch(e){} }
+  function hiId(f, wk, lb){ return 'h_' + f + '_' + wk + '_' + String(lb || '0'); }
+  function hiFlush(ids){
+    try{ localStorage.setItem(hiKey(), JSON.stringify(HIST)); }catch(e){}
+    clearTimeout(hiT);
+    hiT = setTimeout(function(){
+      if(!db || !me || isOwner) return;
+      var o = {}; Object.keys(HIST).forEach(function(k){ o[k] = HIST[k]; });
+      try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('history').set(JSON.parse(JSON.stringify(o)), { merge: true })).catch(function(){}); }catch(e){}
+    }, 900);
+  }
+  function hiSave(f, wk, lb, ok, tot, rows){
+    var id = hiId(f, wk, lb), old = HIST[id];
+    HIST[id] = { f: f, wk: +wk, lb: String(lb || ''), ok: ok, tot: tot, rows: rows || [], at: new Date().toISOString(), n: ((old && old.n) || 0) + 1 };
+    hiFlush();
+  }
+  function hiMerge(d){
+    if(!d) return; var ch = false;
+    Object.keys(d).forEach(function(k){ if(/^h_/.test(k) && d[k] && (!HIST[k] || String(HIST[k].at) < String(d[k].at))){ HIST[k] = d[k]; ch = true; } });
+    if(ch){ try{ localStorage.setItem(hiKey(), JSON.stringify(HIST)); }catch(e){} }
+    return ch;
+  }
+  /* chụp lại một câu hỏi cùng đáp án học sinh đã chọn/điền */
+  function snapNode(node){
+    var c = node.cloneNode(true), o = node.querySelectorAll('input,select,textarea'), k = c.querySelectorAll('input,select,textarea');
+    for(var i = 0; i < o.length && i < k.length; i++){
+      var t = o[i].type === 'radio' ? (o[i].checked ? '◉' : '○') : '[' + (o[i].value || '…') + ']';
+      k[i].parentNode.replaceChild(document.createTextNode(t), k[i]);
+    }
+    [].slice.call(c.querySelectorAll('.gt-fb')).forEach(function(f){ f.remove(); });
+    [].slice.call(c.querySelectorAll('.gt-opt,.gt-qt,.gt-line')).forEach(function(b){ b.appendChild(document.createTextNode('\n')); });
+    var fb = node.querySelector('.gt-fb');
+    return { t: c.textContent.replace(/[ \t]+/g, ' ').replace(/\n\s*/g, '\n').trim().slice(0, 600), ok: node.classList.contains('gt-ok') ? 1 : 0, fb: fb ? fb.textContent.slice(0, 200) : '' };
+  }
   /* ===== bài đã nộp: bản lưu trên máy để học sinh xem lại ===== */
   function subKey(){ return 'i8-gt-sub-' + (me || 'anon'); }
   function subLoad(){ try{ return JSON.parse(localStorage.getItem(subKey()) || '{}') || {}; }catch(e){ return {}; } }
@@ -215,6 +253,7 @@
     function fresh(reroll){ if(reroll === true) bumpSeed(sk); list.textContent = ''; RND = seedOf(sk); try{ items = build(); }finally{ RND = Math.random; } items.forEach(function(it){ list.appendChild(it.node); }); score.textContent = ''; go.disabled = false; sub.disabled = true; checked = false; again.hidden = true; if(strict && PROG[field] && PROG[field][wk]){ score.textContent = 'Last submitted: ' + PROG[field][wk][0] + '/' + PROG[field][wk][1]; } if(reroll === true){ try{ list.dispatchEvent(new Event('input', { bubbles: true })); }catch(e){} } }
     function finish(ok, tot){
       if(better(PROG[field][wk], [ok, tot])){ PROG[field][wk] = [ok, tot]; saveProg(); }
+      try{ hiSave(field, String(wk).split('_')[0], label || (String(wk).indexOf('_') > 0 ? String(wk).split('_')[1] : ''), ok, tot, items.map(function(it){ return snapNode(it.node); })); }catch(e){}
       sysact(tot, ok); if(tot >= 3){ var tc = field === 'rd' ? 'reading' : field === 'ls' ? 'listening' : field === 'lg' ? 'dictation' : ''; if(tc) task(tc); }
     }
     if(strict){
@@ -348,8 +387,10 @@
     var ul = el('ul'); S.cue[1].forEach(function(x){ var li = el('li'); li.appendChild(document.createTextNode(x[0])); li.appendChild(el('div', 'gt-hint', x[1])); ul.appendChild(li); }); cue.appendChild(ul);
     if(S.cue[2]) cue.appendChild(el('div', 'gt-hint', S.cue[2])); sec.appendChild(cue);
     sec.appendChild(el('h4', 'gt-h4', 'Part 3 · Deeper discussion')); if(SH && SH.p3) sheet('Part 3', SH.p3); qlist(S.p3);
-    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Speaking practised this week ✓' : 'I have practised speaking'); done.type = 'button'; done.disabled = !!PROG.sp[n];
-    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); done.disabled = true; done.textContent = 'Speaking practised this week ✓'; sysact(1, 1); });
+    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Speaking practised this week ✓' : 'Save my speaking practice'); done.type = 'button'; done.disabled = !!PROG.sp[n];
+    function spRows(){ return [].slice.call(sec.querySelectorAll('.sp-q')).map(function(q){ var ta = q.querySelector('.sp-idea'), qt = q.querySelector('.sp-qt'), u = q.querySelector('.sp-use b'); return { t: (qt ? qt.textContent.replace('🔊', '').trim() : '') + (u ? '\nIdiom: ' + u.textContent : ''), ok: ta && ta.value.trim() ? 1 : 0, fb: ta && ta.value.trim() ? 'My ideas: ' + ta.value.trim().slice(0, 400) : '' }; }); }
+    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); var rs = spRows(), filled = rs.filter(function(r){ return r.ok; }).length; hiSave('sp', n, '', filled, rs.length, rs); done.textContent = 'Saved ✓ Speaking practised this week'; sysact(1, 1); });
+    if(PROG.sp[n]){ done.disabled = false; done.textContent = 'Practised ✓ · save my ideas again'; }
     sec.appendChild(done); host.appendChild(sec);
   }
   /* Speaking tuần 2+: mỗi phần có 5 collocation + 5 idiom; mỗi idiom có câu hỏi, ô ghi ý tưởng tiếng Việt và nút gợi ý */
@@ -398,8 +439,10 @@
     sec.appendChild(el('h4', 'gt-h4', 'Idioms · answer the questions'));
     var box = el('div', 'sp-col sp-c1');
     SH.idioms.forEach(function(x){ var id3 = [x[0], x[1], x[2]]; box.appendChild(qcard(x[3], x[4], id3)); (x[5] || []).forEach(function(q){ box.appendChild(qcard(q[0], q[1], id3)); }); }); sec.appendChild(box);
-    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Speaking practised this week ✓' : 'I have practised speaking'); done.type = 'button'; done.disabled = !!PROG.sp[n];
-    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); done.disabled = true; done.textContent = 'Speaking practised this week ✓'; sysact(1, 1); });
+    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Speaking practised this week ✓' : 'Save my speaking practice'); done.type = 'button'; done.disabled = !!PROG.sp[n];
+    function spRows(){ return [].slice.call(sec.querySelectorAll('.sp-q')).map(function(q){ var ta = q.querySelector('.sp-idea'), qt = q.querySelector('.sp-qt'), u = q.querySelector('.sp-use b'); return { t: (qt ? qt.textContent.replace('🔊', '').trim() : '') + (u ? '\nIdiom: ' + u.textContent : ''), ok: ta && ta.value.trim() ? 1 : 0, fb: ta && ta.value.trim() ? 'My ideas: ' + ta.value.trim().slice(0, 400) : '' }; }); }
+    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); var rs = spRows(), filled = rs.filter(function(r){ return r.ok; }).length; hiSave('sp', n, '', filled, rs.length, rs); done.textContent = 'Saved ✓ Speaking practised this week'; sysact(1, 1); });
+    if(PROG.sp[n]){ done.disabled = false; done.textContent = 'Practised ✓ · save my ideas again'; }
     sec.appendChild(done); host.appendChild(sec);
   }
   function stepWriting(host, n, d){
@@ -504,7 +547,7 @@
       WN.forEach(function(n){
         var d = W[n], p = weekProg(n);
         var rows = [['🔤 Vocabulary', PROG.gap[n]], ['📖 Reading', PROG.rd[n]], ['🎧 Listening', PROG.ls[n]]];
-        var any = rows.some(function(r){ return r[1]; }) || PROG.sp[n] || (d.writing || []).some(function(w, i){ return sub['w' + n + '_' + i] || drafts['w' + n + '_' + i]; });
+        var any = Object.keys(HIST).some(function(k){ return HIST[k] && +HIST[k].wk === n; }) || rows.some(function(r){ return r[1]; }) || PROG.sp[n] || (d.writing || []).some(function(w, i){ return sub['w' + n + '_' + i] || drafts['w' + n + '_' + i]; });
         var sec = el('section', 'card fd-sec');
         var top = el('div', 'fd-u-top'); top.appendChild(el('span', 'fd-u-n', 'Week ' + n)); top.appendChild(ring(p.pct, 40)); sec.appendChild(top);
         sec.appendChild(el('h3', null, d.topic));
@@ -529,10 +572,28 @@
           bar.appendChild(tg); bar.appendChild(cp); bar.appendChild(el('span', 'gt-cnt', wcount(txt) + ' words')); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Rewrite in Week ' + n));
           box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
         });
+        var NAMES = { gap: '🔤 Vocabulary · Fill in the gaps', tr: '🔤 Vocabulary · Translation', rd: '📖 Reading questions', ls: '🎧 Listening', lg: '🎧 Listening · Gap-fill', sp: '🗣️ Speaking' };
+        var hs = Object.keys(HIST).map(function(k){ return HIST[k]; }).filter(function(h){ return h && +h.wk === n; });
+        var ORD = ['gap', 'tr', 'rd', 'ls', 'lg', 'sp']; hs.sort(function(a, b){ return ORD.indexOf(a.f) - ORD.indexOf(b.f) || String(a.lb).localeCompare(String(b.lb)); });
+        hs.forEach(function(h){
+          var box = el('div', 'gt-sub'); box.style.cssText = 'margin-top:12px;border-top:1px solid rgba(128,128,128,.25);padding-top:10px';
+          var line = el('div'); line.appendChild(el('b', null, (NAMES[h.f] || h.f) + (h.f === 'ls' ? ' · Part ' + (+h.lb + 1) : '')));
+          var sc = el('span', 'fd-chip' + (h.f === 'sp' || (h.tot && h.ok / h.tot >= 0.8) ? ' ok' : ''), h.f === 'sp' ? 'Practised ' + fmtD(h.at) : h.ok + '/' + h.tot + ' · ' + fmtD(h.at) + (h.n > 1 ? ' · try ' + h.n : '')); sc.style.marginLeft = '8px'; line.appendChild(sc); box.appendChild(line);
+          var body = el('div'); body.hidden = true; body.style.margin = '8px 0';
+          (h.rows || []).forEach(function(r, ri){
+            var q = el('div', 'gt-q ' + (h.f === 'sp' ? '' : r.ok ? 'gt-ok' : 'gt-bad')); q.style.cssText = 'white-space:pre-wrap;margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(128,128,128,.1)';
+            q.appendChild(document.createTextNode((ri + 1) + '. ' + r.t)); if(r.fb) q.appendChild(el('div', 'gt-fb', r.fb)); body.appendChild(q);
+          });
+          if(!(h.rows || []).length) body.appendChild(el('p', 'fd-note', 'No detail was saved for this one.'));
+          var bar = el('div', 'gt-bar'), tg = el('button', 'fd-btn ghost', 'Show my answers'); tg.type = 'button';
+          tg.addEventListener('click', function(){ body.hidden = !body.hidden; tg.textContent = body.hidden ? 'Show my answers' : 'Hide'; });
+          bar.appendChild(tg); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Do it again')); box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
+        });
         var go = A('#gt/week-' + n, 'fd-go', 'Review Week ' + n + ' →'); go.style.display = 'inline-block'; go.style.marginTop = '12px'; sec.appendChild(go);
         host.appendChild(sec);
       });
     }
+    hiLoad();
     var sub = subLoad(), drafts = {};
     try{ WN.forEach(function(n){ ((W[n].writing) || []).forEach(function(w, i){ var t = localStorage.getItem('i8-gt-wr-' + (me || 'anon') + '-' + n + '-' + i); if(t && t.trim()) drafts['w' + n + '_' + i] = { text: t, at: '' }; }); }); }catch(e){}
     render(sub, drafts);
@@ -613,6 +674,8 @@
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('forms').get()).then(function(sn){ fmMerge(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('drafts').get()).then(function(sn){ drMerge(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('progress').get()).then(function(sn){ mergeProg(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
+    hiLoad();
+    if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('history').get()).then(function(sn){ if(hiMerge(sn && sn.data ? sn.data() : null)){ last = ''; route(); } }, function(){}); }catch(e){} }
     last = ''; route();
   });
   loadLocal(); loadSeedN(); route();
