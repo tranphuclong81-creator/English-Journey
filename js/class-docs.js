@@ -16,7 +16,8 @@
     ] },
     { skill: 'Reading', groups: [
       { name: 'Video', items: [
-        { t: 'Video Reading', d: 'Xem video trên YouTube về Reading (bấm để mở).', url: 'https://youtu.be/CMBAWlMIEwc', ic: 'VIDEO' }
+        { t: 'Video Reading', d: 'Xem video trên YouTube về Reading (bấm để mở).', url: 'https://youtu.be/CMBAWlMIEwc', ic: 'VIDEO' },
+        { t: 'Cam 19 Test 2 Passage 3', d: 'Video từ vựng và cách hiểu Passage 3 (An inquiry into the existence of the gifted child), bấm để mở YouTube.', url: 'https://www.youtube.com/watch?v=u3eHphkBvtE', ic: 'VIDEO' }
       ] }
     ] },
     { skill: 'Writing', groups: [

@@ -8,6 +8,7 @@
 <script>try{var t=localStorage.getItem("i8-theme");if(t)document.documentElement.setAttribute("data-theme",t);if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk");}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/declutter.css">
+<link rel="stylesheet" href="css/video-watch.css">
 </head>
 <body>
 
@@ -1038,6 +1039,10 @@
       </div>
       <div id="clsAct"><div class="stu-empty">Đang tải…</div></div>
     </section>
+    <section class="cls-panel" id="clsVidBox">
+      <div class="cls-ph"><h3>Video chữa bài · ai xem, xem bao lâu</h3></div>
+      <div id="clsVid"><div class="stu-empty">Đang tải…</div></div>
+    </section>
     <section class="cls-panel">
       <div class="cls-ph"><h3>Bảng điểm quá trình</h3><select id="clsWeekSel" aria-label="Chọn tuần"></select></div>
       <div id="clsTable"></div>
@@ -1133,6 +1138,7 @@
 <script src="js/image-lookup.js"></script>
 
 <script src="js/translate-passage.js"></script>
+<script src="js/video-watch.js"></script>
 
 <script src="js/weekly-vocab.js"></script>
 <script src="js/xp-hints.js"></script>
