@@ -1,14 +1,15 @@
 /* Practice Dashboard (xem trước): đổi giao diện trang Luyện tập sang bố cục dashboard.
-   Bật: ?dash=1 (nhớ lại trong trình duyệt)  ·  Tắt: ?dash=0  ·  Demo số liệu mẫu để chụp hình: ?dash=demo
+   Mặc định BẬT. Tắt: ?dash=0 (nhớ lại)  ·  Bật lại: ?dash=1  ·  Demo số liệu mẫu để chụp hình: ?dash=demo
    Chỉ đọc dữ liệu có sẵn (I8_XPSTAT, I8_SYSQ, I8_DAYSECS, I8_ACH, kết quả luyện tập đã lưu).
    Không đổi công thức XP, nhiệm vụ, điều hướng hay cách tải bài. */
 (function(){
   var q = location.search, DEMO = /[?&]dash=demo\b/.test(q), ON = false;
+  ON = true;  /* mặc định bật cho mọi học sinh; ?dash=0 để quay về giao diện cũ (nhớ lại), ?dash=1 để bật lại */
   try{
-    if(/[?&]dash=0\b/.test(q)) localStorage.removeItem('i8-dash');
-    else if(/[?&]dash=(1|demo)\b/.test(q)) localStorage.setItem('i8-dash', '1');
-    ON = DEMO || localStorage.getItem('i8-dash') === '1';
-  }catch(e){ ON = DEMO; }
+    if(/[?&]dash=0\b/.test(q)) localStorage.setItem('i8-dash', '0');
+    else if(/[?&]dash=(1|demo)\b/.test(q)) localStorage.removeItem('i8-dash');
+    ON = DEMO || localStorage.getItem('i8-dash') !== '0';
+  }catch(e){ ON = true; }
   if(!ON) return;
   document.body.classList.add('dash');
   var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/practice-dash.css'; document.head.appendChild(css);
