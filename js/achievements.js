@@ -250,12 +250,19 @@
   window.CLS_AUTH.then(function(a){
     if(a.db && a.myId && a.canWrite){
       mode = 'db'; db = a.db; myId = a.myId; bookRef = db.collection('books').doc(myId);
-      Promise.resolve(bookRef.get()).then(function(s){
-        var x = (s && typeof s.data === 'function' ? s.data() : null) || {};
-        days = Array.isArray(x.days) ? x.days.filter(function(d){ return /^\d{4}-\d{2}-\d{2}$/.test(d); }) : [];
-        ach = (x.ach && typeof x.ach === 'object' && !Array.isArray(x.ach)) ? Object.assign({}, x.ach) : {};
-        start();
-      }, function(){ start(); });
+      /* Đọc không được thì TUYỆT ĐỐI không ghi: trước đây lỗi đọc làm danh sách ngày bị ghi đè chỉ còn hôm nay → mất chuỗi. Thử lại vài lần, không được thì để nguyên dữ liệu trên máy chủ. */
+      var tries = 0;
+      (function load(){
+        Promise.resolve(bookRef.get()).then(function(s){
+          var x = (s && typeof s.data === 'function' ? s.data() : null) || {};
+          days = Array.isArray(x.days) ? x.days.filter(function(d){ return /^\d{4}-\d{2}-\d{2}$/.test(d); }) : [];
+          ach = (x.ach && typeof x.ach === 'object' && !Array.isArray(x.ach)) ? Object.assign({}, x.ach) : {};
+          start();
+        }, function(){
+          if(++tries < 5){ setTimeout(load, 1500 * tries); }
+          /* hết lượt thử: không start() → không ghi gì, chuỗi trên máy chủ giữ nguyên */
+        });
+      })();
     } else {
       mode = 'local';
       try{ days = JSON.parse(localStorage.getItem('i8-days') || '[]'); if(!Array.isArray(days)) days = []; }catch(e){ days = []; }
