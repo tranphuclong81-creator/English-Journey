@@ -150,8 +150,9 @@
     var pop = eob(clamp((dt - .15) / .45, 0, 1));
     var big = Math.min(1.9, MW * .74 / w) + .2 * clamp((dt - .15) / 1.6, 0, 1);
     var u = eio(clamp((dt - 1.8) / 1.4, 0, 1));
+    var al = 1 - eio(clamp((dt - 4.2) / .9, 0, 1)); if(al <= 0) return '';
     var x = lerp(MW / 2, CARDX, u), y = lerp(MH / 2, CARDY, u), sc = lerp(big, CARDSC, u) * pop;
-    FIXED += '<g transform="translate(' + f1(x) + ',' + f1(y) + ') scale(' + f1(sc) + ')"><rect x="' + f1(-w / 2) + '" y="-46" width="' + f1(w) + '" height="92" rx="46" fill="#fff" stroke="' + col + '" stroke-width="8"/><text x="0" y="16" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#1b2430" font-family="inherit">' + esc(text) + '</text></g>';
+    FIXED += '<g opacity="' + f1(al) + '" transform="translate(' + f1(x) + ',' + f1(y) + ') scale(' + f1(sc) + ')"><rect x="' + f1(-w / 2) + '" y="-46" width="' + f1(w) + '" height="92" rx="46" fill="#fff" stroke="' + col + '" stroke-width="8"/><text x="0" y="16" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#1b2430" font-family="inherit">' + esc(text) + '</text></g>';
     return '';
   }
   function badge(x, y, txt, p, col, fs){
