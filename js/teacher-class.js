@@ -309,7 +309,8 @@
     var wk = Object.keys(st.wr).sort();
     var more = [ 'Thuộc ' + st.mastered + ' từ · ' + st.week + ' từ ghi trong 7 ngày qua', 'Đọc: ' + rd, 'Chuỗi ngày học: ' + sk.cur + ' (dài nhất ' + sk.best + ') · Thành tựu: ' + s.ach + '/' + (window.I8_BADGE_COUNT || 0),
                  'Viết: ' + (wk.length ? wk.map(function(k){ return k + ' ' + st.wr[k]; }).join(' · ') : 'chưa nộp'),
-                 'Luyện viết (Practice): ' + ((s.wlog || []).length ? (s.wlog.length + ' lần chấm · hay sai: ' + (wlTop(s.wlog).slice(0, 3).map(function(x){ return wlTag(x.t); }).join(', ') || 'chưa có lỗi')) : 'chưa làm') ];
+                 'Luyện viết (Practice): ' + ((s.wlog || []).length ? (s.wlog.length + ' lần chấm · hay sai: ' + (wlTop(s.wlog).slice(0, 3).map(function(x){ return wlTag(x.t); }).join(', ') || 'chưa có lỗi')) : 'chưa làm'),
+                 'Listening · Question Type (Map): ' + plLine(s.plog) ];
     sum.appendChild(mid);
     var pill = (st.waiting || st.waitT) ? el('button', 'pill accent pill-btn', (st.waiting + st.waitT) + ' bài chờ chấm →')
              : !st.started ? el('span', 'pill warn', 'Chưa bắt đầu')
@@ -468,6 +469,16 @@
         if(w.top.length){ var ul = el('ul', 'wl-err'); w.top.forEach(function(t){ var li = el('li'); li.appendChild(el('small', null, wlTag(t.t) + ': ')); li.appendChild(document.createTextNode((t.f || '') + (t.x ? ' → ' + t.x : ''))); ul.appendChild(li); }); it.appendChild(ul); }
         if(w.text) it.appendChild(el('div', 'wl-text', w.text));
         dd.appendChild(it);
+      });
+    });
+    fold('Question Type · Map (Listening Practice) · ' + (s.plog || []).length + ' lần', 'plog', function(dd){
+      var L = s.plog || [];
+      if(!L.length){ dd.appendChild(el('div', 'stu-empty', 'Em chưa làm phần Map trong Listening Practice (hoặc chưa đồng bộ).')); return; }
+      var sm = el('div', 'wl-sum'); sm.appendChild(el('b', null, 'Tổng quan: ')); sm.appendChild(el('span', null, plLine(L))); dd.appendChild(sm);
+      L.forEach(function(w){
+        var r = el('div', 'vx-srow'); r.appendChild(el('b', null, w.title));
+        r.appendChild(el('span', null, (w.mode === 'prac' ? 'Luyện tập (xem hoạt hình + phụ đề)' : 'Thi thật: ' + w.sc + '/' + w.total) + ' · ' + (w.past ? 'điểm đã có trên máy em từ trước khi có theo dõi' : fmtWhen(w.at))));
+        dd.appendChild(r);
       });
     });
     if(s.returns.length) fold('File chữa đã gửi trước đây · ' + s.returns.length, 'ret', function(dd){
@@ -943,6 +954,24 @@
     s.wlog = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, at: String(x.at || ''), src: String(x.src || ''), text: String(x.text || '').slice(0, 2500), words: +x.words || 0, sents: +x.sents || 0, errs: +x.errs || 0,
       tags: (x.tags && typeof x.tags === 'object') ? x.tags : {}, top: Array.isArray(x.top) ? x.top.slice(0, 10).map(function(t){ return { t: +(t && t.t) || 0, f: String((t && t.f) || ''), x: String((t && t.x) || '') }; }) : [] }; });
   }
+  function mapPL(snap, s){
+    s.plog = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, at: String(x.at || ''), title: String(x.title || 'Map').slice(0, 30), mode: x.mode === 'prac' ? 'prac' : 'exam', sc: +x.sc || 0, total: +x.total || 0, past: !!x.past }; });
+  }
+  /* Question Type (Map) trong Listening Practice: gom theo từng bài Practice */
+  function plGroup(L){
+    var g = {}; ['Practice 1', 'Practice 2'].forEach(function(t){ g[t] = { exam: 0, prac: 0, best: null }; });
+    (L || []).forEach(function(w){ var o = g[w.title] || (g[w.title] = { exam: 0, prac: 0, best: null });
+      if(w.mode === 'prac') o.prac++; else { o.exam++; if(!o.best || w.sc > o.best.sc) o.best = { sc: w.sc, total: w.total }; } });
+    return g;
+  }
+  function plLine(L){
+    if(!(L || []).length) return 'chưa làm';
+    var g = plGroup(L);
+    return Object.keys(g).map(function(t){ var o = g[t], p = [];
+      if(o.exam) p.push('thi thật ' + o.best.sc + '/' + o.best.total + (o.exam > 1 ? ' (' + o.exam + ' lần)' : ''));
+      if(o.prac) p.push('luyện tập ' + o.prac + ' lần');
+      return t + ': ' + (p.length ? p.join(', ') : 'chưa làm'); }).join(' · ');
+  }
   var WL_SRC = { body: 'Viết body Task 2', process: 'Task 1 process', t1: 'Task 1', gp: 'Grammar Practice', ai: 'Claude sửa chi tiết', own: 'Sửa lại câu cũ' };
   function wlSrc(k){ return WL_SRC[k] || (k ? k : 'Writing'); }
   function wlTag(t){ return (window.GPG && window.GPG.TAGNAME && window.GPG.TAGNAME[t]) || ({ 21: 'Spelling', 22: 'Word Choice' })[t] || ('Nhóm ' + t); }
@@ -973,7 +1002,7 @@
     var fb = (s.spfb || []).filter(function(x){ return x.week === wk; })[0] || null;
     return { sub: sb, fb: fb, waiting: !!(sb && (!fb || fb.at < sb.at)) };
   }
-  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 3, mapAct]];
+  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['plog', 100, mapPL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 3, mapAct]];
   var lastPull = 0, pullFail = 0;
   function pull(s){
     return Promise.all(PULLS.map(function(j){
@@ -1018,7 +1047,7 @@
       snap.docs.forEach(function(d){
         ids[d.id] = 1;
         var s = students[d.id];
-        if(!s){ s = students[d.id] = { uid: d.id, joined: '', days: [], ach: 0, words: [], attempts: [], essays: [], returns: [], trans: [], vocabex: [], grammar: [], wlog: [], speaks: [], spfb: [], spsub: [], loadedW: false, loadedA: false, loadedE: false }; watch(s); }
+        if(!s){ s = students[d.id] = { uid: d.id, joined: '', days: [], ach: 0, words: [], attempts: [], essays: [], returns: [], trans: [], vocabex: [], grammar: [], wlog: [], plog: [], speaks: [], spfb: [], spsub: [], loadedW: false, loadedA: false, loadedE: false }; watch(s); }
         var bx = d.data() || {};
         s.joined = String(bx.joined || '');
         s.name = typeof bx.name === 'string' ? bx.name.slice(0, 40) : '';

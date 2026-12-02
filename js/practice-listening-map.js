@@ -473,7 +473,7 @@
       return '<button type="button" class="pr-card" data-mp="pick" data-k="' + k + '"><span class="pr-tx"><b>' + L.title + '</b><span>' + L.sub + '</span><i>' + L.QS.length + ' câu' + (b ? ' · tốt nhất ' + b[0] + '/' + b[1] : '') + '</i></span><span class="pr-go">›</span></button>';
     }).join('') + '</div></div>';
   }
-  function open(h, backFn){ css(); silence(); back0 = backFn; list(); }
+  function open(h, backFn){ css(); silence(); back0 = backFn; list(); setTimeout(plPast, 800); }
   function hub(){
     silence(); var b = null; try{ b = JSON.parse(localStorage.getItem(BESTK) || 'null'); }catch(e){}
     host.innerHTML = '<div class="mp-wrap">' + top('Map · ' + LTITLE, LSUB + ' · ' + QS.length + ' câu nối vị trí với chữ cái ' + LETTERS[0] + '–' + LETTERS[LETTERS.length - 1], 'list') +
@@ -522,6 +522,7 @@
     });
     try{ var b = JSON.parse(localStorage.getItem(BESTK) || 'null'); if(!b || sc > b[0]) localStorage.setItem(BESTK, JSON.stringify([sc, QS.length])); }catch(e){}
     try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', t: 'l', n: QS.length, ok: sc } })); }catch(e){}
+    plog({ title: LTITLE, mode: 'exam', sc: sc, total: QS.length });
     document.getElementById('mpXr').innerHTML = '<div class="mp-res"><div class="mp-big">' + sc + '/' + QS.length + '</div><p>' + (sc === QS.length ? 'Tuyệt vời, em nghe chỉ đường rất chắc!' : sc >= 3 ? 'Khá tốt. Xem lại các câu sai bên dưới.' : 'Em xem lại từng câu rồi sang phần Luyện tập để nghe kèm hình nhé.') + '</p>' + h +
       '<div class="pr-row"><button type="button" class="pr-start" data-mp="prac">Sang phần luyện tập</button><button type="button" class="pr-chip" data-mp="exam">Làm lại</button></div></div>';
     try{ document.getElementById('mpXr').scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
@@ -607,6 +608,30 @@
     if(a.paused) a.play().catch(function(){}); else a.pause();
   }
 
+  /* ---------- Ghi lại để thầy theo dõi trong My Class: books/<uid>/plog ---------- */
+  var PL = { db: null, uid: '', ok: false, q: [], last: {} };
+  function plFlush(){
+    if(!PL.ok) return;
+    while(PL.q.length){ var d = PL.q.shift(); try{ var pr = PL.db.collection('books/' + PL.uid + '/plog').add(d); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} }
+  }
+  function plog(d){
+    try{ d.at = d.at || new Date().toISOString(); d.kind = 'map'; PL.q.push(d); if(PL.q.length > 30) PL.q.shift(); plFlush(); }catch(e){}
+  }
+  (function waitAuth(n){
+    try{ if(window.CLS_AUTH && window.CLS_AUTH.then){ window.CLS_AUTH.then(function(a){ if(a && a.db && a.myId && a.canWrite){ PL.db = a.db; PL.uid = a.myId; PL.ok = true; plFlush(); } }, function(){}); return; } }catch(e){}
+    if(n < 40) setTimeout(function(){ waitAuth(n + 1); }, 500);
+  })(0);
+  /* điểm đã có sẵn trên máy của em từ trước khi có theo dõi: gửi một lần để thầy thấy */
+  function plPast(){
+    LESSONS.forEach(function(L){
+      try{
+        var fk = 'i8-plog-past-' + L.best; if(localStorage.getItem(fk)) return;
+        var b = JSON.parse(localStorage.getItem(L.best) || 'null'); if(!b) return;
+        localStorage.setItem(fk, '1'); plog({ title: L.title, mode: 'exam', sc: +b[0] || 0, total: +b[1] || 0, past: true });
+      }catch(e){}
+    });
+  }
+
   /* ---------- Sự kiện ---------- */
   host.addEventListener('click', function(e){
     var q = e.target.closest('.mp-ls button'); if(q && ex && !ex.sub){ xPick(+q.closest('.mp-qr').getAttribute('data-q'), q.getAttribute('data-l')); return; }
@@ -616,7 +641,7 @@
     else if(m === 'pick'){ use(LESSONS[+b.getAttribute('data-k')]); hub(); }
     else if(m === 'hub') hub();
     else if(m === 'exam') exam();
-    else if(m === 'prac') prac();
+    else if(m === 'prac'){ var tk = LTITLE, tn = Date.now(); if(!PL.last[tk] || tn - PL.last[tk] > 600000){ PL.last[tk] = tn; plog({ title: LTITLE, mode: 'prac' }); } prac(); }
     else if(m === 'xstart') xStart(b);
     else if(m === 'xsub') xSubmit();
     else if(m === 'clip') clip(+b.getAttribute('data-i'));
