@@ -154,6 +154,9 @@
 
   /* Làm mờ phần không liên quan */
   var Fl = X.Fl, Fc = X.Fc, FOC = [];
+  FOC[2] = [Fc(TO[0], TO[1], 170)];
+  FOC[9] = [Fc(770, 990, 210)];
+  FOC[19] = [Fc(740, 1040, 240)];
   FOC[5] = [Fl(PATH.toJ1, 0, 1, 130), Fl(PATH.rigby, 0, .15, 120)];
   FOC[6] = [Fl(PATH.rigby, .05, .7, 120)];
   FOC[7] = [Fl(PATH.rigby, .5, 1, 130), Fc(400, 340, 130)];
@@ -177,5 +180,5 @@
   ];
 
   I8_MAPLISTEN.register({ n: 2, title: 'Practice 2', sub: 'Willford Living Museum', img: 'lmap/willford-map.jpg', aud: 'lmap/willford-map.mp3', best: 'i8-pracmap-best-p2',
-    topics: TOPICS, S: S, QS: QS, letters: 'ABCDEFGH'.split(''), hot: HOT, zoom: ZOOM, foc: FOC, W: W, H: H, dur: 112.5, cardX: 420, cardY: 168, cardS: .85 });
+    topics: TOPICS, S: S, QS: QS, letters: 'ABCDEFGH'.split(''), hot: HOT, zoom: ZOOM, foc: FOC, W: W, H: H, dur: 112.5, cardX: 420, cardY: 168, cardS: .85, dimC: '#eef2e2' });
 })();

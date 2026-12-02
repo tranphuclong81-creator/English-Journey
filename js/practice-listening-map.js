@@ -4,7 +4,7 @@
 (function(){
   var host = document.getElementById('practiceHostL'); if(!host) return;
   var MAP = 'lmap/athletics-map.jpg', AUD = 'lmap/athletics-map.mp3', BESTK = 'i8-pracmap-best-p1';
-  var CARDX = 1020, CARDY = 80, CARDSC = 1, MW = 1536, MH = 1024, DUR = 153, LTITLE = 'Practice 1', LSUB = 'Map of Athletics Centre';
+  var CARDX = 1020, CARDY = 80, CARDSC = 1, DIMC = '#f3edda', MW = 1536, MH = 1024, DUR = 153, LTITLE = 'Practice 1', LSUB = 'Map of Athletics Centre';
 
   /* ---------- Dữ liệu: 32 câu, mốc thời gian đo từ file audio ---------- */
   var TOPICS = [
@@ -372,7 +372,7 @@
   FOC[22] = [Fe, Fl(PATH.cafe, 0, 1, 120)];
   FOC[23] = [Fp(G.BC, 40), Fo, Fl(PATH.east, .62, 1, 130)];
   FOC[24] = [Fl(PATH.cafe, .25, 1, 120), Fp(G.BC, 40), Fc(1083, 548, 60), Fc(1222, 508, 60), Fc(1000, 556, 60)];
-  FOC[25] = [Fp(G.BC, 60)]; FOC[26] = [Fl(PATH.river, 0, .75, 200)];
+  FOC[25] = [Fp(G.BC, 60), Fc(1290, 130, 150)]; FOC[26] = [Fl(PATH.river, 0, .75, 200)];
   FOC[27] = [Fp(G.BOAT, 40)]; FOC[28] = [Fp(G.BOAT, 40), Fl(PATH.fWalk, 0, 1, 100)];
   FOC[29] = [Fp(G.F, 40), Fl(PATH.south, .02, .22, 100)]; FOC[30] = [Fp(G.F, 40), Fc(240, 640, 120), Fl(PATH.jacket, 0, 1, 110)];
   function holeSVG(it){
@@ -386,7 +386,7 @@
   }
   function dimSVG(items, a){
     return '<defs><mask id="mpMk" maskUnits="userSpaceOnUse" x="0" y="0" width="' + MW + '" height="' + MH + '"><rect width="' + MW + '" height="' + MH + '" fill="#fff"/><g fill="#000" stroke="#000" stroke-linejoin="round" stroke-linecap="round">' + items.map(holeSVG).join('') + '</g></mask></defs>' +
-      '<rect width="' + MW + '" height="' + MH + '" fill="#f7f2e6" opacity="' + f1(a) + '" mask="url(#mpMk)"/>';
+      '<rect width="' + MW + '" height="' + MH + '" fill="' + DIMC + '" opacity="' + f1(a) + '" mask="url(#mpMk)"/>';
   }
   var ZOOM = [[768,512,1],[768,512,1],[838,880,1.7],[700,820,1.5],[768,512,1],[838,800,1.4],[1138,730,1.9],[1138,680,2],[1050,850,1.6],[768,512,1],[768,512,1],[1125,372,1.9],[1125,372,1.9],[770,820,1.6],[680,760,1.8],[680,740,2.1],[768,512,1],[768,512,1],[900,790,1.7],[960,640,2],[900,480,2],[960,300,2],[1090,700,1.3],[1250,300,2],[1150,520,1.8],[1290,250,2.6],[385,454,1.4],[330,650,2],[260,740,2.4],[230,810,2.3],[250,690,2.2],[768,512,1]];
   function zoomAt(t, idx){
@@ -446,7 +446,7 @@
   function use(L){
     if(AUD !== L.aud){ silence(); A = null; }
     MAP = L.img; AUD = L.aud; BESTK = L.best; TOPICS = L.topics; S = L.S; QS = L.QS; LETTERS = L.letters; HOT = L.hot; ZOOM = L.zoom; FOC = L.foc;
-    MW = L.W; MH = L.H; DUR = L.dur; LTITLE = L.title; LSUB = L.sub; CARDX = L.cardX; CARDY = L.cardY; CARDSC = L.cardS || 1; pv = null;
+    MW = L.W; MH = L.H; DUR = L.dur; LTITLE = L.title; LSUB = L.sub; CARDX = L.cardX; CARDY = L.cardY; CARDSC = L.cardS || 1; DIMC = L.dimC || '#f3edda'; pv = null;
   }
   function list(){
     silence(); try{ if(window.I8_ACT) I8_ACT.practice(null); }catch(e){}
@@ -564,8 +564,8 @@
     var zv = zoomAt(t, idx); ZK = zv.z;
     if(idx >= 0){
       var s = S[idx], fc = FOC[idx];
-      if(fc){ o += dimSVG(fc, .74 * eio(clamp((t - s.t0) / .6, 0, 1))); if(fc.indexOf(Fe) >= 0 && idx !== 2) o += pin(ENT[0], ENT[1] + 4, 1); }
       for(var i = 0; i < idx; i++){ if(S[i].tp === s.tp && S[i].kp) o += S[i].kp(t, idx); }
+      if(fc){ o += dimSVG(fc, eio(clamp((t - s.t0) / .6, 0, 1))); if(fc.indexOf(Fe) >= 0 && idx !== 2) o += pin(ENT[0], ENT[1] + 4, 1); }
       var p = clamp((t - s.t0) / Math.max(.3, s.t1 - s.t0), 0, 1);
       if(s.fx) o += s.fx(p, t);
       var en = document.getElementById('mpEn');
