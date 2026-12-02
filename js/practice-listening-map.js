@@ -436,6 +436,7 @@
       '.mp-line{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:10px 14px;cursor:pointer}.mp-line small{display:block;color:var(--ink-muted);font-size:13px;margin-top:2px}.mp-line.on{background:var(--surface-2);box-shadow:inset 4px 0 0 var(--primary)}.mp-line:hover{background:var(--surface-2)}' +
       '.mp-q{display:grid;gap:10px;margin:12px 0}.mp-qr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}.mp-qr b{display:block;margin-bottom:8px}.mp-ls{display:flex;flex-wrap:wrap;gap:6px}.mp-ls button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.mp-ls button.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.mp-ls button.ok{background:#1fa84f;color:#fff;border-color:#1fa84f}.mp-ls button.no{background:#e5484d;color:#fff;border-color:#e5484d}.mp-ls button:disabled{cursor:default}' +
       '.mp-res{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--surface)}.mp-big{font-size:34px;font-weight:800}.mp-ex{border-top:1px solid var(--line);padding:10px 0}.mp-ex.ok b{color:#1fa84f}.mp-ex.no b{color:#e5484d}.mp-ex q{display:block;margin:4px 0;font-style:normal;color:var(--ink)}.mp-ex small{color:var(--ink-muted)}' +
+      '@media(min-width:1100px){.mp-wrap.mp-pr{max-width:none}.mp-pr .mp-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(380px,1fr);gap:18px;align-items:start}.mp-pr .mp-r{position:sticky;top:10px}.mp-pr .mp-map svg,.mp-pr .mp-map img{max-height:calc(100vh - 300px);min-height:360px}.mp-pr .mp-sub-box{min-height:150px;margin-top:0}.mp-pr .mp-en{font-size:23px}.mp-pr .mp-vi{font-size:18px}.mp-pr .mp-list{max-height:calc(100vh - 470px);min-height:150px}.mp-pr .mp-bar{margin:10px 0 0}}' +
       '.mp-note{font-size:13.5px;color:var(--ink-muted);margin:8px 0}.mp-box{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;background:var(--surface-2)}';
     document.head.appendChild(s);
   }
@@ -522,13 +523,13 @@
       if(s.tp !== last){ last = s.tp; lines += '<div class="mp-th">' + (s.tp + 1) + ' · ' + TOPICS[s.tp][0] + ' (' + TOPICS[s.tp][1] + ')</div>'; }
       lines += '<button type="button" class="mp-line" data-mp="line" data-i="' + s.i + '"><span class="mp-len">' + esc(s.en) + '</span><small class="mp-lvi">' + esc(s.vi) + '</small></button>';
     });
-    host.innerHTML = '<div class="mp-wrap">' + top('Map · ' + LTITLE + ' · Luyện tập', 'Nghe, nhìn nhân vật đi trên bản đồ và đọc phụ đề. Bấm vào một câu hoặc một địa điểm trên bản đồ để nghe lại.', 'hub') +
-      '<div class="mp-map"><svg id="mpSvg" viewBox="0 0 ' + MW + ' ' + MH + '" xmlns="http://www.w3.org/2000/svg"><image href="' + MAP + '" x="0" y="0" width="' + MW + '" height="' + MH + '"/><g id="mpOv" pointer-events="none"></g><g id="mpHot"></g></svg><svg viewBox="0 0 ' + MW + ' ' + MH + '" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><g id="mpFixed"></g></svg></div>' +
+    host.innerHTML = '<div class="mp-wrap mp-pr">' + top('Map · ' + LTITLE + ' · Luyện tập', 'Nghe, nhìn nhân vật đi trên bản đồ và đọc phụ đề. Bấm vào một câu hoặc một địa điểm trên bản đồ để nghe lại.', 'hub') +
+      '<div class="mp-grid"><div class="mp-l"><div class="mp-map"><svg id="mpSvg" viewBox="0 0 ' + MW + ' ' + MH + '" xmlns="http://www.w3.org/2000/svg"><image href="' + MAP + '" x="0" y="0" width="' + MW + '" height="' + MH + '"/><g id="mpOv" pointer-events="none"></g><g id="mpHot"></g></svg><svg viewBox="0 0 ' + MW + ' ' + MH + '" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><g id="mpFixed"></g></svg></div>' +
       '<div class="mp-bar"><button type="button" class="mp-play" data-mp="play" id="mpPlay">Phát</button><button type="button" data-mp="prev">Câu trước</button><button type="button" data-mp="repeat">Nghe lại câu</button><button type="button" data-mp="next">Câu sau</button>' +
       '<select id="mpSpd" aria-label="Tốc độ"><option value="0.75">0.75x</option><option value="1" selected>1x</option></select></div>' +
       '<div class="mp-bar" style="margin-top:0"><div class="mp-prog" id="mpPg"><b id="mpPb"></b></div><span class="mp-tm" id="mpTm">0:00</span><button type="button" class="on" data-mp="ten" id="mpTen">Tiếng Anh</button><button type="button" class="on" data-mp="tvi" id="mpTvi">Tiếng Việt</button></div>' +
-      '<div class="mp-sub-box"><div class="mp-tag" id="mpTp">Bấm Phát để bắt đầu</div><div class="mp-en" id="mpEn"></div><div class="mp-vi" id="mpVi"></div></div>' +
-      '<div class="mp-list" id="mpList">' + lines + '</div></div>';
+      '</div><div class="mp-r"><div class="mp-sub-box"><div class="mp-tag" id="mpTp">Bấm Phát để bắt đầu</div><div class="mp-en" id="mpEn"></div><div class="mp-vi" id="mpVi"></div></div>' +
+      '<div class="mp-list" id="mpList">' + lines + '</div></div></div></div>';
     var hot = '';
     HOT.forEach(function(h, k){
       if(h[1]) hot += '<polygon class="mp-hot" data-mp="hot" data-i="' + h[2] + '" points="' + pts(h[1]) + '"/>';
@@ -539,6 +540,7 @@
     var a = audio(); a.currentTime = 0; a.playbackRate = 1; a.onended = function(){ setPlay(false); }; a.onplay = function(){ setPlay(true); }; a.onpause = function(){ setPlay(false); };
     alive = true; (function lp(){ if(!alive) return; frame(); raf = requestAnimationFrame(lp); })();
     frame();
+    try{ if(window.matchMedia('(min-width:1100px)').matches){ var wr = host.querySelector('.mp-wrap'); if(wr) wr.scrollIntoView({ block: 'start' }); } }catch(e){}
     try{ if(window.I8_ACT) I8_ACT.practice('map', 'Map · ' + LTITLE); }catch(e){}
   }
   function setPlay(on){ var b = document.getElementById('mpPlay'); if(b) b.textContent = on ? 'Tạm dừng' : (A && A.ended ? 'Nghe lại' : 'Phát'); }
