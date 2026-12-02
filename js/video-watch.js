@@ -48,7 +48,7 @@
       try{ Promise.resolve(db.collection('books/' + myId + '/vlog').doc(v.id).set(d)).catch(function(){ dirty = true; }); }catch(e){ dirty = true; }
     }
     function setState(){
-      var open = isOwner || !!done[v.sec] || !!(window.I8_TIMER && window.I8_TIMER.done && window.I8_TIMER.done(v.sec));
+      var open = true; /* mở sẵn cho mọi người, không cần nộp bài */
       card.classList.toggle('locked', !open); card.classList.toggle('open', open);
       if(top){ top.hidden = !open; if(open && !top.dataset.on){ top.dataset.on = 1; top.setAttribute('role', 'button'); top.tabIndex = 0;
         var go = function(){ if(v.file){ start(); STG.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { S.opens++; S.mode = 'link'; pendT = Date.now(); save(); window.open(v.yt, '_blank', 'noopener'); } };
