@@ -62,9 +62,9 @@
     nav.addEventListener('click', function(e){ if(e.target.closest('.tab')) document.body.classList.remove('dsb-open'); });
     try{ if(localStorage.getItem('i8-dsb-min') === '1') document.body.classList.add('dsb-min'); }catch(e){}
     $('dsbMin').addEventListener('click', function(){ var m = document.body.classList.toggle('dsb-min'); try{ localStorage.setItem('i8-dsb-min', m ? '1' : '0'); }catch(e){} });
-    var st = $('streakChip'), ds = $('dsbStreak');
-    function sync(){ var t = st && !st.hidden ? st.textContent.trim() : ''; if(!t && streak() > 0) t = streak() + '-day streak'; ds.hidden = !t; ds.querySelector('span').textContent = t; }
-    sync(); setInterval(sync, 4000);
+    var ds = $('dsbStreak');
+    function sync(){ var n = streak(), t = n > 0 ? n + '-day streak' : ''; ds.hidden = !t; ds.querySelector('span').textContent = t; var p = $('dpStreak'); if(p){ p.hidden = !t; p.textContent = t; } }
+    window.__dpStreakSync = sync; sync(); setInterval(sync, 2000);
   }
 
   /* ---------------- Dữ liệu thật ---------------- */
@@ -127,15 +127,12 @@
     var ico = el('span', 'dp-ico', ic('headphones')); head.insertBefore(ico, head.firstChild);
     var sr = el('button', 'dp-search', ic('search') + '<span>Search for tests, topics, vocabulary…</span>'); sr.type = 'button';
     sr.addEventListener('click', function(){ var b = document.querySelector('.vs-btn'); if(b) b.click(); });
-    var chip = $('streakChip'); if(chip){ chip.classList.add('dp-chip'); top.appendChild(chip); }
+    var pill = el('span', 'dp-chip', ''); pill.id = 'dpStreak'; pill.hidden = true; top.appendChild(pill);
     top.appendChild(sr); dp.appendChild(top);
     /* banner */
     var bn = el('div', 'dp-banner', '<svg class="bg" viewBox="0 0 480 100" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' + MT + '</svg><svg class="mini" viewBox="0 0 54 46" aria-hidden="true"><path d="M2 44 L20 14 L30 30 L37 20 L52 44Z" fill="#2f8f82"/><path d="M20 14 l-6 9 l5 -2 l3 4 l4 -6z" fill="#fff"/></svg><p>Every word you learn is one more step up the mountain.</p>');
     dp.appendChild(bn);
     var grid = el('div', 'dp-grid'), L = el('div', 'dp-l'), R = el('div', 'dp-r'); grid.appendChild(L); grid.appendChild(R); dp.appendChild(grid);
-
-    /* Learning Progress */
-    var pg = el('section', 'dp-card dp-prog'); pg.innerHTML = '<h3 class="dp-h">' + ic('chart') + 'Your Learning Progress</h3><div class="dp-stats"></div>'; cards.prog = pg; L.appendChild(pg);
 
     /* Choose a Skill (dùng lại 3 nút cũ) */
     var sk = el('section', 'dp-card dp-skills'); sk.innerHTML = '<h3 class="dp-h">' + ic('target') + 'Choose a Skill</h3>'; sk.appendChild(skill); L.appendChild(sk);
@@ -172,13 +169,6 @@
       if(!p){ bar.hidden = true; pt.textContent = ''; return; }
       var pc = p.total ? Math.round(p.done / p.total * 100) : 0; bar.hidden = false; bar.firstChild.style.width = pc + '%'; pt.textContent = pc + '% (' + p.done + '/' + p.total + ')';
     });
-  }
-  function paintProgress(){
-    var xs = xpStat(), n = completedCount(), s = streak(), xp = xs && xs.loaded ? (xs.a | 0) : null;
-    var box = cards.prog.querySelector('.dp-stats');
-    box.innerHTML = '<div class="dp-stat"><span class="dp-si g">' + ic('checkc') + '</span><div><b>' + n + '</b><span>Completed</span></div></div>'
-      + '<div class="dp-stat"><span class="dp-si y">' + ic('star') + '</span><div><b>' + (xp == null ? '–' : xp.toLocaleString('en-US')) + '</b><span>XP earned</span></div></div>'
-      + '<div class="dp-stat"><span class="dp-si o">' + ic('flame') + '</span><div><b>' + s + '</b><span>Day streak</span></div></div>';
   }
   function avatarNode(){
     var wrap = el('div', 'dp-av');
@@ -256,7 +246,7 @@
       try{ new MutationObserver(function(){ clearTimeout(watch.t); watch.t = setTimeout(function(){ onHosts(); paintMissions(); }, 60); }).observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
     view.querySelector('.pr-skill').addEventListener('click', function(){ setTimeout(function(){ onHosts(); paintMissions(); paintSkills(); }, 120); });
   }
-  function refresh(){ if(!dp) return; paintProgress(); paintLevel(); paintMissions(); paintSkills(); onHosts(); }
+  function refresh(){ if(!dp) return; paintLevel(); paintMissions(); paintSkills(); onHosts(); }
 
   /* ---------------- Khởi động ---------------- */
   function boot(){
@@ -265,7 +255,7 @@
     function flag(){ document.body.classList.toggle('on-practice', !!(pv && !pv.hidden)); }
     if(pv){ try{ new MutationObserver(function(){ flag(); if(!pv.hidden) refresh(); }).observe(pv, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} } flag();
     ['i8:quests', 'i8:sysact', 'i8:xp', 'i8:ach', 'i8:stats', 'i8:outfit', 'i8:name'].forEach(function(ev){ window.addEventListener(ev, function(){ setTimeout(refresh, 400); }); });
-    setTimeout(refresh, 1500); setTimeout(refresh, 4000); setInterval(function(){ if(pv && !pv.hidden) { paintLevel(); paintProgress(); } }, 3000);
+    setTimeout(refresh, 1500); setTimeout(refresh, 4000); setInterval(function(){ if(pv && !pv.hidden) { paintLevel(); } }, 3000);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 50); }); else setTimeout(boot, 50);
 })();
