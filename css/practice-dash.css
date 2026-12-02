@@ -295,3 +295,23 @@ body.dash .dp-gstreak{position:fixed; top:20px; right:236px; z-index:60; display
 body.dash .dp-gstreak::before{content:""; width:9px; height:9px; border-radius:50%; background:#ffe3a8}
 body.dash .dp-gstreak[hidden]{display:none}
 @media (max-width:820px){ body.dash .dp-gstreak{top:14px; right:228px; padding:6px 10px; font-size:12.5px} }
+
+/* ===== Choose a Skill: 2 nửa (Question Type | Full Test), không icon ===== */
+.sk-ic, .dp-skills .go, .dp-lib .pr-card .pr-ic, .dp-cta svg, .dp-h svg{display:none !important}
+.dp-lib .dp-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:20px; align-items:start}
+.dp-lib .dp-split > .pr-src{grid-row:1; margin:0 0 12px; font:800 18px/1.2 var(--d-font); color:var(--d-forest)}
+.dp-lib .dp-split > .pr-hub{grid-row:2}
+.dp-lib .dp-split > .dp-col-qt{grid-column:1}
+.dp-lib .dp-split > .dp-col-ft{grid-column:2}
+.dp-lib .dp-split > .pr-src.dp-col-ft, .dp-lib .dp-split > .pr-src.dp-col-qt{margin-top:0}
+.dp-lib .pr-src.dp-col-ft:not(.dp-split > *), .dp-lib .pr-src.dp-col-qt:not(.dp-split > *){font:800 18px/1.2 var(--d-font); color:var(--d-forest); margin:0 0 12px}
+.dp-lib .dp-split .pr-card{flex-wrap:wrap; padding:16px 16px; gap:10px 14px}
+.dp-lib .dp-split .pr-card .dp-cta{margin-left:auto; height:36px; padding:0 16px}
+@media (max-width:820px){
+  .dp-lib .dp-split{grid-template-columns:1fr}
+  .dp-lib .dp-split > .dp-col-qt, .dp-lib .dp-split > .dp-col-ft{grid-column:1}
+  .dp-lib .dp-split > .pr-src.dp-col-qt{grid-row:1} .dp-lib .dp-split > .pr-hub.dp-col-qt{grid-row:2}
+  .dp-lib .dp-split > .pr-src.dp-col-ft{grid-row:3; margin-top:20px} .dp-lib .dp-split > .pr-hub.dp-col-ft{grid-row:4}
+}
+.dp-lib .pr-src.dp-col-ft, .dp-lib .pr-src.dp-col-qt{display:block}
+.dp-lib .dp-split > .pr-src{margin-top:0 !important}

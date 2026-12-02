@@ -135,7 +135,7 @@
     var grid = el('div', 'dp-grid'), L = el('div', 'dp-l'), R = el('div', 'dp-r'); grid.appendChild(L); grid.appendChild(R); dp.appendChild(grid);
 
     /* Choose a Skill (dùng lại 3 nút cũ) */
-    var sk = el('section', 'dp-card dp-skills'); sk.innerHTML = '<h3 class="dp-h">' + ic('target') + 'Choose a Skill</h3>'; sk.appendChild(skill); L.appendChild(sk);
+    var sk = el('section', 'dp-card dp-skills'); sk.innerHTML = '<h3 class="dp-h">Choose a Skill</h3>'; sk.appendChild(skill); L.appendChild(sk);
     dressSkills(skill);
 
     /* Library: toàn bộ host cũ chuyển vào đây */
@@ -158,7 +158,7 @@
     var INFO = { r: ['book', 'Reading'], l: ['headphones', 'Listening'], w: ['pen', 'Writing'] };
     skill.querySelectorAll('[data-sk]').forEach(function(b){
       var k = b.dataset.sk, sm = b.querySelector('small'), sub = sm ? sm.textContent : '', I = INFO[k] || INFO.r;
-      b.innerHTML = '<span class="sk-ic">' + ic(I[0]) + '</span><span class="sk-t">' + I[1] + '</span><span class="sk-s">' + esc(sub) + '</span><span class="sk-bar" hidden><i style="width:0"></i></span><span class="sk-p"><span class="sk-pt"></span><span class="go">' + ic('chev') + '</span></span>';
+      b.innerHTML = '<span class="sk-t">' + I[1] + '</span><span class="sk-s">' + esc(sub) + '</span><span class="sk-bar" hidden><i style="width:0"></i></span><span class="sk-p"><span class="sk-pt"></span></span>';
     });
   }
 
@@ -216,12 +216,26 @@
       if(DEMO) S = { st: (bk === 'c21' || bk === 'c20') ? 'ip' : bk === 'c19' ? 'cp' : 'ns' };
       c.dataset.st = S.st;
       var b = c.querySelector('.pr-tx b');
-      if(!c.querySelector('.pr-ic') && b){ var m = /Cambridge\s+(\d+)/.exec(b.textContent), ico = el('span', 'pr-ic', m ? m[1] : ''); c.insertBefore(ico, c.firstChild); }
       if(b && !b.querySelector('.dp-st')) b.insertAdjacentHTML('beforeend', '<span class="dp-st ' + S.st + '">' + (S.st === 'cp' ? 'Completed' : S.st === 'ip' ? 'In progress' : 'Not started') + '</span>');
       else if(b){ var e = b.querySelector('.dp-st'); e.className = 'dp-st ' + S.st; e.textContent = S.st === 'cp' ? 'Completed' : S.st === 'ip' ? 'In progress' : 'Not started'; }
       var cta = c.querySelector('.dp-cta'); if(!cta){ cta = el('span', 'dp-cta'); c.appendChild(cta); }
-      cta.className = 'dp-cta' + (S.st === 'ip' ? ' pri' : ''); cta.innerHTML = (S.st === 'ip' ? 'Continue' : S.st === 'cp' ? 'Review' : 'Start') + ic('arrow');
+      var lbl = S.st === 'ip' ? 'Continue' : S.st === 'cp' ? 'Review' : 'Start', cls = 'dp-cta' + (S.st === 'ip' ? ' pri' : '');
+      if(cta.className !== cls) cta.className = cls; if(cta.textContent !== lbl) cta.textContent = lbl;
     });
+    splitHub(host, sk);
+  }
+  /* Chia màn chọn bài thành 2 nửa: Question Type (trái) | Full Test (phải). Chỉ đổi class/nhãn, không di chuyển nút nên các bộ xử lý click cũ vẫn chạy. */
+  function setTxt(n, t){ if(n && n.textContent !== t) n.textContent = t; }
+  function splitHub(host, sk){
+    var kids = Array.prototype.slice.call(host.children), srcs = kids.filter(function(k){ return k.classList.contains('pr-src'); }), hubs = kids.filter(function(k){ return k.classList.contains('pr-hub'); });
+    var onHub = !host.querySelector('.pr-back') && hubs.length;
+    host.classList.toggle('dp-split', !!onHub && hubs.length > 1);
+    if(!onHub) return;
+    setTxt(srcs[0], 'Full Test'); srcs[0].classList.add('dp-col-ft'); hubs[0].classList.add('dp-col-ft');
+    if(hubs.length > 1 && srcs[1]){
+      setTxt(srcs[1], 'Question Type'); srcs[1].classList.add('dp-col-qt'); hubs[1].classList.add('dp-col-qt');
+      hubs[1].querySelectorAll('.pr-card').forEach(function(c){ if(!c.querySelector('.dp-cta')){ var t = el('span', 'dp-cta'); t.textContent = 'Start'; c.appendChild(t); } });
+    }
   }
   function filterEmpty(){
     var lib = cards.lib, f = lib.dataset.f, hosts = ['practiceHost', 'practiceHostL'];
