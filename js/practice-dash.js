@@ -63,6 +63,7 @@
     try{ if(localStorage.getItem('i8-dsb-min') === '1') document.body.classList.add('dsb-min'); }catch(e){}
     $('dsbMin').addEventListener('click', function(){ var m = document.body.classList.toggle('dsb-min'); try{ localStorage.setItem('i8-dsb-min', m ? '1' : '0'); }catch(e){} });
     var ds = $('dsbStreak');
+    var gp = el('span', 'dp-gstreak', ''); gp.id = 'dpStreak'; gp.hidden = true; document.body.appendChild(gp);
     function sync(){ var n = streak(), t = n > 0 ? n + '-day streak' : ''; ds.hidden = !t; ds.querySelector('span').textContent = t; var p = $('dpStreak'); if(p){ p.hidden = !t; p.textContent = t; } }
     window.__dpStreakSync = sync; sync(); setInterval(sync, 2000);
   }
@@ -127,7 +128,6 @@
     var ico = el('span', 'dp-ico', ic('headphones')); head.insertBefore(ico, head.firstChild);
     var sr = el('button', 'dp-search', ic('search') + '<span>Search for tests, topics, vocabulary…</span>'); sr.type = 'button';
     sr.addEventListener('click', function(){ var b = document.querySelector('.vs-btn'); if(b) b.click(); });
-    var pill = el('span', 'dp-chip', ''); pill.id = 'dpStreak'; pill.hidden = true; top.appendChild(pill);
     top.appendChild(sr); dp.appendChild(top);
     /* banner */
     var bn = el('div', 'dp-banner', '<svg class="bg" viewBox="0 0 480 100" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' + MT + '</svg><svg class="mini" viewBox="0 0 54 46" aria-hidden="true"><path d="M2 44 L20 14 L30 30 L37 20 L52 44Z" fill="#2f8f82"/><path d="M20 14 l-6 9 l5 -2 l3 4 l4 -6z" fill="#fff"/></svg><p>Every word you learn is one more step up the mountain.</p>');
