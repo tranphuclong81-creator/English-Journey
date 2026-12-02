@@ -285,11 +285,18 @@ function render(out,text,lesson,ai){
 
 function mount(host,o){
  css();var w=document.createElement('div');w.className='sc-wrap';
- w.innerHTML=(root.AICORR?(root.AICORR.css(),root.AICORR.reminder(3)):'')+'<button type="button" class="sc-btn">✅ Tự chấm bài</button><div class="sc-out" aria-live="polite"></div>';
+ w.innerHTML='<button type="button" class="sc-btn sc-gpt">🤖 Chấm bài bằng ChatGPT</button><p class="sc-note sc-gpt-note">Bấm nút: máy sẽ <b>copy sẵn lời nhờ chấm + đề + bài của em</b> rồi mở ChatGPT. Em dán (Ctrl+V / giữ rồi Dán) vào ô chat và <b>đính kèm thêm hình đề bài</b> (bấm giữ hình đề bên dưới để lưu, hoặc chụp màn hình), rồi gửi.</p><div class="sc-out" aria-live="polite"></div>';
  host.appendChild(w);var out=w.querySelector('.sc-out');
- out.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-jump]');if(!b)return;var J=root.GP_JUMP||(root.parent&&root.parent!==root&&root.parent.GP_JUMP);if(J)J(b.getAttribute('data-jump'));else b.textContent='Mở tab Practice → Writing → Grammar Practice để luyện nhé';});
- w.querySelector('.sc-btn').onclick=function(){render(out,String(o.getText()||''),o.lesson,true);try{out.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
- return {render:function(ai){render(out,String(o.getText()||''),o.lesson,ai);try{out.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}};}
+ w.querySelector('.sc-gpt').onclick=function(){
+  var essay=String(o.getText()||'').trim();
+  if(!essay){out.innerHTML='<div class="sc-err"><div class="s">Em chưa viết bài. Viết bài vào ô trên rồi bấm lại nhé.</div></div>';return;}
+  var task=String(o.task||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/\n{3,}/g,'\n\n').trim();
+  var txt='Hãy chấm bài này cho tôi theo 4 tiêu chí IELTS Writing Task 1, và chỉ chấm lỗi ngữ pháp + trình tự (hay số liệu) có đúng không.\n\n'+(task?'ĐỀ BÀI:\n'+task+'\n\n':'')+'(Hình đề bài: tôi đính kèm ở tin nhắn này.)\n\nBÀI LÀM CỦA TÔI:\n'+essay;
+  var done=function(ok){out.innerHTML='<div class="sc-good">'+(ok?'✅ Đã copy lời nhờ chấm + đề + bài của em. ':'⚠️ Máy không tự copy được, em bôi đen bài rồi copy tay. ')+'ChatGPT đang mở ở tab mới: dán vào, đính kèm hình đề bài rồi gửi nhé.</div>';};
+  var open=function(ok){done(ok);try{window.open('https://chatgpt.com/','_blank','noopener');}catch(e){}};
+  try{navigator.clipboard.writeText(txt).then(function(){open(true);},function(){open(false);});}catch(e){open(false);}
+ };
+ return {render:function(){}};}
 
 root.WXCHK={css:css,mount:mount,render:render,_grammar:grammar,_suggest:suggest,_content:content,LES:LES};
 })(typeof window!=='undefined'?window:globalThis);

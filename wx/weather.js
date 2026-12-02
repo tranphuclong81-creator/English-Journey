@@ -589,7 +589,7 @@ function wxMount(root,opts){opts=opts||{};var C=opts.cfg||WX_WEATHER,STEPS=C.ste
  var ta=$('ta'),wc=$('wc');try{ta.value=localStorage.getItem(key)||'';}catch(e){}
  function count(){var n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' từ'+(n>=150?' ✔':' (cần ≥150)');wc.className='wc'+(n>=150?' ok':'');return n;}
  ta.addEventListener('input',function(){count();try{localStorage.setItem(key,ta.value);$('saved').textContent='Đã lưu nháp trên máy';}catch(e){}if(opts.onDraft)opts.onDraft(ta.value);});count();
- var wact=$('wact');if(opts.selfCheck&&window.WXCHK){WXCHK.mount(wact,{lesson:opts.selfCheck,getText:function(){return ta.value;}});}if(opts.onSubmit){var sb=document.createElement('button');sb.type='button';sb.className='btn go';sb.textContent=opts.submitLabel||'📨 Nộp bài';sb.onclick=function(){opts.onSubmit(ta.value,count(),function(m){$('saved').textContent=m||'';});};wact.appendChild(sb);}
+ var wact=$('wact');if(opts.selfCheck&&window.WXCHK){WXCHK.mount(wact,{lesson:opts.selfCheck,task:(opts.cfg&&opts.cfg.prompt)||'',getText:function(){return ta.value;}});}if(opts.onSubmit){var sb=document.createElement('button');sb.type='button';sb.className='btn go';sb.textContent=opts.submitLabel||'📨 Nộp bài';sb.onclick=function(){opts.onSubmit(ta.value,count(),function(m){$('saved').textContent=m||'';});};wact.appendChild(sb);}
  $('towrite').onclick=function(){S('write').classList.remove('hide');var w=S('write');if(w.scrollIntoView)try{w.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
  return {textarea:ta,count:count};}
 
