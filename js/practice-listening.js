@@ -44,7 +44,7 @@
   var picked = false;
   function books(){
     picked = false; stopClip(); try{ if(window.I8_ACT) I8_ACT.practice(null); }catch(e){}
-    html('<div class="pr-src">Chọn cuốn Cambridge muốn luyện</div><div class="pr-hub">' + Object.keys(BOOKS).sort(function(a,b){ return BOOKS[b].ic - BOOKS[a].ic; }).map(function(id){ var b = BOOKS[id]; return '<button type="button" class="pr-card" data-act="book" data-bk="' + id + '"><span class="pr-ic">' + b.ic + '</span><span class="pr-tx"><b>' + esc(b.label) + '</b><span>' + esc(b.sub) + '</span><i>' + b.wk + ' · ' + b.D.length + ' đoạn nghe</i></span><span class="pr-go">›</span></button>'; }).join('') + '</div>');
+    html('<div class="pr-src">Chọn cuốn Cambridge muốn luyện</div><div class="pr-hub">' + Object.keys(BOOKS).sort(function(a,b){ return BOOKS[b].ic - BOOKS[a].ic; }).map(function(id){ var b = BOOKS[id]; return '<button type="button" class="pr-card" data-act="book" data-bk="' + id + '"><span class="pr-tx"><b>' + esc(b.label) + '</b><span>' + esc(b.sub) + '</span><i>' + b.wk + ' · ' + b.D.length + ' đoạn nghe</i></span><span class="pr-go">›</span></button>'; }).join('') + '</div><div class="pr-src" style="margin-top:18px">Dạng bài riêng</div><div class="pr-hub"><button type="button" class="pr-card" data-act="map"><span class="pr-tx"><b>Map</b><span>Nghe chỉ đường và nối vị trí trên bản đồ. Có phần thi thật và phần luyện tập hoạt hình kèm phụ đề.</span><i>Practice 1 · Map of Athletics Centre</i></span><span class="pr-go">›</span></button></div>');
   }
   document.addEventListener('i8-prac-tab', function(e){ if(e.detail === 'l'){ books(); } else stopClip(); });
   function hub(){ if(!picked){ books(); return; }
@@ -53,7 +53,7 @@
     var h = '<button type="button" class="pr-back" data-act="books">‹ Chọn cam khác</button><div class="pr-src">Nguồn bài: <b>Listening ' + BOOKS[BK].wk.toLowerCase() + '</b> · ' + BOOKS[BK].label + ' (' + D.length + ' đoạn nghe ngắn từ 4 Part)</div><div class="pr-hub">';
     Object.keys(MODES).forEach(function(m){
       var v = b[m + '|0'];
-      h += '<button type="button" class="pr-card" data-act="setup" data-mode="' + m + '"><span class="pr-ic">' + MODES[m].ic + '</span><span class="pr-tx"><b>' + esc(MODES[m].t) + '</b><span>' + esc(MODES[m].d) + '</span><i>' + items(m, 0).length + ' câu' + (v ? ' · tốt nhất ' + v[0] + '/' + v[1] : '') + '</i></span><span class="pr-go">›</span></button>';
+      h += '<button type="button" class="pr-card" data-act="setup" data-mode="' + m + '"><span class="pr-tx"><b>' + esc(MODES[m].t) + '</b><span>' + esc(MODES[m].d) + '</span><i>' + items(m, 0).length + ' câu' + (v ? ' · tốt nhất ' + v[0] + '/' + v[1] : '') + '</i></span><span class="pr-go">›</span></button>';
     });
     html(h + '</div>');
   }
@@ -137,7 +137,8 @@
   host.addEventListener('click', function(e){
     var o = e.target.closest('.pr-opt'); if(o && st && !st.done){ pick(+o.getAttribute('data-i')); return; }
     var b = e.target.closest('[data-act]'); if(!b) return; var a = b.getAttribute('data-act');
-    if(a === 'book'){ stopClip(); useBook(b.getAttribute('data-bk') || 'c20'); picked = true; hub(); } else if(a === 'books') books();
+    if(a === 'map'){ stopClip(); if(window.I8_MAPLISTEN) I8_MAPLISTEN.open(host, books); }
+    else if(a === 'book'){ stopClip(); useBook(b.getAttribute('data-bk') || 'c20'); picked = true; hub(); } else if(a === 'books') books();
     else if(a === 'hub') hub();
     else if(a === 'setup') setup(b.getAttribute('data-mode'), +b.getAttribute('data-pf') || 0);
     else if(a === 'start') start(b.getAttribute('data-mode'), +b.getAttribute('data-pf') || 0);
