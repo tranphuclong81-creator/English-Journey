@@ -86,7 +86,9 @@
   FX[6] = { fx: function(p, t){ var f = .1 + eio(seg(p, .04, .96)) * .55; return walk(PATH.rigby, f, { prints: .1 }); } };
   FX[7] = { fx: function(p, t){
     var f = .65 + eio(seg(p, .04, .7)) * .35;
-    return walk(PATH.rigby, f, { prints: .65 }) + badge(740, 520, 'a few interesting places', eob(seg(p, .15, .4)), PUR, 24) + badge(320, 410, 'Old Bakery', eob(seg(p, .72, .92)), BROWN, 30);
+    var bk = seg(p, .62, .85);
+    return walk(PATH.rigby, f, { prints: .65 }) + badge(740, 520, 'a few interesting places', eob(seg(p, .15, .4)), PUR, 24) + badge(320, 410, 'Old Bakery', eob(seg(p, .72, .92)), BROWN, 30) +
+      '<rect x="150" y="208" width="850" height="58" rx="22" fill="' + BLUE + '" fill-opacity="' + f1(.3 * bk) + '"/>' + badge(700, 237, 'the canal', eob(bk), BLUE, 28) + X.lineArrow(385, 296, 385, 270, eio(bk), BROWN, 9) + X.lineArrow(415, 270, 415, 296, eio(bk), BLUE, 9);
   } };
   FX[8] = { fx: function(p, t){ return card("Doctor's Surgery ?", RED, seg(p, 0, .3)); }, kp: topicCard("Doctor's Surgery ?", RED, 12) };
   FX[9] = { fx: function(p, t){
@@ -153,13 +155,13 @@
   S.forEach(function(s, i){ s.fx = FX[i] && FX[i].fx; s.kp = FX[i] && FX[i].kp; });
 
   /* Làm mờ phần không liên quan */
-  var Fl = X.Fl, Fc = X.Fc, FOC = [];
+  var Fl = X.Fl, Fc = X.Fc, Fp = X.Fp, FOC = [];
   FOC[2] = [Fc(TO[0], TO[1], 170)];
   FOC[9] = [Fc(770, 990, 210)];
   FOC[19] = [Fc(740, 1040, 240)];
   FOC[5] = [Fl(PATH.toJ1, 0, 1, 130), Fl(PATH.rigby, 0, .15, 120)];
   FOC[6] = [Fl(PATH.rigby, .05, .7, 120)];
-  FOC[7] = [Fl(PATH.rigby, .5, 1, 130), Fc(400, 340, 130)];
+  FOC[7] = [Fl(PATH.rigby, .5, 1, 130), Fc(400, 340, 130), Fp(rect(150, 208, 850, 58), 24)];
   FOC[10] = [Fl(PATH.staff, 0, 1, 130), Fc(950, 420, 110)];
   FOC[11] = [Fc(850, 520, 160)];
   FOC[12] = [Fl(PATH.lane, 0, 1, 130), Fc(780, 440, 130)];
@@ -180,5 +182,11 @@
   ];
 
   I8_MAPLISTEN.register({ n: 2, title: 'Practice 2', sub: 'Willford Living Museum', img: 'lmap/willford-map.jpg', aud: 'lmap/willford-map.mp3', best: 'i8-pracmap-best-p2',
-    topics: TOPICS, S: S, QS: QS, letters: 'ABCDEFGH'.split(''), hot: HOT, zoom: ZOOM, foc: FOC, W: W, H: H, dur: 112.5, cardX: 420, cardY: 168, cardS: .85, dimC: '#eef2e2' });
+    topics: TOPICS, S: S, QS: QS, letters: 'ABCDEFGH'.split(''), hot: HOT, zoom: ZOOM, foc: FOC, rel: [
+      { s: 7, at: .72, en: 'Old Bakery: right next to the canal', vi: 'Tiệm bánh cũ nằm ngay cạnh con kênh', col: BROWN, slot: 0 },
+      { s: 12, at: .3, en: "Doctor's Surgery: just past the cafe", vi: 'Đi qua quán cà phê là thấy phòng khám ngay đó', col: RED, slot: 0 },
+      { s: 17, at: .55, en: "Cooper's Cottage: right on the summit of Jack's Hill", vi: 'Nhà Cooper nằm ngay trên đỉnh đồi Jack', col: PUR, slot: 0 },
+      { s: 21, at: .5, en: 'The Stables: across the bridge over the canal', vi: 'Chuồng ngựa ở bên kia cây cầu bắc qua kênh', col: BLUE, slot: 0 },
+      { s: 24, at: .35, en: 'Old School: right on the corner of Stafford St. and Rigby Rd.', vi: 'Trường học cũ nằm ngay góc phố Stafford và đường Rigby', col: GREEN, slot: 0 }
+    ], W: W, H: H, dur: 112.5, cardX: 420, cardY: 168, cardS: .85, dimC: '#eef2e2' });
 })();

@@ -133,7 +133,16 @@
   var BLUE = '#2b7de9', GREEN = '#1fa84f', RED = '#e5484d', ORG = '#ff8f1f', YEL = '#ffc933', PUR = '#7c5cff';
   function hl(){ return ''; }
   var FIXED = '', ZK = 1;
-  var NOWT = 0, CT0 = 0;
+  var NOWT = 0, CT0 = 0, REL = [];
+  function relBanners(t, idx){
+    var s = S[idx], i, r, h = '', el = document.getElementById('mpRel');
+    for(i = 0; i < REL.length; i++){
+      r = REL[i]; if(r.s > idx || S[r.s].tp !== s.tp || idx > (r.until != null ? r.until : 999)) continue;
+      var sr = S[r.s]; if(t < sr.t0 + r.at * Math.max(.3, sr.t1 - sr.t0)) continue;
+      h += '<div class="mp-relc" style="border-color:' + r.col + '"><b>' + esc(r.en) + '</b><span>' + esc(r.vi) + '</span></div>';
+    }
+    if(el && el.getAttribute('data-k') !== h){ el.setAttribute('data-k', h); el.innerHTML = h; }
+  }
   function card(text, col, p){
     if(p != null && p <= 0) return '';
     var fs = 46, w = text.length * fs * .56 + 80, dt = NOWT - CT0;
@@ -443,6 +452,7 @@
       '.mp-q{display:grid;gap:10px;margin:12px 0}.mp-qr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}.mp-qr b{display:block;margin-bottom:8px}.mp-ls{display:flex;flex-wrap:wrap;gap:6px}.mp-ls button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.mp-ls button.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.mp-ls button.ok{background:#1fa84f;color:#fff;border-color:#1fa84f}.mp-ls button.no{background:#e5484d;color:#fff;border-color:#e5484d}.mp-ls button:disabled{cursor:default}' +
       '.mp-res{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--surface)}.mp-big{font-size:34px;font-weight:800}.mp-ex{border-top:1px solid var(--line);padding:10px 0}.mp-ex.ok b{color:#1fa84f}.mp-ex.no b{color:#e5484d}.mp-ex q{display:block;margin:4px 0;font-style:normal;color:var(--ink)}.mp-ex small{color:var(--ink-muted)}' +
       '@media(min-width:1100px){.mp-wrap.mp-pr{max-width:none}.mp-pr .mp-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(380px,1fr);gap:18px;align-items:start}.mp-pr .mp-r{position:sticky;top:10px}.mp-pr .mp-map svg,.mp-pr .mp-map img{max-height:calc(100vh - 300px);min-height:360px}.mp-pr .mp-sub-box{min-height:150px;margin-top:0}.mp-pr .mp-en{font-size:23px}.mp-pr .mp-vi{font-size:18px}.mp-pr .mp-list{max-height:calc(100vh - 470px);min-height:150px}.mp-pr .mp-bar{margin:10px 0 0}}' +
+      '.mp-rel{display:flex;flex-direction:column;gap:7px;margin-top:10px}.mp-rel:empty{display:none}.mp-relc{border:2px solid;border-left-width:7px;border-radius:12px;padding:7px 12px;background:#fff;animation:mpRelIn .45s cubic-bezier(.2,1.3,.4,1)}.mp-relc b{display:block;font-size:15.5px;color:#1b2430}.mp-relc span{display:block;font-size:13.5px;color:#0f766e;margin-top:1px}@keyframes mpRelIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}@media(min-width:1100px){.mp-pr .mp-relc b{font-size:17px}.mp-pr .mp-relc span{font-size:15px}.mp-pr .mp-list{max-height:calc(100vh - 640px);min-height:110px}}' +
       '.mp-note{font-size:13.5px;color:var(--ink-muted);margin:8px 0}.mp-box{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;background:var(--surface-2)}';
     document.head.appendChild(s);
   }
@@ -452,7 +462,7 @@
   var back0 = null, LESSONS = [];
   function use(L){
     if(AUD !== L.aud){ silence(); A = null; }
-    MAP = L.img; AUD = L.aud; BESTK = L.best; TOPICS = L.topics; S = L.S; QS = L.QS; LETTERS = L.letters; HOT = L.hot; ZOOM = L.zoom; FOC = L.foc;
+    MAP = L.img; AUD = L.aud; BESTK = L.best; TOPICS = L.topics; S = L.S; QS = L.QS; LETTERS = L.letters; HOT = L.hot; ZOOM = L.zoom; FOC = L.foc; REL = L.rel || [];
     MW = L.W; MH = L.H; DUR = L.dur; LTITLE = L.title; LSUB = L.sub; CARDX = L.cardX; CARDY = L.cardY; CARDSC = L.cardS || 1; DIMC = L.dimC || '#f3edda'; pv = null;
   }
   function list(){
@@ -534,7 +544,7 @@
       '<div class="mp-bar"><button type="button" class="mp-play" data-mp="play" id="mpPlay">Phát</button><button type="button" data-mp="prev">Câu trước</button><button type="button" data-mp="repeat">Nghe lại câu</button><button type="button" data-mp="next">Câu sau</button>' +
       '<select id="mpSpd" aria-label="Tốc độ"><option value="0.75">0.75x</option><option value="1" selected>1x</option></select></div>' +
       '<div class="mp-bar" style="margin-top:0"><div class="mp-prog" id="mpPg"><b id="mpPb"></b></div><span class="mp-tm" id="mpTm">0:00</span><button type="button" class="on" data-mp="ten" id="mpTen">Tiếng Anh</button><button type="button" class="on" data-mp="tvi" id="mpTvi">Tiếng Việt</button></div>' +
-      '</div><div class="mp-r"><div class="mp-sub-box"><div class="mp-tag" id="mpTp">Bấm Phát để bắt đầu</div><div class="mp-en" id="mpEn"></div><div class="mp-vi" id="mpVi"></div></div>' +
+      '</div><div class="mp-r"><div class="mp-sub-box"><div class="mp-tag" id="mpTp">Bấm Phát để bắt đầu</div><div class="mp-en" id="mpEn"></div><div class="mp-vi" id="mpVi"></div><div class="mp-rel" id="mpRel"></div></div>' +
       '<div class="mp-list" id="mpList">' + lines + '</div></div></div></div>';
     var hot = '';
     HOT.forEach(function(h, k){
@@ -576,9 +586,11 @@
       if(fc){ o += dimSVG(fc, eio(clamp((t - s.t0) / .6, 0, 1))); if(fc.indexOf(Fe) >= 0 && idx !== 2) o += pin(ENT[0], ENT[1] + 4, 1); }
       var p = clamp((t - s.t0) / Math.max(.3, s.t1 - s.t0), 0, 1);
       if(s.fx) o += s.fx(p, t);
+      relBanners(t, idx);
       var en = document.getElementById('mpEn');
       if(en && pv.words.length){ var kids = en.children, w = 0; for(var k = 0; k < pv.words.length; k++) if(p + .02 >= pv.words[k]) w = k + 1; for(var m = 0; m < kids.length; m++){ var on = m < w; if(kids[m].classList.contains('dn') !== on) kids[m].classList.toggle('dn', on); } }
     }
+    if(idx < 0){ var re = document.getElementById('mpRel'); if(re && re.innerHTML) re.innerHTML = ''; re && re.removeAttribute('data-k'); }
     ov.innerHTML = o; var sv = document.getElementById('mpSvg'), fx = document.getElementById('mpFixed');
     if(sv) sv.setAttribute('viewBox', f1(zv.x) + ' ' + f1(zv.y) + ' ' + f1(zv.w) + ' ' + f1(zv.h)); if(fx) fx.innerHTML = FIXED;
     var d = A.duration || 154, b = document.getElementById('mpPb'), tm = document.getElementById('mpTm');
@@ -620,7 +632,18 @@
     var pg = e.target.closest('#mpPg'); if(!pg || !A) return; var r = pg.getBoundingClientRect(); A.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * DUR; stopAt = null; frame();
   });
   document.addEventListener('i8-prac-tab', function(e){ if(e.detail !== 'l') silence(); });
-  LESSONS.push({ n: 1, title: 'Practice 1', sub: 'Map of Athletics Centre', img: MAP, aud: AUD, best: BESTK, topics: TOPICS, S: S, QS: QS, letters: LETTERS, hot: HOT, zoom: ZOOM, foc: FOC, W: 1536, H: 1024, dur: 153, cardX: 1020, cardY: 80 });
+  LESSONS.push({ n: 1, title: 'Practice 1', sub: 'Map of Athletics Centre', img: MAP, aud: AUD, best: BESTK, topics: TOPICS, S: S, QS: QS, letters: LETTERS, hot: HOT, zoom: ZOOM, foc: FOC, W: 1536, H: 1024, dur: 153, cardX: 1020, cardY: 80,
+    rel: [
+      { s: 7, at: .62, en: 'Car park 3: just below the trees', vi: 'Bãi đỗ xe 3 nằm ngay dưới hàng cây', col: GREEN, slot: 0, until: 8 },
+      { s: 11, at: .5, en: 'Changing rooms: used to be near the running track', vi: 'Trước đây ở gần đường chạy (nay đã chuyển chỗ)', col: ORG, slot: 0, until: 12 },
+      { s: 21, at: .45, en: 'First aid centre: just above the main field and the running track', vi: 'Trạm sơ cứu nằm ngay phía trên sân chính và đường chạy', col: RED, slot: 0 },
+      { s: 21, at: .72, en: 'First aid centre: right below the little bridge', vi: 'Trạm sơ cứu nằm ngay phía dưới cây cầu nhỏ', col: RED, slot: 1 },
+      { s: 23, at: .35, en: 'Cafe: near the northern end of Eastgate Road', vi: 'Quán cà phê gần đầu phía bắc đường Eastgate', col: PUR, slot: 0, until: 24 },
+      { s: 23, at: .6, en: 'Cafe: above the oval running track', vi: 'Quán cà phê nằm phía trên đường chạy hình bầu dục', col: PUR, slot: 1, until: 24 },
+      { s: 25, at: .3, en: 'Cafe: room with a view of the river, not Eastgate Road', vi: 'Chọn phòng nhìn ra sông, không nhìn ra đường Eastgate', col: PUR, slot: 0 },
+      { s: 27, at: .5, en: 'Life jackets: small building near the boat house', vi: 'Áo phao để trong tòa nhà nhỏ gần nhà thuyền', col: ORG, slot: 0 },
+      { s: 29, at: .5, en: 'Life jackets: not far from Southgate Road', vi: 'Áo phao cách đường Southgate không xa', col: ORG, slot: 1 }
+    ] });
   function register(L){ LESSONS = LESSONS.filter(function(x){ return x.n !== L.n; }); LESSONS.push(L); LESSONS.sort(function(a, b){ return a.n - b.n; }); }
   window.I8_MAPLISTEN = { open: open, stop: silence, audio: audio, register: register, use: use,
     H: { badge: badge, card: card, trace: trace, polyTrace: polyTrace, arrowHead: arrowHead, lineArrow: lineArrow, qmark: qmark, cross: cross, pin: pin, person: person, car: car, prints: prints, walkerOn: walkerOn, ring: ring,
