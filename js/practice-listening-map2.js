@@ -152,7 +152,40 @@
     for(var i = 0; i < 3; i++) o += '<circle cx="' + (720 + i * 56) + '" cy="' + f1(1000 - (i === d ? 16 : 0)) + '" r="16" fill="' + BLUE + '" stroke="#fff" stroke-width="4"/>';
     return o;
   } };
-  S.forEach(function(s, i){ s.fx = FX[i] && FX[i].fx; s.kp = FX[i] && FX[i].kp; });
+  /* ---------- Mũi tên chỉ hướng (thẳng / rẽ / vòng) + vẽ đè hình vuông ---------- */
+  function dir(path, f0, f1, p, col, w){
+    if(p <= 0) return '';
+    var n = 26, d = '', e = lerp(f0, f1, p), q, i;
+    for(i = 0; i <= n; i++){ q = path.at(lerp(f0, e, i / n)); d += (i ? 'L' : 'M') + f1x(q.x) + ' ' + f1x(q.y); }
+    var a = path.at(e), b = path.at(e - (f1 > f0 ? .02 : -.02)), ang = Math.atan2(a.y - b.y, a.x - b.x);
+    return '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="' + ((w || 13) + 8) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (w || 13) + '" stroke-linecap="round" stroke-linejoin="round"/>' + (p > .06 ? X.arrowHead(a.x, a.y, ang, col, 34) : '');
+  }
+  function f1x(v){ return Math.round(v * 10) / 10; }
+  function sq(poly, p, col){
+    if(p <= 0) return '';
+    return X.polyTrace(poly, eio(p), col, 10) + '<polygon points="' + X.pts(poly) + '" fill="' + col + '" fill-opacity="' + f1(.2 * seg(p, .6, 1)) + '"/>';
+  }
+  var TL = mk([[578, 832], [560, 818], [530, 800], [498, 784]]);
+  var ARW = [];
+  ARW[2] = function(p){ return sq(G.TICKET, seg(p, .45, .8), RED); };
+  ARW[5] = function(p){ return dir(PATH.toJ1, .2, .97, seg(p, .08, .62), BLUE) + badge(700, 905, 'straight on', eob(seg(p, .2, .45)), BLUE, 24) + dir(PATH.rigby, 0, .3, seg(p, .7, .96), ORG); };
+  ARW[6] = function(p){ return dir(PATH.rigby, .1, .7, seg(p, .06, .94), BLUE) + badge(730, 610, 'straight on', eob(seg(p, .2, .45)), BLUE, 24); };
+  ARW[7] = function(p){ return sq(rect(375, 300, 53, 52), seg(p, .72, .95), BROWN); };
+  ARW[10] = function(p){ return dir(PATH.staff, .15, .96, seg(p, .05, .95), BLUE) + badge(800, 800, 'straight on', eob(seg(p, .2, .45)), BLUE, 24) + sq(G.DOCK, seg(p, .82, 1), BLUE); };
+  ARW[11] = function(p){ return sq(G.CAFE, seg(p, .3, .62), BROWN); };
+  ARW[12] = function(p){ return dir(PATH.lane, .02, .98, seg(p, .05, .75), RED) + badge(940, 470, 'straight on', eob(seg(p, .2, .45)), RED, 24) + sq(rect(812, 312, 50, 50), seg(p, .72, .95), RED); };
+  ARW[15] = function(p){ return dir(PATH.toTurn, .35, 1, seg(p, .05, .5), BLUE) + dir(TL, 0, 1, seg(p, .52, .85), ORG); };
+  ARW[16] = function(p){ return dir(PATH.loop, .02, .62, seg(p, .05, .96), BLUE, 12); };
+  ARW[17] = function(p){ return dir(PATH.loop, .62, .99, seg(p, .05, .78), BLUE, 12) + sq(rect(212, 782, 50, 50), seg(p, .78, .98), PUR); };
+  ARW[20] = function(p){ return dir(PATH.staff, .55, 1, seg(p, .04, .6), BLUE) + dir(PATH.east, 0, .22, seg(p, .64, .92), ORG); };
+  ARW[21] = function(p){ return dir(PATH.east, .12, .68, seg(p, .06, .5), BLUE, 12) + dir(PATH.east, .74, .97, seg(p, .52, .82), ORG, 12) + sq(rect(1095, 148, 50, 50), seg(p, .82, 1), BLUE); };
+  ARW[23] = function(p){ return dir(PATH.ne, .02, .98, seg(p, .1, .85), GREEN); };
+  ARW[24] = function(p){ return sq(rect(672, 605, 52, 50), seg(p, .2, .5), GREEN); };
+  S.forEach(function(s, i){
+    var f = FX[i] && FX[i].fx, ar = ARW[i];
+    s.fx = ar ? function(p, t){ return (f ? f(p, t) : '') + ar(p, t); } : f;
+    s.kp = FX[i] && FX[i].kp;
+  });
 
   /* Làm mờ phần không liên quan */
   var Fl = X.Fl, Fc = X.Fc, Fp = X.Fp, FOC = [];
