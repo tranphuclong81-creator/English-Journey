@@ -31,6 +31,12 @@
       '<div class="vw-stage" hidden></div><div class="vw-stat" hidden></div>';
     var H = card.querySelector('.vw-h'), Sx = card.querySelector('.vw-s'), CTA = card.querySelector('.vw-cta'), STG = card.querySelector('.vw-stage'), STAT = card.querySelector('.vw-stat');
     sb.parentNode.insertBefore(card, sb.nextSibling);
+    var top = null, skb = sec.closest('.sk-body'), guide = skb && skb.querySelector('.sk-guide');
+    if(guide){
+      top = el('div', 'vw-top'); top.hidden = true;
+      top.innerHTML = '<span class="vw-top-ic">' + PLAY + '</span><span class="vw-top-t"><b>Video chữa bài ' + v.label.split('· ').pop() + '</b><i>Con học xong rồi thì coi video này nhé</i></span>';
+      guide.parentNode.insertBefore(top, guide.nextSibling);
+    }
 
     var vid = null, last = null, dirty = false, pendT = 0;
     function stat(){ if(S.secs >= 5){ STAT.hidden = false; STAT.textContent = 'Em đã xem ' + (S.est ? 'khoảng ' : '') + minTxt(S.secs) + ' video này.'; } }
@@ -44,6 +50,9 @@
     function setState(){
       var open = isOwner || !!done[v.sec] || !!(window.I8_TIMER && window.I8_TIMER.done && window.I8_TIMER.done(v.sec));
       card.classList.toggle('locked', !open); card.classList.toggle('open', open);
+      if(top){ top.hidden = !open; if(open && !top.dataset.on){ top.dataset.on = 1; top.setAttribute('role', 'button'); top.tabIndex = 0;
+        var go = function(){ if(v.file){ start(); STG.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { S.opens++; S.mode = 'link'; pendT = Date.now(); save(); window.open(v.yt, '_blank', 'noopener'); } };
+        top.addEventListener('click', go); top.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }); } }
       if(!open){
         H.textContent = 'Video chữa bài đang chờ con';
         Sx.textContent = 'Nộp bài ' + v.label.split('· ').pop() + ' xong, video sẽ mở ra ở đây nhé.';
