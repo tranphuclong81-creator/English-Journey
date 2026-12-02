@@ -68,7 +68,11 @@
   }
 
   /* ---------------- Dữ liệu thật ---------------- */
-  function streak(){ if(DEMO) return 5; try{ var m = window.I8_ACH && I8_ACH.mine(); if(m && m.stats && m.stats.cur >= 0) return m.stats.cur | 0; }catch(e){} return 0; }
+  function streak(){
+    if(DEMO) return 5;
+    try{ var m = window.I8_ACH && I8_ACH.mine(); if(m && m.ready && m.stats && m.stats.cur >= 0) return m.stats.cur | 0; }catch(e){}
+    var c = $('streakChip'), n = c && !c.hidden ? parseInt((c.textContent.match(/\d+/) || [0])[0], 10) : 0; return n || 0;
+  }
   function xpStat(){
     if(DEMO) return { loaded: true, lv: 14, name: 'Summit Seeker', base: 2000, next: 3000, a: 2450 };
     try{ return window.I8_XPSTAT ? I8_XPSTAT.get() : null; }catch(e){ return null; }
@@ -123,6 +127,7 @@
     var ico = el('span', 'dp-ico', ic('headphones')); head.insertBefore(ico, head.firstChild);
     var sr = el('button', 'dp-search', ic('search') + '<span>Search for tests, topics, vocabulary…</span>'); sr.type = 'button';
     sr.addEventListener('click', function(){ var b = document.querySelector('.vs-btn'); if(b) b.click(); });
+    var chip = $('streakChip'); if(chip){ chip.classList.add('dp-chip'); top.appendChild(chip); }
     top.appendChild(sr); dp.appendChild(top);
     /* banner */
     var bn = el('div', 'dp-banner', '<svg class="bg" viewBox="0 0 480 100" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' + MT + '</svg><svg class="mini" viewBox="0 0 54 46" aria-hidden="true"><path d="M2 44 L20 14 L30 30 L37 20 L52 44Z" fill="#2f8f82"/><path d="M20 14 l-6 9 l5 -2 l3 4 l4 -6z" fill="#fff"/></svg><p>Every word you learn is one more step up the mountain.</p>');
@@ -259,8 +264,8 @@
     var pv = $('viewPractice');
     function flag(){ document.body.classList.toggle('on-practice', !!(pv && !pv.hidden)); }
     if(pv){ try{ new MutationObserver(function(){ flag(); if(!pv.hidden) refresh(); }).observe(pv, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} } flag();
-    ['i8:quests', 'i8:sysact', 'i8:xp', 'i8:ach', 'i8:outfit', 'i8:name'].forEach(function(ev){ window.addEventListener(ev, function(){ setTimeout(refresh, 400); }); });
-    setTimeout(refresh, 1500); setTimeout(refresh, 4000); setInterval(function(){ if(pv && !pv.hidden) { paintLevel(); } }, 20000);
+    ['i8:quests', 'i8:sysact', 'i8:xp', 'i8:ach', 'i8:stats', 'i8:outfit', 'i8:name'].forEach(function(ev){ window.addEventListener(ev, function(){ setTimeout(refresh, 400); }); });
+    setTimeout(refresh, 1500); setTimeout(refresh, 4000); setInterval(function(){ if(pv && !pv.hidden) { paintLevel(); paintProgress(); } }, 3000);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 50); }); else setTimeout(boot, 50);
 })();
