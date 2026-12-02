@@ -133,10 +133,16 @@
   var BLUE = '#2b7de9', GREEN = '#1fa84f', RED = '#e5484d', ORG = '#ff8f1f', YEL = '#ffc933', PUR = '#7c5cff';
   function hl(){ return ''; }
   var FIXED = '', ZK = 1;
+  var NOWT = 0, CT0 = 0;
   function card(text, col, p){
     if(p != null && p <= 0) return '';
-    var fs = 46, w = text.length * fs * .56 + 80, sc = p == null ? 1 : eob(p);
-    FIXED += '<g transform="translate(' + CARDX + ',' + CARDY + ') scale(' + f1(sc * CARDSC) + ')"><rect x="' + f1(-w / 2) + '" y="-46" width="' + f1(w) + '" height="92" rx="46" fill="#fff" stroke="' + col + '" stroke-width="8"/><text x="0" y="16" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#1b2430" font-family="inherit">' + esc(text) + '</text></g>';
+    var fs = 46, w = text.length * fs * .56 + 80, dt = NOWT - CT0;
+    if(dt < .15) return '';
+    var pop = eob(clamp((dt - .15) / .45, 0, 1));
+    var big = Math.min(1.9, MW * .74 / w) + .2 * clamp((dt - .15) / 1.6, 0, 1);
+    var u = eio(clamp((dt - 1.8) / 1.4, 0, 1));
+    var x = lerp(MW / 2, CARDX, u), y = lerp(MH / 2, CARDY, u), sc = lerp(big, CARDSC, u) * pop;
+    FIXED += '<g transform="translate(' + f1(x) + ',' + f1(y) + ') scale(' + f1(sc) + ')"><rect x="' + f1(-w / 2) + '" y="-46" width="' + f1(w) + '" height="92" rx="46" fill="#fff" stroke="' + col + '" stroke-width="8"/><text x="0" y="16" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#1b2430" font-family="inherit">' + esc(text) + '</text></g>';
     return '';
   }
   function badge(x, y, txt, p, col, fs){
@@ -566,7 +572,7 @@
     var zv = zoomAt(t, idx); ZK = zv.z;
     if(idx >= 0){
       var s = S[idx], fc = FOC[idx];
-      for(var i = 0; i < idx; i++){ if(S[i].tp === s.tp && S[i].kp) o += S[i].kp(t, idx); }
+      NOWT = t; for(var i = 0; i < idx; i++){ if(S[i].tp === s.tp && S[i].kp){ CT0 = S[i].t0; o += S[i].kp(t, idx); } } CT0 = s.t0;
       if(fc){ o += dimSVG(fc, eio(clamp((t - s.t0) / .6, 0, 1))); if(fc.indexOf(Fe) >= 0 && idx !== 2) o += pin(ENT[0], ENT[1] + 4, 1); }
       var p = clamp((t - s.t0) / Math.max(.3, s.t1 - s.t0), 0, 1);
       if(s.fx) o += s.fx(p, t);
