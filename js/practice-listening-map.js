@@ -235,9 +235,9 @@
   FX[2] = { fx: function(p, t){ return pin(ENT[0], ENT[1] + 4, eo(seg(p, 0, .5))) + badge(ENT[0] + 150, 878, 'Main entrance', eob(seg(p, .45, .7)), RED, 30); } };
   FX[3] = { fx: function(p, t){
     var f = eio(seg(p, 0, .5)), q = { x: lerp(560, ENT[0], f), y: 985 };
-    return car(q.x, q.y, 0, t * f, RED) + (p > .55 ? qmark(1138, 570, t, YEL) + hl(G.E, YEL, .6, t, .5) : '');
+    return car(q.x, q.y, 0, t * f, RED) + (p > .55 ? qmark(q.x, q.y - 200, t, YEL) : '');
   } };
-  FX[4] = { fx: function(p, t){ return hl(G.E, GREEN, 1, t) + badge(1138, 580, 'Car park 3', eob(seg(p, .1, .5)), GREEN, 34); },
+  FX[4] = { fx: function(p, t){ return hl(G.E, GREEN, seg(p, .5, .85), t) + badge(1138, 580, 'Car park 3', eob(seg(p, 0, .35)), GREEN, 34); },
     kp: function(t){ return hl(G.E, GREEN, .8, t, .3) + badge(1138, 580, 'Car park 3', 1, GREEN, 34); } };
   FX[5] = { fx: function(p, t){
     var s = Math.abs(Math.sin(t * 5));
@@ -246,17 +246,17 @@
   } };
   FX[6] = { fx: function(p, t){ return polyTrace(G.SQ, eio(seg(p, 0, .85)), PUR, 12) + '<polygon points="' + pts(G.SQ) + '" fill="' + PUR + '" fill-opacity="' + f1(.18 * seg(p, .6, 1)) + '"/>' + badge(1138, 748, 'Large square', eob(seg(p, .4, .8)), PUR, 28); } };
   FX[7] = { fx: function(p, t){
-    var o = hl(G.E, GREEN, 1, t) + '<line x1="1013" y1="740" x2="1263" y2="740" stroke="#fff" stroke-width="7" stroke-dasharray="16 10"/>';
-    TREES.slice(0, 2).forEach(function(q){ o += ring(q[0], q[1], t, GREEN, 36); });
-    return o + badge(1138, 580, 'Car park 3', 1, GREEN, 34) + badge(1000, 600, 'trees', eob(seg(p, .2, .5)), '#2f9e44', 26);
+    var o = hl(G.E, GREEN, seg(p, .25, .5), t) + '<line x1="1013" y1="740" x2="1263" y2="740" stroke="#fff" stroke-width="7" stroke-dasharray="16 10" opacity="' + f1(seg(p, .3, .5)) + '"/>';
+    if(p > .62) TREES.slice(0, 2).forEach(function(q){ o += ring(q[0], q[1], t, GREEN, 36); });
+    return o + badge(1138, 580, 'Car park 3', 1, GREEN, 34) + badge(1000, 600, 'trees', eob(seg(p, .62, .85)), '#2f9e44', 26);
   }, kp: FX[4].kp };
   FX[8] = { fx: function(p, t){
     var f = eio(seg(p, .05, .85)), q = PATH.car.at(f), ang = Math.atan2(q.dy, q.dx), wob = f > 0 && f < 1 ? t : 0;
     return hl(G.E, GREEN, .8, t, .3) + badge(1138, 580, 'Car park 3', 1, GREEN, 34) + car(q.x, q.y, ang, wob, RED);
   }, kp: function(t){ return hl(G.E, GREEN, .8, t, .3) + badge(1138, 580, 'Car park 3', 1, GREEN, 34) + car(1262, 722, 0, 0, RED); } };
-  FX[9] = { fx: function(p, t){ return hl(G.G, ORG, 1, t) + badge(607, 578, 'Changing rooms', eob(seg(p, .1, .5)), ORG, 30); },
+  FX[9] = { fx: function(p, t){ return badge(607, 578, 'Changing rooms', eob(seg(p, .1, .5)), ORG, 30); },
     kp: function(t){ return badge(607, 578, 'Changing rooms', 1, ORG, 30); } };
-  FX[10] = { fx: function(p, t){ return hl(G.G, ORG, .7, t, .4) + qmark(607, 540, t, YEL) + badge(607, 800, 'Where?', 1, ORG, 28); } };
+  FX[10] = { fx: function(p, t){ return qmark(607, 500, t, YEL) + badge(607, 800, 'Where?', 1, ORG, 28); } };
   FX[11] = { fx: function(p, t){
     var ghost = 1 - seg(p, .6, 1) * .5;
     return ovalTrace(1, BLUE, 8) + '<g opacity="' + f1(ghost) + '"><rect x="1070" y="338" width="110" height="68" rx="10" fill="none" stroke="' + ORG + '" stroke-width="7" stroke-dasharray="14 9"/><text x="1125" y="383" text-anchor="middle" font-size="26" font-weight="800" fill="' + ORG + '" font-family="inherit">before</text></g>' + badge(1125, 520, 'Running track', eob(seg(p, .1, .4)), BLUE, 30);
@@ -268,7 +268,7 @@
   FX[13] = { fx: function(p, t){ var f = eio(p) * .32; return pin(ENT[0], ENT[1] + 4, 1) + walkerOn(PATH.toG, f, BLUE, 1); } };
   FX[14] = { fx: function(p, t){
     var f = .32 + eio(seg(p, .02, .95)) * .68;
-    return (p < .5 ? '<g opacity="' + f1(1 - p) + '">' + badge(762, 842, 'turn left', 1, ORG, 26) + '</g>' : '') + hl(G.G, ORG, seg(p, .5, 1), t, .6) + walkerOn(PATH.toG, f, BLUE, 1);
+    return (p < .5 ? '<g opacity="' + f1(1 - p) + '">' + badge(762, 842, 'turn left', 1, ORG, 26) + '</g>' : '') + hl(G.G, ORG, seg(p, .65, 1), t, .6) + walkerOn(PATH.toG, f, BLUE, 1);
   } };
   FX[15] = { fx: function(p, t){
     var o = hl(G.G, ORG, 1, t) + badge(607, 578, 'Changing rooms', 1, ORG, 30);
@@ -276,14 +276,14 @@
       o += person(c[0], c[1] - Math.abs(Math.sin(t * 8 + j * 1.7)) * 26, j % 2 ? -1 : 1, 0, c[2], .62, false); });
     return o + confetti(t, S[15].t0, 640, 640) + badge(930, 580, "sports day!", eob(seg(p, .1, .4)), PUR, 30);
   }, kp: function(t){ return hl(G.G, ORG, .8, t, .3) + badge(607, 578, 'Changing rooms', 1, ORG, 30); } };
-  FX[16] = { fx: function(p, t){ return hl(G.A, RED, 1, t) + badge(978, 335, 'First aid centre', eob(seg(p, .1, .5)), RED, 30); },
-    kp: function(t){ return hl(G.A, RED, .55, t, .2); } };
-  FX[17] = { fx: function(p, t){ return hl(G.A, RED, .8, t, .5) + cross(860, 268, 1, seg(p, 0, .3)) + ring(978, 270, t, RED, 40); },
+  FX[16] = { fx: function(p, t){ return badge(978, 335, 'First aid centre', eob(seg(p, .1, .5)), RED, 30); },
+    kp: function(t){ return '<g opacity=".45">' + badge(978, 335, 'First aid centre', 1, RED, 30) + '</g>'; } };
+  FX[17] = { fx: function(p, t){ return badge(978, 335, 'First aid centre', 1, RED, 30) + qmark(1200, 335, t, YEL); },
     kp: FX[16].kp };
   FX[18] = { fx: function(p, t){
     var f = eio(seg(p, .06, .95));
     return pin(ENT[0], ENT[1] + 4, 1) + hl(G.HALL, BLUE, .9, t, .4) + badge(990, 790, 'right hand side', eob(seg(p, .2, .5)), ORG, 24) + walkerOn(PATH.aid1, f, BLUE, 1);
-  }, kp: function(t){ return hl(G.A, RED, .5, t, .2); } };
+  }, kp: FX[16].kp };
   FX[19] = { fx: function(p, t){
     var f = eio(seg(p, .06, .96));
     return grass(1000, 590, 8, 4) + grass(930, 600, 5, 20) + badge(760, 575, 'No path: grass', eob(seg(p, .1, .35)), '#2f9e44', 26) + walkerOn(PATH.aid2, f, BLUE, 1, { prints: 0 });
@@ -294,17 +294,17 @@
       lineArrow(890, 520, 950, 520, 1, GREEN, 9) + lineArrow(1060, 520, 1000, 520, 1, BLUE, 9) + walkerOn(PATH.aid3, f, BLUE, 1, { prints: 0 });
   }, kp: FX[18].kp };
   FX[21] = { fx: function(p, t){
-    var f = eio(seg(p, .0, .5));
-    return hl(G.A, RED, 1, t) + hl(G.BRIDGE, ORG, seg(p, .3, .6), t, .8) + cross(860, 268, 1, 1) + badge(978, 335, 'First aid centre', 1, RED, 30) + badge(1190, 125, 'little bridge', eob(seg(p, .35, .6)), ORG, 26) +
-      lineArrow(1130, 150, 1010, 195, eio(seg(p, .55, .9)), ORG, 9) + walkerOn(PATH.aid3, 1, BLUE, 1, { still: true }) + badge(800, 585, 'above the 2 places', eob(seg(p, .6, .85)), BLUE, 24);
+    var a = seg(p, .28, .45), b = seg(p, .45, .68), c = seg(p, .72, .9);
+    return hl(G.A, RED, a, t) + cross(860, 268, 1, seg(p, .3, .5)) + badge(978, 335, 'First aid centre', 1, RED, 30) + hl(OVALPOLY(), BLUE, .45 * b, t, .3) + badge(800, 585, 'above the 2 places', eob(b), BLUE, 24) +
+      hl(G.BRIDGE, ORG, c, t, .8) + badge(1190, 125, 'little bridge', eob(c), ORG, 26) + lineArrow(1130, 150, 1010, 195, eio(seg(p, .8, .98)), ORG, 9) + walkerOn(PATH.aid3, 1, BLUE, 1, { still: true });
   }, kp: function(t){ return hl(G.A, RED, .8, t, .3) + badge(978, 335, 'First aid centre', 1, RED, 30) + cross(860, 268, 1, 1); } };
   FX[22] = { fx: function(p, t){
     var f = eio(seg(p, .08, .95)) * .25;
     return pin(ENT[0], ENT[1] + 4, 1) + prints(PATH.cafe, f, 0, '#7a5a1f') + trace(PATH.cafe.d.map(function(q, i){ return (i ? 'L' : 'M') + q[0].toFixed(0) + ' ' + q[1].toFixed(0); }).join(''), seg(p, .2, 1) * .9, '#fff', 7, '16 12') + walkerOn(PATH.cafe, f, BLUE, 1) + badge(900, 820, 'a bit of a walk', eob(seg(p, .3, .6)), PUR, 26);
   } };
   FX[23] = { fx: function(p, t){
-    return hl(G.BC, PUR, 1, t) + badge(1290, 130, 'Cafe', eob(seg(p, .1, .4)), PUR, 34) + ovalTrace(1, BLUE, 6) + lineArrow(1180, 262, 1250, 262, eio(seg(p, .5, .9)), BLUE, 9) +
-      badge(1415, 540, 'north end ↑', eob(seg(p, .3, .6)), ORG, 24) + walkerOn(PATH.cafe, .25, BLUE, 1, { still: true }) + badge(1125, 520, 'Running track', 1, BLUE, 26);
+    return hl(G.BC, PUR, seg(p, .15, .35), t) + badge(1290, 130, 'Cafe', eob(seg(p, 0, .2)), PUR, 34) + badge(1415, 540, 'north end ↑', eob(seg(p, .35, .55)), ORG, 24) +
+      ovalTrace(eio(seg(p, .6, .9)), BLUE, 6) + badge(1125, 520, 'Running track', eob(seg(p, .6, .8)), BLUE, 26) + lineArrow(1180, 262, 1250, 262, eio(seg(p, .75, .98)), BLUE, 9) + walkerOn(PATH.cafe, .25, BLUE, 1, { still: true });
   }, kp: function(t){ return hl(G.BC, PUR, .6, t, .3); } };
   FX[24] = { fx: function(p, t){
     var f = .25 + eio(seg(p, .05, .96)) * .75, o = '';
@@ -322,8 +322,8 @@
       kayak(q.x, q.y, t, ang, true) + jacketIcon(q.x, q.y - 120, 1, 1) + badge(420, 360, 'life jackets', eob(seg(p, .25, .55)), ORG, 28);
   } };
   FX[27] = { fx: function(p, t){
-    var a = seg(p, 0, .5), b = seg(p, .5, 1);
-    return hl(G.BOAT, BLUE, a, t, .8) + badge(362, 600, 'boat house', eob(a), BLUE, 28) + hl(G.F, ORG, b, t, .8) + (b > 0 ? jacketIcon(192, 668, 1, b) + badge(192, 868, 'life jackets', eob(b), ORG, 28) : '');
+    var a = seg(p, 0, .3), b = seg(p, .35, .65), c = seg(p, .68, 1);
+    return badge(192, 868, 'life jackets', eob(a), ORG, 28) + (b > 0 ? hl(G.F, ORG, b, t, .8) + jacketIcon(192, 668, 1, b) : '') + (c > 0 ? hl(G.BOAT, BLUE, c, t, .8) + badge(362, 600, 'boat house', eob(c), BLUE, 28) : '');
   }, kp: function(t){ return hl(G.F, ORG, .8, t, .3) + badge(192, 868, 'life jackets', 1, ORG, 28) + hl(G.BOAT, BLUE, .5, t, .2); } };
   FX[28] = { fx: function(p, t){
     var f = eio(seg(p, .15, .95));
@@ -348,6 +348,43 @@
     return o;
   } };
   function OVALPOLY(){ var a = [], i; for(i = 0; i < 24; i++){ var u = i / 24 * Math.PI * 2; a.push([OVAL.cx + Math.cos(u) * OVAL.rx, OVAL.cy + Math.sin(u) * OVAL.ry]); } return a; }
+  /* Làm mờ phần không liên quan: chỉ chừa sáng đúng chỗ đang nói tới */
+  function Fp(poly, pad){ return { k: 'p', poly: poly, pad: pad == null ? 30 : pad }; }
+  function Fc(x, y, r){ return { k: 'c', x: x, y: y, r: r }; }
+  function Fl(path, f0, f1_, w){ return { k: 'l', path: path, f0: f0, f1: f1_, w: w || 120 }; }
+  var Fo = { k: 'o', pad: 26 }, Fe = { k: 'e' };
+  var ARC12 = mkPath([[1010, 440], [700, 640]], false), MF = Fc(790, 430, 150);
+  var FOC = [];
+  FOC[1] = [Fl(PATH.south, 0, 1, 110), Fl(PATH.east, 0, 1, 130)];
+  FOC[2] = [Fe]; FOC[3] = [Fe, Fl(PATH.south, .33, .6, 110)]; FOC[4] = [Fp(G.E, 36)];
+  FOC[5] = [Fp(G.H, 36), Fp(G.SQ, 36), Fe]; FOC[6] = [Fp(G.SQ, 36)];
+  FOC[7] = [Fp(G.SQ, 36), Fc(1083, 548, 70), Fc(1222, 508, 70)];
+  FOC[8] = [Fe, Fl(PATH.car, 0, 1, 150), Fp(G.E, 36)];
+  FOC[11] = [Fo]; FOC[12] = [Fo, Fp(G.G, 36), Fl(ARC12, 0, 1, 110)];
+  FOC[13] = [Fe, Fl(PATH.toG, 0, 1, 130)]; FOC[14] = [Fe, Fl(PATH.toG, 0, 1, 130), Fp(G.G, 36)];
+  FOC[15] = [Fp(G.G, 50), Fc(760, 800, 100)];
+  FOC[18] = [Fe, Fl(PATH.aid1, 0, 1, 130), Fp(G.HALL, 30)]; FOC[19] = [Fl(PATH.aid2, 0, 1, 130)];
+  FOC[20] = [Fl(PATH.aid3, 0, 1, 150), Fo, MF];
+  FOC[21] = [Fp(G.A, 40), Fp(G.BRIDGE, 26), Fo, MF];
+  FOC[22] = [Fe, Fl(PATH.cafe, 0, 1, 120)];
+  FOC[23] = [Fp(G.BC, 40), Fo, Fl(PATH.east, .62, 1, 130)];
+  FOC[24] = [Fl(PATH.cafe, .25, 1, 120), Fp(G.BC, 40), Fc(1083, 548, 60), Fc(1222, 508, 60), Fc(1000, 556, 60)];
+  FOC[25] = [Fp(G.BC, 60)]; FOC[26] = [Fl(PATH.river, 0, .75, 200)];
+  FOC[27] = [Fp(G.F, 40), Fp(G.BOAT, 40)]; FOC[28] = [Fp(G.F, 40), Fp(G.BOAT, 40), Fl(PATH.fWalk, 0, 1, 100)];
+  FOC[29] = [Fp(G.F, 40), Fl(PATH.south, .02, .22, 100)]; FOC[30] = [Fp(G.F, 40), Fc(240, 640, 120), Fl(PATH.jacket, 0, 1, 110)];
+  function holeSVG(it){
+    var i, d, q;
+    if(it.k === 'p') return '<polygon points="' + pts(it.poly) + '" stroke-width="' + (it.pad * 2) + '"/>';
+    if(it.k === 'c') return '<circle cx="' + it.x + '" cy="' + it.y + '" r="' + it.r + '" stroke="none"/>';
+    if(it.k === 'o') return '<ellipse cx="' + OVAL.cx + '" cy="' + OVAL.cy + '" rx="' + (OVAL.rx + it.pad) + '" ry="' + (OVAL.ry + it.pad) + '" stroke="none"/>';
+    if(it.k === 'e') return '<circle cx="' + ENT[0] + '" cy="' + (ENT[1] + 10) + '" r="120" stroke="none"/>';
+    d = ''; for(i = 0; i <= 24; i++){ q = it.path.at(lerp(it.f0, it.f1, i / 24)); d += (i ? 'L' : 'M') + f1(q.x) + ' ' + f1(q.y); }
+    return '<path d="' + d + '" fill="none" stroke-width="' + it.w + '"/>';
+  }
+  function dimSVG(items, a){
+    return '<defs><mask id="mpMk" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="#fff"/><g fill="#000" stroke="#000" stroke-linejoin="round" stroke-linecap="round">' + items.map(holeSVG).join('') + '</g></mask></defs>' +
+      '<rect width="1536" height="1024" fill="#f7f2e6" opacity="' + f1(a) + '" mask="url(#mpMk)"/>';
+  }
   S.forEach(function(s, i){ s.fx = FX[i] && FX[i].fx; s.kp = FX[i] && FX[i].kp; });
 
   /* Chạm vào địa điểm trên bản đồ → nghe đúng câu nói về nó */
@@ -504,9 +541,9 @@
     if(idx !== pv.idx){ pv.idx = idx; setSub(idx); }
     var ov = document.getElementById('mpOv'); if(!ov) return;
     var o = '';
-    if(t >= S[2].t0 && idx >= 2 && idx !== 2) o += pin(ENT[0], ENT[1] + 4, 1);
     if(idx >= 0){
-      var s = S[idx];
+      var s = S[idx], fc = FOC[idx];
+      if(fc){ o += dimSVG(fc, .74 * eio(clamp((t - s.t0) / .6, 0, 1))); if(fc.indexOf(Fe) >= 0 && idx !== 2) o += pin(ENT[0], ENT[1] + 4, 1); }
       for(var i = 0; i < idx; i++){ if(S[i].tp === s.tp && S[i].kp) o += S[i].kp(t); }
       var p = clamp((t - s.t0) / Math.max(.3, s.t1 - s.t0), 0, 1);
       if(s.fx) o += s.fx(p, t);
