@@ -277,3 +277,9 @@ body.dash .rm-mini{border-radius:16px; border:1px solid var(--d-line); box-shado
   .dp-lv .in{gap:12px; padding:14px} .dp-av{width:72px; height:72px} .dp-av canvas{width:64px; height:64px}
 }
 @media (prefers-reduced-motion:reduce){ body.dash *{transition:none!important; animation:none!important} }
+
+/* Khung Cambridge Library đã bỏ: danh sách đề vẫn hiện trực tiếp (cần để mở bài), không còn khung, tiêu đề hay tab lọc */
+.dp-lib.dp-card{background:none; border:0; box-shadow:none; padding:0}
+.dp-lib.dp-card:hover{box-shadow:none}
+.dp-lib .pr-src{display:none}
+.dp-st{display:none}

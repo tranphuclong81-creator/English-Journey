@@ -138,7 +138,7 @@
 
     /* Library: toàn bộ host cũ chuyển vào đây */
     var lib = el('section', 'dp-card dp-lib'); lib.dataset.f = 'all';
-    lib.innerHTML = '<h3 class="dp-h">' + ic('book') + '<span id="dpLibT">Cambridge Library</span></h3><div class="dp-tabs" id="dpTabs"><button type="button" data-f="all" class="on">All Tests</button><button type="button" data-f="ns">Not Started</button><button type="button" data-f="ip">In Progress</button><button type="button" data-f="cp">Completed</button></div>';
+    lib.innerHTML = '<span id="dpLibT" hidden></span><div id="dpTabs" hidden></div>';
     Array.prototype.slice.call(view.children).forEach(function(c){ if(c !== dp && !/^(SCRIPT|STYLE)$/.test(c.tagName)) lib.appendChild(c); });
     L.appendChild(lib); cards.lib = lib;
     lib.querySelector('#dpTabs').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; lib.dataset.f = b.dataset.f; lib.querySelectorAll('#dpTabs button').forEach(function(x){ x.classList.toggle('on', x === b); }); filterEmpty(); });
@@ -146,7 +146,7 @@
     /* cột phải */
     var lv = el('section', 'dp-card dp-lv'); lv.innerHTML = '<svg class="mt" viewBox="0 0 480 100" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">' + MT + '</svg><div class="in"></div>'; cards.lv = lv; R.appendChild(lv);
     var mi = el('section', 'dp-card dp-mi'); cards.mi = mi; R.appendChild(mi);
-    var gl = el('section', 'dp-card dp-goal'); gl.innerHTML = '<svg class="mt" viewBox="0 0 480 100" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">' + MT + '</svg><h3 class="dp-h">' + ic('target') + 'This Week’s Goal<span class="sp"></span><span class="tag" id="dpGoalTag"></span></h3><div class="row"></div>'; cards.gl = gl; R.appendChild(gl);
+    /* This Week's Goal: đã bỏ theo yêu cầu */
 
     view.insertBefore(dp, view.firstChild);
     watch(); refresh();
@@ -214,14 +214,6 @@
     if(!rows.length) h += '<div class="dp-empty">Missions will appear here once you sign in.</div>';
     box.innerHTML = h;
   }
-  function paintGoal(){
-    var s = weekSecs(), g = goalSecs(), pc = Math.min(100, Math.round(s / g * 100)), hrs = (s / 3600), R = 44, C = 2 * Math.PI * R;
-    var row = cards.gl.querySelector('.row');
-    row.innerHTML = '<div class="dp-ring"><svg viewBox="0 0 104 104"><circle class="tr" cx="52" cy="52" r="' + R + '"/><circle class="pg" cx="52" cy="52" r="' + R + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pc / 100)).toFixed(1) + '"/></svg><b>' + pc + '%</b></div>'
-      + '<div class="dp-gi"><div class="v">' + hrs.toFixed(1).replace(/\.0$/, '') + ' <small>/ ' + (g / 3600) + ' h</small></div><div class="p">' + pc + '% completed</div></div>';
-    $('dpGoalTag').textContent = '≥ ' + (g / 3600) + ' hours';
-  }
-
   /* Danh sách đề: thêm trạng thái, nút Start/Continue, ảnh bìa; lọc theo tab */
   function decorateHub(host, sk){
     host.querySelectorAll('.pr-card[data-act="book"]').forEach(function(c){
@@ -259,7 +251,7 @@
       try{ new MutationObserver(function(){ clearTimeout(watch.t); watch.t = setTimeout(function(){ onHosts(); paintMissions(); }, 60); }).observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
     view.querySelector('.pr-skill').addEventListener('click', function(){ setTimeout(function(){ onHosts(); paintMissions(); paintSkills(); }, 120); });
   }
-  function refresh(){ if(!dp) return; paintProgress(); paintLevel(); paintMissions(); paintGoal(); paintSkills(); onHosts(); }
+  function refresh(){ if(!dp) return; paintProgress(); paintLevel(); paintMissions(); paintSkills(); onHosts(); }
 
   /* ---------------- Khởi động ---------------- */
   function boot(){
@@ -268,7 +260,7 @@
     function flag(){ document.body.classList.toggle('on-practice', !!(pv && !pv.hidden)); }
     if(pv){ try{ new MutationObserver(function(){ flag(); if(!pv.hidden) refresh(); }).observe(pv, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} } flag();
     ['i8:quests', 'i8:sysact', 'i8:xp', 'i8:ach', 'i8:outfit', 'i8:name'].forEach(function(ev){ window.addEventListener(ev, function(){ setTimeout(refresh, 400); }); });
-    setTimeout(refresh, 1500); setTimeout(refresh, 4000); setInterval(function(){ if(pv && !pv.hidden) { paintGoal(); paintLevel(); } }, 20000);
+    setTimeout(refresh, 1500); setTimeout(refresh, 4000); setInterval(function(){ if(pv && !pv.hidden) { paintLevel(); } }, 20000);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 50); }); else setTimeout(boot, 50);
 })();
