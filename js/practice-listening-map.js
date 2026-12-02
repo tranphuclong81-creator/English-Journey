@@ -4,6 +4,7 @@
 (function(){
   var host = document.getElementById('practiceHostL'); if(!host) return;
   var MAP = 'lmap/athletics-map.jpg', AUD = 'lmap/athletics-map.mp3', BESTK = 'i8-pracmap-best-p1';
+  var CARDX = 1020, CARDY = 80, CARDSC = 1, MW = 1536, MH = 1024, DUR = 153, LTITLE = 'Practice 1', LSUB = 'Map of Athletics Centre';
 
   /* ---------- Dữ liệu: 32 câu, mốc thời gian đo từ file audio ---------- */
   var TOPICS = [
@@ -135,7 +136,7 @@
   function card(text, col, p){
     if(p != null && p <= 0) return '';
     var fs = 46, w = text.length * fs * .56 + 80, sc = p == null ? 1 : eob(p);
-    FIXED += '<g transform="translate(1020,80) scale(' + f1(sc) + ')"><rect x="' + f1(-w / 2) + '" y="-46" width="' + f1(w) + '" height="92" rx="46" fill="#fff" stroke="' + col + '" stroke-width="8"/><text x="0" y="16" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#1b2430" font-family="inherit">' + esc(text) + '</text></g>';
+    FIXED += '<g transform="translate(' + CARDX + ',' + CARDY + ') scale(' + f1(sc * CARDSC) + ')"><rect x="' + f1(-w / 2) + '" y="-46" width="' + f1(w) + '" height="92" rx="46" fill="#fff" stroke="' + col + '" stroke-width="8"/><text x="0" y="16" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#1b2430" font-family="inherit">' + esc(text) + '</text></g>';
     return '';
   }
   function badge(x, y, txt, p, col, fs){
@@ -384,14 +385,14 @@
     return '<path d="' + d + '" fill="none" stroke-width="' + it.w + '"/>';
   }
   function dimSVG(items, a){
-    return '<defs><mask id="mpMk" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="#fff"/><g fill="#000" stroke="#000" stroke-linejoin="round" stroke-linecap="round">' + items.map(holeSVG).join('') + '</g></mask></defs>' +
-      '<rect width="1536" height="1024" fill="#f7f2e6" opacity="' + f1(a) + '" mask="url(#mpMk)"/>';
+    return '<defs><mask id="mpMk" maskUnits="userSpaceOnUse" x="0" y="0" width="' + MW + '" height="' + MH + '"><rect width="' + MW + '" height="' + MH + '" fill="#fff"/><g fill="#000" stroke="#000" stroke-linejoin="round" stroke-linecap="round">' + items.map(holeSVG).join('') + '</g></mask></defs>' +
+      '<rect width="' + MW + '" height="' + MH + '" fill="#f7f2e6" opacity="' + f1(a) + '" mask="url(#mpMk)"/>';
   }
   var ZOOM = [[768,512,1],[768,512,1],[838,880,1.7],[700,820,1.5],[768,512,1],[838,800,1.4],[1138,730,1.9],[1138,680,2],[1050,850,1.6],[768,512,1],[768,512,1],[1125,372,1.9],[1125,372,1.9],[770,820,1.6],[680,760,1.8],[680,740,2.1],[768,512,1],[768,512,1],[900,790,1.7],[960,640,2],[900,480,2],[960,300,2],[1090,700,1.3],[1250,300,2],[1150,520,1.8],[1290,250,2.6],[385,454,1.4],[330,650,2],[260,740,2.4],[230,810,2.3],[250,690,2.2],[768,512,1]];
   function zoomAt(t, idx){
-    var D = [768, 512, 1], z1 = idx >= 0 ? ZOOM[idx] : D, z0 = idx > 0 ? ZOOM[idx - 1] : D, e = idx >= 0 ? eio((t - S[idx].t0) / .9) : 1;
-    var cx = lerp(z0[0], z1[0], e), cy = lerp(z0[1], z1[1], e), z = lerp(z0[2], z1[2], e), w = 1536 / z, h = 1024 / z;
-    var x = clamp(cx - w / 2, 0, 1536 - w), y = clamp(cy - h / 2, 0, 1024 - h);
+    var D = [MW / 2, MH / 2, 1], z1 = idx >= 0 ? ZOOM[idx] : D, z0 = idx > 0 ? ZOOM[idx - 1] : D, e = idx >= 0 ? eio((t - S[idx].t0) / .9) : 1;
+    var cx = lerp(z0[0], z1[0], e), cy = lerp(z0[1], z1[1], e), z = lerp(z0[2], z1[2], e), w = MW / z, h = MH / z;
+    var x = clamp(cx - w / 2, 0, MW - w), y = clamp(cy - h / 2, 0, MH - h);
     return { x: x, y: y, w: w, h: h, z: z };
   }
   S.forEach(function(s, i){ s.fx = FX[i] && FX[i].fx; s.kp = FX[i] && FX[i].kp; });
@@ -439,17 +440,27 @@
     document.head.appendChild(s);
   }
   function top(title, sub, back){
-    return '<button type="button" class="pr-back" data-mp="' + back + '">‹ ' + (back === 'hub' ? 'Quay lại Map' : 'Chọn cuốn Cambridge') + '</button><h3 class="mp-ttl">' + title + '</h3><p class="mp-sub">' + sub + '</p>';
+    return '<button type="button" class="pr-back" data-mp="' + back + '">‹ ' + (back === 'hub' ? 'Quay lại ' + LTITLE : back === 'list' ? 'Quay lại Map' : 'Chọn cuốn Cambridge') + '</button><h3 class="mp-ttl">' + title + '</h3><p class="mp-sub">' + sub + '</p>';
   }
-  var back0 = null;
-  function open(h, backFn){
-    css(); silence(); back0 = backFn; hub();
+  var back0 = null, LESSONS = [];
+  function use(L){
+    if(AUD !== L.aud){ silence(); A = null; }
+    MAP = L.img; AUD = L.aud; BESTK = L.best; TOPICS = L.topics; S = L.S; QS = L.QS; LETTERS = L.letters; HOT = L.hot; ZOOM = L.zoom; FOC = L.foc;
+    MW = L.W; MH = L.H; DUR = L.dur; LTITLE = L.title; LSUB = L.sub; CARDX = L.cardX; CARDY = L.cardY; CARDSC = L.cardS || 1; pv = null;
   }
+  function list(){
+    silence(); try{ if(window.I8_ACT) I8_ACT.practice(null); }catch(e){}
+    host.innerHTML = '<div class="mp-wrap">' + top('Map', 'Nghe chỉ đường rồi nối địa điểm với chữ cái trên bản đồ. Mỗi bài có hai chế độ: Thi thật và Luyện tập.', 'books') + '<div class="mp-mode">' + LESSONS.map(function(L, k){
+      var b = null; try{ b = JSON.parse(localStorage.getItem(L.best) || 'null'); }catch(e){}
+      return '<button type="button" class="pr-card" data-mp="pick" data-k="' + k + '"><span class="pr-tx"><b>' + L.title + '</b><span>' + L.sub + '</span><i>' + L.QS.length + ' câu' + (b ? ' · tốt nhất ' + b[0] + '/' + b[1] : '') + '</i></span><span class="pr-go">›</span></button>';
+    }).join('') + '</div></div>';
+  }
+  function open(h, backFn){ css(); silence(); back0 = backFn; list(); }
   function hub(){
     silence(); var b = null; try{ b = JSON.parse(localStorage.getItem(BESTK) || 'null'); }catch(e){}
-    host.innerHTML = '<div class="mp-wrap">' + top('Map · Practice 1', 'Bản đồ Athletics Centre · 5 câu nối vị trí với chữ cái A–I', 'books') +
-      '<div class="mp-mode"><button type="button" class="pr-card" data-mp="exam"><span class="pr-tx"><b>1 · Thi thật</b><span>Nghe một lần, không phụ đề, nối 5 địa điểm với chữ cái trên bản đồ như đề IELTS Listening.</span><i>5 câu' + (b ? ' · tốt nhất ' + b[0] + '/' + b[1] : '') + '</i></span><span class="pr-go">›</span></button>' +
-      '<button type="button" class="pr-card" data-mp="prac"><span class="pr-tx"><b>2 · Luyện tập</b><span>Xem nhân vật di chuyển trên bản đồ theo từng câu trong audio, có phụ đề tiếng Anh và tiếng Việt, bấm vào câu hoặc địa điểm để nghe lại.</span><i>32 câu nghe</i></span><span class="pr-go">›</span></button></div></div>';
+    host.innerHTML = '<div class="mp-wrap">' + top('Map · ' + LTITLE, LSUB + ' · ' + QS.length + ' câu nối vị trí với chữ cái ' + LETTERS[0] + '–' + LETTERS[LETTERS.length - 1], 'list') +
+      '<div class="mp-mode"><button type="button" class="pr-card" data-mp="exam"><span class="pr-tx"><b>1 · Thi thật</b><span>Nghe một lần, không phụ đề, nối ' + QS.length + ' địa điểm với chữ cái trên bản đồ như đề IELTS Listening.</span><i>' + QS.length + ' câu' + (b ? ' · tốt nhất ' + b[0] + '/' + b[1] : '') + '</i></span><span class="pr-go">›</span></button>' +
+      '<button type="button" class="pr-card" data-mp="prac"><span class="pr-tx"><b>2 · Luyện tập</b><span>Xem nhân vật di chuyển trên bản đồ theo từng câu trong audio, có phụ đề tiếng Anh và tiếng Việt, bấm vào câu hoặc địa điểm để nghe lại.</span><i>' + S.length + ' câu nghe</i></span><span class="pr-go">›</span></button></div></div>';
     try{ if(window.I8_ACT) I8_ACT.practice(null); }catch(e){}
   }
 
@@ -460,16 +471,16 @@
     var q = QS.map(function(x, i){
       return '<div class="mp-qr" data-q="' + i + '"><b>' + (i + 1) + ' &nbsp;' + x.q + '</b><div class="mp-ls">' + LETTERS.map(function(l){ return '<button type="button" data-l="' + l + '">' + l + '</button>'; }).join('') + '</div></div>';
     }).join('');
-    host.innerHTML = '<div class="mp-wrap">' + top('Map · Practice 1 · Thi thật', 'Questions 1–5 · Label the map', 'hub') +
-      '<div class="mp-box"><b>Questions 1–5</b><br>Label the map below. Write the correct letter, <b>A–I</b>, next to Questions 1–5.<br><small>Em chỉ nghe <b>một lần</b>, không có phụ đề. Bấm Bắt đầu rồi vừa nghe vừa chọn chữ cái trên bản đồ.</small></div>' +
-      '<div class="mp-map"><img alt="Map of Athletics Centre" src="' + MAP + '"></div>' +
+    host.innerHTML = '<div class="mp-wrap">' + top('Map · ' + LTITLE + ' · Thi thật', 'Questions 1–' + QS.length + ' · Label the map', 'hub') +
+      '<div class="mp-box"><b>Questions 1–' + QS.length + '</b><br>Label the map below. Write the correct letter, <b>' + LETTERS[0] + '–' + LETTERS[LETTERS.length - 1] + '</b>, next to Questions 1–' + QS.length + '.<br><small>Em chỉ nghe <b>một lần</b>, không có phụ đề. Bấm Bắt đầu rồi vừa nghe vừa chọn chữ cái trên bản đồ.</small></div>' +
+      '<div class="mp-map"><img alt="' + LSUB + '" src="' + MAP + '"></div>' +
       '<div class="mp-bar"><button type="button" class="mp-play" data-mp="xstart">Bắt đầu nghe</button><div class="mp-prog"><b id="mpXb"></b></div><span class="mp-tm" id="mpXt">0:00</span></div>' +
       '<div class="mp-q">' + q + '</div><div class="pr-row"><button type="button" class="pr-start" data-mp="xsub">Nộp bài</button></div><div id="mpXr"></div></div>';
   }
   function xTick(){
     if(stopAt && A && A.currentTime >= stopAt){ A.pause(); stopAt = null; }
     if(!ex) return;
-    var a = A; if(a && ex.started && !ex.sub){ var d = a.duration || 154; var b = document.getElementById('mpXb'), t = document.getElementById('mpXt'); if(b) b.style.width = clamp(a.currentTime / d * 100, 0, 100) + '%'; if(t) t.textContent = fmt(a.currentTime) + ' / ' + fmt(d); }
+    var a = A; if(a && ex.started && !ex.sub){ var d = a.duration || DUR; var b = document.getElementById('mpXb'), t = document.getElementById('mpXt'); if(b) b.style.width = clamp(a.currentTime / d * 100, 0, 100) + '%'; if(t) t.textContent = fmt(a.currentTime) + ' / ' + fmt(d); }
   }
   function xStart(btn){
     if(ex.started) return; ex.started = true; musicPause(); var a = audio(); a.currentTime = 0; a.playbackRate = 1;
@@ -511,8 +522,8 @@
       if(s.tp !== last){ last = s.tp; lines += '<div class="mp-th">' + (s.tp + 1) + ' · ' + TOPICS[s.tp][0] + ' (' + TOPICS[s.tp][1] + ')</div>'; }
       lines += '<button type="button" class="mp-line" data-mp="line" data-i="' + s.i + '"><span class="mp-len">' + esc(s.en) + '</span><small class="mp-lvi">' + esc(s.vi) + '</small></button>';
     });
-    host.innerHTML = '<div class="mp-wrap">' + top('Map · Practice 1 · Luyện tập', 'Nghe, nhìn nhân vật đi trên bản đồ và đọc phụ đề. Bấm vào một câu hoặc một địa điểm trên bản đồ để nghe lại.', 'hub') +
-      '<div class="mp-map"><svg id="mpSvg" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg"><image href="' + MAP + '" x="0" y="0" width="1536" height="1024"/><g id="mpOv" pointer-events="none"></g><g id="mpHot"></g></svg><svg viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><g id="mpFixed"></g></svg></div>' +
+    host.innerHTML = '<div class="mp-wrap">' + top('Map · ' + LTITLE + ' · Luyện tập', 'Nghe, nhìn nhân vật đi trên bản đồ và đọc phụ đề. Bấm vào một câu hoặc một địa điểm trên bản đồ để nghe lại.', 'hub') +
+      '<div class="mp-map"><svg id="mpSvg" viewBox="0 0 ' + MW + ' ' + MH + '" xmlns="http://www.w3.org/2000/svg"><image href="' + MAP + '" x="0" y="0" width="' + MW + '" height="' + MH + '"/><g id="mpOv" pointer-events="none"></g><g id="mpHot"></g></svg><svg viewBox="0 0 ' + MW + ' ' + MH + '" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><g id="mpFixed"></g></svg></div>' +
       '<div class="mp-bar"><button type="button" class="mp-play" data-mp="play" id="mpPlay">Phát</button><button type="button" data-mp="prev">Câu trước</button><button type="button" data-mp="repeat">Nghe lại câu</button><button type="button" data-mp="next">Câu sau</button>' +
       '<select id="mpSpd" aria-label="Tốc độ"><option value="0.75">0.75x</option><option value="1" selected>1x</option></select></div>' +
       '<div class="mp-bar" style="margin-top:0"><div class="mp-prog" id="mpPg"><b id="mpPb"></b></div><span class="mp-tm" id="mpTm">0:00</span><button type="button" class="on" data-mp="ten" id="mpTen">Tiếng Anh</button><button type="button" class="on" data-mp="tvi" id="mpTvi">Tiếng Việt</button></div>' +
@@ -528,7 +539,7 @@
     var a = audio(); a.currentTime = 0; a.playbackRate = 1; a.onended = function(){ setPlay(false); }; a.onplay = function(){ setPlay(true); }; a.onpause = function(){ setPlay(false); };
     alive = true; (function lp(){ if(!alive) return; frame(); raf = requestAnimationFrame(lp); })();
     frame();
-    try{ if(window.I8_ACT) I8_ACT.practice('map', 'Map · Practice 1'); }catch(e){}
+    try{ if(window.I8_ACT) I8_ACT.practice('map', 'Map · ' + LTITLE); }catch(e){}
   }
   function setPlay(on){ var b = document.getElementById('mpPlay'); if(b) b.textContent = on ? 'Tạm dừng' : (A && A.ended ? 'Nghe lại' : 'Phát'); }
   function setSub(i){
@@ -563,7 +574,7 @@
     ov.innerHTML = o; var sv = document.getElementById('mpSvg'), fx = document.getElementById('mpFixed');
     if(sv) sv.setAttribute('viewBox', f1(zv.x) + ' ' + f1(zv.y) + ' ' + f1(zv.w) + ' ' + f1(zv.h)); if(fx) fx.innerHTML = FIXED;
     var d = A.duration || 154, b = document.getElementById('mpPb'), tm = document.getElementById('mpTm');
-    if(b) b.style.width = clamp(t / 153 * 100, 0, 100) + '%'; if(tm) tm.textContent = fmt(t) + ' / ' + fmt(153);
+    if(b) b.style.width = clamp(t / DUR * 100, 0, 100) + '%'; if(tm) tm.textContent = fmt(t) + ' / ' + fmt(DUR);
   }
   function seekTo(i, play, only){
     musicPause(); var a = audio(), s = S[i]; a.currentTime = Math.max(0, s.t0 - .05); stopAt = only ? s.t1 + .3 : null;
@@ -580,6 +591,8 @@
     var q = e.target.closest('.mp-ls button'); if(q && ex && !ex.sub){ xPick(+q.closest('.mp-qr').getAttribute('data-q'), q.getAttribute('data-l')); return; }
     var b = e.target.closest('[data-mp]'); if(!b) return; var m = b.getAttribute('data-mp');
     if(m === 'books'){ silence(); if(back0) back0(); }
+    else if(m === 'list') list();
+    else if(m === 'pick'){ use(LESSONS[+b.getAttribute('data-k')]); hub(); }
     else if(m === 'hub') hub();
     else if(m === 'exam') exam();
     else if(m === 'prac') prac();
@@ -596,8 +609,13 @@
   });
   host.addEventListener('change', function(e){ if(e.target.id === 'mpSpd'){ audio().playbackRate = +e.target.value; } });
   host.addEventListener('click', function(e){
-    var pg = e.target.closest('#mpPg'); if(!pg || !A) return; var r = pg.getBoundingClientRect(); A.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * 153; stopAt = null; frame();
+    var pg = e.target.closest('#mpPg'); if(!pg || !A) return; var r = pg.getBoundingClientRect(); A.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * DUR; stopAt = null; frame();
   });
   document.addEventListener('i8-prac-tab', function(e){ if(e.detail !== 'l') silence(); });
-  window.I8_MAPLISTEN = { open: open, stop: silence, audio: audio };
+  LESSONS.push({ n: 1, title: 'Practice 1', sub: 'Map of Athletics Centre', img: MAP, aud: AUD, best: BESTK, topics: TOPICS, S: S, QS: QS, letters: LETTERS, hot: HOT, zoom: ZOOM, foc: FOC, W: 1536, H: 1024, dur: 153, cardX: 1020, cardY: 80 });
+  function register(L){ LESSONS = LESSONS.filter(function(x){ return x.n !== L.n; }); LESSONS.push(L); LESSONS.sort(function(a, b){ return a.n - b.n; }); }
+  window.I8_MAPLISTEN = { open: open, stop: silence, audio: audio, register: register, use: use,
+    H: { badge: badge, card: card, trace: trace, polyTrace: polyTrace, arrowHead: arrowHead, lineArrow: lineArrow, qmark: qmark, cross: cross, pin: pin, person: person, car: car, prints: prints, walkerOn: walkerOn, ring: ring,
+      mkPath: mkPath, pts: pts, rect: rect, f1: f1, clamp: clamp, lerp: lerp, eio: eio, eob: eob, eo: eo, seg: seg, rr: rr, Fp: Fp, Fc: Fc, Fl: Fl, confetti: confetti, grass: grass,
+      C: { BLUE: BLUE, GREEN: GREEN, RED: RED, ORG: ORG, YEL: YEL, PUR: PUR } } };
 })();
