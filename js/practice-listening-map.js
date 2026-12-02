@@ -130,12 +130,16 @@
 
   /* ---------- Hình vẽ SVG (chuỗi) ---------- */
   var BLUE = '#2b7de9', GREEN = '#1fa84f', RED = '#e5484d', ORG = '#ff8f1f', YEL = '#ffc933', PUR = '#7c5cff';
-  function hl(poly, col, a, t, amp){
-    var pu = .5 + .5 * Math.sin(t * 6); amp = amp == null ? 1 : amp;
-    return '<polygon points="' + pts(poly) + '" fill="' + col + '" fill-opacity="' + f1(a * (.22 + .2 * pu * amp)) + '" stroke="' + col + '" stroke-opacity="' + f1(a) + '" stroke-width="' + f1(5 + 4 * pu * amp) + '" stroke-linejoin="round"/>';
+  function hl(){ return ''; }
+  var FIXED = '', ZK = 1;
+  function card(text, col, p){
+    if(p != null && p <= 0) return '';
+    var fs = 46, w = text.length * fs * .56 + 80, sc = p == null ? 1 : eob(p);
+    FIXED += '<g transform="translate(1020,80) scale(' + f1(sc) + ')"><rect x="' + f1(-w / 2) + '" y="-46" width="' + f1(w) + '" height="92" rx="46" fill="#fff" stroke="' + col + '" stroke-width="8"/><text x="0" y="16" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#1b2430" font-family="inherit">' + esc(text) + '</text></g>';
+    return '';
   }
   function badge(x, y, txt, p, col, fs){
-    if(p <= 0) return ''; fs = (fs || 30) * 1.35; var w = txt.length * fs * .56 + 36, s = eob(p);
+    if(p <= 0) return ''; fs = (fs || 30) * 1.35; var w = txt.length * fs * .56 + 36, s = eob(p) / Math.pow(ZK, .55);
     return '<g transform="translate(' + f1(x) + ',' + f1(y) + ') scale(' + f1(s) + ')"><rect x="' + f1(-w / 2) + '" y="' + f1(-fs * .95) + '" width="' + f1(w) + '" height="' + f1(fs * 1.7) + '" rx="' + f1(fs * .5) + '" fill="' + (col || BLUE) + '" stroke="#fff" stroke-width="4"/><text x="0" y="' + f1(fs * .35) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#fff" font-family="inherit">' + esc(txt) + '</text></g>';
   }
   function trace(d, p, col, w, dash){
@@ -237,8 +241,8 @@
     var f = eio(seg(p, 0, .5)), q = { x: lerp(560, ENT[0], f), y: 985 };
     return car(q.x, q.y, 0, t * f, RED) + (p > .55 ? qmark(q.x, q.y - 200, t, YEL) : '');
   } };
-  FX[4] = { fx: function(p, t){ return hl(G.E, GREEN, seg(p, .5, .85), t) + badge(1138, 580, 'Car park 3', eob(seg(p, 0, .35)), GREEN, 34); },
-    kp: function(t){ return hl(G.E, GREEN, .8, t, .3) + badge(1138, 580, 'Car park 3', 1, GREEN, 34); } };
+  FX[4] = { fx: function(p, t){ return card('Car park 3 ?', GREEN, seg(p, 0, .35)); },
+    kp: function(t, idx){ return idx <= 7 ? card('Car park 3 ?', GREEN) : ''; } };
   FX[5] = { fx: function(p, t){
     var s = Math.abs(Math.sin(t * 5));
     return hl(G.H, BLUE, 1, t) + hl(G.SQ, BLUE, 1, t) + badge(470, 867, 'P', 1, BLUE, 40).replace(/scale\([\d.]+\)/, 'scale(' + f1(1 + s * .2) + ')') + badge(1138, 740, 'P', 1, BLUE, 40).replace(/scale\([\d.]+\)/, 'scale(' + f1(1 + s * .2) + ')') +
@@ -246,40 +250,38 @@
   } };
   FX[6] = { fx: function(p, t){ return polyTrace(G.SQ, eio(seg(p, 0, .85)), PUR, 12) + '<polygon points="' + pts(G.SQ) + '" fill="' + PUR + '" fill-opacity="' + f1(.18 * seg(p, .6, 1)) + '"/>' + badge(1138, 748, 'Large square', eob(seg(p, .4, .8)), PUR, 28); } };
   FX[7] = { fx: function(p, t){
-    var o = hl(G.E, GREEN, seg(p, .25, .5), t) + '<line x1="1013" y1="740" x2="1263" y2="740" stroke="#fff" stroke-width="7" stroke-dasharray="16 10" opacity="' + f1(seg(p, .3, .5)) + '"/>';
+    var o = '<line x1="1013" y1="740" x2="1263" y2="740" stroke="#fff" stroke-width="7" stroke-dasharray="16 10" opacity="' + f1(seg(p, .3, .5)) + '"/>';
     if(p > .62) TREES.slice(0, 2).forEach(function(q){ o += ring(q[0], q[1], t, GREEN, 36); });
-    return o + badge(1138, 580, 'Car park 3', 1, GREEN, 34) + badge(1000, 600, 'trees', eob(seg(p, .62, .85)), '#2f9e44', 26);
-  }, kp: FX[4].kp };
+    return o + badge(1138, 580, 'Car park 3', eob(seg(p, .3, .5)), GREEN, 34) + badge(1000, 600, 'trees', eob(seg(p, .62, .85)), '#2f9e44', 26);
+  }, kp: function(t){ return badge(1138, 580, 'Car park 3', 1, GREEN, 34); } };
   FX[8] = { fx: function(p, t){
     var f = eio(seg(p, .05, .85)), q = PATH.car.at(f), ang = Math.atan2(q.dy, q.dx), wob = f > 0 && f < 1 ? t : 0;
-    return hl(G.E, GREEN, .8, t, .3) + badge(1138, 580, 'Car park 3', 1, GREEN, 34) + car(q.x, q.y, ang, wob, RED);
-  }, kp: function(t){ return hl(G.E, GREEN, .8, t, .3) + badge(1138, 580, 'Car park 3', 1, GREEN, 34) + car(1262, 722, 0, 0, RED); } };
-  FX[9] = { fx: function(p, t){ return badge(607, 578, 'Changing rooms', eob(seg(p, .1, .5)), ORG, 30); },
-    kp: function(t){ return badge(607, 578, 'Changing rooms', 1, ORG, 30); } };
-  FX[10] = { fx: function(p, t){ return qmark(607, 500, t, YEL) + badge(607, 800, 'Where?', 1, ORG, 28); } };
+    return badge(1138, 580, 'Car park 3', 1, GREEN, 34) + car(q.x, q.y, ang, wob, RED);
+  }, kp: function(t){ return badge(1138, 580, 'Car park 3', 1, GREEN, 34) + car(1262, 722, 0, 0, RED); } };
+  FX[9] = { fx: function(p, t){ return card('Changing rooms ?', ORG, seg(p, .1, .4)); },
+    kp: function(t, idx){ return idx <= 14 ? card('Changing rooms ?', ORG) : ''; } };
+  FX[10] = { fx: function(p, t){ return ''; } };
   FX[11] = { fx: function(p, t){
     var ghost = 1 - seg(p, .6, 1) * .5;
     return ovalTrace(1, BLUE, 8) + '<g opacity="' + f1(ghost) + '"><rect x="1070" y="338" width="110" height="68" rx="10" fill="none" stroke="' + ORG + '" stroke-width="7" stroke-dasharray="14 9"/><text x="1125" y="383" text-anchor="middle" font-size="26" font-weight="800" fill="' + ORG + '" font-family="inherit">before</text></g>' + badge(1125, 520, 'Running track', eob(seg(p, .1, .4)), BLUE, 30);
   }, kp: function(t){ return ovalTrace(1, BLUE, 6) + badge(1125, 520, 'Running track', 1, BLUE, 28); } };
   FX[12] = { fx: function(p, t){
-    var a = seg(p, 0, .5), b = seg(p, .52, 1);
-    return ovalTrace(eio(a), BLUE, 10) + badge(1125, 520, 'Running track', 1, BLUE, 28) + (b > 0 ? lineArrow(1010, 440, 700, 640, eio(b), ORG, 10) + hl(G.G, ORG, b, t) + badge(607, 578, 'Now: much closer!', eob(b), ORG, 28) : '');
-  }, kp: function(t){ return hl(G.G, ORG, .8, t, .3) + badge(607, 578, 'Changing rooms', 1, ORG, 30); } };
+    return ovalTrace(1, BLUE, 8) + badge(1125, 520, 'Running track', 1, BLUE, 28) + badge(1125, 372, '✗ not here now', eob(seg(p, .45, .75)), RED, 30);
+  }, kp: function(t){ return ''; } };
   FX[13] = { fx: function(p, t){ var f = eio(p) * .32; return pin(ENT[0], ENT[1] + 4, 1) + walkerOn(PATH.toG, f, BLUE, 1); } };
   FX[14] = { fx: function(p, t){
     var f = .32 + eio(seg(p, .02, .95)) * .68;
-    return (p < .5 ? '<g opacity="' + f1(1 - p) + '">' + badge(762, 842, 'turn left', 1, ORG, 26) + '</g>' : '') + hl(G.G, ORG, seg(p, .65, 1), t, .6) + walkerOn(PATH.toG, f, BLUE, 1);
+    return (p < .5 ? '<g opacity="' + f1(1 - p) + '">' + badge(762, 842, 'turn left', 1, ORG, 26) + '</g>' : '') + badge(607, 578, 'Changing rooms', eob(seg(p, .65, .9)), ORG, 30) + walkerOn(PATH.toG, f, BLUE, 1);
   } };
   FX[15] = { fx: function(p, t){
-    var o = hl(G.G, ORG, 1, t) + badge(607, 578, 'Changing rooms', 1, ORG, 30);
+    var o = badge(607, 578, 'Changing rooms', 1, ORG, 30);
     [[730, 790, '#e5484d'], [775, 806, '#2b7de9'], [690, 806, '#1fa84f'], [820, 790, '#7c5cff']].forEach(function(c, j){
       o += person(c[0], c[1] - Math.abs(Math.sin(t * 8 + j * 1.7)) * 26, j % 2 ? -1 : 1, 0, c[2], .62, false); });
     return o + confetti(t, S[15].t0, 640, 640) + badge(930, 580, "sports day!", eob(seg(p, .1, .4)), PUR, 30);
-  }, kp: function(t){ return hl(G.G, ORG, .8, t, .3) + badge(607, 578, 'Changing rooms', 1, ORG, 30); } };
-  FX[16] = { fx: function(p, t){ return badge(978, 335, 'First aid centre', eob(seg(p, .1, .5)), RED, 30); },
-    kp: function(t){ return '<g opacity=".45">' + badge(978, 335, 'First aid centre', 1, RED, 30) + '</g>'; } };
-  FX[17] = { fx: function(p, t){ return badge(978, 335, 'First aid centre', 1, RED, 30) + qmark(1200, 335, t, YEL); },
-    kp: FX[16].kp };
+  }, kp: function(t){ return badge(607, 578, 'Changing rooms', 1, ORG, 30); } };
+  FX[16] = { fx: function(p, t){ return card('First aid centre ?', RED, seg(p, .1, .4)); },
+    kp: function(t, idx){ return idx <= 21 ? card('First aid centre ?', RED) : ''; } };
+  FX[17] = { fx: function(p, t){ return ''; }, kp: FX[16].kp };
   FX[18] = { fx: function(p, t){
     var f = eio(seg(p, .06, .95));
     return pin(ENT[0], ENT[1] + 4, 1) + hl(G.HALL, BLUE, .9, t, .4) + badge(990, 790, 'right hand side', eob(seg(p, .2, .5)), ORG, 24) + walkerOn(PATH.aid1, f, BLUE, 1);
@@ -295,44 +297,44 @@
   }, kp: FX[18].kp };
   FX[21] = { fx: function(p, t){
     var a = seg(p, .28, .45), b = seg(p, .45, .68), c = seg(p, .72, .9);
-    return hl(G.A, RED, a, t) + cross(860, 268, 1, seg(p, .3, .5)) + badge(978, 335, 'First aid centre', 1, RED, 30) + hl(OVALPOLY(), BLUE, .45 * b, t, .3) + badge(800, 585, 'above the 2 places', eob(b), BLUE, 24) +
-      hl(G.BRIDGE, ORG, c, t, .8) + badge(1190, 125, 'little bridge', eob(c), ORG, 26) + lineArrow(1130, 150, 1010, 195, eio(seg(p, .8, .98)), ORG, 9) + walkerOn(PATH.aid3, 1, BLUE, 1, { still: true });
-  }, kp: function(t){ return hl(G.A, RED, .8, t, .3) + badge(978, 335, 'First aid centre', 1, RED, 30) + cross(860, 268, 1, 1); } };
+    return badge(978, 335, 'First aid centre', eob(a), RED, 30) + cross(860, 268, 1, seg(p, .3, .5)) + badge(800, 585, 'above the 2 places', eob(b), BLUE, 24) +
+      badge(1190, 125, 'little bridge', eob(c), ORG, 26) + lineArrow(1130, 150, 1010, 195, eio(seg(p, .8, .98)), ORG, 9) + walkerOn(PATH.aid3, 1, BLUE, 1, { still: true });
+  }, kp: function(t){ return badge(978, 335, 'First aid centre', 1, RED, 30) + cross(860, 268, 1, 1); } };
   FX[22] = { fx: function(p, t){
-    var f = eio(seg(p, .08, .95)) * .25;
+    var f = eio(seg(p, .08, .95)) * .25; card('Cafe ?', PUR, seg(p, 0, .2));
     return pin(ENT[0], ENT[1] + 4, 1) + prints(PATH.cafe, f, 0, '#7a5a1f') + trace(PATH.cafe.d.map(function(q, i){ return (i ? 'L' : 'M') + q[0].toFixed(0) + ' ' + q[1].toFixed(0); }).join(''), seg(p, .2, 1) * .9, '#fff', 7, '16 12') + walkerOn(PATH.cafe, f, BLUE, 1) + badge(900, 820, 'a bit of a walk', eob(seg(p, .3, .6)), PUR, 26);
-  } };
+  }, kp: function(t, idx){ return idx <= 23 ? card('Cafe ?', PUR) : ''; } };
   FX[23] = { fx: function(p, t){
-    return hl(G.BC, PUR, seg(p, .15, .35), t) + badge(1290, 130, 'Cafe', eob(seg(p, 0, .2)), PUR, 34) + badge(1415, 540, 'north end ↑', eob(seg(p, .35, .55)), ORG, 24) +
+    return badge(1290, 130, 'Cafe', eob(seg(p, .1, .3)), PUR, 34) + badge(1415, 540, 'north end ↑', eob(seg(p, .35, .55)), ORG, 24) +
       ovalTrace(eio(seg(p, .6, .9)), BLUE, 6) + badge(1125, 520, 'Running track', eob(seg(p, .6, .8)), BLUE, 26) + lineArrow(1180, 262, 1250, 262, eio(seg(p, .75, .98)), BLUE, 9) + walkerOn(PATH.cafe, .25, BLUE, 1, { still: true });
-  }, kp: function(t){ return hl(G.BC, PUR, .6, t, .3); } };
+  }, kp: function(t){ return badge(1290, 130, 'Cafe', 1, PUR, 34); } };
   FX[24] = { fx: function(p, t){
     var f = .25 + eio(seg(p, .05, .96)) * .75, o = '';
     TREES.forEach(function(q, i){ o += ring(q[0], q[1], t + i * .3, GREEN, 30); });
     return o + hl(G.BC, PUR, .8, t, .4) + badge(1150, 600, 'line of trees', eob(seg(p, .2, .5)), '#2f9e44', 26) + walkerOn(PATH.cafe, f, BLUE, 1, { prints: .25 });
-  }, kp: function(t){ return hl(G.BC, PUR, .6, t, .3); } };
+  }, kp: function(t){ return badge(1290, 130, 'Cafe', 1, PUR, 34); } };
   FX[25] = { fx: function(p, t){
     var a = eio(seg(p, .05, .5)), bx = seg(p, .45, .85);
     return trace('M1208 202L1330 344', 1, '#fff', 12) + hl(G.B, GREEN, a * 0 + 1, t, .6) + (bx > 0 ? hl(G.C, RED, bx, t, .3) : '') + trace('M1300 250 L1180 160', 1, GREEN, 7, '12 9').replace(/stroke-opacity="[\d.]+"/, 'stroke-opacity="' + f1(a) + '"') +
       badge(1090, 130, 'river view', eob(seg(p, .3, .6)), GREEN, 26) + (bx > 0 ? badge(1400, 420, 'road view', eob(bx), RED, 26) : '') + badge(1262, 218, '✓', eob(seg(p, .5, .8)), GREEN, 34) + badge(1318, 285, '✗', eob(seg(p, .65, .9)), RED, 34);
-  }, kp: function(t){ return hl(G.B, GREEN, .85, t, .3) + badge(1290, 130, 'Cafe', 1, GREEN, 34); } };
+  }, kp: function(t){ return badge(1290, 130, 'Cafe', 1, GREEN, 34); } };
   FX[26] = { fx: function(p, t){
+    card('Life jackets ?', ORG, seg(p, 0, .15));
     var f = eio(seg(p, .0, .95)), q = PATH.river.at(.1 + f * .55), q2 = PATH.river.at(.1 + f * .55 + .02), ang = Math.atan2(q2.y - q.y, q2.x - q.x);
     return '<path d="' + PATH.river.d.map(function(c, i){ return (i ? 'L' : 'M') + c[0].toFixed(0) + ' ' + c[1].toFixed(0); }).join('') + '" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 14" opacity=".55"/>' +
-      kayak(q.x, q.y, t, ang, true) + jacketIcon(q.x, q.y - 120, 1, 1) + badge(420, 360, 'life jackets', eob(seg(p, .25, .55)), ORG, 28);
-  } };
+      kayak(q.x, q.y, t, ang, true) + jacketIcon(q.x, q.y - 120, 1, 1);
+  }, kp: function(t, idx){ return idx <= 28 ? card('Life jackets ?', ORG) : ''; } };
   FX[27] = { fx: function(p, t){
-    var a = seg(p, 0, .3), b = seg(p, .35, .65), c = seg(p, .68, 1);
-    return badge(192, 868, 'life jackets', eob(a), ORG, 28) + (b > 0 ? hl(G.F, ORG, b, t, .8) + jacketIcon(192, 668, 1, b) : '') + (c > 0 ? hl(G.BOAT, BLUE, c, t, .8) + badge(362, 600, 'boat house', eob(c), BLUE, 28) : '');
-  }, kp: function(t){ return hl(G.F, ORG, .8, t, .3) + badge(192, 868, 'life jackets', 1, ORG, 28) + hl(G.BOAT, BLUE, .5, t, .2); } };
+    return badge(470, 500, 'boat house', eob(seg(p, .45, .75)), BLUE, 28);
+  }, kp: function(t){ return badge(470, 500, 'boat house', 1, BLUE, 28); } };
   FX[28] = { fx: function(p, t){
     var f = eio(seg(p, .15, .95));
-    return hl(G.BOAT, BLUE, .6, t, .3) + hl(G.F, ORG, .8, t, .3) + grass(262, 745, 7, 7) + badge(300, 805, 'no road: walk on grass', eob(seg(p, .3, .6)), '#2f9e44', 24) + walkerOn(PATH.fWalk, f, BLUE, .95, { prints: 0, printCol: '#2b4a1a' });
-  }, kp: FX[27].kp };
+    return grass(262, 745, 7, 7) + badge(300, 805, 'no road: walk on grass', eob(seg(p, .3, .6)), '#2f9e44', 24) + badge(160, 650, 'life jackets', eob(seg(p, .8, 1)), ORG, 28) + walkerOn(PATH.fWalk, f, BLUE, .95, { prints: 0, printCol: '#2b4a1a' });
+  }, kp: function(t){ return badge(160, 650, 'life jackets', 1, ORG, 28); } };
   FX[29] = { fx: function(p, t){
     var a = eio(seg(p, .2, .8));
-    return hl(G.F, ORG, 1, t) + badge(192, 640, 'life jackets', 1, ORG, 28) + '<line x1="192" y1="822" x2="192" y2="' + f1(lerp(822, 925, a)) + '" stroke="' + RED + '" stroke-width="9" stroke-linecap="round"/>' + arrowHead(192, lerp(822, 925, a), Math.PI / 2, RED) + badge(300, 880, 'not far from Southgate Road', eob(seg(p, .5, .9)), RED, 24);
-  }, kp: FX[27].kp };
+    return jacketIcon(300, 790, 1, seg(p, 0, .3)) + badge(160, 650, 'life jackets', 1, ORG, 28) + '<line x1="192" y1="822" x2="192" y2="' + f1(lerp(822, 925, a)) + '" stroke="' + RED + '" stroke-width="9" stroke-linecap="round"/>' + arrowHead(192, lerp(822, 925, a), Math.PI / 2, RED) + badge(300, 880, 'not far from Southgate Road', eob(seg(p, .5, .9)), RED, 24);
+  }, kp: function(t){ return badge(160, 650, 'life jackets', 1, ORG, 28); } };
   FX[30] = { fx: function(p, t){
     var f = eio(seg(p, .02, .6)), q = PATH.jacket.at(f), has = f > .35, o = hl(G.F, ORG, .7, t, .3);
     var kx = 232, ky = 600;
@@ -341,7 +343,7 @@
     else o += person(kx, ky + 12, 1, 0, BLUE, .8, false, { jacket: true });
     if(!has) o += badge(300, 860, 'first: get a life jacket!', 1, RED, 24);
     return o + (has ? jacketIcon(q.x + 40, q.y - 100, 1, 1) : '');
-  }, kp: FX[27].kp };
+  }, kp: FX[29].kp };
   FX[31] = { fx: function(p, t){
     var d = Math.floor(t * 2.5) % 3, o = '';
     for(var i = 0; i < 3; i++) o += '<circle cx="' + (740 + i * 56) + '" cy="' + f1(520 - (i === d ? 16 : 0)) + '" r="16" fill="' + BLUE + '" stroke="#fff" stroke-width="4"/>';
@@ -356,11 +358,11 @@
   var ARC12 = mkPath([[1010, 440], [700, 640]], false), MF = Fc(790, 430, 150);
   var FOC = [];
   FOC[1] = [Fl(PATH.south, 0, 1, 110), Fl(PATH.east, 0, 1, 130)];
-  FOC[2] = [Fe]; FOC[3] = [Fe, Fl(PATH.south, .33, .6, 110)]; FOC[4] = [Fp(G.E, 36)];
+  FOC[2] = [Fe]; FOC[3] = [Fe, Fl(PATH.south, .33, .6, 110)]; FOC[4] = [];
   FOC[5] = [Fp(G.H, 36), Fp(G.SQ, 36), Fe]; FOC[6] = [Fp(G.SQ, 36)];
   FOC[7] = [Fp(G.SQ, 36), Fc(1083, 548, 70), Fc(1222, 508, 70)];
   FOC[8] = [Fe, Fl(PATH.car, 0, 1, 150), Fp(G.E, 36)];
-  FOC[11] = [Fo]; FOC[12] = [Fo, Fp(G.G, 36), Fl(ARC12, 0, 1, 110)];
+  FOC[11] = [Fo]; FOC[12] = [Fo];
   FOC[13] = [Fe, Fl(PATH.toG, 0, 1, 130)]; FOC[14] = [Fe, Fl(PATH.toG, 0, 1, 130), Fp(G.G, 36)];
   FOC[15] = [Fp(G.G, 50), Fc(760, 800, 100)];
   FOC[18] = [Fe, Fl(PATH.aid1, 0, 1, 130), Fp(G.HALL, 30)]; FOC[19] = [Fl(PATH.aid2, 0, 1, 130)];
@@ -370,7 +372,7 @@
   FOC[23] = [Fp(G.BC, 40), Fo, Fl(PATH.east, .62, 1, 130)];
   FOC[24] = [Fl(PATH.cafe, .25, 1, 120), Fp(G.BC, 40), Fc(1083, 548, 60), Fc(1222, 508, 60), Fc(1000, 556, 60)];
   FOC[25] = [Fp(G.BC, 60)]; FOC[26] = [Fl(PATH.river, 0, .75, 200)];
-  FOC[27] = [Fp(G.F, 40), Fp(G.BOAT, 40)]; FOC[28] = [Fp(G.F, 40), Fp(G.BOAT, 40), Fl(PATH.fWalk, 0, 1, 100)];
+  FOC[27] = [Fp(G.BOAT, 40)]; FOC[28] = [Fp(G.BOAT, 40), Fl(PATH.fWalk, 0, 1, 100)];
   FOC[29] = [Fp(G.F, 40), Fl(PATH.south, .02, .22, 100)]; FOC[30] = [Fp(G.F, 40), Fc(240, 640, 120), Fl(PATH.jacket, 0, 1, 110)];
   function holeSVG(it){
     var i, d, q;
@@ -384,6 +386,13 @@
   function dimSVG(items, a){
     return '<defs><mask id="mpMk" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="#fff"/><g fill="#000" stroke="#000" stroke-linejoin="round" stroke-linecap="round">' + items.map(holeSVG).join('') + '</g></mask></defs>' +
       '<rect width="1536" height="1024" fill="#f7f2e6" opacity="' + f1(a) + '" mask="url(#mpMk)"/>';
+  }
+  var ZOOM = [[768,512,1],[768,512,1],[838,880,1.7],[700,820,1.5],[768,512,1],[838,800,1.4],[1138,730,1.9],[1138,680,2],[1050,850,1.6],[768,512,1],[768,512,1],[1125,372,1.9],[1125,372,1.9],[770,820,1.6],[680,760,1.8],[680,740,2.1],[768,512,1],[768,512,1],[900,790,1.7],[960,640,2],[900,480,2],[960,300,2],[1090,700,1.3],[1250,300,2],[1150,520,1.8],[1290,250,2.6],[385,454,1.4],[330,650,2],[260,740,2.4],[230,810,2.3],[250,690,2.2],[768,512,1]];
+  function zoomAt(t, idx){
+    var D = [768, 512, 1], z1 = idx >= 0 ? ZOOM[idx] : D, z0 = idx > 0 ? ZOOM[idx - 1] : D, e = idx >= 0 ? eio((t - S[idx].t0) / .9) : 1;
+    var cx = lerp(z0[0], z1[0], e), cy = lerp(z0[1], z1[1], e), z = lerp(z0[2], z1[2], e), w = 1536 / z, h = 1024 / z;
+    var x = clamp(cx - w / 2, 0, 1536 - w), y = clamp(cy - h / 2, 0, 1024 - h);
+    return { x: x, y: y, w: w, h: h, z: z };
   }
   S.forEach(function(s, i){ s.fx = FX[i] && FX[i].fx; s.kp = FX[i] && FX[i].kp; });
 
@@ -503,7 +512,7 @@
       lines += '<button type="button" class="mp-line" data-mp="line" data-i="' + s.i + '"><span class="mp-len">' + esc(s.en) + '</span><small class="mp-lvi">' + esc(s.vi) + '</small></button>';
     });
     host.innerHTML = '<div class="mp-wrap">' + top('Map · Practice 1 · Luyện tập', 'Nghe, nhìn nhân vật đi trên bản đồ và đọc phụ đề. Bấm vào một câu hoặc một địa điểm trên bản đồ để nghe lại.', 'hub') +
-      '<div class="mp-map"><svg id="mpSvg" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg"><image href="' + MAP + '" x="0" y="0" width="1536" height="1024"/><g id="mpOv" pointer-events="none"></g><g id="mpHot"></g></svg></div>' +
+      '<div class="mp-map"><svg id="mpSvg" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg"><image href="' + MAP + '" x="0" y="0" width="1536" height="1024"/><g id="mpOv" pointer-events="none"></g><g id="mpHot"></g></svg><svg viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><g id="mpFixed"></g></svg></div>' +
       '<div class="mp-bar"><button type="button" class="mp-play" data-mp="play" id="mpPlay">Phát</button><button type="button" data-mp="prev">Câu trước</button><button type="button" data-mp="repeat">Nghe lại câu</button><button type="button" data-mp="next">Câu sau</button>' +
       '<select id="mpSpd" aria-label="Tốc độ"><option value="0.75">0.75x</option><option value="1" selected>1x</option></select></div>' +
       '<div class="mp-bar" style="margin-top:0"><div class="mp-prog" id="mpPg"><b id="mpPb"></b></div><span class="mp-tm" id="mpTm">0:00</span><button type="button" class="on" data-mp="ten" id="mpTen">Tiếng Anh</button><button type="button" class="on" data-mp="tvi" id="mpTvi">Tiếng Việt</button></div>' +
@@ -540,17 +549,19 @@
     if(stopAt && t >= stopAt){ A.pause(); stopAt = null; }
     if(idx !== pv.idx){ pv.idx = idx; setSub(idx); }
     var ov = document.getElementById('mpOv'); if(!ov) return;
-    var o = '';
+    var o = ''; FIXED = '';
+    var zv = zoomAt(t, idx); ZK = zv.z;
     if(idx >= 0){
       var s = S[idx], fc = FOC[idx];
       if(fc){ o += dimSVG(fc, .74 * eio(clamp((t - s.t0) / .6, 0, 1))); if(fc.indexOf(Fe) >= 0 && idx !== 2) o += pin(ENT[0], ENT[1] + 4, 1); }
-      for(var i = 0; i < idx; i++){ if(S[i].tp === s.tp && S[i].kp) o += S[i].kp(t); }
+      for(var i = 0; i < idx; i++){ if(S[i].tp === s.tp && S[i].kp) o += S[i].kp(t, idx); }
       var p = clamp((t - s.t0) / Math.max(.3, s.t1 - s.t0), 0, 1);
       if(s.fx) o += s.fx(p, t);
       var en = document.getElementById('mpEn');
       if(en && pv.words.length){ var kids = en.children, w = 0; for(var k = 0; k < pv.words.length; k++) if(p + .02 >= pv.words[k]) w = k + 1; for(var m = 0; m < kids.length; m++){ var on = m < w; if(kids[m].classList.contains('dn') !== on) kids[m].classList.toggle('dn', on); } }
     }
-    ov.innerHTML = o;
+    ov.innerHTML = o; var sv = document.getElementById('mpSvg'), fx = document.getElementById('mpFixed');
+    if(sv) sv.setAttribute('viewBox', f1(zv.x) + ' ' + f1(zv.y) + ' ' + f1(zv.w) + ' ' + f1(zv.h)); if(fx) fx.innerHTML = FIXED;
     var d = A.duration || 154, b = document.getElementById('mpPb'), tm = document.getElementById('mpTm');
     if(b) b.style.width = clamp(t / 153 * 100, 0, 100) + '%'; if(tm) tm.textContent = fmt(t) + ' / ' + fmt(153);
   }
