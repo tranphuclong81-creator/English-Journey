@@ -285,17 +285,16 @@ function render(out,text,lesson,ai){
 
 function mount(host,o){
  css();var w=document.createElement('div');w.className='sc-wrap';
- w.innerHTML='<button type="button" class="sc-btn sc-gpt">🤖 Chấm bài bằng ChatGPT</button><p class="sc-note sc-gpt-note">Bấm nút: máy sẽ <b>copy sẵn lời nhờ chấm + đề + bài của em</b> rồi mở ChatGPT. Em dán (Ctrl+V / giữ rồi Dán) vào ô chat và <b>đính kèm thêm hình đề bài</b> (bấm giữ hình đề bên dưới để lưu, hoặc chụp màn hình), rồi gửi.</p><div class="sc-out" aria-live="polite"></div>';
+ w.innerHTML='<button type="button" class="sc-btn sc-cp">📋 Bước 1: Copy lời nhờ chấm + đề + bài</button> <a class="sc-btn sc-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">🤖 Bước 2: Mở ChatGPT</a><p class="sc-note sc-gpt-note">Bấm <b>Bước 1</b> để copy, rồi bấm <b>Bước 2</b> để mở ChatGPT. Dán vào ô chat và <b>đính kèm thêm hình đề bài</b> (lưu hình đề bên dưới hoặc chụp màn hình), rồi gửi. Nếu link không mở được, em tự vào <b>chatgpt.com</b> bằng trình duyệt.</p><div class="sc-out" aria-live="polite"></div>';
  host.appendChild(w);var out=w.querySelector('.sc-out');
- w.querySelector('.sc-gpt').onclick=function(){
-  var essay=String(o.getText()||'').trim();
-  if(!essay){out.innerHTML='<div class="sc-err"><div class="s">Em chưa viết bài. Viết bài vào ô trên rồi bấm lại nhé.</div></div>';return;}
+ function build(){var essay=String(o.getText()||'').trim();if(!essay)return '';
   var task=String(o.task||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/\n{3,}/g,'\n\n').trim();
-  var txt='Hãy chấm bài này cho tôi theo 4 tiêu chí IELTS Writing Task 1, và chỉ chấm lỗi ngữ pháp + trình tự (hay số liệu) có đúng không.\n\n'+(task?'ĐỀ BÀI:\n'+task+'\n\n':'')+'(Hình đề bài: tôi đính kèm ở tin nhắn này.)\n\nBÀI LÀM CỦA TÔI:\n'+essay;
-  var done=function(ok){out.innerHTML='<div class="sc-good">'+(ok?'✅ Đã copy lời nhờ chấm + đề + bài của em. ':'⚠️ Máy không tự copy được, em bôi đen bài rồi copy tay. ')+'ChatGPT đang mở ở tab mới: dán vào, đính kèm hình đề bài rồi gửi nhé.</div>';};
-  var open=function(ok){done(ok);try{window.open('https://chatgpt.com/','_blank','noopener');}catch(e){}};
-  try{navigator.clipboard.writeText(txt).then(function(){open(true);},function(){open(false);});}catch(e){open(false);}
- };
+  return 'Hãy chấm bài này cho tôi theo 4 tiêu chí IELTS Writing Task 1, và chỉ chấm lỗi ngữ pháp + trình tự (hay số liệu) có đúng không.\n\n'+(task?'ĐỀ BÀI:\n'+task+'\n\n':'')+'(Hình đề bài: tôi đính kèm ở tin nhắn này.)\n\nBÀI LÀM CỦA TÔI:\n'+essay;}
+ function manual(txt){out.innerHTML='<div class="sc-err"><div class="s">Máy không tự copy được. Em bấm vào ô dưới, chọn hết (Ctrl+A) rồi copy tay:</div><textarea readonly style="width:100%;height:140px;font:13px/1.4 inherit;margin-top:6px"></textarea></div>';var ta=out.querySelector('textarea');ta.value=txt;ta.onfocus=function(){ta.select();};}
+ w.querySelector('.sc-cp').onclick=function(){var txt=build();
+  if(!txt){out.innerHTML='<div class="sc-err"><div class="s">Em chưa viết bài. Viết bài vào ô trên rồi bấm lại nhé.</div></div>';return;}
+  var ok=function(){out.innerHTML='<div class="sc-good">✅ Đã copy lời nhờ chấm + đề + bài của em. Giờ bấm Bước 2 để mở ChatGPT, dán vào và đính kèm hình đề.</div>';};
+  try{navigator.clipboard.writeText(txt).then(ok,function(){manual(txt);});}catch(e){manual(txt);}};
  return {render:function(){}};}
 
 root.WXCHK={css:css,mount:mount,render:render,_grammar:grammar,_suggest:suggest,_content:content,LES:LES};
