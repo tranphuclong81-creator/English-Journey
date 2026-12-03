@@ -17,6 +17,7 @@
     { skill: 'Reading', groups: [
       { name: 'Video', items: [
         { t: 'Video Reading', d: 'Xem video trên YouTube về Reading (bấm để mở).', url: 'https://youtu.be/CMBAWlMIEwc', ic: 'VIDEO' },
+        { t: 'Video chữa bài · Cam 20 Test 3 · Passage 3', d: 'Thầy chữa Passage 3 (Matching Headings) của Reading tuần 2, dài khoảng 33 phút (bấm để mở YouTube).', url: 'https://www.youtube.com/watch?v=qq0W046bXEM', ic: 'VIDEO', vid: 'cam20t3p3v2' },
       ] }
     ] },
     { skill: 'Writing', groups: [
@@ -49,6 +50,7 @@
         a.href = it.url || ('https://drive.google.com/file/d/' + it.id + '/view'); a.target = '_blank'; a.rel = 'noopener';
         a.innerHTML = '<span class="doc-ic" aria-hidden="true">PDF</span><span class="doc-tx"><b></b><span></span></span><span class="doc-go">Mở ↗</span>';
         if(it.url) a.querySelector('.doc-ic').textContent = it.ic || 'WEB'; a.querySelector('b').textContent = it.t; a.querySelector('.doc-tx span').textContent = it.d;
+        if(it.vid) a.addEventListener('click', function(){ if(window.I8_VIDEO_TRACK) I8_VIDEO_TRACK(it.vid); });
         list.appendChild(a);
       });
       gd.appendChild(list); inner.appendChild(gd);
