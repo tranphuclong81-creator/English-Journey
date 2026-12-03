@@ -1,0 +1,107 @@
+/* ===== Tidy (loaded last): fewer boxes and colours, one look per page; content and behaviour unchanged ===== */
+
+/* ---------- 1. Top bar: the fixed streak pill and buttons no longer cover the zone switch ---------- */
+@media (min-width:861px){
+  body.dash .zone-sw{max-width:calc(100% - 480px)!important; margin-left:0!important; margin-right:auto!important}
+}
+
+/* ---------- 2. Quote: a light, thin strip instead of a dark block ---------- */
+.hype{background:var(--surface)!important; color:var(--ink)!important; border:1px solid var(--line); box-shadow:none; padding:6px 12px!important}
+.hype::after{display:none!important}
+.hype .hq{color:var(--ink-muted, var(--ink))!important; font-weight:600!important; font-style:italic; font-size:13.5px!important}
+.hype svg{width:28px!important; height:22px!important; --iron:var(--primary, #0f766e); --iron-2:var(--surface-2)}
+.hype button{color:var(--ink-muted, var(--ink))!important; border-color:var(--line)!important; font-size:12px!important; padding:3px 10px!important}
+
+/* ---------- 3. Weekly roadmap: no message box, no "3 passages · 20 minutes" line ---------- */
+#viewRoad .coach-note, #content .coach-note{display:none!important}
+#viewRoad summary .sk-sub{display:none!important}
+#viewRoad summary .sk-chev{margin-left:auto}
+#viewRoad details{margin-bottom:10px}
+#viewRoad summary{padding-top:12px; padding-bottom:12px}
+#viewRoad .week-head{margin-top:2px}
+
+/* Thi thật / Luyện tập: the same calm card, the colour lives only in a small chip */
+.xm-choose{gap:10px!important}
+.xm-tile, .xm-tile.t-exam, .xm-tile.t-prac{background:var(--surface)!important; border:1.5px solid var(--line)!important; border-radius:14px!important; padding:14px 16px!important; color:var(--ink)!important; transition:border-color .15s, box-shadow .15s}
+.xm-tile:hover{border-color:var(--primary, #0f766e)!important; box-shadow:0 2px 10px rgba(0,0,0,.06); filter:none!important}
+.xm-tile .xt-ic{font-size:22px!important}
+.xm-tile b{font-size:18px!important}
+.xm-tile .xt-d{font-size:13.5px!important; color:var(--ink-muted)!important}
+.xm-tile .xt-s{color:var(--primary-ink, var(--primary, #0f766e))!important; font-size:12.5px!important}
+.xm-tile.t-prac.on{border-color:var(--primary, #0f766e)!important; box-shadow:inset 0 0 0 1.5px var(--primary, #0f766e)}
+.xm-tile.t-prac.on .xt-d, .xm-tile.t-prac.on .xt-s{color:inherit!important}
+
+/* ---------- 4. Teacher notice: a banner that is hard to miss ---------- */
+.td-nb{display:grid; grid-template-columns:44px 1fr auto; gap:12px; align-items:start; margin:6px 0 14px; padding:14px 16px; border-radius:16px;
+  background:#FFF4D6; border:2px solid #F2B33D; box-shadow:0 4px 14px rgba(242,179,61,.22); color:#3B2A06}
+.td-nb .td-ic{width:44px; height:44px; border-radius:12px; background:#F2B33D; display:grid; place-items:center; font-size:24px}
+.td-nb .td-k{font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#9A5B00}
+.td-nb .td-t{font-size:16px; font-weight:700; line-height:1.45; margin-top:2px; white-space:pre-wrap; overflow-wrap:anywhere}
+.td-nb .td-m{font-size:12.5px; color:#7A5A1E; margin-top:4px}
+.td-nb .td-m a{color:#9A5B00; font-weight:700}
+.td-nb .td-x{border:0; background:transparent; font-size:20px; line-height:1; color:#9A5B00; cursor:pointer; padding:2px 6px; border-radius:8px}
+.td-nb .td-x:hover{background:rgba(154,91,0,.12)}
+.td-nb.td-new{animation:tdPulse 1.6s ease 2}
+@keyframes tdPulse{50%{box-shadow:0 0 0 6px rgba(242,179,61,.35)}}
+@media (prefers-reduced-motion:reduce){.td-nb.td-new{animation:none}}
+
+/* the board in the study room: first thing on the page, amber like the banner */
+#rmBoard.rm-board2{margin:12px 0 4px!important; background:#FFF4D6!important; border:2px solid #F2B33D!important; box-shadow:0 4px 14px rgba(242,179,61,.22)}
+#rmBoard .rm-card-h h3{color:#7A4A00}
+#rmBoard .rm-card-h h3::before{content:"📣 "}
+#rmBoard .bd-list{display:grid; gap:8px}
+#rmBoard .bd-it{background:#FFFBEF; border-color:#F5D58C}
+#rmBoard .bd-it:first-child{border:2px solid #F2B33D; background:#fff}
+#rmBoard .bd-it:first-child .bt{font-size:16px; font-weight:700}
+#rmBoard .bd-it .bk{color:#9A5B00}
+
+/* ---------- 5. Today's tasks: shorter rows, extras folded away ---------- */
+#rmQuest .qs-list{grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:8px}
+#rmQuest .qs-q{padding:8px 10px; gap:10px}
+#rmQuest .qs-q .qd{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+#rmQuest .qs-q .qb{height:4px; margin-top:5px}
+#rmQuest .qs-sys-h{grid-column:1/-1}
+#rmQuest:not(.td-sys) .qs-sys{display:none}
+#rmQuest .qs-stats{gap:6px}
+#rmQuest .qs-s{padding:6px 4px}
+#rmQuest .qs-s b{font-size:15px}
+#rmQuest:not(.td-wd) .qs-ward > :not(:first-child):not(.wd-bar):not(.td-tg){display:none}
+.td-tg{grid-column:1/-1; justify-self:start; border:1px dashed var(--line); background:transparent; color:var(--primary-ink, var(--ink)); border-radius:999px; padding:4px 12px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer}
+.td-tg:hover{border-style:solid}
+.qs-ward .td-tg{margin-top:8px}
+
+/* ---------- 6. Study room: one warm, wooden look (wall, room and timer match) ---------- */
+#viewRoom{--rw-bg:#2E231C; --rw-bg2:#251C16; --rw-panel:#3A2C22; --rw-line:#5A4433; --rw-ink:#F6EBDD; --rw-mut:#CDB9A2; --rw-amber:#F2B33D}
+#viewRoom .rm-room{background:var(--rw-bg)!important; border-color:var(--rw-line)!important}
+#viewRoom .rm-wall{background:linear-gradient(var(--rw-panel), var(--rw-bg))!important}
+#viewRoom .rm-board{border-color:#8A6A43}
+#viewRoom .rm-note{background:var(--rw-panel); color:var(--rw-ink); border-top:1px solid var(--rw-line)}
+#viewRoom .rm-timer{background:var(--rw-bg)!important; border:1px solid var(--rw-line)!important; color:var(--rw-ink); box-shadow:0 2px 12px rgba(0,0,0,.18)}
+#viewRoom .rt-tabs{background:var(--rw-bg2)!important}
+#viewRoom .rt-mode{color:var(--rw-mut)!important}
+#viewRoom .rt-mode.on{background:var(--rw-panel)!important; color:var(--rw-amber)!important; box-shadow:none}
+#viewRoom .rt-bg{stroke:var(--rw-panel)!important}
+#viewRoom .rt-fg{stroke:var(--rw-amber)!important}
+#viewRoom .rt-time b{color:var(--rw-ink)!important}
+#viewRoom .rt-time span, #viewRoom .rt-set-k, #viewRoom .rt-own, #viewRoom .rt-auto, #viewRoom .rt-hint{color:var(--rw-mut)!important}
+#viewRoom .rt-start{background:var(--rw-amber)!important; color:#2E1A00!important}
+#viewRoom .rt-pause{background:#E07A3C!important; color:#2E1A00!important}
+#viewRoom .rt-reset, #viewRoom .rt-c2, #viewRoom .rt-leave{background:transparent!important; border:1px solid var(--rw-line)!important; color:var(--rw-ink)!important}
+#viewRoom .rt-join{background:transparent!important; border:2px solid var(--rw-amber)!important; color:var(--rw-amber)!important}
+#viewRoom .rt-choice{background:var(--rw-panel)!important}
+#viewRoom .rt-choice p{color:var(--rw-ink)!important}
+#viewRoom .rt-c1{background:var(--rw-amber)!important; color:#2E1A00!important}
+#viewRoom .rt-set{border-top-color:var(--rw-line)!important}
+#viewRoom .rt-chips button{background:transparent!important; border-color:var(--rw-line)!important; color:var(--rw-ink)!important}
+#viewRoom .rt-chips button.on{background:var(--rw-amber)!important; border-color:var(--rw-amber)!important; color:#2E1A00!important}
+#viewRoom .rt-own input{background:var(--rw-bg2)!important; border-color:var(--rw-line)!important; color:var(--rw-ink)!important}
+#viewRoom .rt-auto input{accent-color:var(--rw-amber)}
+
+/* ---------- 7. Small things ---------- */
+
+@media (max-width:640px){
+  .td-nb{grid-template-columns:36px 1fr auto; padding:12px}
+  .td-nb .td-ic{width:36px; height:36px; font-size:20px}
+  .td-nb .td-t{font-size:15px}
+  #rmQuest .qs-list{grid-template-columns:1fr}
+}
