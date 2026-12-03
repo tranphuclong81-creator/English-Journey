@@ -1,6 +1,6 @@
 /* ---------- Luyện tập Listening · Map · Practice 3 (Hillside Community Park) ----------
    Bài tự soạn: bản đồ tự vẽ, kịch bản tự viết, giọng đọc tổng hợp (macOS). Nguồn ở src/map3/ (chạy build.sh để tạo lại file này).
-   Dùng chung bộ máy với Practice 1 (js/practice-listening-map.js). Ảnh và audio nhúng sẵn trong file này. */
+   Dùng chung bộ máy với Practice 1 (js/practice-listening-map.js). Ảnh: lmap/park-map.png, audio: lmap/park.wav. */
 (function(){
   if(!window.I8_MAPLISTEN) return;
   var X = I8_MAPLISTEN.H, C = X.C, badge = X.badge, card = X.card, lerp = X.lerp, clamp = X.clamp, eio = X.eio, eob = X.eob, eo = X.eo, seg = X.seg, f1 = X.f1;
