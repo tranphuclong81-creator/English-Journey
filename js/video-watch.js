@@ -5,8 +5,8 @@
    - Chỉ có link YouTube: trang không nhúng được YouTube nên chỉ biết em bấm mở và thời gian em rời trang rồi quay lại (ước lượng, est = true). */
 (function(){
   var VIDS = [
-    { id: 'cam19t2p3v3', sec: 'w3r3', label: 'Cam 19 · Test 2 · Passage 3', yt: 'https://www.youtube.com/watch?v=AXLGGEo3jYc', file: '', dur: 1307 },
-    { id: 'cam20t3p3v2', sec: 'w2r3', label: 'Cam 20 · Test 3 · Passage 3', yt: 'https://www.youtube.com/watch?v=qq0W046bXEM', file: '', dur: 1962 }
+    { id: 'cam19t2p3v3', sec: 'w3r3', label: 'Cam 19 · Test 2 · Passage 3', yt: 'https://www.youtube.com/watch?v=AXLGGEo3jYc', file: '', dur: 1307, book: 'c19' },
+    { id: 'cam20t3p3v2', sec: 'w2r3', label: 'Cam 20 · Test 3 · Passage 3', yt: 'https://www.youtube.com/watch?v=qq0W046bXEM', file: '', dur: 1962, book: 'c20' }
   ];
   window.I8_VIDEOS = VIDS;
   var db = null, myId = null, isOwner = false, done = {}, cards = [];
@@ -98,12 +98,14 @@
     window.addEventListener('focus', back);
     window.addEventListener('pagehide', function(){ if(dirty) save(); });
     setInterval(function(){ if(dirty) save(); }, 20000);
-    cards.push({ v: v, S: S, setState: setState, stat: stat, load: function(x){
+    cards.push({ v: v, S: S, setState: setState, stat: stat, track: function(){ S.opens++; S.mode = 'link'; pendT = Date.now(); save(); }, load: function(x){
       if(!x) return; S.secs = Math.max(S.secs, +x.secs || 0); S.opens = Math.max(S.opens, +x.opens || 0); S.est = S.est || !!x.est; S.mode = S.mode || String(x.mode || ''); S.first = S.first || String(x.first || '');
       if(x.m && typeof x.m === 'object') Object.keys(x.m).forEach(function(k){ S.m[k] = Math.max(S.m[k] || 0, +x.m[k] || 0); });
       stat(); } });
     setState();
   });
+  /* Practice → Reading cũng có nút mở video: tính chung lượt xem với thẻ video của tuần đó */
+  window.I8_VIDEO_TRACK = function(id){ cards.forEach(function(c){ if(c.v.id === id) c.track(); }); };
   if(!cards.length) return;
   function all(){ cards.forEach(function(c){ c.setState(); }); }
   window.addEventListener('i8:submitted', function(ev){ if(ev.detail && ev.detail.section){ done[ev.detail.section] = 1; all(); } });
