@@ -40,17 +40,9 @@
     html('<div class="pr-src">Chọn cuốn Cambridge muốn luyện</div><div class="pr-hub">' + Object.keys(BOOKS).sort(function(x, y){ return BOOKS[y].ic - BOOKS[x].ic; }).map(function(id){ var B = BOOKS[id]; return '<button type="button" class="pr-card" data-act="book" data-bk="' + id + '"><span class="pr-ic">' + B.ic + '</span><span class="pr-tx"><b>' + B.label + '</b><span>' + B.sub + '</span><i>' + B.wk + '</i></span><span class="pr-go">›</span></button>'; }).join('') + '</div>');
   }
   document.addEventListener('i8-prac-tab', function(e){ if(e.detail === 'r') books(); });
-  /* video chữa bài của cuốn đang chọn (lấy từ I8_VIDEOS trong video-watch.js), bấm là mở YouTube và tính lượt xem */
-  var PLAYV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
-  function vids(){
-    return (window.I8_VIDEOS || []).filter(function(v){ return v.book === BK && v.yt; }).map(function(v){
-      return '<a class="vw-top pr-vid" style="text-decoration:none;margin-top:10px" href="' + esc(v.yt) + '" target="_blank" rel="noopener" data-vid="' + esc(v.id) + '"><span class="vw-top-ic">' + PLAYV + '</span><span class="vw-top-t"><b>Video chữa bài ' + esc(v.label.split('· ').pop()) + '</b><i>' + esc(v.label) + ' · bấm để mở YouTube ở tab mới</i></span></a>';
-    }).join('');
-  }
-  host.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a.pr-vid'); if(a && window.I8_VIDEO_TRACK) I8_VIDEO_TRACK(a.dataset.vid); });
   function hub(){ if(!picked){ books(); return; }
     st = null; try{ if(window.I8_ACT) I8_ACT.practice(null); }catch(e){} var b = best();
-    var h = '<button type="button" class="pr-back" data-act="books">‹ Chọn cam khác</button><div class="pr-src">Nguồn bài: ' + BOOKS[BK].src + '</div>' + vids() + '<div class="pr-hub">';
+    var h = '<button type="button" class="pr-back" data-act="books">‹ Chọn cam khác</button><div class="pr-src">Nguồn bài: ' + BOOKS[BK].src + '</div><div class="pr-hub">';
     GROUPS.forEach(function(g){
       var tot = 0, got = 0;
       g.modes.forEach(function(m){ var v = b[m + '|0']; if(v){ tot++; got += v[0]/v[1]; } });
