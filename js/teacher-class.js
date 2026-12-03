@@ -4,12 +4,12 @@
   var list = document.getElementById('clsList'), sortSel = document.getElementById('clsSort'), selfChk = document.getElementById('clsSelf');
   var tabClass = document.getElementById('tabClass'), classCnt = document.getElementById('classCnt');
   var MAX = 5, IDLE = 3, SHOW_WORDS = 80;
-  var SECT = { reading: 'P1', reading2: 'P2', reading3: 'P3', w2r1: 'P1', w2r2: 'P2', w2r3: 'P3', w3r1: 'P1', w3r2: 'P2', w3r3: 'P3', w4r1: 'P1', w4r2: 'P2', w4r3: 'P3', listening: 'Listening', dictation: 'Chép CT P1', dictation2: 'Chép CT P2', dictation3: 'Chép CT P3', dictation4: 'Chép CT P4', w2listening: 'Listening', w2dict1: 'Chép CT P1', w2dict2: 'Chép CT P2', w2dict3: 'Chép CT P3', w2dict4: 'Chép CT P4', w3listening: 'Listening', w3dict1: 'Chép CT P1', w3dict2: 'Chép CT P2', w3dict3: 'Chép CT P3', w3dict4: 'Chép CT P4' };
+  var SECT = { reading: 'P1', reading2: 'P2', reading3: 'P3', w2r1: 'P1', w2r2: 'P2', w2r3: 'P3', w3r1: 'P1', w3r2: 'P2', w3r3: 'P3', w4r1: 'P1', w4r2: 'P2', w4r3: 'P3', listening: 'Listening', dictation: 'Chép CT P1', dictation2: 'Chép CT P2', dictation3: 'Chép CT P3', dictation4: 'Chép CT P4', w2listening: 'Listening', w2dict1: 'Chép CT P1', w2dict2: 'Chép CT P2', w2dict3: 'Chép CT P3', w2dict4: 'Chép CT P4', w3listening: 'Listening', w3dict1: 'Chép CT P1', w3dict2: 'Chép CT P2', w3dict3: 'Chép CT P3', w3dict4: 'Chép CT P4', w4listening: 'Listening', w4dict1: 'Chép CT P1', w4dict2: 'Chép CT P2', w4dict3: 'Chép CT P3', w4dict4: 'Chép CT P4' };
   var db = null, user = null, myId = null, assets = null;
   var TOTAL_WEEKS = 12, READY_WEEKS = [1, 2, 3, 4];
   // bài của từng tuần (để biết em nào chưa nộp)
   var WEEK_READ = { 1: [['reading','P1'],['reading2','P2'],['reading3','P3']], 2: [['w2r1','P1'],['w2r2','P2'],['w2r3','P3']], 3: [['w3r1','P1'],['w3r2','P2'],['w3r3','P3']], 4: [['w4r1','P1'],['w4r2','P2'],['w4r3','P3']] };
-  var WEEK_EXTRA = { 1: { listening: ['listening', 'dictation', 'dictation3', 'dictation4', 'dictation2'], essays: [1, 2] }, 2: { listening: ['w2listening', 'w2dict1', 'w2dict3', 'w2dict4', 'w2dict2'], essays: [1, 2] }, 3: { listening: ['w3listening', 'w3dict1', 'w3dict3', 'w3dict4', 'w3dict2'], essays: [1, 2] }, 4: {} };
+  var WEEK_EXTRA = { 1: { listening: ['listening', 'dictation', 'dictation3', 'dictation4', 'dictation2'], essays: [1, 2] }, 2: { listening: ['w2listening', 'w2dict1', 'w2dict3', 'w2dict4', 'w2dict2'], essays: [1, 2] }, 3: { listening: ['w3listening', 'w3dict1', 'w3dict3', 'w3dict4', 'w3dict2'], essays: [1, 2] }, 4: { listening: ['w4listening', 'w4dict1', 'w4dict3', 'w4dict4', 'w4dict2'] } };
   var students = {}, names = {}, openSet = {}, wkMsg = {}, timer = null;
 
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }

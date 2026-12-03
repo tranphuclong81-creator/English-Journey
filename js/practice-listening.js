@@ -10,6 +10,8 @@
   };
   var W1 = window.I8_PRL_W1;
   if(W1){ BOOKS.c20w1 = {D: W1.D, sec:'listening', key:'i8-pracl-v3-c20w1', label:'Cambridge 20 · Test 1', wk:'Tuần 1', ic:'20', sub:'Part 1–4: chọn nhà hàng, xưởng gốm, cô đơn ở thành thị, sông trong thành phố', pn: W1.pn}; }
+  var W4 = window.I8_PRL_W4;
+  if(W4){ BOOKS.c17 = {D: W4.D, sec:'w4listening', key:'i8-pracl-v4-c17', label:'Cambridge 17 · Test 2', wk:'Tuần 4', ic:'17', sub:'Part 1–4: tình nguyện ở làng Southoe, Oniton Hall, Romeo và Juliet, tiếng Iceland', pn: W4.pn}; }
   var BK = 'c20', D = B2, KEY = BOOKS.c20.key, PN = BOOKS.c20.pn, SEC = 'w2listening';
   function useBook(id){ var b = BOOKS[id] || BOOKS.c20; BK = id in BOOKS ? id : 'c20'; D = b.D; KEY = b.key; PN = b.pn; SEC = b.sec; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }

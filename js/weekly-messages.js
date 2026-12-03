@@ -50,7 +50,7 @@
   }
   /* ---- danh sách bài của từng tuần + nhảy tới bài (dùng cho học sinh) ---- */
   var READ = { 1: [['reading','P1'],['reading2','P2'],['reading3','P3']], 2: [['w2r1','P1'],['w2r2','P2'],['w2r3','P3']], 3: [['w3r1','P1'],['w3r2','P2'],['w3r3','P3']], 4: [['w4r1','P1'],['w4r2','P2'],['w4r3','P3']] };
-  var EXTRA = { 1: { listening: ['listening', 'dictation', 'dictation3', 'dictation4', 'dictation2'], essays: [1, 2] }, 2: { listening: ['w2listening', 'w2dict1', 'w2dict3', 'w2dict4', 'w2dict2'], essays: [1, 2] }, 3: { listening: ['w3listening', 'w3dict1', 'w3dict3', 'w3dict4', 'w3dict2'], essays: [1, 2] } };
+  var EXTRA = { 1: { listening: ['listening', 'dictation', 'dictation3', 'dictation4', 'dictation2'], essays: [1, 2] }, 2: { listening: ['w2listening', 'w2dict1', 'w2dict3', 'w2dict4', 'w2dict2'], essays: [1, 2] }, 3: { listening: ['w3listening', 'w3dict1', 'w3dict3', 'w3dict4', 'w3dict2'], essays: [1, 2] }, 4: { listening: ['w4listening', 'w4dict1', 'w4dict3', 'w4dict4', 'w4dict2'] } };
   function tasks(w){
     var out = [], RD = READ[w] || [], EX = EXTRA[w] || {};
     RD.forEach(function(p){ out.push({ w: w, kind: 'read', key: p[0], label: 'Reading ' + p[1] }); });

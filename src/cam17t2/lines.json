@@ -1,0 +1,1808 @@
+[
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Hello, Jane Fairbanks speaking.",
+"cov": 1.0,
+"t0": 86.72,
+"t1": 89.02
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Oh, good morning. My name's Frank Pritchard.",
+"cov": 1.0,
+"t0": 90.02,
+"t1": 92.84
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I've just retired and moved to Southoe.",
+"cov": 0.8571428571428571,
+"t0": 93.36,
+"t1": 95.04
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I'd like to become a volunteer, and I gather you coordinate voluntary work in the village.",
+"cov": 1.0,
+"t0": 95.92,
+"t1": 101.76
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "That's right.",
+"cov": 1.0,
+"t0": 102.12,
+"t1": 102.74
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "What sort of thing could I do?",
+"cov": 1.0,
+"t0": 103.6,
+"t1": 105.22
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Well, we need help with the village library.",
+"cov": 1.0,
+"t0": 105.9,
+"t1": 108.08
+},
+{
+"p": 1,
+"sp": "",
+"tx": "We borrow books from the town library and individuals also donate them.",
+"cov": 1.0,
+"t0": 108.08,
+"t1": 114.14
+},
+{
+"p": 1,
+"sp": "",
+"tx": "So, one thing you could do is get involved in collecting them.",
+"cov": 1.0,
+"t0": 114.82,
+"t1": 119.28
+},
+{
+"p": 1,
+"sp": "",
+"tx": "If you've got a car, that is.",
+"cov": 1.0,
+"t0": 119.74,
+"t1": 121.48
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Yes, that's no problem.",
+"cov": 1.0,
+"t0": 121.96,
+"t1": 123.44
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "The times are pretty flexible, so we can arrange it to suit you.",
+"cov": 1.0,
+"t0": 124.06,
+"t1": 128.22
+},
+{
+"p": 1,
+"sp": "",
+"tx": "Oh, another thing is the records that we keep of the books we're given and those we borrow and need to return to the town library.",
+"cov": 1.0,
+"t0": 129.04,
+"t1": 137.04
+},
+{
+"p": 1,
+"sp": "",
+"tx": "It would be very useful to have another person to help keep them up to date.",
+"cov": 1.0,
+"t0": 137.98,
+"t1": 142.14
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Right. I'm used to working on a computer.",
+"cov": 1.0,
+"t0": 142.84,
+"t1": 145.64
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I presume they're computerised.",
+"cov": 0.5,
+"t0": 146.28,
+"t1": 147.12
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Oh, yes.",
+"cov": 1.0,
+"t0": 148.54,
+"t1": 149.22
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Is the library purpose-built?",
+"cov": 1.0,
+"t0": 149.94,
+"t1": 151.96
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I haven't noticed it when I've walked around the village.",
+"cov": 1.0,
+"t0": 152.64,
+"t1": 155.02
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "No, we simply have the use of a room in the village hall.",
+"cov": 1.0,
+"t0": 155.48,
+"t1": 159.04
+},
+{
+"p": 1,
+"sp": "",
+"tx": "The west room.",
+"cov": 1.0,
+"t0": 159.86,
+"t1": 160.68
+},
+{
+"p": 1,
+"sp": "",
+"tx": "It's on the left as you go in.",
+"cov": 1.0,
+"t0": 161.44,
+"t1": 163.12
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "I must go and have a look inside the hall.",
+"cov": 1.0,
+"t0": 163.66,
+"t1": 166.02
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Yes, it's a nice building.",
+"cov": 1.0,
+"t0": 166.52,
+"t1": 168.3
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Do you run a lunch club in the village for elderly people?",
+"cov": 1.0,
+"t0": 169.08,
+"t1": 172.42
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I know a lot of places do.",
+"cov": 1.0,
+"t0": 172.96,
+"t1": 174.52
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Yes, we have a very successful club.",
+"cov": 1.0,
+"t0": 175.18,
+"t1": 177.78
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "I could help with transport if that's of any use.",
+"cov": 1.0,
+"t0": 178.24,
+"t1": 181.5
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Oh, definitely.",
+"cov": 1.0,
+"t0": 181.9,
+"t1": 182.58
+},
+{
+"p": 1,
+"sp": "",
+"tx": "People come to the club from neighbouring villages, and we're always in need of more drivers.",
+"cov": 1.0,
+"t0": 183.84,
+"t1": 188.74
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "And does the club have groups that focus on a particular hobby, too?",
+"cov": 1.0,
+"t0": 189.5,
+"t1": 194.06
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I could get involved in one or two, particularly if there are any art groups.",
+"cov": 1.0,
+"t0": 194.8,
+"t1": 200.02
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Excellent.",
+"cov": 1.0,
+"t0": 200.6,
+"t1": 201.06
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I'll find out where we need help and get back to you.",
+"cov": 1.0,
+"t0": 201.96,
+"t1": 205.46
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Fine. What about help for individual residents?",
+"cov": 1.0,
+"t0": 206.14,
+"t1": 209.62
+},
+{
+"p": 1,
+"sp": "",
+"tx": "Do you arrange that at all?",
+"cov": 1.0,
+"t0": 210.46,
+"t1": 211.88
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Yes, we do it as a one-off.",
+"cov": 1.0,
+"t0": 212.48,
+"t1": 214.8
+},
+{
+"p": 1,
+"sp": "",
+"tx": "Oh, in fact, there's Mrs Carroll.",
+"cov": 0.8333333333333334,
+"t0": 214.8,
+"t1": 217.44
+},
+{
+"p": 1,
+"sp": "",
+"tx": "She needs a lift to the hospital next week, and we're struggling to find someone.",
+"cov": 1.0,
+"t0": 218.62,
+"t1": 223.6
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "When's her appointment?",
+"cov": 1.0,
+"t0": 224.3,
+"t1": 225.44
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "On Tuesday.",
+"cov": 1.0,
+"t0": 225.94,
+"t1": 226.62
+},
+{
+"p": 1,
+"sp": "",
+"tx": "It would take the whole morning.",
+"cov": 1.0,
+"t0": 227.48,
+"t1": 229.1
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "I could do that.",
+"cov": 1.0,
+"t0": 229.78,
+"t1": 230.62
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Oh, that would be great. Thank you.",
+"cov": 1.0,
+"t0": 230.94,
+"t1": 233.16
+},
+{
+"p": 1,
+"sp": "",
+"tx": "And also, next week, we're arranging to have some work done to Mr Selsbury's house before he moves, as he isn't healthy enough to do it himself.",
+"cov": 0.9629629629629629,
+"t0": 233.82,
+"t1": 243.28
+},
+{
+"p": 1,
+"sp": "",
+"tx": "We've got some people to decorate his kitchen, but if you could do some weeding in his garden, that would be wonderful.",
+"cov": 1.0,
+"t0": 244.08,
+"t1": 251.6
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "OK, I'd enjoy that.",
+"cov": 0.75,
+"t0": 253.32,
+"t1": 254.14
+},
+{
+"p": 1,
+"sp": "",
+"tx": "And presumably the day and time are flexible.",
+"cov": 1.0,
+"t0": 254.68,
+"t1": 257.9
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Oh, yes.",
+"cov": 1.0,
+"t0": 258.56,
+"t1": 259.1
+},
+{
+"p": 1,
+"sp": "",
+"tx": "Just say when would suit you best and we'll let Mr Selsbury know.",
+"cov": 0.9230769230769231,
+"t0": 259.66,
+"t1": 263.54
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "The volunteers group also organises monthly social events, which is a great way to meet other people, of course.",
+"cov": 0.9473684210526315,
+"t0": 295.6,
+"t1": 303.28
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Uh-huh.",
+"cov": 0.0
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "So, next month on the 19th of October, we're holding a quiz.",
+"cov": 1.0,
+"t0": 304.72,
+"t1": 310.32
+},
+{
+"p": 1,
+"sp": "",
+"tx": "A couple of residents are great at planning unusual ones, and we always fill the village hall.",
+"cov": 1.0,
+"t0": 311.1,
+"t1": 316.82
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "That sounds like fun.",
+"cov": 1.0,
+"t0": 317.48,
+"t1": 318.6
+},
+{
+"p": 1,
+"sp": "",
+"tx": "Can I do anything to help?",
+"cov": 1.0,
+"t0": 319.38,
+"t1": 320.78
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Well, because of the number of people, we need plenty of refreshments for halfway through.",
+"cov": 0.9333333333333333,
+"t0": 321.36,
+"t1": 327.56
+},
+{
+"p": 1,
+"sp": "",
+"tx": "So, if you could provide any, we'd be grateful.",
+"cov": 1.0,
+"t0": 327.56,
+"t1": 331.18
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "I'm sure I could.",
+"cov": 1.0,
+"t0": 331.82,
+"t1": 332.88
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I'll think about what to make and let you know.",
+"cov": 1.0,
+"t0": 333.36,
+"t1": 335.98
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Thank you.",
+"cov": 1.0,
+"t0": 336.38,
+"t1": 336.98
+},
+{
+"p": 1,
+"sp": "",
+"tx": "Then on November the 18th, we're holding a dance, also in the village hall.",
+"cov": 1.0,
+"t0": 337.74,
+"t1": 343.9
+},
+{
+"p": 1,
+"sp": "",
+"tx": "We've booked a band that specialises in music of the 1930s.",
+"cov": 0.9090909090909091,
+"t0": 344.76,
+"t1": 349.66
+},
+{
+"p": 1,
+"sp": "",
+"tx": "They've been before, and we've had a lot of requests to bring them back.",
+"cov": 1.0,
+"t0": 350.0,
+"t1": 354.2
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "I'm not really a dancer, but I'd like to do something to help.",
+"cov": 1.0,
+"t0": 354.84,
+"t1": 358.94
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Well, we sell tickets in advance, and having an extra person to check them at the door as people arrive would be good.",
+"cov": 1.0,
+"t0": 359.4,
+"t1": 368.32
+},
+{
+"p": 1,
+"sp": "",
+"tx": "It can be quite a bottleneck if everyone arrives at once.",
+"cov": 1.0,
+"t0": 368.96,
+"t1": 371.92
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "OK, I'm happy with that.",
+"cov": 0.8,
+"t0": 373.36,
+"t1": 374.2
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "We're also arranging a New Year's Eve party.",
+"cov": 1.0,
+"t0": 374.96,
+"t1": 378.06
+},
+{
+"p": 1,
+"sp": "",
+"tx": "We're expecting that to be a really big event.",
+"cov": 1.0,
+"t0": 378.82,
+"t1": 381.42
+},
+{
+"p": 1,
+"sp": "",
+"tx": "So, instead of the village hall, it'll be held in the Mountfort Hotel.",
+"cov": 1.0,
+"t0": 381.42,
+"t1": 386.34
+},
+{
+"p": 1,
+"sp": "",
+"tx": "The Mountfort, M-O-U-N-T-F-O-R-T Hotel.",
+"cov": 1.0,
+"t0": 387.28,
+"t1": 397.9
+},
+{
+"p": 1,
+"sp": "",
+"tx": "It isn't in Southoe itself, but it's only a couple of miles away.",
+"cov": 0.9230769230769231,
+"t0": 398.56,
+"t1": 402.98
+},
+{
+"p": 1,
+"sp": "",
+"tx": "The hotel will be providing dinner and we've booked a band.",
+"cov": 1.0,
+"t0": 403.64,
+"t1": 407.36
+},
+{
+"p": 1,
+"sp": "",
+"tx": "The one thing we haven't got yet is a poster.",
+"cov": 1.0,
+"t0": 407.36,
+"t1": 411.34
+},
+{
+"p": 1,
+"sp": "",
+"tx": "That isn't something you could do by any chance, is it?",
+"cov": 1.0,
+"t0": 412.22,
+"t1": 415.14
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Well, actually, yes.",
+"cov": 1.0,
+"t0": 415.7,
+"t1": 417.24
+},
+{
+"p": 1,
+"sp": "",
+"tx": "Before I retired, I was a graphic designer.",
+"cov": 1.0,
+"t0": 417.88,
+"t1": 420.44
+},
+{
+"p": 1,
+"sp": "",
+"tx": "So, that's right up my street.",
+"cov": 1.0,
+"t0": 420.94,
+"t1": 422.56
+},
+{
+"p": 1,
+"sp": "Coordinator",
+"tx": "Oh, perfect.",
+"cov": 1.0,
+"t0": 423.02,
+"t1": 423.72
+},
+{
+"p": 1,
+"sp": "",
+"tx": "I'll give you the details and then perhaps you could send me a draft.",
+"cov": 1.0,
+"t0": 424.52,
+"t1": 428.58
+},
+{
+"p": 1,
+"sp": "Frank",
+"tx": "Of course.",
+"cov": 1.0,
+"t0": 429.18,
+"t1": 429.6
+},
+{
+"p": 2,
+"sp": "Nick",
+"tx": "Good morning and welcome to Oniton Hall, one of the largest estates in the area.",
+"cov": 1.0,
+"t0": 520.12,
+"t1": 526.92
+},
+{
+"p": 2,
+"sp": "",
+"tx": "My name's Nick and I'm one of the guides.",
+"cov": 1.0,
+"t0": 527.64,
+"t1": 530.24
+},
+{
+"p": 2,
+"sp": "",
+"tx": "I'll give you a brief introduction to the estate while you're sitting down and then we'll walk round.",
+"cov": 1.0,
+"t0": 531.22,
+"t1": 537.24
+},
+{
+"p": 2,
+"sp": "",
+"tx": "The estate consists of the house, gardens, parkland, and farm, and it dates back to the 14th century.",
+"cov": 1.0,
+"t0": 538.36,
+"t1": 547.44
+},
+{
+"p": 2,
+"sp": "",
+"tx": "The original house was replaced in the late 17th century, and of course, it has had a large number of owners.",
+"cov": 1.0,
+"t0": 547.44,
+"t1": 556.3
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Almost all of them have left their mark, generally by adding new rooms like the ballroom and conservatory or by demolishing others.",
+"cov": 1.0,
+"t0": 557.18,
+"t1": 568.48
+},
+{
+"p": 2,
+"sp": "",
+"tx": "The farm looks much as it's always done, although the current owner has done a great deal of work to the flower beds.",
+"cov": 1.0,
+"t0": 569.48,
+"t1": 577.92
+},
+{
+"p": 2,
+"sp": "",
+"tx": "In the 17th century, the estate was owned by a very wealthy man called Sir Edward Downes.",
+"cov": 0.9411764705882353,
+"t0": 578.98,
+"t1": 585.8
+},
+{
+"p": 2,
+"sp": "",
+"tx": "His intention was to escape from the world of politics after years as an active politician and to build a new house worthy of his big collection of books, paintings, and sculptures.",
+"cov": 1.0,
+"t0": 587.48,
+"t1": 602.44
+},
+{
+"p": 2,
+"sp": "",
+"tx": "He broke off contact with his former political allies and hosted meetings of creative and literary people like painters and poets.",
+"cov": 1.0,
+"t0": 603.92,
+"t1": 614.0
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Unusually for his time, he didn't care whether his guests were rich or poor as long as they had talent.",
+"cov": 1.0,
+"t0": 615.56,
+"t1": 623.96
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Big houses like Oniton had dozens of servants until the 1920s or 30s and we've tried to show what their working lives were like.",
+"cov": 1.0,
+"t0": 625.18,
+"t1": 637.86
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Photographs of course don't give much of an idea.",
+"cov": 1.0,
+"t0": 638.84,
+"t1": 642.12
+},
+{
+"p": 2,
+"sp": "",
+"tx": "So instead, as you go around the house, you'll see volunteers dressed up as 19th-century servants going about their work.",
+"cov": 0.9523809523809523,
+"t0": 642.86,
+"t1": 652.6
+},
+{
+"p": 2,
+"sp": "",
+"tx": "They'll explain what they're doing and tell you their recipes or what tools they're using.",
+"cov": 1.0,
+"t0": 653.86,
+"t1": 661.0
+},
+{
+"p": 2,
+"sp": "",
+"tx": "We've just introduced this feature to replace the audio guide we used to have available.",
+"cov": 1.0,
+"t0": 662.02,
+"t1": 668.4
+},
+{
+"p": 2,
+"sp": "",
+"tx": "I see there are a number of children here with you today.",
+"cov": 1.0,
+"t0": 669.96,
+"t1": 673.4
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Well, we have several activities especially for children, like dressing up in the sorts of clothes that children wore in the past.",
+"cov": 1.0,
+"t0": 673.4,
+"t1": 683.8
+},
+{
+"p": 2,
+"sp": "",
+"tx": "And as it's a fine day, some of you will probably want to play in the adventure playground.",
+"cov": 1.0,
+"t0": 684.86,
+"t1": 690.86
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Our latest addition is child-sized tractors that you can drive around the grounds.",
+"cov": 0.9285714285714286,
+"t0": 692.4,
+"t1": 698.98
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Now, moving on to the farm part of the estate, where there's plenty to do.",
+"cov": 0.8666666666666667,
+"t0": 738.94,
+"t1": 753.08
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Most of the buildings date from the 18th century, so you can really step back into an agricultural past.",
+"cov": 1.0,
+"t0": 753.08,
+"t1": 762.7
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Until recently, the dairy was where milk from the cows was turned into cheese.",
+"cov": 1.0,
+"t0": 764.64,
+"t1": 771.14
+},
+{
+"p": 2,
+"sp": "",
+"tx": "It's now the place to go for lunch or afternoon tea or just a cup of coffee and a slice of homemade cake.",
+"cov": 1.0,
+"t0": 772.14,
+"t1": 780.3
+},
+{
+"p": 2,
+"sp": "",
+"tx": "The big stone building that dominates the farm is the large barn.",
+"cov": 1.0,
+"t0": 780.3,
+"t1": 786.26
+},
+{
+"p": 2,
+"sp": "",
+"tx": "And in here is our collection of agricultural tools.",
+"cov": 1.0,
+"t0": 787.18,
+"t1": 790.78
+},
+{
+"p": 2,
+"sp": "",
+"tx": "These were used in the past to plough the earth, sow seeds, make gates, and much more.",
+"cov": 0.9411764705882353,
+"t0": 791.78,
+"t1": 798.94
+},
+{
+"p": 2,
+"sp": "",
+"tx": "There's a small barn, also made of stone, where you can groom the donkeys and horses to keep their coats clean.",
+"cov": 1.0,
+"t0": 800.26,
+"t1": 808.22
+},
+{
+"p": 2,
+"sp": "",
+"tx": "They really seem to enjoy having it done and children love grooming them.",
+"cov": 1.0,
+"t0": 808.22,
+"t1": 814.32
+},
+{
+"p": 2,
+"sp": "",
+"tx": "The horses no longer live in the stables, which instead is the place to go to buy gifts, books, our own jams and pickles, and clothes and blankets made of wool from our sheep.",
+"cov": 1.0,
+"t0": 815.36,
+"t1": 829.64
+},
+{
+"p": 2,
+"sp": "",
+"tx": "Outside the shed, which is the only brick building, you can climb into a horse-drawn carriage for a lovely relaxing tour of the park and farm.",
+"cov": 1.0,
+"t0": 830.8,
+"t1": 841.76
+},
+{
+"p": 2,
+"sp": "",
+"tx": "The carriages are well over 100 years old.",
+"cov": 0.875,
+"t0": 842.66,
+"t1": 846.1
+},
+{
+"p": 2,
+"sp": "",
+"tx": "And finally, the parkland, which was laid out in the 18th century with a lake and trees that are now well established.",
+"cov": 1.0,
+"t0": 847.58,
+"t1": 857.02
+},
+{
+"p": 2,
+"sp": "",
+"tx": "You'll see types of cattle and sheep that are hardly ever found on farms these days.",
+"cov": 1.0,
+"t0": 857.02,
+"t1": 863.48
+},
+{
+"p": 2,
+"sp": "",
+"tx": "We're helping to preserve them to stop their numbers falling further.",
+"cov": 1.0,
+"t0": 864.3,
+"t1": 868.58
+},
+{
+"p": 2,
+"sp": "",
+"tx": "OK. Well, if you'd like to come with me, we will start.",
+"cov": 0.9166666666666666,
+"t0": 870.8,
+"t1": 875.02
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "Did you make notes while you were watching the performances of Romeo and Juliet, Gemma?",
+"cov": 1.0,
+"t0": 949.3,
+"t1": 954.2
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Yes, I did.",
+"cov": 1.0,
+"t0": 954.42,
+"t1": 955.36
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I found it quite hard though.",
+"cov": 1.0,
+"t0": 955.88,
+"t1": 957.6
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I kept getting too involved in the play.",
+"cov": 1.0,
+"t0": 958.06,
+"t1": 959.96
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "Me, too.",
+"cov": 1.0,
+"t0": 959.96,
+"t1": 960.76
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I ended up not taking notes.",
+"cov": 1.0,
+"t0": 961.46,
+"t1": 963.0
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I wrote down my impressions when I got home.",
+"cov": 1.0,
+"t0": 963.84,
+"t1": 965.72
+},
+{
+"p": 3,
+"sp": "",
+"tx": "Do you mind if I check a few things with you in case I've missed anything?",
+"cov": 1.0,
+"t0": 966.74,
+"t1": 970.26
+},
+{
+"p": 3,
+"sp": "",
+"tx": "And I've also got some questions about our assignment.",
+"cov": 1.0,
+"t0": 970.96,
+"t1": 973.74
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "No, it's good to talk things through.",
+"cov": 1.0,
+"t0": 974.24,
+"t1": 976.64
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I may have missed things, too.",
+"cov": 1.0,
+"t0": 977.16,
+"t1": 978.64
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "OK, great.",
+"cov": 0.5,
+"t0": 979.5,
+"t1": 979.66
+},
+{
+"p": 3,
+"sp": "",
+"tx": "So, first of all, I'm not sure how much information we should include in our reviews.",
+"cov": 1.0,
+"t0": 980.64,
+"t1": 985.56
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Right.",
+"cov": 1.0,
+"t0": 985.56,
+"t1": 986.4
+},
+{
+"p": 3,
+"sp": "",
+"tx": "Well, I don't think we need to describe what happens, especially as Romeo and Juliet is one of Shakespeare's most well-known plays.",
+"cov": 1.0,
+"t0": 987.04,
+"t1": 995.3
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "Yeah, everyone knows the story.",
+"cov": 1.0,
+"t0": 995.76,
+"t1": 997.64
+},
+{
+"p": 3,
+"sp": "",
+"tx": "In an essay, we'd focus on the poetry and Shakespeare's use of imagery, etc., but that isn't really relevant in a review.",
+"cov": 0.9545454545454546,
+"t0": 998.54,
+"t1": 1005.74
+},
+{
+"p": 3,
+"sp": "",
+"tx": "We're supposed to focus on how effective this particular production is.",
+"cov": 1.0,
+"t0": 1006.78,
+"t1": 1010.8
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "We should say what made it a success or a failure.",
+"cov": 1.0,
+"t0": 1012.28,
+"t1": 1015.34
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "And part of that means talking about the emotional impact the performance had on us.",
+"cov": 1.0,
+"t0": 1015.96,
+"t1": 1020.42
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I think that's important.",
+"cov": 1.0,
+"t0": 1020.7,
+"t1": 1021.64
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Yes.",
+"cov": 1.0,
+"t0": 1022.08,
+"t1": 1022.32
+},
+{
+"p": 3,
+"sp": "",
+"tx": "And we should definitely mention how well the director handled important bits of the play, like when Romeo climbs onto Juliet's balcony …",
+"cov": 1.0,
+"t0": 1022.9,
+"t1": 1031.92
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "… and the fight between Mercutio and Tybalt.",
+"cov": 0.8571428571428571,
+"t0": 1032.42,
+"t1": 1034.14
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Yes.",
+"cov": 1.0,
+"t0": 1034.5,
+"t1": 1035.0
+},
+{
+"p": 3,
+"sp": "",
+"tx": "It would also be interesting to mention the theatre space and how the director used it, but I don't think we'll have space in 800 words.",
+"cov": 1.0,
+"t0": 1035.76,
+"t1": 1044.52
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "No. OK, that all sounds quite straightforward.",
+"cov": 0.8571428571428571,
+"t0": 1044.8,
+"t1": 1048.14
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "So, what about the Emporium Theatre's production of the play?",
+"cov": 1.0,
+"t0": 1115.74,
+"t1": 1119.58
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "I thought some things worked really well, but there were some problems, too.",
+"cov": 1.0,
+"t0": 1119.58,
+"t1": 1124.64
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "Yeah.",
+"cov": 1.0,
+"t0": 1125.02,
+"t1": 1125.3
+},
+{
+"p": 3,
+"sp": "",
+"tx": "What about the set, for example?",
+"cov": 1.0,
+"t0": 1125.86,
+"t1": 1127.88
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "I think it was visually really stunning.",
+"cov": 1.0,
+"t0": 1128.36,
+"t1": 1130.98
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I'd say that was probably the most memorable thing about this production.",
+"cov": 1.0,
+"t0": 1131.7,
+"t1": 1135.26
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "You're right.",
+"cov": 1.0,
+"t0": 1135.68,
+"t1": 1136.08
+},
+{
+"p": 3,
+"sp": "",
+"tx": "The set design was really amazing, but actually, I have seen similar ideas used in other productions.",
+"cov": 1.0,
+"t0": 1136.64,
+"t1": 1142.82
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "What about the lighting?",
+"cov": 1.0,
+"t0": 1144.18,
+"t1": 1145.4
+},
+{
+"p": 3,
+"sp": "",
+"tx": "Some of the scenes were so dimly lit, it was quite hard to see.",
+"cov": 1.0,
+"t0": 1146.22,
+"t1": 1149.84
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "I didn't dislike it.",
+"cov": 1.0,
+"t0": 1150.28,
+"t1": 1151.7
+},
+{
+"p": 3,
+"sp": "",
+"tx": "It helped to change the mood of the quieter scenes.",
+"cov": 1.0,
+"t0": 1152.2,
+"t1": 1155.02
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "That's a good point.",
+"cov": 1.0,
+"t0": 1155.46,
+"t1": 1156.26
+},
+{
+"p": 3,
+"sp": "",
+"tx": "What did you think of the costumes?",
+"cov": 1.0,
+"t0": 1157.04,
+"t1": 1158.28
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "I was a bit surprised by the contemporary dress, I must say.",
+"cov": 1.0,
+"t0": 1159.2,
+"t1": 1162.6
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Yeah, I think it worked well, but I'd assumed it would be more conventional.",
+"cov": 1.0,
+"t0": 1162.96,
+"t1": 1167.0
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "Me, too.",
+"cov": 1.0,
+"t0": 1167.44,
+"t1": 1167.78
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I liked the music at the beginning and I thought the musicians were brilliant, but I thought they were wasted because the music didn't have much impact in Acts 2 and 3.",
+"cov": 0.9375,
+"t0": 1168.4,
+"t1": 1178.98
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Yes, that was a shame.",
+"cov": 1.0,
+"t0": 1179.48,
+"t1": 1180.46
+},
+{
+"p": 3,
+"sp": "",
+"tx": "One problem with this production was that the actors didn't deliver the lines that well.",
+"cov": 1.0,
+"t0": 1181.08,
+"t1": 1185.7
+},
+{
+"p": 3,
+"sp": "",
+"tx": "They were speaking too fast.",
+"cov": 1.0,
+"t0": 1186.12,
+"t1": 1187.58
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "It was a problem, I agree.",
+"cov": 1.0,
+"t0": 1188.04,
+"t1": 1189.2
+},
+{
+"p": 3,
+"sp": "",
+"tx": "But I thought it was because they weren't speaking loudly enough, especially at key points in the play.",
+"cov": 1.0,
+"t0": 1189.9,
+"t1": 1194.88
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "I actually didn't have a problem with that.",
+"cov": 1.0,
+"t0": 1195.5,
+"t1": 1197.62
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "It's been an interesting experience watching different versions of Romeo and Juliet, hasn't it?",
+"cov": 1.0,
+"t0": 1198.52,
+"t1": 1203.26
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Definitely.",
+"cov": 1.0,
+"t0": 1203.42,
+"t1": 1203.86
+},
+{
+"p": 3,
+"sp": "",
+"tx": "It's made me realise how relevant the play still is.",
+"cov": 1.0,
+"t0": 1204.54,
+"t1": 1207.92
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "Right.",
+"cov": 1.0,
+"t0": 1208.08,
+"t1": 1208.26
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I mean, a lot's changed since Shakespeare's time, but in many ways, nothing's changed.",
+"cov": 1.0,
+"t0": 1208.8,
+"t1": 1212.76
+},
+{
+"p": 3,
+"sp": "",
+"tx": "There are always disagreements and tension between teenagers and their parents.",
+"cov": 1.0,
+"t0": 1213.54,
+"t1": 1217.62
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Yes, that's something all young people can relate to, more than the violence and the extreme emotions in the play.",
+"cov": 1.0,
+"t0": 1217.92,
+"t1": 1225.34
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "How did you find watching it in translation?",
+"cov": 1.0,
+"t0": 1226.18,
+"t1": 1228.18
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Really interesting.",
+"cov": 1.0,
+"t0": 1229.0,
+"t1": 1229.78
+},
+{
+"p": 3,
+"sp": "",
+"tx": "I expected to find it more challenging, but I could follow the story pretty well.",
+"cov": 1.0,
+"t0": 1230.82,
+"t1": 1235.36
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "I stopped worrying about not being able to understand all the words and focused on the actors' expressions.",
+"cov": 1.0,
+"t0": 1235.96,
+"t1": 1240.86
+},
+{
+"p": 3,
+"sp": "",
+"tx": "The ending was pretty powerful.",
+"cov": 1.0,
+"t0": 1241.98,
+"t1": 1243.28
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "Yes, that somehow intensified the emotion for me.",
+"cov": 1.0,
+"t0": 1243.58,
+"t1": 1247.44
+},
+{
+"p": 3,
+"sp": "",
+"tx": "Did you know Shakespeare has been translated into more languages than any other writer?",
+"cov": 0.8571428571428571,
+"t0": 1248.04,
+"t1": 1252.76
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "What's the reason for his international appeal, do you think?",
+"cov": 1.0,
+"t0": 1254.26,
+"t1": 1257.58
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "I was reading that it's because his plays are about basic themes that people everywhere are familiar with.",
+"cov": 1.0,
+"t0": 1258.16,
+"t1": 1264.02
+},
+{
+"p": 3,
+"sp": "Male student",
+"tx": "Yeah.",
+"cov": 1.0,
+"t0": 1264.24,
+"t1": 1264.56
+},
+{
+"p": 3,
+"sp": "",
+"tx": "And they can also be understood on different levels.",
+"cov": 1.0,
+"t0": 1265.32,
+"t1": 1267.96
+},
+{
+"p": 3,
+"sp": "",
+"tx": "The characters have such depth …",
+"cov": 1.0,
+"t0": 1268.72,
+"t1": 1270.2
+},
+{
+"p": 3,
+"sp": "Gemma",
+"tx": "… right, which allows directors to experiment and find new angles.",
+"cov": 1.0,
+"t0": 1270.54,
+"t1": 1274.62
+},
+{
+"p": 3,
+"sp": "",
+"tx": "That's really important because …",
+"cov": 0.75,
+"t0": 1275.22,
+"t1": 1276.34
+},
+{
+"p": 4,
+"sp": "Lecturer",
+"tx": "Right everyone, let's make a start.",
+"cov": 1.0,
+"t0": 1391.74,
+"t1": 1394.88
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Over the past few sessions, we've been considering the reasons why some world languages are in decline.",
+"cov": 1.0,
+"t0": 1395.86,
+"t1": 1401.92
+},
+{
+"p": 4,
+"sp": "",
+"tx": "And today, I'm going to introduce another factor that affects languages and the speakers of those languages.",
+"cov": 1.0,
+"t0": 1402.96,
+"t1": 1408.46
+},
+{
+"p": 4,
+"sp": "",
+"tx": "And that's technology, and in particular, digital technology.",
+"cov": 1.0,
+"t0": 1409.26,
+"t1": 1412.8
+},
+{
+"p": 4,
+"sp": "",
+"tx": "In order to illustrate its effect, I'm going to focus on the Icelandic language, which is spoken by around 321,000 people, most of whom live in Iceland, an island in the North Atlantic Ocean.",
+"cov": 1.0,
+"t0": 1413.58,
+"t1": 1427.52
+},
+{
+"p": 4,
+"sp": "",
+"tx": "The problem for this language is not the number of speakers, even though this number is small, nor is it about losing words to other languages such as English.",
+"cov": 1.0,
+"t0": 1428.74,
+"t1": 1438.2
+},
+{
+"p": 4,
+"sp": "",
+"tx": "In fact, the vocabulary of Icelandic is continually increasing because when speakers need a new word for something, they tend to create one rather than borrowing from another language.",
+"cov": 1.0,
+"t0": 1439.1,
+"t1": 1450.62
+},
+{
+"p": 4,
+"sp": "",
+"tx": "All this makes Icelandic quite a special language.",
+"cov": 1.0,
+"t0": 1451.6,
+"t1": 1454.34
+},
+{
+"p": 4,
+"sp": "",
+"tx": "It's changed very little in the past millennium.",
+"cov": 1.0,
+"t0": 1455.26,
+"t1": 1457.14
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Yet, it can handle 21st-century concepts related to the use of computers and digital technology.",
+"cov": 1.0,
+"t0": 1457.7,
+"t1": 1463.78
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Take for example the word for web browser.",
+"cov": 1.0,
+"t0": 1464.6,
+"t1": 1467.22
+},
+{
+"p": 4,
+"sp": "",
+"tx": "This is vafri in Icelandic, which comes from the verb to wander.",
+"cov": 1.0,
+"t0": 1468.1,
+"t1": 1472.38
+},
+{
+"p": 4,
+"sp": "",
+"tx": "I can't think of a more appropriate term because that's exactly what you do mentally when you browse the internet.",
+"cov": 1.0,
+"t0": 1473.5,
+"t1": 1478.58
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Then there's an Icelandic word for podcast, which is too hard to pronounce, and so on.",
+"cov": 1.0,
+"t0": 1479.58,
+"t1": 1485.12
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Icelandic then is alive and growing.",
+"cov": 1.0,
+"t0": 1486.22,
+"t1": 1488.38
+},
+{
+"p": 4,
+"sp": "",
+"tx": "But – and it's a big but – young Icelanders spend a great deal of time in the digital world, and this world is predominantly English.",
+"cov": 0.9583333333333334,
+"t0": 1488.74,
+"t1": 1496.56
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Think about smartphones.",
+"cov": 0.6666666666666666,
+"t0": 1497.8,
+"t1": 1498.38
+},
+{
+"p": 4,
+"sp": "",
+"tx": "They didn't even exist until comparatively recently, but today young people use them all the time to read books, watch TV or films, play games, listen to music, and so on.",
+"cov": 1.0,
+"t0": 1500.12,
+"t1": 1511.76
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Obviously, this is a good thing in many respects because it promotes their bilingual skills.",
+"cov": 1.0,
+"t0": 1512.7,
+"t1": 1518.16
+},
+{
+"p": 4,
+"sp": "",
+"tx": "But the extent of the influence of English in the virtual world is staggering, and it's all happening really fast.",
+"cov": 1.0,
+"t0": 1519.04,
+"t1": 1524.8
+},
+{
+"p": 4,
+"sp": "",
+"tx": "For their parents and grandparents, the change is less concerning because they already have their native speaker skills in Icelandic.",
+"cov": 1.0,
+"t0": 1526.3,
+"t1": 1532.5
+},
+{
+"p": 4,
+"sp": "",
+"tx": "But for young speakers, well, the outcome is a little troubling.",
+"cov": 1.0,
+"t0": 1533.36,
+"t1": 1537.5
+},
+{
+"p": 4,
+"sp": "",
+"tx": "For example, teachers have found that playground conversations in Icelandic secondary schools can be conducted entirely in English, while teachers of much younger children have reported situations where their classes find it easier to say what is in a picture using English rather than Icelandic.",
+"cov": 1.0,
+"t0": 1537.5,
+"t1": 1555.44
+},
+{
+"p": 4,
+"sp": "",
+"tx": "The very real and worrying consequence of all this is that the young generation in Iceland is at risk of losing its mother tongue.",
+"cov": 1.0,
+"t0": 1556.64,
+"t1": 1564.34
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Of course, this is happening to other European languages too.",
+"cov": 1.0,
+"t0": 1569.4,
+"t1": 1573.2
+},
+{
+"p": 4,
+"sp": "",
+"tx": "But while internet companies might be willing to offer, say, French options in their systems, it's much harder for them to justify the expense of doing the same for a language that has a population the size of a French town such as Nice.",
+"cov": 1.0,
+"t0": 1574.02,
+"t1": 1587.4
+},
+{
+"p": 4,
+"sp": "",
+"tx": "The other drawback of Icelandic is the grammar, which is significantly more complex than in most languages.",
+"cov": 1.0,
+"t0": 1588.3,
+"t1": 1594.62
+},
+{
+"p": 4,
+"sp": "",
+"tx": "At the moment, the tech giants are simply not interested in tackling this.",
+"cov": 1.0,
+"t0": 1595.4,
+"t1": 1599.94
+},
+{
+"p": 4,
+"sp": "",
+"tx": "So, what is the Icelandic government doing about this?",
+"cov": 1.0,
+"t0": 1600.66,
+"t1": 1604.3
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Well, large sums of money are being allocated to a language technology fund that it is hoped will lead to the development of Icelandic-sourced apps and other social media and digital systems.",
+"cov": 1.0,
+"t0": 1605.12,
+"t1": 1616.36
+},
+{
+"p": 4,
+"sp": "",
+"tx": "But clearly, this is going to be an uphill struggle.",
+"cov": 1.0,
+"t0": 1616.96,
+"t1": 1619.6
+},
+{
+"p": 4,
+"sp": "",
+"tx": "On the positive side, they know that Icelandic is still the official language of education and government.",
+"cov": 1.0,
+"t0": 1620.22,
+"t1": 1626.28
+},
+{
+"p": 4,
+"sp": "",
+"tx": "It has survived for well over a thousand years, and the experts predict that its future in this nation state is sound and will continue to be so.",
+"cov": 0.9642857142857143,
+"t0": 1627.22,
+"t1": 1636.14
+},
+{
+"p": 4,
+"sp": "",
+"tx": "However, there's no doubt that it's becoming an inevitable second choice in young people's lives.",
+"cov": 1.0,
+"t0": 1637.04,
+"t1": 1642.6
+},
+{
+"p": 4,
+"sp": "",
+"tx": "This raises important questions: when you consider how much of the past is tied up in language, will young Icelanders lose their sense of their own identity?",
+"cov": 1.0,
+"t0": 1643.58,
+"t1": 1653.44
+},
+{
+"p": 4,
+"sp": "",
+"tx": "Another issue that concerns the government of Iceland is this: if children are learning two languages through different routes, neither of which they are fully fluent in, will they be able to express themselves properly?",
+"cov": 1.0,
+"t0": 1654.3,
+"t1": 1667.3
+}
+]

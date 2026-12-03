@@ -84,7 +84,7 @@ window.I8_SCORE = function(week, attempts, essays, trans){
   });
   var tk = Object.keys(tr).sort();
   var dich = tk.length ? { main: tk.map(function(k){ return tr[k]; }).join(' · '), sub: tk.join(' · ') } : null;
-  var LW = { 1: ['listening', 'dictation', 'dictation3', 'dictation4', 'Cam 20 T1', 'dictation2'], 2: ['w2listening', 'w2dict1', 'w2dict3', 'w2dict4', 'Cam 20 T2', 'w2dict2'], 3: ['w3listening', 'w3dict1', 'w3dict3', 'w3dict4', 'Cam 21 T3', 'w3dict2'] }[week] || [];
+  var LW = { 1: ['listening', 'dictation', 'dictation3', 'dictation4', 'Cam 20 T1', 'dictation2'], 2: ['w2listening', 'w2dict1', 'w2dict3', 'w2dict4', 'Cam 20 T2', 'w2dict2'], 3: ['w3listening', 'w3dict1', 'w3dict3', 'w3dict4', 'Cam 21 T3', 'w3dict2'], 4: ['w4listening', 'w4dict1', 'w4dict3', 'w4dict4', 'Cam 17 T2', 'w4dict2'] }[week] || [];
   var lis = best[LW[0]], dk = [[LW[1], 'P1'], [LW[5], 'P2'], [LW[2], 'P3'], [LW[3], 'P4']].filter(function(x){ return x[0] && best[x[0]]; });
   var listening = (lis || dk.length) ? { main: lis ? lis.score + '/' + lis.total + (typeof lis.score2 === 'number' && lis.score2 > lis.score ? ' → ' + lis.score2 : '') : '—', sub: [lis ? LW[4] + (typeof lis.score2 === 'number' && lis.score2 > lis.score ? ' · tự sửa lên ' + lis.score2 : '') : ''].concat(dk.map(function(x){ return 'Chép CT ' + x[1] + ' ' + best[x[0]].score + '/' + best[x[0]].total; })).filter(Boolean).join(' · ') } : null;
   return { reading: reading, listening: listening, writing: writing, dich: dich };
