@@ -105,3 +105,7 @@
   .td-nb .td-t{font-size:15px}
   #rmQuest .qs-list{grid-template-columns:1fr}
 }
+
+/* ---------- 8. Sidebar order: Weekly Roadmap first, then Practice ---------- */
+body.dash .dsb-nav #tabRoad{order:-2}
+body.dash .dsb-nav #tabPractice{order:-1}
