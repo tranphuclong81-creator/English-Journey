@@ -5,7 +5,8 @@
    - Chỉ có link YouTube: trang không nhúng được YouTube nên chỉ biết em bấm mở và thời gian em rời trang rồi quay lại (ước lượng, est = true). */
 (function(){
   var VIDS = [
-    { id: 'cam19t2p3v3', sec: 'w3r3', label: 'Cam 19 · Test 2 · Passage 3', yt: 'https://www.youtube.com/watch?v=AXLGGEo3jYc', file: '', dur: 1307 }
+    { id: 'cam19t2p3v3', sec: 'w3r3', label: 'Cam 19 · Test 2 · Passage 3', yt: 'https://www.youtube.com/watch?v=AXLGGEo3jYc', file: '', dur: 1307 },
+    { id: 'cam20t3p3v2', sec: 'w2r3', label: 'Cam 20 · Test 3 · Passage 3', yt: 'https://www.youtube.com/watch?v=qq0W046bXEM', file: '', dur: 1962 }
   ];
   window.I8_VIDEOS = VIDS;
   var db = null, myId = null, isOwner = false, done = {}, cards = [];
