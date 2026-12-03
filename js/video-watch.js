@@ -4,7 +4,9 @@
    - Có file video của trang (file: 'video/xxx.mp4'): đo chính xác từng phút (m).
    - Chỉ có link YouTube: trang không nhúng được YouTube nên chỉ biết em bấm mở và thời gian em rời trang rồi quay lại (ước lượng, est = true). */
 (function(){
-  var VIDS = []; /* đã gỡ video Cam 19 Test 2 Passage 3; thêm lại ở đây khi cần */
+  var VIDS = [
+    { id: 'cam19t2p3v3', sec: 'w3r3', label: 'Cam 19 · Test 2 · Passage 3', yt: 'https://www.youtube.com/watch?v=AXLGGEo3jYc', file: '', dur: 1307 }
+  ];
   window.I8_VIDEOS = VIDS;
   var db = null, myId = null, isOwner = false, done = {}, cards = [];
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
