@@ -460,8 +460,9 @@
   function top(title, sub, back){
     return '<button type="button" class="pr-back" data-mp="' + back + '">‹ ' + (back === 'hub' ? 'Quay lại ' + LTITLE : back === 'list' ? 'Quay lại Map' : 'Chọn cuốn Cambridge') + '</button><h3 class="mp-ttl">' + title + '</h3><p class="mp-sub">' + sub + '</p>';
   }
-  var back0 = null, LESSONS = [];
+  var back0 = null, LESSONS = [], CURL = null;
   function use(L){
+    CURL = L;
     if(AUD !== L.aud){ silence(); A = null; }
     MAP = L.img; AUD = L.aud; BESTK = L.best; TOPICS = L.topics; S = L.S; QS = L.QS; LETTERS = L.letters; HOT = L.hot; ZOOM = L.zoom; FOC = L.foc; REL = L.rel || [];
     MW = L.W; MH = L.H; DUR = L.dur; LTITLE = L.title; LSUB = L.sub; CARDX = L.cardX; CARDY = L.cardY; CARDSC = L.cardS || 1; DIMC = L.dimC || '#f3edda'; pv = null;
@@ -478,7 +479,8 @@
     silence(); var b = null; try{ b = JSON.parse(localStorage.getItem(BESTK) || 'null'); }catch(e){}
     host.innerHTML = '<div class="mp-wrap">' + top('Map · ' + LTITLE, LSUB + ' · ' + QS.length + ' câu nối vị trí với chữ cái ' + LETTERS[0] + '–' + LETTERS[LETTERS.length - 1], 'list') +
       '<div class="mp-mode"><button type="button" class="pr-card" data-mp="exam"><span class="pr-tx"><b>1 · Thi thật</b><span>Nghe một lần, không phụ đề, nối ' + QS.length + ' địa điểm với chữ cái trên bản đồ như đề IELTS Listening.</span><i>' + QS.length + ' câu' + (b ? ' · tốt nhất ' + b[0] + '/' + b[1] : '') + '</i></span><span class="pr-go">›</span></button>' +
-      '<button type="button" class="pr-card" data-mp="prac"><span class="pr-tx"><b>2 · Luyện tập</b><span>Xem nhân vật di chuyển trên bản đồ theo từng câu trong audio, có phụ đề tiếng Anh và tiếng Việt, bấm vào câu hoặc địa điểm để nghe lại.</span><i>' + S.length + ' câu nghe</i></span><span class="pr-go">›</span></button></div></div>';
+      '<button type="button" class="pr-card" data-mp="prac"><span class="pr-tx"><b>2 · Luyện tập</b><span>Xem nhân vật di chuyển trên bản đồ theo từng câu trong audio, có phụ đề tiếng Anh và tiếng Việt, bấm vào câu hoặc địa điểm để nghe lại.</span><i>' + S.length + ' câu nghe</i></span><span class="pr-go">›</span></button>' +
+      (window.I8_MAPNAV && I8_MAPNAV.has(CURL) ? '<button type="button" class="pr-card" data-mp="nav"><span class="pr-tx"><b>3 · Tự tìm đường</b><span>Nghe chỉ đường, xem các địa điểm mốc hiện lên bản đồ, rồi tự bấm đi thẳng, rẽ trái, rẽ phải để tìm tới nơi và chọn đúng chữ cái.</span><i>' + QS.length + ' câu · tự đi</i></span><span class="pr-go">›</span></button>' : '') + '</div></div>';
     try{ if(window.I8_ACT) I8_ACT.practice(null); }catch(e){}
   }
 
@@ -642,6 +644,7 @@
     else if(m === 'hub') hub();
     else if(m === 'exam') exam();
     else if(m === 'prac'){ var tk = LTITLE, tn = Date.now(); if(!PL.last[tk] || tn - PL.last[tk] > 600000){ PL.last[tk] = tn; plog({ title: LTITLE, mode: 'prac' }); } prac(); }
+    else if(m === 'nav'){ silence(); if(window.I8_MAPNAV) I8_MAPNAV.open(host, CURL); }
     else if(m === 'xstart') xStart(b);
     else if(m === 'xsub') xSubmit();
     else if(m === 'clip') clip(+b.getAttribute('data-i'));
