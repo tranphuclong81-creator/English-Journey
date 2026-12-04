@@ -74,6 +74,16 @@ var LES={
   {k:'outlet',g:7,l:'➡️ rời bộ lọc qua ống xả (outlet pipe)',a:[/outlet pipe|leaves|exits?|flows out/],h:'It leaves the filter through an outlet pipe.'},
   {k:'storage',g:8,l:'🛢️ ống dẫn nước đã lọc đến thùng chứa (storage container)',a:[/storage|stored|carries|carried/],h:'A pipe carries the filtered water to a storage container.'},
   {k:'bucket',g:9,l:'🪣 lấy nước qua vòi vào xô (outlet tap, bucket)',a:[/bucket|outlet tap/],h:'Finally, the water is taken through an outlet tap into a bucket.'}]},
+ plastic:{min:5,steps:'nine stages',ideas:[
+  {k:'shop',g:1,l:'🏪 sản phẩm nhựa được bán ở cửa hàng (sold in shops)',a:[/\bshops?\b|\bsold\b|\bstores?\b/],h:'First, plastic products are sold in shops.'},
+  {k:'buy',g:2,l:'🛒 người tiêu dùng mua và dùng (bought and used)',a:[/bought|\bbuy|purchas/,/\bused?\b|consum/],h:'These products are then bought and used by consumers.'},
+  {k:'rubbish',g:3,l:'🗑️ túi nilon và rác bị vứt đi (bags and rubbish, thrown away)',a:[/rubbish|\bbags?\b|thrown|discard|waste/],h:'After use, plastic bags and other rubbish are thrown away.'},
+  {k:'landfill',g:4,l:'🏔️ rác nằm ở bãi chôn rác (landfill)',a:[/landfill|buried|dump/],h:'This waste ends up in landfill, where it is buried.'},
+  {k:'collect',g:5,l:'♻️ chai nhựa được thu gom (bottles, collected)',a:[/collect|gathered/],h:'Meanwhile, the used plastic bottles are collected.'},
+  {k:'sort',g:6,l:'🏭 được phân loại ở nhà phân loại (sorting house, sorted)',a:[/sort/],h:'Next, they are taken to a sorting house, where they are sorted.'},
+  {k:'transport',g:7,l:'🚚 chở bằng xe tải đến nhà máy (transported by lorry)',a:[/transport|lorr|truck|driven|deliver|carried/],h:'After that, the sorted plastic is transported by lorry to a processing plant.'},
+  {k:'process',g:8,l:'⚙️ được xử lý, nung chảy thành sản phẩm mới (processed, melted)',a:[/process|melt|made into|turned into|recycled into/],h:'At the plant, the plastic is processed: it is melted and made into new products.'},
+  {k:'back',g:9,l:'📦 sản phẩm mới quay lại cửa hàng, vòng tuần hoàn bắt đầu lại (back to shops, cycle)',a:[/back to|return|cycle|again/],h:'Finally, the new products are delivered back to shops, and the cycle begins again.'}]},
  coconut:{min:6,steps:'eleven stages',ideas:[
   {k:'harvest',g:1,l:'🌴 dừa chín được thu hoạch (harvested)',a:[/harvest|picked|gather/],h:'First, ripe coconuts are harvested from palm trees.'},
   {k:'dehusk',g:2,l:'🥥 bóc vỏ xơ (dehusked / husks removed)',a:[/husk/],h:'Next, the coconuts are dehusked to remove the outer layer.'},
