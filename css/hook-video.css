@@ -1,0 +1,43 @@
+/* ---------- Video hook: pop-up sau khi nộp bài + thẻ mời xem ở đầu/cuối passage ---------- */
+.hk-ov{position:fixed; inset:0; z-index:100000; background:rgba(20,16,10,.62); display:grid; place-items:center; padding:16px; animation:hkIn .25s ease}
+@keyframes hkIn{from{opacity:0}}
+.hk-card{position:relative; width:min(720px,100%); max-height:calc(100vh - 32px); overflow:auto; background:#FFFBF2; color:#2B2118; border-radius:20px; padding:20px 20px 16px; box-shadow:0 20px 60px rgba(0,0,0,.35); animation:hkUp .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes hkUp{from{transform:translateY(24px) scale(.97)}}
+.hk-x{position:absolute; top:10px; right:12px; border:0; background:transparent; font-size:26px; line-height:1; color:#8A6A43; cursor:pointer; padding:4px 8px; border-radius:10px}
+.hk-x:hover{background:rgba(138,106,67,.12)}
+.hk-kick{font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#B45309}
+.hk-h{margin:4px 36px 4px 0; font-size:clamp(19px,2.6vw,24px); line-height:1.25; font-weight:800}
+.hk-s{margin:0 0 12px; font-size:14.5px; color:#6B5A45}
+.hk-stage{position:relative; border-radius:14px; overflow:hidden; background:#000; aspect-ratio:16/9}
+.hk-stage video{display:block; width:100%; height:100%; object-fit:contain; cursor:pointer; background:#F3E9D2}
+.hk-snd{position:absolute; left:12px; bottom:16px; border:0; border-radius:999px; padding:7px 14px; font:inherit; font-size:13.5px; font-weight:800; background:rgba(0,0,0,.72); color:#fff; cursor:pointer}
+.hk-big{position:absolute; inset:0; margin:auto; width:76px; height:76px; border-radius:50%; border:0; background:rgba(180,83,9,.92); color:#fff; display:grid; place-items:center; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.hk-big svg{width:36px; height:36px; margin-left:4px}
+.hk-big[hidden], .hk-snd[hidden]{display:none}
+.hk-bar{position:absolute; left:0; right:0; bottom:0; height:5px; background:rgba(255,255,255,.35)}
+.hk-bar i{display:block; height:100%; width:0; background:#F2B33D; transition:width .25s linear}
+.hk-nofile .hk-bar{display:none}
+.hk-foot{display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap}
+.hk-go{flex:1 1 260px; display:inline-flex; align-items:center; justify-content:center; gap:10px; border:0; border-radius:14px; padding:13px 18px; font:inherit; font-size:16px; font-weight:800; color:#fff; background:linear-gradient(120deg,#C2410C,#E0782F); cursor:pointer; box-shadow:0 6px 16px rgba(194,65,12,.3)}
+.hk-go svg{width:20px; height:20px}
+.hk-go:hover{filter:brightness(1.05)}
+.hk-end .hk-go{animation:hkGo 1.1s ease 3}
+@keyframes hkGo{50%{transform:scale(1.04); box-shadow:0 0 0 8px rgba(224,120,47,.25)}}
+.hk-later{border:1px solid #D8C6A6; background:transparent; color:#6B5A45; border-radius:14px; padding:12px 16px; font:inherit; font-size:14.5px; font-weight:700; cursor:pointer}
+.hk-note{margin:10px 0 0; font-size:13px; color:#8A7860; text-align:center}
+@media (prefers-reduced-motion:reduce){.hk-ov,.hk-card,.hk-end .hk-go{animation:none}}
+
+/* thẻ mời xem trong bài */
+.vw-top.hk-replaced{display:none!important}
+.hk-tease{display:flex; align-items:center; gap:14px; margin:0 0 16px; padding:10px 14px 10px 10px; border-radius:16px; cursor:pointer; background:#FFF4D6; border:2px solid #F2B33D; color:#3B2A06; transition:transform .15s, box-shadow .15s}
+.hk-tease:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(242,179,61,.3)}
+.hk-tease:focus-visible{outline:3px solid #B45309; outline-offset:2px}
+.hk-th{position:relative; flex:0 0 132px; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#F3E9D2}
+.hk-th img{width:100%; height:100%; object-fit:cover; display:block}
+.hk-tp{position:absolute; inset:0; margin:auto; width:36px; height:36px; border-radius:50%; background:rgba(180,83,9,.92); color:#fff; display:grid; place-items:center}
+.hk-tp svg{width:18px; height:18px; margin-left:2px}
+.hk-tt{display:flex; flex-direction:column; gap:2px; min-width:0}
+.hk-tt b{font-size:16px; font-weight:800}
+.hk-tt i{font-style:normal; font-size:13.5px; color:#7A5A1E}
+.hk-tease-end{margin:14px 0}
+@media (max-width:520px){ .hk-th{flex-basis:104px} .hk-tt b{font-size:15px} .hk-card{padding:16px 14px 14px} }

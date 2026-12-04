@@ -258,6 +258,7 @@
       var sent = 'idle';
       if(db && canW){ try{ db.collection('books/' + uid + '/exams').add(Object.assign({}, rec, { items: G })).then(function(){ var s = root.querySelector('.xm-sent'); if(s) s.textContent = '✔ Đã gửi kết quả cho thầy.'; }, function(){ var s = root.querySelector('.xm-sent'); if(s) s.textContent = 'Chưa gửi được cho thầy (mạng/quyền), kết quả vẫn lưu trên máy em.'; }); sent = 'sending'; }catch(e){} }
       renderResult(G, rec, sent);
+      try{ window.dispatchEvent(new CustomEvent('i8:exam-done', { detail: rec })); }catch(e){}
     }
     function renderResult(G, rec, sent){
       root.querySelectorAll('.xm-modal').forEach(function(m){ m.remove(); });
