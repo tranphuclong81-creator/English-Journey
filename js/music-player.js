@@ -24,7 +24,8 @@
     { t: 'Bài hát 60', src: 'music/bai-60.mp3', id: 60 },
     { t: 'Bài hát 61', src: 'music/bai-61.mp3', id: 61 },
     { t: 'Bài hát 62', src: 'music/bai-62.mp3', id: 62 },
-    { t: 'Bài hát 63', src: 'music/bai-63.mp3', id: 63 }
+    { t: 'Bài hát 63', src: 'music/bai-63.mp3', id: 63 },
+    { t: 'Bài hát 64', src: 'music/bai-64.mp3', id: 64 }
   ];
   var list = document.createElement('div');
   var au = new Audio(); au.preload = 'none'; var cur = -1, tries = 0;
