@@ -12,7 +12,17 @@
     { t: 'Bài hát 48', src: 'music/bai-48.mp3', id: 48 },
     { t: 'Bài hát 49', src: 'music/bai-49.mp3', id: 49 },
     { t: 'Bài hát 50', src: 'music/bai-50.mp3', id: 50 },
-    { t: 'Bài hát 51', src: 'music/bai-51.mp3', id: 51 }
+    { t: 'Bài hát 51', src: 'music/bai-51.mp3', id: 51 },
+    { t: 'Bài hát 52', src: 'music/bai-52.mp3', id: 52 },
+    { t: 'Bài hát 53', src: 'music/bai-53.mp3', id: 53 },
+    { t: 'Bài hát 54', src: 'music/bai-54.mp3', id: 54 },
+    { t: 'Bài hát 55', src: 'music/bai-55.mp3', id: 55 },
+    { t: 'Bài hát 56', src: 'music/bai-56.mp3', id: 56 },
+    { t: 'Bài hát 57', src: 'music/bai-57.mp3', id: 57 },
+    { t: 'Bài hát 58', src: 'music/bai-58.mp3', id: 58 },
+    { t: 'Bài hát 59', src: 'music/bai-59.mp3', id: 59 },
+    { t: 'Bài hát 60', src: 'music/bai-60.mp3', id: 60 },
+    { t: 'Bài hát 61', src: 'music/bai-61.mp3', id: 61 }
   ];
   var list = document.createElement('div');
   var au = new Audio(); au.preload = 'none'; var cur = -1, tries = 0;
