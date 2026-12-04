@@ -25,7 +25,8 @@
         { t: 'Hướng dẫn chung: Line · Bar · Table · Pie', d: 'Bố cục 4 đoạn dùng cho cả 4 dạng biểu đồ, cách viết Overview và chia nhóm tăng/giảm.', id: '1vcR6keg-rzySeHUp5KFDK8_j7WGkIXQx' },
         { t: 'Map (bản đồ) · Phần 1', d: 'Cách đọc 2 bản đồ, 5 khung câu cho mọi thay đổi, bài mẫu và bài tập thực hành.', id: '1z6_t2euafWCnGPZ31qZnwaGjV9WiEffa' },
         { t: 'Map (bản đồ) · Phần 2: 5 dạng đề', d: 'Năm dạng map hay gặp, mỗi dạng có cách viết và bài mẫu.', id: '1cj1VZNfYwjsH43KjvTKtf_vBn4jVLUvF' },
-        { t: 'Process (quy trình)', d: 'Cách viết 1 câu cho 1 bước, câu bị động, bố cục 4 đoạn, bài mẫu và bài tập.', id: '1QJXKQpq6D-gbWEDJG2n-s88jldt5fCau' }
+        { t: 'Process (quy trình)', d: 'Cách viết 1 câu cho 1 bước, câu bị động, bố cục 4 đoạn, bài mẫu và bài tập.', id: '1QJXKQpq6D-gbWEDJG2n-s88jldt5fCau' },
+        { t: 'Process vocabulary', d: 'Từ nối theo từng bước (mở đầu, giữa, kết thúc, khép vòng, rẽ nhánh), động từ bị động và chủ động theo dạng đề, từ vựng mở bài và overview, có bài tập và đáp án.', url: '#doc-process-vocab', ic: 'PDF' }
       ] }
     ] }
   ];
