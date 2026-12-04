@@ -84,6 +84,16 @@ var LES={
   {k:'transport',g:7,l:'🚚 chở bằng xe tải đến nhà máy (transported by lorry)',a:[/transport|lorr|truck|driven|deliver|carried/],h:'After that, the sorted plastic is transported by lorry to a processing plant.'},
   {k:'process',g:8,l:'⚙️ được xử lý, nung chảy thành sản phẩm mới (processed, melted)',a:[/process|melt|made into|turned into|recycled into/],h:'At the plant, the plastic is processed: it is melted and made into new products.'},
   {k:'back',g:9,l:'📦 sản phẩm mới quay lại cửa hàng, vòng tuần hoàn bắt đầu lại (back to shops, cycle)',a:[/back to|return|cycle|again/],h:'Finally, the new products are delivered back to shops, and the cycle begins again.'}]},
+ ethanol:{min:5,steps:'nine stages',ideas:[
+  {k:'grow',g:1,l:'🌳 cây lớn lên nhờ ánh nắng và CO₂ (grow, sunlight, carbon dioxide)',a:[/\bgrow|\bgrew/,/sun|carbon|co[2₂]|energy/],h:'First, plants and trees grow using energy from sunlight and carbon dioxide.'},
+  {k:'harvest',g:2,l:'🚜 cây được thu hoạch (harvested)',a:[/harvest/],h:'Once they are fully grown, the plants are harvested.'},
+  {k:'pre',g:3,l:'⚙️ cây được sơ chế (pre-processed)',a:[/pre-?process/],h:'Next, the harvested plants are pre-processed, where they are cut into small pieces.'},
+  {k:'cellulose',g:4,l:'🪵 tạo ra cellulose (cellulose)',a:[/cellulose/],h:'This produces cellulose, the fibrous material in plants.'},
+  {k:'process',g:5,l:'🏭 cellulose được xử lý (processed)',a:[/(?<!pre-)(?<!pre)process(ed|ing)?\b/],h:'After that, the cellulose is processed in a factory.'},
+  {k:'sugar',g:6,l:'🍬 biến thành đường (converted into sugar)',a:[/sugar/],h:'During this stage, it is converted into sugar.'},
+  {k:'microbes',g:7,l:'🦠 thêm vi khuẩn để lên men (microbes added, ferment)',a:[/microbe|bacteria|yeast|ferment/],h:'Microbes are then added to the sugar in order to ferment it.'},
+  {k:'ethanol',g:8,l:'⛽ tạo ra ethanol (ethanol is produced)',a:[/ethanol|biofuel/],h:'As a result, ethanol, a type of biofuel, is produced.'},
+  {k:'fuel',g:9,l:'🚗 làm nhiên liệu cho xe, thải CO₂, vòng lặp lại (fuel, release CO₂, cycle)',a:[/fuel|\bcars?\b|vehicle|plane|lorr|truck/,/carbon|co[2₂]|releas|emit|cycle|again/],h:'Finally, ethanol is used as fuel for cars, lorries and planes, which release carbon dioxide, and the cycle begins again.'}]},
  coconut:{min:6,steps:'eleven stages',ideas:[
   {k:'harvest',g:1,l:'🌴 dừa chín được thu hoạch (harvested)',a:[/harvest|picked|gather/],h:'First, ripe coconuts are harvested from palm trees.'},
   {k:'dehusk',g:2,l:'🥥 bóc vỏ xơ (dehusked / husks removed)',a:[/husk/],h:'Next, the coconuts are dehusked to remove the outer layer.'},
