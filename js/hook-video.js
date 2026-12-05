@@ -36,7 +36,6 @@
     S.cta++; keep(H, S);
     var v = (window.I8_VIDEOS || []).filter(function(x){ return x.id === H.vid; })[0];
     if(window.I8_VIDEO_TRACK) window.I8_VIDEO_TRACK(H.vid);
-    if(v && v.yt) window.open(v.yt, '_blank', 'noopener');
   }
 
   var ov = null;
@@ -59,8 +58,9 @@
     var bar = el('div', 'hk-bar'), fill = el('i'); bar.appendChild(fill); stage.appendChild(bar);
     card.appendChild(stage);
     var foot = el('div', 'hk-foot');
-    var go = el('button', 'hk-go'); go.type = 'button'; go.innerHTML = PLAY + '<span>Xem bài giảng chữa bài đầy đủ</span>';
-    go.addEventListener('click', function(){ openFull(H, S); close(); });
+    var VV = (window.I8_VIDEOS || []).filter(function(x){ return x.id === H.vid; })[0];
+    var go = el(VV && VV.yt ? 'a' : 'button', 'hk-go'); if(VV && VV.yt){ go.href = VV.yt; go.target = '_blank'; go.rel = 'noopener'; } else go.type = 'button'; go.innerHTML = PLAY + '<span>Xem bài giảng chữa bài đầy đủ</span>';
+    go.addEventListener('click', function(){ openFull(H, S); setTimeout(close, 60); }); /* thẻ <a> tự mở YouTube ở tab mới */
     var later = el('button', 'hk-later', 'Để sau'); later.type = 'button'; later.addEventListener('click', close);
     foot.appendChild(go); foot.appendChild(later); card.appendChild(foot);
     var note = el('p', 'hk-note', 'Đáp án và cách né từng bẫy nằm trong bài giảng đầy đủ.'); card.appendChild(note);

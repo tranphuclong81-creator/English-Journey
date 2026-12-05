@@ -29,6 +29,7 @@
 
 /* thẻ mời xem trong bài */
 .vw-top.hk-replaced{display:none!important}
+a.vw-top, a.hk-go{text-decoration:none}
 .hk-tease{display:flex; align-items:center; gap:14px; margin:0 0 16px; padding:10px 14px 10px 10px; border-radius:16px; cursor:pointer; background:#FFF4D6; border:2px solid #F2B33D; color:#3B2A06; transition:transform .15s, box-shadow .15s}
 .hk-tease:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(242,179,61,.3)}
 .hk-tease:focus-visible{outline:3px solid #B45309; outline-offset:2px}

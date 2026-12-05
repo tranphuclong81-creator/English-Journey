@@ -34,7 +34,7 @@
     sb.parentNode.insertBefore(card, sb.nextSibling);
     var top = null, skb = sec.closest('.sk-body'), guide = skb && skb.querySelector('.sk-guide');
     if(guide){
-      top = el('div', 'vw-top'); top.hidden = true;
+      top = el(v.file ? 'div' : 'a', 'vw-top'); top.hidden = true; if(!v.file){ top.href = v.yt; top.target = '_blank'; top.rel = 'noopener'; }
       top.innerHTML = '<span class="vw-top-ic">' + PLAY + '</span><span class="vw-top-t"><b>Video chữa bài ' + v.label.split('· ').pop() + '</b><i>Con học xong rồi thì coi video này nhé</i></span>';
       guide.parentNode.insertBefore(top, guide.nextSibling);
     }
@@ -51,9 +51,9 @@
     function setState(){
       var open = true; /* mở sẵn cho mọi người, không cần nộp bài */
       card.classList.toggle('locked', !open); card.classList.toggle('open', open);
-      if(top){ top.hidden = !open; if(open && !top.dataset.on){ top.dataset.on = 1; top.setAttribute('role', 'button'); top.tabIndex = 0;
-        var go = function(){ if(v.file){ start(); STG.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { S.opens++; S.mode = 'link'; pendT = Date.now(); save(); window.open(v.yt, '_blank', 'noopener'); } };
-        top.addEventListener('click', go); top.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }); } }
+      if(top){ top.hidden = !open; if(open && !top.dataset.on){ top.dataset.on = 1; if(v.file){ top.setAttribute('role', 'button'); top.tabIndex = 0; }
+        var go = function(){ if(v.file){ start(); STG.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { S.opens++; S.mode = 'link'; pendT = Date.now(); save(); } }; /* link YouTube: thẻ <a> tự mở tab mới (window.open bị khung web chặn) */
+        top.addEventListener('click', go); top.addEventListener('keydown', function(e){ if(v.file && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); go(); } }); } }
       if(!open){
         H.textContent = 'Video chữa bài đang chờ con';
         Sx.textContent = 'Nộp bài ' + v.label.split('· ').pop() + ' xong, video sẽ mở ra ở đây nhé.';
