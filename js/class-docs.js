@@ -21,6 +21,9 @@
       ] }
     ] },
     { skill: 'Writing', groups: [
+      { name: 'Video', items: [
+        { t: 'Writing Task 1: Process', d: '2 video bài giảng: (1) Cách viết Mở bài và Overview, 4 phút; (2) Topic Sentence dạng advanced cho Body, 6 phút. Bấm để xem ngay trên web.', url: '#vid-writing-process', ic: 'VIDEO' }
+      ] },
       { name: 'Task 1', items: [
         { t: 'Hướng dẫn chung: Line · Bar · Table · Pie', d: 'Bố cục 4 đoạn dùng cho cả 4 dạng biểu đồ, cách viết Overview và chia nhóm tăng/giảm.', id: '1vcR6keg-rzySeHUp5KFDK8_j7WGkIXQx' },
         { t: 'Map (bản đồ) · Phần 1', d: 'Cách đọc 2 bản đồ, 5 khung câu cho mọi thay đổi, bài mẫu và bài tập thực hành.', id: '1z6_t2euafWCnGPZ31qZnwaGjV9WiEffa' },
