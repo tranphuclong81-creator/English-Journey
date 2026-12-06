@@ -1,0 +1,43 @@
+/* Video bài giảng Writing (js/writing-video.js) */
+.wv-pill{display:inline-block; margin-left:8px; padding:2px 9px; border-radius:99px; font-size:12px; font-weight:800; line-height:1.6; vertical-align:middle; color:#fff; background:linear-gradient(120deg,#ef4444,#f97316); box-shadow:0 2px 8px rgba(239,68,68,.35); animation:wvPill 1.8s ease-in-out infinite}
+@keyframes wvPill{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+.wv-card{position:relative; overflow:hidden; margin:0 0 18px; padding:18px 18px 16px; border-radius:20px; color:#fff;
+  background:linear-gradient(125deg,#4338ca,#7c3aed 45%,#db2777); background-size:220% 220%; animation:wvBg 8s ease-in-out infinite;
+  box-shadow:0 10px 26px rgba(124,58,237,.32)}
+@keyframes wvBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.wv-kick{font-family:inherit; font-size:12px; font-weight:800; letter-spacing:.08em; opacity:.88; margin:0 0 6px}
+.wv-h{font-family:inherit; font-size:22px; font-weight:900; line-height:1.25; margin:0 0 6px}
+.wv-h mark{background:#fde047; color:#3b0764; padding:0 6px; border-radius:6px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.wv-s{font-family:inherit; font-size:14px; font-weight:600; line-height:1.4; opacity:.95; margin:0 0 12px}
+
+.wv-stage{position:relative; display:block; border-radius:14px; overflow:hidden; background:#000; aspect-ratio:16/9; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.3); outline-offset:3px}
+.wv-stage.on{cursor:default}
+.wv-stage video{display:block; width:100%; height:100%; background:#000}
+.wv-poster{display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s, filter .3s}
+.wv-stage:not(.on):hover .wv-poster{transform:scale(1.03); filter:brightness(.92)}
+.wv-play{position:absolute; left:50%; top:50%; width:84px; height:84px; margin:-42px 0 0 -42px; display:grid; place-items:center}
+.wv-play b{position:relative; z-index:2; width:84px; height:84px; border-radius:50%; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,#ef4444,#f97316); box-shadow:0 8px 22px rgba(239,68,68,.55); animation:wvHop 1.6s ease-in-out infinite}
+.wv-play b svg{width:36px; height:36px; margin-left:5px}
+.wv-play i{position:absolute; inset:0; border-radius:50%; border:3px solid rgba(255,255,255,.85); animation:wvRing 2s ease-out infinite}
+.wv-play i + i{animation-delay:1s}
+@keyframes wvHop{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes wvRing{0%{transform:scale(1); opacity:.9}100%{transform:scale(1.9); opacity:0}}
+.wv-tag{position:absolute; left:12px; bottom:12px; padding:5px 12px; border-radius:99px; font-family:inherit; font-size:13px; font-weight:800; color:#fff; background:rgba(15,23,42,.78)}
+.wv-stat{margin-top:10px; font-family:inherit; font-size:14px; font-weight:700; padding:7px 12px; border-radius:10px; background:rgba(255,255,255,.18)}
+.wv-stat[hidden]{display:none}
+
+.wv-spark{position:absolute; width:9px; height:9px; border-radius:50%; background:#fde047; opacity:0; animation:wvSpark 3s ease-in-out infinite; pointer-events:none}
+.wv-spark.a{top:14px; right:22%; animation-delay:0s}
+.wv-spark.b{top:42px; right:8%; animation-delay:1s}
+.wv-spark.c{top:20px; right:40%; animation-delay:2s}
+@keyframes wvSpark{0%,100%{opacity:0; transform:scale(.4)}50%{opacity:1; transform:scale(1.2)}}
+
+@media (max-width:600px){
+  .wv-card{padding:14px 12px 12px; border-radius:16px}
+  .wv-h{font-size:18px}
+  .wv-play, .wv-play b{width:64px; height:64px}
+  .wv-play{margin:-32px 0 0 -32px}
+  .wv-play b svg{width:28px; height:28px}
+}
+@media (prefers-reduced-motion:reduce){.wv-card,.wv-pill,.wv-play b,.wv-play i,.wv-spark{animation:none}}
