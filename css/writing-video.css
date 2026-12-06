@@ -41,3 +41,7 @@
   .wv-play b svg{width:28px; height:28px}
 }
 @media (prefers-reduced-motion:reduce){.wv-card,.wv-pill,.wv-play b,.wv-play i,.wv-spark{animation:none}}
+
+/* Video 1 (Mở bài & Overview): màu cam-đỏ để phân biệt với video 2 */
+.wv-card.alt{background:linear-gradient(125deg,#c2410c,#ea580c 45%,#db2777); background-size:220% 220%; box-shadow:0 10px 26px rgba(234,88,12,.32)}
+.wv-card.alt .wv-h mark{color:#7c2d12}
