@@ -19,15 +19,27 @@
   '.w4t-bn .w4t-ic{flex:0 0 auto;font-size:34px;line-height:1}.w4t-bn .w4t-tx{flex:1 1 auto;display:flex;flex-direction:column;gap:3px;min-width:0}.w4t-bn .w4t-k{font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.85}.w4t-bn b{font-size:22px;line-height:1.2}.w4t-bn .w4t-d{font-size:14px;opacity:.92;line-height:1.4}.w4t-bn .w4t-s{font-size:13px;font-weight:700;margin-top:2px;color:#ffe9a8}' +
   '.w4t-bn .w4t-go{flex:0 0 auto;background:#fff;color:#0a5a9c;font-weight:800;font-size:15px;padding:10px 16px;border-radius:12px;white-space:nowrap}.w4t-bn:hover{filter:brightness(1.05)}.w4t-bn:active{transform:translateY(1px)}' +
   '.w4t-bn.lock{background:linear-gradient(120deg,#5b6672,#7a8591);box-shadow:0 6px 16px rgba(60,70,80,.3);cursor:not-allowed}.w4t-bn.lock .w4t-go{background:rgba(255,255,255,.85);color:#4a5560}.w4t-bn.lock .w4t-s{color:#ffe9a8;font-size:15px}' +
-  '@media (max-width:560px){.w4t-bn{flex-wrap:wrap;padding:14px}.w4t-bn .w4t-go{width:100%;text-align:center}.w4t-bn b{font-size:20px}}';
+  '.w4t-row{display:flex;gap:10px;align-items:stretch;margin:0 0 16px}.w4t-row .w4t-bn{margin:0;width:auto;flex:1 1 auto}' +
+  '.w4t-rv{flex:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:12px 10px;border:2.5px solid #1e8e3e;border-radius:18px;background:rgba(30,142,62,.09);color:#14632a;font:inherit;cursor:pointer}.w4t-rv .w4t-ri{font-size:26px;line-height:1}.w4t-rv b{font-size:16px}.w4t-rv small{font-size:12px;line-height:1.3;opacity:.85}.w4t-rv:hover{filter:brightness(.97)}' +
+  '.w4t-rv.off{border-color:#b9c0c7;background:rgba(120,130,140,.08);color:#7a838c;cursor:not-allowed}' +
+  '@media (max-width:560px){.w4t-row{flex-direction:column}.w4t-rv{flex:0 0 auto;flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;padding:12px 14px}.w4t-bn{flex-wrap:wrap;padding:14px}.w4t-bn .w4t-go{width:100%;text-align:center}.w4t-bn b{font-size:20px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var uid = 'guest', sub = null;
   function pad(n){ return (n < 10 ? '0' : '') + n; }
+  var rvb = null;
+  function reviewState(){
+    if(!rvb) return;
+    var can = false; try{ can = !!(window.I8_EXAM_CAN_REVIEW && window.I8_EXAM_CAN_REVIEW(ID)); }catch(e){}
+    rvb.classList.toggle('off', !can); rvb.setAttribute('aria-disabled', can ? 'false' : 'true');
+    rvb.querySelector('small').textContent = can ? 'Xem lại câu sai và đáp án đúng để học lại' : 'Nộp bài thi xong sẽ xem lại được';
+    rvb.title = can ? 'Xem lại bài đã làm: câu đúng, câu sai, đáp án' : 'Làm và nộp bài thi trước nhé';
+  }
   function line(){
     if(!sub) return;
     var bn = sub.closest('.w4t-bn'), go = bn.querySelector('.w4t-go'), ic = bn.querySelector('.w4t-ic'), dd = bn.querySelector('.w4t-d');
     var wait = Math.ceil((OPEN_AT - Date.now()) / 1000);
+    reviewState();
     if(wait > 0){
       bn.classList.add('lock'); ic.textContent = '🔒'; go.textContent = 'Chưa mở';
       dd.textContent = 'Đề mở lúc 19:35 ngày 7/12. Đến giờ nút này tự mở, em không cần tải lại trang.';
@@ -53,7 +65,12 @@
     b.innerHTML = '<span class="w4t-ic" aria-hidden="true">📝</span><span class="w4t-tx"><span class="w4t-k">BÀI KIỂM TRA · IELTS READING TEST 1</span><b>Làm bài kiểm tra ngay</b><span class="w4t-d">Đề thi thật như IELTS: 3 passage, 40 câu, đếm ngược 60 phút.</span><span class="w4t-s"></span></span><span class="w4t-go">Vào thi →</span>';
     sub = b.querySelector('.w4t-s');
     b.addEventListener('click', function(){ if(Date.now() < OPEN_AT) return; if(window.I8_EXAM_OPEN) window.I8_EXAM_OPEN(ID); });
-    w.insertBefore(b, w.firstChild); line();
+    var row = document.createElement('div'); row.className = 'w4t-row';
+    rvb = document.createElement('button'); rvb.type = 'button'; rvb.className = 'w4t-rv off';
+    rvb.innerHTML = '<span class="w4t-ri" aria-hidden="true">🔍</span><span><b>Review Reading</b><br><small></small></span>';
+    rvb.addEventListener('click', function(){ if(rvb.classList.contains('off')){ alert('Em nộp bài thi xong thì mới xem lại được nhé.'); return; } if(window.I8_EXAM_REVIEW) window.I8_EXAM_REVIEW(ID); });
+    row.appendChild(b); row.appendChild(rvb);
+    w.insertBefore(row, w.firstChild); line();
   }
   mount(); document.addEventListener('DOMContentLoaded', mount); window.addEventListener('load', mount);
   window.addEventListener('i8:exam-done', line);
