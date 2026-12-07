@@ -140,6 +140,7 @@
 
   function startExam(cfg, resume){
     if(cur) return;
+    if(cfg.openAt && Date.now() < cfg.openAt){ alert('Đề này chưa mở. Em quay lại đúng giờ thầy hẹn nhé.'); return; }
     var D = collect(cfg);
     if(D.missing){ alert('Chưa tải được đề này, em tải lại trang rồi thử lại nhé.'); return; }
     var listen = cfg.sk === 'l', root = h('div', 'xm ' + (listen ? 'listen' : 'read show-p'));
