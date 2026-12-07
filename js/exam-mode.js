@@ -65,8 +65,13 @@
   function collect(cfg){
     var parts = [], items = [], missing = false;
     cfg.parts.forEach(function(p, pi){
-      var root = document.querySelector(p.root); if(!root){ missing = true; return; }
-      var pass = p.pass ? root.querySelector(p.pass) : null, q = p.q ? root.querySelector(p.q) : root;
+      var pass, q;
+      if(p.qHtml){ /* đề cho sẵn bằng HTML trong file đăng ký (vd. js/exam-w4-test1.js) */
+        pass = p.passHtml ? h('div', '', p.passHtml) : null; q = h('div', '', p.qHtml);
+      }else{
+        var root = document.querySelector(p.root); if(!root){ missing = true; return; }
+        pass = p.pass ? root.querySelector(p.pass) : null; q = p.q ? root.querySelector(p.q) : root;
+      }
       if(!q){ missing = true; return; }
       var P = { label: p.label, hint: p.hint || '', pass: pass ? pass.cloneNode(true) : null, q: q.cloneNode(true), items: [] };
       [P.pass, P.q].forEach(function(n){ if(!n) return;
@@ -273,8 +278,8 @@
         '<div class="xm-score"><div class="xm-sc"><b>' + rec.score + '/' + rec.total + '</b><span>Số câu đúng</span></div><div class="xm-sc"><b>' + rec.band.toFixed(1) + '</b><span>Band ước lượng*</span></div><div class="xm-sc"><b>' + mmss(rec.secs) + '</b><span>' + (listen ? 'Thời gian nghe' : 'Thời gian làm') + '</span></div></div>' +
         '<p>' + esc(byPart.join('  ·  ')) + '</p><p class="xm-sent" style="color:#555;font-size:14px">' + (sent === 'sending' ? 'Đang gửi kết quả cho thầy…' : 'Kết quả được lưu trên máy này.') + '</p>' +
         '<p style="color:#555;font-size:13px">*Band quy đổi theo thang IELTS Academic ' + (listen ? 'Listening' : 'Reading') + ' phổ biến, chỉ để tham khảo.</p>' +
-        '<div class="xm-wrongbox">' + (wrong.length ? '<b>Câu sai (' + wrong.length + ' câu):</b><div class="xm-wl">' + wrong.map(function(x){ return '<span class="xm-wn' + (x.given ? '' : ' blank') + '">' + x.n + '</span>'; }).join('') + '</div><p style="color:#555;font-size:13px;margin:8px 0 0">Ô viền nét đứt là câu em bỏ trống. Đáp án chi tiết không hiện ở đây: em vào <b>Luyện tập</b> của phần này để làm lại các câu sai và xem giải thích.</p>' : '<b style="color:#1e8e3e">Em đúng hết các câu. Tuyệt vời!</b>') + '</div>' +
-        '<div class="xm-row" style="max-width:460px"><button type="button" class="go xm-close">Đóng</button>' + (wrong.length ? '<button type="button" class="xm-prac">Vào Luyện tập làm lại</button>' : '') + '</div>';
+        '<div class="xm-wrongbox">' + (wrong.length ? '<b>Câu sai (' + wrong.length + ' câu):</b><div class="xm-wl">' + wrong.map(function(x){ return '<span class="xm-wn' + (x.given ? '' : ' blank') + '">' + x.n + '</span>'; }).join('') + '</div><p style="color:#555;font-size:13px;margin:8px 0 0">Ô viền nét đứt là câu em bỏ trống. ' + (cfg.noPrac ? 'Đáp án chi tiết không hiện ở đây, thầy sẽ chữa bài cùng em.' : 'Đáp án chi tiết không hiện ở đây: em vào <b>Luyện tập</b> của phần này để làm lại các câu sai và xem giải thích.') + '</p>' : '<b style="color:#1e8e3e">Em đúng hết các câu. Tuyệt vời!</b>') + '</div>' +
+        '<div class="xm-row" style="max-width:460px"><button type="button" class="go xm-close">Đóng</button>' + (wrong.length && !cfg.noPrac ? '<button type="button" class="xm-prac">Vào Luyện tập làm lại</button>' : '') + '</div>';
       main.appendChild(res);
       res.querySelector('.xm-close').addEventListener('click', closeExam);
       var pb = res.querySelector('.xm-prac'); if(pb) pb.addEventListener('click', function(){ var id = cfg.id; closeExam(); setTimeout(function(){ if(window.I8_EXAM_PRACTICE) window.I8_EXAM_PRACTICE(id); }, 60); });
