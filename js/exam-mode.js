@@ -357,10 +357,12 @@
     setPrac(id, true);
     try{ t.det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
   };
-  window.I8_EXAM_OPEN = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; if(!c || cur) return; var sv = c.sk === 'r' ? loadSt(c.id) : null, left = sv && sv.t0 ? (sv.t0 + c.minutes * 60000 - Date.now()) : 0; startExam(c, left > 0); };
+  window.I8_EXAM_OPEN = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; if(!c || cur) return; var sv = c.sk === 'r' ? loadSt(c.id) : null; startExam(c, !!(sv && sv.t0)); /* bài dở dang mà đã hết giờ thì mở ra là tự nộp luôn bằng phần đã làm, không cho thi lại từ đầu */ };
   window.addEventListener('i8:reset', function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf('i8_exam_') === 0; }).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} });
   function boot(a){ uid = (a && a.myId) || 'guest'; db = a && a.db || null; canW = !!(a && a.canWrite && a.myId); renderLanding(); }
-  if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(boot, function(){}); else boot({});
+  /* data-spdrive.js (tạo CLS_AUTH) nạp SAU file này, nên phải đợi trang nạp xong mới biết em nào đang đăng nhập; không thì kết quả bị lưu dưới tên 'guest' và không gửi được cho thầy */
+  function hookAuth(){ if(window.CLS_AUTH && window.CLS_AUTH.then){ window.CLS_AUTH.then(boot, function(){}); return true; } return false; }
+  if(!hookAuth()){ boot({}); window.addEventListener('load', function(){ hookAuth(); }); }
   /* Lối vào trong từng tuần (Weekly Roadmap) */
   function mountTiles(){
     EX.forEach(function(c){

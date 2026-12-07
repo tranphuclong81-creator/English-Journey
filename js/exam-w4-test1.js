@@ -57,6 +57,7 @@
   }
   mount(); document.addEventListener('DOMContentLoaded', mount); window.addEventListener('load', mount);
   window.addEventListener('i8:exam-done', line);
-  if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(function(a){ uid = (a && a.myId) || 'guest'; line(); }, function(){});
+  function hookAuth(){ if(window.CLS_AUTH && window.CLS_AUTH.then){ window.CLS_AUTH.then(function(a){ uid = (a && a.myId) || 'guest'; line(); }, function(){}); return true; } return false; }
+  if(!hookAuth()) window.addEventListener('load', hookAuth);
   setInterval(line, 1000);
 })();
