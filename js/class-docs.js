@@ -18,6 +18,7 @@
       { name: 'Video', items: [
         { t: 'Video Reading', d: 'Xem video trên YouTube về Reading (bấm để mở).', url: 'https://youtu.be/CMBAWlMIEwc', ic: 'VIDEO' },
         { t: 'Video chữa bài · Cam 20 Test 3 · Passage 3', d: 'Thầy chữa Passage 3 (Matching Headings) của Reading tuần 2, dài khoảng 33 phút (bấm để mở YouTube).', url: 'https://www.youtube.com/watch?v=qq0W046bXEM', ic: 'VIDEO', vid: 'cam20t3p3v2' },
+        { t: 'Video chữa bài · Cam 15 Test 1 · Passage 3', d: 'Thầy sửa Passage 3 của bài kiểm tra Reading Week 4. Bấm để mở thư mục video trên Google Drive.', url: 'https://drive.google.com/drive/folders/1SoscXKsv_JD1IA-qFy68YtaOVPhamYLC?usp=sharing', ic: 'VIDEO' },
       ] }
     ] },
     { skill: 'Writing', groups: [
