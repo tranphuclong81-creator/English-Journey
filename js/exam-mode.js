@@ -398,23 +398,43 @@
   };
   window.I8_EXAM_OPEN = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; if(!c || cur) return; var sv = c.sk === 'r' ? loadSt(c.id) : null; startExam(c, !!(sv && sv.t0)); /* bài dở dang mà đã hết giờ thì mở ra là tự nộp luôn bằng phần đã làm, không cho thi lại từ đầu */ };
   /* Review: xem lại bài đã nộp (đáp án em chọn, đúng/sai, đáp án đúng); lấy từ máy, nếu thiếu thì tìm bản đã gửi cho thầy */
-  function getRec(c, cb){
-    var hs = hist(c.id), last = hs.length ? hs[hs.length - 1] : null;
-    if(last && last.items){ cb(last); return; }
-    if(db && uid && uid !== 'guest'){
-      try{ Promise.resolve(db.collection('books/' + uid + '/exams').get()).then(function(sn){ var arr = []; ((sn && sn.docs) || []).forEach(function(d){ var x = d.data && d.data(); if(x && x.id === c.id && x.items && x.items.length) arr.push(x); }); arr.sort(function(a, b){ return String(a.at) < String(b.at) ? -1 : 1; }); cb(arr.length ? arr[arr.length - 1] : last); }, function(){ cb(last); }); }catch(e){ cb(last); }
-      return;
-    }
-    cb(last);
+  function hasAns(r){ return !!(r && r.items && r.items.some(function(x){ return String(x.given || '').trim(); })); }
+  /* bài làm thật = bản gần nhất có em trả lời (lần vào lại bị tự nộp trắng không được che mất bài đã làm) */
+  function pickRec(arr){ var good = arr.filter(hasAns); if(good.length) return good[good.length - 1]; var wi = arr.filter(function(x){ return x && x.items; }); return wi.length ? wi[wi.length - 1] : (arr.length ? arr[arr.length - 1] : null); }
+  function dbExams(id, cb){
+    if(!(db && uid && uid !== 'guest')){ cb(null); return; }
+    try{ Promise.resolve(db.collection('books/' + uid + '/exams').get()).then(function(sn){ var arr = []; ((sn && sn.docs) || []).forEach(function(d){ var x = d.data && d.data(); if(x && x.id === id) arr.push(x); }); arr.sort(function(a, b){ return String(a.at) < String(b.at) ? -1 : 1; }); cb(arr); }, function(){ cb(null); }); }catch(e){ cb(null); }
   }
-  window.I8_EXAM_CAN_REVIEW = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; return !!(c && c.sk === 'r' && (owner || hist(id).length)); };
+  function getRec(c, cb){
+    var hs = hist(c.id).concat(guestHist(c.id)), loc = pickRec(hs);
+    if(hasAns(loc)){ cb(loc); return; }
+    dbExams(c.id, function(arr){ var r = arr && arr.length ? pickRec(arr) : null; cb(hasAns(r) ? r : (loc || r)); });
+  }
+  /* Bài đã nộp từ trước khi sửa lỗi "guest" nằm trong máy em dưới tên guest, chưa lên hệ thống: nhập lại vào tên em và gửi cho thầy */
+  function guestHist(id){ if(uid === 'guest') return []; try{ return (JSON.parse(localStorage.getItem('i8_exam_hist_guest') || '[]') || []).filter(function(x){ return !id || x.id === id; }); }catch(e){ return []; } }
+  var dbHas = {};
+  function syncOld(){
+    if(!(db && canW && uid && uid !== 'guest')) return;
+    var local = hist().concat(guestHist()); if(!local.length) return;
+    try{ Promise.resolve(db.collection('books/' + uid + '/exams').get()).then(function(sn){
+      var have = {}; ((sn && sn.docs) || []).forEach(function(d){ var x = d.data && d.data(); if(x){ have[x.id + '|' + x.at] = 1; if(x.id) dbHas[x.id] = 1; } });
+      var seen = {}, mine = [];
+      local.forEach(function(r){ if(!r || !r.id || !r.at) return; var k = r.id + '|' + r.at; if(seen[k]) return; seen[k] = 1; mine.push(r); });
+      mine.forEach(function(r){ var k = r.id + '|' + r.at; dbHas[r.id] = 1; if(have[k]) return; try{ db.collection('books/' + uid + '/exams').add(r); }catch(e){} });
+      /* gộp bản guest vào lịch sử của em để nút Review thấy */
+      var g = guestHist(); if(g.length){ try{ var cur0 = hist(), keys = {}; cur0.forEach(function(r){ keys[r.id + '|' + r.at] = 1; }); g.forEach(function(r){ if(!keys[r.id + '|' + r.at]) cur0.push(r); }); cur0.sort(function(a, b){ return String(a.at) < String(b.at) ? -1 : 1; }); localStorage.setItem(histKey(), JSON.stringify(cur0.slice(-40))); }catch(e){} }
+    }, function(){}); }catch(e){}
+  }
+  window.I8_EXAM_CAN_REVIEW = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; return !!(c && c.sk === 'r' && (owner || hist(id).length || guestHist(id).length || dbHas[id])); };
   window.I8_EXAM_REVIEW = function(id){
     var c = EX.filter(function(x){ return x.id === id; })[0]; if(!c || cur || c.sk !== 'r') return;
-    if(!owner && !hist(id).length){ alert('Em nộp bài thi xong thì mới xem lại được nhé.'); return; }
-    getRec(c, function(rec){ startExam(c, false, rec ? rec : { items: null }); });
+    getRec(c, function(rec){
+      if(!rec && !owner){ alert('Chưa thấy bài đã nộp của em. Em nộp bài thi xong thì mới xem lại được nhé.'); return; }
+      startExam(c, false, rec ? rec : { items: null });
+    });
   };
   window.addEventListener('i8:reset', function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf('i8_exam_') === 0; }).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} });
-  function boot(a){ owner = !!(a && a.isOwner); uid = (a && a.myId) || 'guest'; db = a && a.db || null; canW = !!(a && a.canWrite && a.myId); renderLanding(); }
+  function boot(a){ owner = !!(a && a.isOwner); uid = (a && a.myId) || 'guest'; db = a && a.db || null; canW = !!(a && a.canWrite && a.myId); renderLanding(); syncOld(); EX.forEach(function(c){ if(c.sk === 'r') dbExams(c.id, function(arr){ if(arr && arr.length) dbHas[c.id] = 1; }); }); }
   /* data-spdrive.js (tạo CLS_AUTH) nạp SAU file này, nên phải đợi trang nạp xong mới biết em nào đang đăng nhập; không thì kết quả bị lưu dưới tên 'guest' và không gửi được cho thầy */
   function hookAuth(){ if(window.CLS_AUTH && window.CLS_AUTH.then){ window.CLS_AUTH.then(boot, function(){}); return true; } return false; }
   if(!hookAuth()){ boot({}); window.addEventListener('load', function(){ hookAuth(); }); }
