@@ -116,8 +116,8 @@
   /* ---------------- Dashboard ---------------- */
   var view, dp, mode = 'r', cards = {};
   function curSkill(){
-    var hB = $('practiceHostB'), hGP = $('practiceHostGP');
-    if(hB && !hB.hidden) return 'b'; if(hGP && !hGP.hidden) return 'gp'; var w = $('practiceHostW'); if(w && !w.hidden) return 'w'; var l = $('practiceHostL'); if(l && !l.hidden) return 'l'; return 'r';
+    var hB = $('practiceHostB'), hGP = $('practiceHostGP'), hLG = $('practiceHostLG');
+    if((hB && !hB.hidden) || (hLG && !hLG.hidden)) return 'b'; if(hGP && !hGP.hidden) return 'gp'; var w = $('practiceHostW'); if(w && !w.hidden) return 'w'; var l = $('practiceHostL'); if(l && !l.hidden) return 'l'; return 'r';
   }
   function build(){
     view = $('viewPractice'); if(!view || view.querySelector('.dp')) return;
@@ -256,7 +256,7 @@
     filterEmpty();
   }
   function watch(){
-    ['practiceHost', 'practiceHostL', 'practiceHostW', 'practiceHostGP', 'practiceHostB'].forEach(function(id){ var h = $(id); if(!h || h.__dpw) return; h.__dpw = 1;
+    ['practiceHost', 'practiceHostL', 'practiceHostW', 'practiceHostGP', 'practiceHostB', 'practiceHostLG'].forEach(function(id){ var h = $(id); if(!h || h.__dpw) return; h.__dpw = 1;
       try{ new MutationObserver(function(){ clearTimeout(watch.t); watch.t = setTimeout(function(){ onHosts(); paintMissions(); }, 60); }).observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
     view.querySelector('.pr-skill').addEventListener('click', function(){ setTimeout(function(){ onHosts(); paintMissions(); paintSkills(); }, 120); });
   }
