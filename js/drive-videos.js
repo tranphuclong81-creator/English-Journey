@@ -52,8 +52,29 @@
       }, function(){}); }catch(e){}
     });
   }, function(){});
+
+  /* Hook 30 giây của Passage 3: xem ngay trong thẻ, đo từng giây (mode 'file'). */
+  var HK = { id: 'hook-cam15t1p3', label: 'Hook · Cam 15 Test 1 · Passage 3 (30 giây)', file: 'video/hook-cam15t1p3.mp4', poster: 'img/hook-cam15t1p3.jpg', dur: 30, S: { secs: 0, opens: 0, first: '' }, dirty: false, stats: [] };
+  if(!window.I8_VIDEOS.some(function(x){ return x.id === HK.id; })) window.I8_VIDEOS.push({ id: HK.id, label: HK.label, file: HK.file, dur: HK.dur });
+  function hkPaint(){ HK.stats.forEach(function(e){ if(HK.S.secs >= 3){ e.hidden = false; e.textContent = '✔ Em đã xem hook ' + minTxt(Math.min(HK.S.secs, 9999)) + ' (video 30 giây).'; } }); }
+  function hkSave(){
+    if(!db || !myId){ HK.dirty = true; return; } HK.dirty = false; var S = HK.S;
+    var d = { vid: HK.id, hook: true, label: HK.label, at: new Date().toISOString(), first: S.first || new Date().toISOString(), secs: Math.round(S.secs), opens: S.opens, est: false, mode: 'file', dur: HK.dur, m: { '0': Math.round(Math.min(S.secs, 60)) } };
+    S.first = d.first;
+    try{ Promise.resolve(db.collection('books/' + myId + '/vlog').doc(HK.id).set(d)).catch(function(){ HK.dirty = true; }); }catch(e){ HK.dirty = true; }
+  }
+  window.addEventListener('pagehide', function(){ if(HK.dirty) hkSave(); });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden && HK.dirty) hkSave(); });
+  setInterval(function(){ if(HK.dirty) hkSave(); }, 20000);
+  if(window.CLS_AUTH && window.CLS_AUTH.then) window.CLS_AUTH.then(function(a){
+    if(!a || !a.db || !a.myId || !a.canWrite) return;
+    try{ Promise.resolve(a.db.collection('books/' + a.myId + '/vlog').doc(HK.id).get()).then(function(snap){
+      var x = snap && snap.data && snap.data(); if(x){ HK.S.secs = Math.max(HK.S.secs, +x.secs || 0); HK.S.opens = Math.max(HK.S.opens, +x.opens || 0); HK.S.first = HK.S.first || String(x.first || ''); hkPaint(); }
+      if(HK.dirty) hkSave();
+    }, function(){}); }catch(e){}
+  }, function(){});
   var st = document.createElement('style');
-  st.textContent = '.dv-card{position:relative;display:block;overflow:hidden;margin:0 0 18px;padding:20px 20px 18px;border-radius:20px;color:#fff;text-decoration:none;background:linear-gradient(125deg,#4c1d95,#7c3aed 45%,#db2777);background-size:220% 220%;box-shadow:0 10px 26px rgba(124,58,237,.35);animation:dvBg 9s ease-in-out infinite;transition:transform .2s,box-shadow .2s}.dv-card.alt{background:linear-gradient(125deg,#c2410c,#ea580c 45%,#db2777);background-size:220% 220%;box-shadow:0 10px 26px rgba(234,88,12,.35)}.dv-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.28)}.dv-card:focus-visible{outline:3px solid #fde047;outline-offset:3px}.dv-k{font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.9;margin:0 0 6px}.dv-h{font-size:24px;font-weight:900;line-height:1.25;margin:0 0 6px}.dv-h mark{background:#fde047;color:#3b0764;padding:0 7px;border-radius:6px}.dv-s{font-size:14px;font-weight:600;line-height:1.45;opacity:.95;margin:0 0 14px}.dv-b{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;background:#fff;color:#4c1d95;font-weight:900;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:dvPulse 1.8s ease-in-out infinite}.dv-card.alt .dv-b{color:#9a3412}.dv-b svg{width:22px;height:22px}.dv-st{margin-top:12px;font-size:14px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.2);display:inline-block}.dv-st[hidden]{display:none}.dv-spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#fde047;opacity:0;animation:dvSp 3s ease-in-out infinite}.dv-spark.a{top:16px;right:22%}.dv-spark.b{top:44px;right:8%;animation-delay:1s}.dv-spark.c{top:22px;right:40%;animation-delay:2s}@keyframes dvBg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes dvPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes dvSp{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}.dv-pill{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:#7c3aed;color:#fff;vertical-align:middle}@media (max-width:520px){.dv-h{font-size:19px}.dv-card{padding:16px 14px}}@media (prefers-reduced-motion:reduce){.dv-card,.dv-b,.dv-spark{animation:none}}';
+  st.textContent = '.dv-card{position:relative;display:block;overflow:hidden;margin:0 0 18px;padding:20px 20px 18px;border-radius:20px;color:#fff;text-decoration:none;background:linear-gradient(125deg,#4c1d95,#7c3aed 45%,#db2777);background-size:220% 220%;box-shadow:0 10px 26px rgba(124,58,237,.35);animation:dvBg 9s ease-in-out infinite;transition:transform .2s,box-shadow .2s}.dv-card.alt{background:linear-gradient(125deg,#c2410c,#ea580c 45%,#db2777);background-size:220% 220%;box-shadow:0 10px 26px rgba(234,88,12,.35)}.dv-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.28)}.dv-card:focus-visible{outline:3px solid #fde047;outline-offset:3px}.dv-k{font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.9;margin:0 0 6px}.dv-h{font-size:24px;font-weight:900;line-height:1.25;margin:0 0 6px}.dv-h mark{background:#fde047;color:#3b0764;padding:0 7px;border-radius:6px}.dv-s{font-size:14px;font-weight:600;line-height:1.45;opacity:.95;margin:0 0 14px}.dv-b{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;background:#fff;color:#4c1d95;font-weight:900;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:dvPulse 1.8s ease-in-out infinite}.dv-card.alt .dv-b{color:#9a3412}.dv-b svg{width:22px;height:22px}.dv-stage{position:relative;display:block;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1280/592;cursor:pointer;margin:0 0 14px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.dv-stage video{display:block;width:100%;height:100%;background:#000}.dv-poster{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s,filter .3s}.dv-stage:not(.on):hover .dv-poster{transform:scale(1.03);filter:brightness(.92)}.dv-stage.on{cursor:default}.dv-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#7c3aed;box-shadow:0 4px 18px rgba(0,0,0,.4);animation:dvPulse 1.8s ease-in-out infinite}.dv-play svg{width:34px;height:34px;margin-left:4px}.dv-tag{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;background:rgba(0,0,0,.65);font-size:13px;font-weight:800}a.dv-b{text-decoration:none}.dv-st{margin-top:12px;font-size:14px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.2);display:inline-block}.dv-st[hidden]{display:none}.dv-spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#fde047;opacity:0;animation:dvSp 3s ease-in-out infinite}.dv-spark.a{top:16px;right:22%}.dv-spark.b{top:44px;right:8%;animation-delay:1s}.dv-spark.c{top:22px;right:40%;animation-delay:2s}@keyframes dvBg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes dvPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes dvSp{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}.dv-pill{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:#7c3aed;color:#fff;vertical-align:middle}@media (max-width:520px){.dv-h{font-size:19px}.dv-card{padding:16px 14px}}@media (prefers-reduced-motion:reduce){.dv-card,.dv-b,.dv-spark,.dv-play{animation:none}}';
   document.head.appendChild(st);
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
   function card(o){
@@ -62,11 +83,34 @@
     var T = trackOf(a); if(T){ var e2 = a.querySelector('.dv-st'); T.labels.push(e2); paint(T); }
     return a;
   }
-  var RC = { url: READ, k: '🎬 VIDEO CHỮA BÀI · CAMBRIDGE 15 · TEST 1', h: 'Sửa bài <mark>Passage 3</mark>', s: 'Làm bài kiểm tra xong thì xem video để hiểu vì sao đúng, vì sao sai. Bấm vào để mở thư mục video trên Google Drive.', b: 'Bấm vào đây xem video chữa', aria: 'Mở video sửa bài Passage 3 trên Google Drive (tab mới)' };
+
+  function readCard(){
+    var c = document.createElement('div'); c.className = 'dv-card';
+    c.innerHTML = '<span class="dv-spark a"></span><span class="dv-spark b"></span><span class="dv-spark c"></span><p class="dv-k">' + RC.k + '</p><p class="dv-h">' + RC.h + '</p><p class="dv-s">' + RC.s + '</p>' +
+      '<div class="dv-stage" role="button" tabindex="0" aria-label="Xem hook 30 giây của Passage 3"><img class="dv-poster" src="' + HK.poster + '" alt="Hook Passage 3: We are all explorers" loading="lazy"><span class="dv-play">' + PLAY + '</span><span class="dv-tag">▶ Hook 30 giây · bấm xem thử</span></div>' +
+      '<a class="dv-b" href="' + RC.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + RC.aria + '">' + PLAY + ' ' + RC.b + '</a><div class="dv-st" hidden></div><div class="dv-st" hidden></div>';
+    var sts = c.querySelectorAll('.dv-st'), stage = c.querySelector('.dv-stage'), a = c.querySelector('a.dv-b'), vid = null, last = null;
+    var T = trackOf(a); if(T){ T.labels.push(sts[0]); paint(T); }
+    HK.stats.push(sts[1]); hkPaint();
+    function start(){
+      if(vid) return; HK.S.opens++; if(!HK.S.first) HK.S.first = new Date().toISOString();
+      vid = document.createElement('video'); vid.src = HK.file; vid.controls = true; vid.playsInline = true; vid.preload = 'auto'; vid.setAttribute('playsinline', ''); vid.poster = HK.poster;
+      stage.classList.add('on'); stage.textContent = ''; stage.appendChild(vid);
+      vid.addEventListener('timeupdate', function(){ var t = vid.currentTime; if(last != null && !vid.paused){ var d = t - last; if(d > 0 && d <= 1.2){ HK.S.secs += d; HK.dirty = true; } } last = t; });
+      ['seeking', 'seeked', 'play'].forEach(function(ev){ vid.addEventListener(ev, function(){ last = vid.currentTime; }); });
+      ['pause', 'ended'].forEach(function(ev){ vid.addEventListener(ev, function(){ hkPaint(); hkSave(); }); });
+      var p; try{ p = vid.play(); }catch(e){} if(p && p.catch) p.catch(function(){});
+      hkSave();
+    }
+    stage.addEventListener('click', start);
+    stage.addEventListener('keydown', function(e){ if(!vid && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); start(); } });
+    return c;
+  }
+  var RC = { url: READ, k: '🎬 VIDEO CHỮA BÀI · CAMBRIDGE 15 · TEST 1', h: 'Sửa bài <mark>Passage 3</mark>', s: 'Xem hook 30 giây trước, rồi bấm nút bên dưới để xem video chữa đầy đủ trên Google Drive. Làm bài kiểm tra xong thì xem để hiểu vì sao đúng, vì sao sai.', b: 'Bấm vào đây xem video chữa', aria: 'Mở video sửa bài Passage 3 trên Google Drive (tab mới)' };
   var WC = { url: WRIT, alt: true, k: '🎬 VIDEO BÀI GIẢNG · WRITING TASK 1', h: 'Video gốc <mark>Writing Task 1</mark>', s: 'Cách viết Mở bài, Overview và Topic Sentence cho Body. Bấm vào để mở thư mục video trên Google Drive.', b: 'Bấm vào đây xem video', aria: 'Mở video Writing Task 1 trên Google Drive (tab mới)' };
   function mount(){
     var w = document.getElementById('week4');
-    if(w && !w.querySelector('.dv-read')){ var row = w.querySelector('.w4t-row'); if(row){ var c = card(RC); c.classList.add('dv-read'); row.parentNode.insertBefore(c, row.nextSibling); } }
+    if(w && !w.querySelector('.dv-read')){ var row = w.querySelector('.w4t-row'); if(row){ var c = readCard(); c.classList.add('dv-read'); row.parentNode.insertBefore(c, row.nextSibling); } }
     ['sk-w3writing', 'sk-w4writing'].forEach(function(id){
       var sk = document.getElementById(id); if(!sk || sk.querySelector('.dv-writ')) return;
       var body = sk.querySelector('.sk-body'); if(!body) return;
