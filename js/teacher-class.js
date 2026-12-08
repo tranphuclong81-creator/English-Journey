@@ -993,7 +993,7 @@
         for(var k2 = 0; k2 <= last; k2++){ var c = cnt[k2] || 0, col = el('div', 'vid-col'), bar = el('i'); bar.style.height = (c ? Math.max(8, Math.round(c / top * 100)) : 0) + '%'; bar.title = 'Phút ' + k2 + ': ' + c + ' em';
           col.appendChild(bar); col.appendChild(el('small', null, String(k2))); ch.appendChild(col); }
         box.appendChild(ch);
-      } else box.appendChild(el('div', 'stu-empty', 'Video đang là link YouTube nên chỉ đo được thời gian ước lượng của từng em, chưa có số em xem từng phút.'));
+      } else box.appendChild(el('div', 'stu-empty', 'Video là link ngoài (YouTube hoặc Google Drive) nên chỉ biết em bấm mở mấy lần và thời gian ước lượng em rời trang rồi quay lại, chưa có số em xem từng phút.'));
       host.appendChild(box);
     });
   }
