@@ -1102,8 +1102,7 @@
       list.textContent = '';
       list.appendChild(el('div', 'nb-empty', 'Chưa mở được danh sách lớp lúc này. Thầy tải lại trang sau ít phút nhé.'));
     });
-    setInterval(function(){ if(!tabClass.hidden && !document.getElementById('viewClass').hidden && !document.hidden) refreshAll(); else schedule(); }, 60000);
-    window.addEventListener('hashchange', function(){ if(location.hash === '#class'){ setTimeout(function(){ if(viewOn() && stale) render(true); }, 30); if(Date.now() - lastPull > 20000) refreshAll(); } });
+        window.addEventListener('hashchange', function(){ if(location.hash === '#class'){ setTimeout(function(){ if(viewOn() && stale) render(true); }, 30); } });
     document.addEventListener('visibilitychange', function(){ if(stale && viewOn()) render(true); });
     var rb = document.getElementById('clsRefresh');
     if(rb) rb.addEventListener('click', function(){ refreshAll(); stamp(); });
