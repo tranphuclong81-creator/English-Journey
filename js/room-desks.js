@@ -169,7 +169,7 @@
   function petNow(){ try{ return Math.max(0, Math.min(10, (window.I8_PET && I8_PET.cur()) | 0)); }catch(e){ return 0; } }
   function pubNow(){ var o = {}; try{ var x = window.I8_XPSTAT && I8_XPSTAT.get(); if(x && x.loaded){ o.xd = x.d || ''; o.xa = x.a | 0; o.xw = x.w | 0; o.xl = x.l | 0; o.nw = x.nw | 0; o.xm = x.m | 0; o.lv = x.lv | 0; } }catch(e){} try{ if(window.I8_ACH) o.ach = I8_ACH.ids().slice(0, 120); }catch(e){} return o; }
   function hoodNow(){ try{ return Math.max(0, Math.min(7, (window.I8_OUTFIT && I8_OUTFIT.hood()) | 0)); }catch(e){ return 0; } }
-  function outfitNow(){ if(isOwner){ try{ return Math.max(0, Math.min(41, (window.I8_OUTFIT && I8_OUTFIT.ownWorn()) | 0)); }catch(e){ return 7; } } try{ return Math.max(0, Math.min(41, (window.I8_OUTFIT && I8_OUTFIT.worn()) | 0)); }catch(e){ return 0; } }
+  function outfitNow(){ if(isOwner){ try{ return Math.max(0, Math.min(42, (window.I8_OUTFIT && I8_OUTFIT.ownWorn()) | 0)); }catch(e){ return 7; } } try{ return Math.max(0, Math.min(42, (window.I8_OUTFIT && I8_OUTFIT.worn()) | 0)); }catch(e){ return 0; } }
   window.addEventListener('i8:outfit', function(){ if(st.seated) push(); setTimeout(draw, 0); });
   function isoInvite(to){
     if(!db || !me || !synced || !others[me]) return;

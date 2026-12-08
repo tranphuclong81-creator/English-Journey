@@ -28,8 +28,9 @@
     [100, 'Ông già Noel', 'Áo đỏ viền lông trắng, râu bạc, bao quà', 13, 'noel'], [200, 'Tuần lộc mũi đỏ', 'Sừng tuần lộc, mũi đỏ rực, chuông vàng', 14, 'noel'], [300, 'Người tuyết', 'Mũ chóp đen, mũi cà rốt, khăn đỏ, tay cành cây', 15, 'noel'], [500, 'Yêu tinh Noel', 'Mũ nhọn, tai nhọn, áo sọc xanh đỏ', 16, 'noel'], [900, 'Nữ hoàng Tuyết', 'Vương miện pha lê băng, áo choàng xanh băng, tuyết rơi', 17, 'noel'],
     [120, 'Tý · Chuột', 'Tai tròn to, râu, đuôi dài mảnh', 18, 'zd'], [220, 'Sửu · Trâu', 'Sừng cong, đốm trắng, chuông cổ', 19, 'zd'], [350, 'Mão · Mèo', 'Tai nhọn, râu mèo, đuôi vằn dựng cao', 20, 'zd'], [550, 'Tỵ · Rắn', 'Mũ trùm rắn, vảy xanh, lưỡi chẻ', 21, 'zd'], [700, 'Ngọ · Ngựa', 'Bờm đen, chăn yên đỏ viền vàng, đuôi dài', 22, 'zd'], [900, 'Mùi · Dê', 'Sừng xoắn, lông xù, chòm râu dê', 23, 'zd'], [1100, 'Thân · Khỉ', 'Băng đô vàng, lông trĩ, đuôi cuộn', 24, 'zd'], [1400, 'Dậu · Gà trống', 'Mào đỏ, mỏ vàng, đuôi lông ba màu', 25, 'zd'], [1700, 'Tuất · Chó', 'Tai cụp, mũi đen, vòng cổ đỏ, đuôi vẫy', 26, 'zd'], [2200, 'Hợi · Heo', 'Tai hồng, mõm heo, đuôi xoắn', 27, 'zd'],
     [2000, 'Vàng khối', 'Giáp vàng ròng, vương miện vàng, ánh vàng chói loá', 28, 'vip'], [2600, 'Kim cương', 'Pha lê trắng xanh, vương miện kim cương, tia sáng lấp lánh', 29, 'vip'], [3200, 'Cyber Neon', 'Kính neon, đường điện hồng và lam, quét tia sáng', 30, 'vip'], [3600, 'Hoàng đế', 'Áo choàng tím, cổ lông chồn, vương miện nạm ngọc', 31, 'vip'], [4000, 'Ngân hà', 'Áo vũ trụ đầy sao, vầng sao xoay quanh, áo choàng thiên hà', 32, 'vip'], [4600, 'Tím Chói Loá', 'Vương miện vàng, áo choàng tím rực, vòng tròn tím sáng choang phía sau', 33, 'vip'], [5200, 'Four Skills Ascendant', 'Thiên thần bốn kỹ năng: cánh trắng, vương miện vàng, hào quang chói loá, danh hiệu Trùm Vocab', 34, 'vip'], [5800, 'Kẻ Hủy Diệt Reading', 'Vương miện vàng, áo choàng đỏ viền lông, sách phát sáng, vòng phép đỏ vàng, danh hiệu Kẻ Hủy Diệt Reading', 35, 'vip'], [5500, 'Chiến Thần Listening', 'Mũ thám hiểm kính cyan, tai nghe phát sáng, hào quang hình chiếc tai, danh hiệu Chiến Thần Listening', 36, 'vip'], [6000, 'Đồ Tể Writing', 'Áo choàng ngọc lục bảo, cây bút lông vũ khổng lồ, hai cây bút bay vòng quanh, danh hiệu Đồ Tể Writing', 37, 'vip'], [4000, 'Bậc Thầy Speaking', 'Vòng ma pháp sóng âm, cánh equalizer, vương miện ánh sáng, bong bóng hội thoại và hiệu ứng xuất hiện bung sóng', 38, 'vip'], [8000, 'Legendary IELTS Champion', 'Kỵ sĩ sư tử trắng cánh vàng, áo choàng đỏ, vương miện, sách IELTS phát sáng, danh hiệu Chúa Tể Tri Thức', 39, 'vip'], [8000, 'Heart of Serenity', 'Công chúa hoa sen: váy hồng trắng viền vàng, vương miện ngọc hồng, hào quang trái tim, số 29, dải sáng, bướm và đài sen', 40, 'vip'],
-    [3000, 'Trạng Nguyên Nhí', 'Diều chữ bay theo em, chữ vàng ghép thành từ vựng. Bấm phím Q để thả diều', 41, 'vn']];
-  var GROUPS = [['rr', '✨ Bộ sưu tập rực rỡ', 'Mở khoá bằng XP, em tự chọn mặc bộ nào cũng được', [10, 11, 12]], ['noel', '🎄 Bộ sưu tập Noel', 'Năm bộ đồ mùa Giáng sinh', [13, 14, 15, 16, 17]], ['zd', '🐲 12 con giáp', 'Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi', [18, 19, 9, 20, 8, 21, 22, 23, 24, 25, 26, 27]], ['vip', '💎 Bộ sưu tập Hoàng kim', 'Hàng cao cấp: bóng loáng, chói loá, cần nhiều XP', [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]], ['vn', '📜 Sử Việt: học để lên cao', 'Nhân vật lịch sử Việt Nam, mỗi bộ có câu chuyện riêng', [41]]];
+    [3000, 'Trạng Nguyên Nhí', 'Diều chữ bay theo em, chữ vàng ghép thành từ vựng. Bấm phím Q để thả diều', 41, 'vn'],
+    [3000, 'Tiền Đạo Số 7', 'Tri ân anh số 7 sắp tròn 1000 bàn thắng. Mỗi bài Reading, Listening, Writing, ôn từ là một bàn thắng. Bấm Q hoặc bấm vào mình để SIUUU', 42, 'gl']];
+  var GROUPS = [['rr', '✨ Bộ sưu tập rực rỡ', 'Mở khoá bằng XP, em tự chọn mặc bộ nào cũng được', [10, 11, 12]], ['noel', '🎄 Bộ sưu tập Noel', 'Năm bộ đồ mùa Giáng sinh', [13, 14, 15, 16, 17]], ['zd', '🐲 12 con giáp', 'Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi', [18, 19, 9, 20, 8, 21, 22, 23, 24, 25, 26, 27]], ['vip', '💎 Bộ sưu tập Hoàng kim', 'Hàng cao cấp: bóng loáng, chói loá, cần nhiều XP', [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]], ['vn', '📜 Sử Việt: học để lên cao', 'Nhân vật lịch sử Việt Nam, mỗi bộ có câu chuyện riêng', [41]], ['gl', '⚽ Tinh thần không bỏ cuộc', 'Học đều từng ngày, ghi bàn từng bài', [42]]];
   /* câu chuyện của skin Trạng Nguyên Nhí: hiện khi mua xong, hoặc bấm nút trên thẻ */
   function tnStory(){
     var ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(10,8,18,.72);display:flex;align-items:center;justify-content:center;padding:16px';
@@ -45,17 +46,31 @@
     bx.appendChild(b); ov.appendChild(bx); document.body.appendChild(ov); try{ b.focus(); }catch(e){}
   }
 
+  function srStory(){
+    var ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(10,8,18,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+    var bx = document.createElement('div'); bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-label', 'Tiền Đạo Số 7'); bx.style.cssText = 'max-width:460px;width:100%;background:#2a2036;color:#f3eefc;border:2px solid #d62839;border-radius:16px;padding:22px 22px 18px;font:15px/1.6 system-ui,sans-serif';
+    bx.innerHTML = '<div style="font-weight:800;font-size:19px;color:#ffd979;margin-bottom:10px">⚽ Tiền Đạo Số 7 · Tinh thần không bỏ cuộc</div>' +
+      '<p style="margin:0 0 10px">Bộ này là lời tri ân dành cho một cầu thủ nổi tiếng với áo số 7, người đang tiến sát mốc 1000 bàn thắng trong sự nghiệp. Hơn 20 năm, anh vẫn tập mỗi ngày để giữ phong độ.</p>' +
+      '<p style="margin:0 0 10px">Nhân vật này là hình vẽ riêng của lớp mình, không phải ai khác. Ở đây, bàn thắng của em là bài học: mỗi bài Reading, Listening, Writing hay vòng ôn từ em hoàn thành là một bàn.</p>' +
+      '<p style="margin:0 0 12px;color:#ffe9a8"><b>Bóng Đồng ở 100 bàn, Bóng Bạc ở 300, Bóng Vàng ở 1000. Chạm mốc 1000 bài mới là chuyện dài hơi, nhưng đá đều mỗi ngày thì ai cũng tới.</b></p>' +
+      '<p style="margin:0 0 14px;font-size:13px;color:#cfc6e4">Vào Phòng học, bấm phím <b>Q</b> hoặc bấm vào nhân vật của em để ăn mừng SIUUU. Học liên tiếp nhiều ngày thì đèn sân sáng hơn.</p>';
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Đóng'; b.style.cssText = 'background:#f0c84a;color:#2a1a05;border:0;border-radius:10px;padding:8px 18px;font-weight:700;cursor:pointer';
+    function close(){ if(ov.parentNode) ov.parentNode.removeChild(ov); document.removeEventListener('keydown', onk); } function onk(e){ if(e.key === 'Escape') close(); }
+    b.addEventListener('click', close); ov.addEventListener('click', function(e){ if(e.target === ov) close(); }); document.addEventListener('keydown', onk);
+    bx.appendChild(b); ov.appendChild(bx); document.body.appendChild(ov); try{ b.focus(); }catch(e){}
+  }
+
   function spById(id){ for(var i = 0; i < SP.length; i++) if(SP[i][3] === id) return SP[i]; return null; }
   function spOrder(){ var r = []; GROUPS.forEach(function(g){ g[3].forEach(function(id){ var o = spById(id); if(o) r.push(o); }); }); return r; }
   SP.forEach(function(r){ if(r[4] === 'zd') r[0] = 200; });
   function spUnlocked(id){ return owned('s' + id); }
-  function specSaved(){ try{ var v = +localStorage.getItem('i8-spec-' + me) | 0; return v >= 8 && v <= 41 ? v : 0; }catch(e){ return 0; } }
-  function cachedOutfit(){ try{ var v = localStorage.getItem('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 41 ? 0 : v; }catch(e){ return 0; } }
+  function specSaved(){ try{ var v = +localStorage.getItem('i8-spec-' + me) | 0; return v >= 8 && v <= 42 ? v : 0; }catch(e){ return 0; } }
+  function cachedOutfit(){ try{ var v = localStorage.getItem('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 42 ? 0 : v; }catch(e){ return 0; } }
   // trang phục do XP quyết định: em không tự chọn, tích đủ XP là bộ mới tự được mặc
   var HOOD_C = ['#4a90d9', '#e5634d', '#4fa876', '#f2a93b', '#7F77DD', '#d4537E', '#44606b', '#2f2f36'];
   function hoodSaved(){ try{ return Math.max(0, Math.min(7, +localStorage.getItem('i8-hood-' + me) | 0)); }catch(e){ return 0; } }
-  window.I8_OUTFIT = { hood: function(){ return hoodSaved(); }, ownWorn: function(){ try{ var v = localStorage.getItem('i8-own-outfit'); v = v == null ? 7 : (+v | 0); return v < 0 || v > 41 ? 7 : v; }catch(e){ return 7; } },
-    setOwn: function(i){ if(!ownerMode || i < 0 || i > 41) return; try{ localStorage.setItem('i8-own-outfit', String(i | 0)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} renderOwn(); },
+  window.I8_OUTFIT = { hood: function(){ return hoodSaved(); }, ownWorn: function(){ try{ var v = localStorage.getItem('i8-own-outfit'); v = v == null ? 7 : (+v | 0); return v < 0 || v > 42 ? 7 : v; }catch(e){ return 7; } },
+    setOwn: function(i){ if(!ownerMode || i < 0 || i > 42) return; try{ localStorage.setItem('i8-own-outfit', String(i | 0)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} renderOwn(); },
     setHood: function(i){ if((!ownerMode && (!loaded || unlockedMax() < 2)) || i < 0 || i > 7) return; try{ localStorage.setItem('i8-hood-' + me, String(i | 0)); }catch(e){} thumbs = {}; wardKey = ''; ownKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} if(ownerMode) renderOwn(); else render(); }, worn: function(){ if(!loaded) return cachedOutfit(); var m = unlockedMax(), sp = specSaved(); if(sp && spUnlocked(sp)) m = sp; try{ localStorage.setItem('i8-outfit-' + me, String(m)); }catch(e){} return m; },
     setSpec: function(id){ if(!loaded || (id && !spUnlocked(id))) return; try{ localStorage.setItem('i8-spec-' + me, String(id | 0)); }catch(e){} wardKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render(); } };
   var wardKey = '', thumbs = {}, ownerMode = false, ownBox = null, ownKey = '', othumbs = {};
@@ -114,7 +129,7 @@
         if(ready){ try{ var cv = thumbs[id] || (thumbs[id] = I8_ISO.thumb(id, 2, window.I8_OUTFIT.hood())); if(cv){ var cp = document.createElement('canvas'); cp.width = cv.width; cp.height = cv.height; cp.getContext('2d').drawImage(cv, 0, 0); th.appendChild(cp); } }catch(e){} }
         if(!ok) th.appendChild(el('span', 'wd-l', '🔒'));
         c.appendChild(th); c.appendChild(el('div', 'wd-n', o[1])); c.appendChild(el('div', 'wd-s', ok ? o[2] : 'Giá ' + o[0] + ' XP'));
-        if(!ok){ c.appendChild(buyBtn('s' + id, o[0], o[1], function(){ window.I8_OUTFIT.setSpec(id); if(id === 41) tnStory(); }, 'wd-b')); }
+        if(!ok){ c.appendChild(buyBtn('s' + id, o[0], o[1], function(){ window.I8_OUTFIT.setSpec(id); if(id === 41) tnStory(); if(id === 42) srStory(); }, 'wd-b')); }
         if(ok){ var bt = el('button', 'wd-b' + (on ? ' on' : ''), on ? 'Đang mặc · cởi ra' : 'Mặc bộ này'); bt.type = 'button'; bt.addEventListener('click', function(){ window.I8_OUTFIT.setSpec(on ? 0 : id); }); c.appendChild(bt); if(id === 41){ var sb = el('button', 'wd-b', '📖 Câu chuyện'); sb.type = 'button'; sb.addEventListener('click', tnStory); c.appendChild(sb); } }
         g2.appendChild(c);
       });
