@@ -22,7 +22,7 @@
     ] },
     { skill: 'Writing', groups: [
       { name: 'Video', items: [
-        { t: 'Writing Task 1: Process', d: '2 video bài giảng: (1) Cách viết Mở bài và Overview, 4 phút; (2) Topic Sentence dạng advanced cho Body, 6 phút. Bấm để xem ngay trên web.', url: '#vid-writing-process', ic: 'VIDEO' }
+        { t: 'Writing Task 1: video bài giảng', d: 'Cách viết Mở bài, Overview và Topic Sentence cho Body. Bấm để mở thư mục video trên Google Drive.', url: 'https://drive.google.com/drive/folders/1sxwd7Qcw5k_V3cm6EHuqeZ8gULPchdVV?usp=sharing', ic: 'VIDEO' }
       ] },
       { name: 'Task 1', items: [
         { t: 'Hướng dẫn chung: Line · Bar · Table · Pie', d: 'Bố cục 4 đoạn dùng cho cả 4 dạng biểu đồ, cách viết Overview và chia nhóm tăng/giảm.', id: '1vcR6keg-rzySeHUp5KFDK8_j7WGkIXQx' },
