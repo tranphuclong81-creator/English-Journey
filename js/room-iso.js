@@ -1015,11 +1015,10 @@ function srFront(o,sx,sy,seated){var N=srGoals(),T=srTier(N),t=tick,S=o._sr,u=S?
  /* tăng cấp bóng: tia sáng quanh bóng */
  if(!seated&&T===3){g.globalCompositeOperation='lighter';g.globalAlpha=.4+.2*Math.sin(t/7);g.drawImage(glowSpr(14,'255,220,90'),sx+hx*11-14,sy-12-14+jh,28,28);g.globalAlpha=1;g.globalCompositeOperation='source-over';}
  /* huy hiệu đếm bàn thắng */
- var A=tnTxt(String(N),'#ffffff','#140d1c',8),S1=tnTxt('/','#cfd6df','#140d1c',8),K=tnTxt('1000','#ffd24a','#8f1626',11),G=tnTxt('GOALS','#ff6b6b','#140d1c',7),bw=A.width+S1.width+K.width+G.width+10,px0=Math.round(sx-bw/2),py0=sy+4;
+ var K=tnTxt('1000','#ffd24a','#8f1626',11),G=tnTxt('GOALS','#ff6b6b','#140d1c',8),bw=K.width+G.width+10,px0=Math.round(sx-bw/2),py0=sy+4;
  g.globalAlpha=.96;g.fillStyle='#140d1c';g.fillRect(px0,py0,bw,16);g.fillStyle='#f0c84a';g.fillRect(px0,py0,bw,1);g.fillRect(px0,py0+15,bw,1);
- g.drawImage(A,px0+3,py0+3);g.drawImage(S1,px0+3+A.width,py0+3);
- if(T===3||Math.floor(t/10)%2===0){g.globalCompositeOperation='lighter';g.globalAlpha=.35;g.drawImage(glowSpr(16,'255,210,70'),px0+3+A.width+S1.width-4,py0-6,K.width+8,28);g.globalCompositeOperation='source-over';g.globalAlpha=.96;}
- g.drawImage(K,px0+3+A.width+S1.width+2,py0+1);g.drawImage(G,px0+5+A.width+S1.width+K.width,py0+4);g.globalAlpha=1;}
+ if(T===3||Math.floor(t/10)%2===0){g.globalCompositeOperation='lighter';g.globalAlpha=.35;g.drawImage(glowSpr(16,'255,210,70'),px0-2,py0-6,K.width+8,28);g.globalCompositeOperation='source-over';g.globalAlpha=.96;}
+ g.drawImage(K,px0+3,py0+1);g.drawImage(G,px0+5+K.width,py0+4);g.globalAlpha=1;}
 
 function tnLine(x0,y0,x1,y1,col){var n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))|0;g.fillStyle=col;for(var i=0;i<=n;i++){var u=n?i/n:0;g.fillRect(Math.round(x0+(x1-x0)*u),Math.round(y0+(y1-y0)*u+Math.sin(u*Math.PI)*2),1,1);}}
 function tnBack(o,sx,sy,seated){var T=tnState(o),t=tick,pl=.5+.5*Math.sin(t/9),W=T.w[0];
