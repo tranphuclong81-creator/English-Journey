@@ -1,0 +1,6 @@
+/* Video chữa bài Reading Week 4 (js/reading-video.js), dùng chung .wv-* của css/writing-video.css */
+.rv-vids{margin:0 0 18px}
+.rv-vh{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;padding:0 4px}
+.rv-vh b{font-size:18px;font-weight:900;color:var(--ink,#0f3d36)}
+.rv-vh span{font-size:13px;font-weight:600;opacity:.75}
+@media (max-width:600px){.rv-vh b{font-size:16px}}
