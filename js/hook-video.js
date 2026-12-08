@@ -6,7 +6,13 @@
     { id: 'hook-cam20t3p3', sec: 'w2r3', exam: 'w2r', vid: 'cam20t3p3v2', file: 'video/hook-cam20t3p3.mp4', poster: 'img/hook-cam20t3p3.jpg',
       kick: 'Passage 3 · Robots and us',
       h: 'Em có dính 3 cái bẫy Matching Headings này không?',
-      s: 'Xem 20 giây thôi. Thầy chỉ ra 3 cái bẫy mà gần như cả lớp đều dính ở bài này.' }
+      s: 'Xem 20 giây thôi. Thầy chỉ ra 3 cái bẫy mà gần như cả lớp đều dính ở bài này.',
+      tb: '3 cái bẫy ở Passage 3 · 20 giây', note: 'Đáp án và cách né từng bẫy nằm trong bài giảng đầy đủ.', dur: 21 },
+    { id: 'hook-cam19t2p3', sec: 'w3r3', exam: 'w3r', vid: 'cam19t2p3v3', file: 'video/hook-cam19t2p3.mp4', poster: 'img/hook-cam19t2p3.jpg',
+      kick: 'Passage 3 · The gifted child',
+      h: 'Thiên tài toán học: do trời sinh hay nhờ nỗ lực?',
+      s: 'Xem 26 giây thôi. Chuyện có thật về một cô bé từng học toán dưới trung bình.',
+      tb: 'Thiên tài hay nỗ lực? · 26 giây', note: 'Câu trả lời và 6 câu điền từ (27–32) nằm trong bài giảng đầy đủ.', dur: 26 }
   ];
 
   // chữ cho giao diện tiếng Anh (phải có trước khi i18n-runtime.js đọc từ điển)
@@ -20,6 +26,10 @@
   D['3 cái bẫy ở Passage 3 · 20 giây'] = '3 traps in Passage 3 · 20 seconds';
   D['Bấm xem trước khi xem bài giảng đầy đủ'] = 'Watch this before the full lesson';
   D['Đáp án và cách né từng bẫy nằm trong bài giảng đầy đủ.'] = 'The answers and how to avoid each trap are in the full lesson.';
+  D['Thiên tài toán học: do trời sinh hay nhờ nỗ lực?'] = 'Maths genius: born gifted or made by effort?';
+  D['Xem 26 giây thôi. Chuyện có thật về một cô bé từng học toán dưới trung bình.'] = 'Just 26 seconds. The true story of a girl who was below average at maths.';
+  D['Thiên tài hay nỗ lực? · 26 giây'] = 'Genius or effort? · 26 seconds';
+  D['Câu trả lời và 6 câu điền từ (27–32) nằm trong bài giảng đầy đủ.'] = 'The answer and questions 27–32 are in the full lesson.';
 
   function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
@@ -27,7 +37,7 @@
   if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){ if(a && a.db && a.myId && !a.isOwner){ db = a.db; me = a.myId; } }, function(){});
   function log(H, S){
     if(!db || !me) return;
-    try{ Promise.resolve(db.collection('books/' + me + '/vlog').doc(H.id).set({ vid: H.id, hook: true, label: 'Hook · ' + H.kick, at: new Date().toISOString(), opens: S.opens, secs: Math.round(S.secs), done: !!S.done, cta: S.cta, mode: 'file', est: false, dur: 21 })).catch(function(){}); }catch(e){}
+    try{ Promise.resolve(db.collection('books/' + me + '/vlog').doc(H.id).set({ vid: H.id, hook: true, label: 'Hook · ' + H.kick, at: new Date().toISOString(), opens: S.opens, secs: Math.round(S.secs), done: !!S.done, cta: S.cta, mode: 'file', est: false, dur: H.dur || 21 })).catch(function(){}); }catch(e){}
   }
   function stats(H){ try{ return JSON.parse(localStorage.getItem('i8-' + H.id) || 'null') || { opens: 0, secs: 0, done: false, cta: 0 }; }catch(e){ return { opens: 0, secs: 0, done: false, cta: 0 }; } }
   function keep(H, S){ try{ localStorage.setItem('i8-' + H.id, JSON.stringify(S)); }catch(e){} log(H, S); }
@@ -63,7 +73,7 @@
     go.addEventListener('click', function(){ openFull(H, S); setTimeout(close, 60); }); /* thẻ <a> tự mở YouTube ở tab mới */
     var later = el('button', 'hk-later', 'Để sau'); later.type = 'button'; later.addEventListener('click', close);
     foot.appendChild(go); foot.appendChild(later); card.appendChild(foot);
-    var note = el('p', 'hk-note', 'Đáp án và cách né từng bẫy nằm trong bài giảng đầy đủ.'); card.appendChild(note);
+    var note = el('p', 'hk-note', H.note || 'Đáp án và cách né từng bẫy nằm trong bài giảng đầy đủ.'); card.appendChild(note);
     ov.appendChild(card);
     ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
     document.addEventListener('keydown', esc);
@@ -73,7 +83,7 @@
     var last = null, seen = 0;
     v.addEventListener('timeupdate', function(){
       var t = v.currentTime; if(v.duration) fill.style.width = Math.min(100, t / v.duration * 100) + '%';
-      if(last != null && t > last && t - last < 1.5) seen += t - last; last = t; S.secs = Math.max(S.secs, Math.min(seen, v.duration || 22));
+      if(last != null && t > last && t - last < 1.5) seen += t - last; last = t; S.secs = Math.max(S.secs, Math.min(seen, v.duration || (H.dur || 21) + 1));
     });
     v.addEventListener('pause', function(){ keep(H, S); });
     v.addEventListener('ended', function(){ S.done = true; keep(H, S); card.classList.add('hk-end'); big.hidden = false; big.setAttribute('aria-label', 'Xem lại'); try{ go.focus(); }catch(e){} });
@@ -93,7 +103,7 @@
     var tease = el('div', 'hk-tease'); tease.setAttribute('role', 'button'); tease.tabIndex = 0;
     tease.innerHTML = '<span class="hk-th"><img alt="" src="' + H.poster + '" loading="lazy"><span class="hk-tp">' + PLAY + '</span></span>' +
       '<span class="hk-tt"><b></b><i></i></span>';
-    tease.querySelector('b').textContent = '3 cái bẫy ở Passage 3 · 20 giây';
+    tease.querySelector('b').textContent = H.tb || '3 cái bẫy ở Passage 3 · 20 giây';
     tease.querySelector('i').textContent = 'Bấm xem trước khi xem bài giảng đầy đủ';
     function open(){ show(H); }
     tease.addEventListener('click', open); tease.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
