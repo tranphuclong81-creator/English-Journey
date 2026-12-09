@@ -61,7 +61,7 @@
         if(!list.length) box.appendChild(el('div', 'ss-m', 'Em này chưa có buổi nào.'));
         list.forEach(function(x){ var done = (x.items || []).filter(function(i){ return String(i.answer || '').trim(); }).length, tot = (x.items || []).reduce(function(s, i){ return s + (i.secs || 0); }, 0);
           var row = el('div', 'ss-sess'), l = el('div'); l.appendChild(el('b', null, when(x.at) + ' ')); l.appendChild(el('span', 'ss-pill' + (x.status === 'sent' ? ' g' : ''), x.status === 'sent' ? 'Đã gửi' : 'Nháp'));
-          l.appendChild(el('div', 'ss-m', done + '/' + (x.items || []).length + ' câu có trả lời · tổng thời gian nói ' + mmss(tot))); row.appendChild(l);
+          l.appendChild(el('div', 'ss-m', done + '/' + (x.items || []).length + ' câu có trả lời' + ((x.items || []).filter(function(i){ return i.part === 2; }).length > 1 ? ' · ' + (x.items || []).filter(function(i){ return i.part === 2; }).length + ' đề Part 2' : '') + ' · tổng thời gian nói ' + mmss(tot))); row.appendChild(l);
           var ob = el('button', 'ss-b s', x.status === 'sent' ? 'Xem / sửa' : 'Tiếp tục'); ob.type = 'button'; ob.addEventListener('click', function(){ ses = x; edit(); }); row.appendChild(ob); box.appendChild(row); });
       }
       host.appendChild(box);
@@ -77,11 +77,19 @@
       return { at: new Date().toISOString(), status: 'draft', items: items, overall: '', homework: '', topics: tps.map(function(t){ return t.id; }), card: card.id };
     }
     function newSes(){ var s = build(); s.sid = 's' + Date.now().toString(36); Promise.resolve(db.collection('books/' + picked.uid + '/spsess').doc(s.sid).set(strip(s))).then(function(){ list.unshift(s); ses = s; edit(); }, function(){ flash('Chưa tạo được buổi mới'); }); }
+    function addP2(){
+      var inUse = {}; ses.items.forEach(function(x){ if(x.part === 2) inUse[x.topic] = 1; });
+      var c = pick(K.P2.filter(function(x){ return !inUse[x.id]; })); if(!c) return;
+      var n = ses.items.reduce(function(m, x){ return Math.max(m, +String(x.id).replace(/\D/g, '') || 0); }, 0) + 1, last = -1;
+      ses.items.forEach(function(x, i){ if(x.part === 2) last = i; }); if(last < 0) ses.items.forEach(function(x, i){ if(x.part === 1) last = i; });
+      ses.items.splice(last + 1, 0, { id: 'i' + n, part: 2, topic: c.id, q: c.t, points: c.pt, answer: '', feedback: '', upgrade: '', secs: 0 });
+      stopTimer(); save(); edit(true);
+    }
     function swap(it){
       var inUse = {}; ses.items.forEach(function(x){ inUse[x.q] = 1; });
       if(it.part === 1){ var p = TOPIC[it.topic].qs.filter(function(q){ return !inUse[q]; }); if(!p.length) p = K.P1.reduce(function(s, t){ return s.concat(t.qs); }, []).filter(function(q){ return !inUse[q]; }); if(!p.length) return; it.q = pick(p); }
       else if(it.part === 3){ var p3 = CARD[ses.card].p3.filter(function(q){ return !inUse[q]; }); if(!p3.length) return; it.q = pick(p3); }
-      else { var c = pick(K.P2.filter(function(x){ return x.id !== ses.card; })); ses.card = c.id; it.topic = c.id; it.q = c.t; it.points = c.pt; var taken = {}; ses.items.forEach(function(x){ taken[x.q] = 1; });
+      else { var used2 = {}; ses.items.forEach(function(x){ if(x.part === 2) used2[x.topic] = 1; }); var cs = K.P2.filter(function(x){ return !used2[x.id]; }); var c = pick(cs.length ? cs : K.P2); var first2 = ses.items.filter(function(x){ return x.part === 2; })[0] === it; if(first2) ses.card = c.id; it.topic = c.id; it.q = c.t; it.points = c.pt; var taken = {}; ses.items.forEach(function(x){ taken[x.q] = 1; });
         ses.items.forEach(function(x){ if(x.part === 3 && !String(x.answer || '').trim() && !String(x.feedback || '').trim()){ var p2_ = c.p3.filter(function(q){ return !taken[q]; }); if(p2_.length){ x.q = pick(p2_); taken[x.q] = 1; } } }); }
       it.secs = 0; qsave(); stopTimer(); edit(true);
     }
@@ -129,7 +137,9 @@
         q.appendChild(area(it, 'answer', 'Em trả lời', it.part === 2 ? 7 : 4));
         q.appendChild(area(it, 'feedback', 'Feedback của thầy', 4, ['Ý tưởng', 'Từ vựng', 'Ngữ pháp', 'Phát âm', 'Độ trôi chảy']));
         q.appendChild(area(it, 'upgrade', 'Câu nói nâng cấp (không bắt buộc)', 2));
+        if(it.part === 2 && ses.items.filter(function(x){ return x.part === 2; }).length > 1){ var rm = el('button', 'ss-b w', '✕ Bỏ đề Part 2 này'); rm.type = 'button'; rm.addEventListener('click', function(){ if(!rm.dataset.s){ rm.dataset.s = 1; rm.textContent = 'Bấm lần nữa để bỏ'; return; } stopTimer(); ses.items = ses.items.filter(function(x){ return x !== it; }); save(); edit(true); }); q.appendChild(rm); }
         box.appendChild(q);
+        if(it.part === 2 && ses.items.filter(function(x){ return x.part === 2; }).pop() === it){ var ad = el('button', 'ss-b s', '＋ Thêm đề Part 2 (nhiều bài nói trong 1 buổi)'); ad.type = 'button'; ad.addEventListener('click', addP2); box.appendChild(ad); }
       });
       box.appendChild(area(ses, 'overall', 'Nhận xét chung', 4)); box.appendChild(area(ses, 'homework', 'Việc cần làm trước buổi sau', 3));
       var act = el('div', 'ss-row'), send = el('button', 'ss-b p', ses.status === 'sent' ? 'Cập nhật bản gửi' : 'Gửi cho em'); send.type = 'button';
