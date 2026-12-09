@@ -1,18 +1,14 @@
-/* ---------- Luyện tập · Speaking Part 2: nhiều đề + đồng hồ + thầy gửi nhận xét thẳng vào tài khoản từng em ---------- */
+/* ---------- Lớp của thầy · Speaking Part 2: nhiều đề + đồng hồ + thầy gửi nhận xét thẳng vào tài khoản từng em ---------- */
 (function(){
-  var C = window.SP_CARDS || [], skillBar = document.querySelector('.pr-skill'), hostW = document.getElementById('practiceHostW');
-  if(!C.length || !skillBar || !hostW) return;
+  var C = window.SP_CARDS || [], anchor = document.getElementById('clsSp');
+  if(!C.length || !anchor) return;
   function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
   function p2(n){ return String(n).padStart(2, '0'); }
   function mmss(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + p2(s % 60); }
   function when(iso){ var d = new Date(iso); return isNaN(d) ? '' : p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
   var topics = ['Tất cả']; C.forEach(function(c){ if(topics.indexOf(c[0]) < 0) topics.push(c[0]); });
 
-  /* nút kỹ năng + khung */
-  var btn = el('button', 'pr-sw', ''); btn.type = 'button'; btn.id = 'prSkS'; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-selected', 'false'); btn.setAttribute('data-ps', 's');
-  btn.innerHTML = '🎤 Speaking <small>Part 2 · ' + C.length + ' đề · bấm giờ</small>';
-  btn.hidden = true; skillBar.appendChild(btn);
-  var host = el('div', 'sp-pr'); host.id = 'practiceHostS'; host.hidden = true; hostW.parentNode.insertBefore(host, hostW.nextSibling);
+  var host = el('div', 'sp-pr'); host.id = 'clsSpTrainer'; anchor.parentNode.insertBefore(host, anchor);
   var st = el('style'); st.textContent =
     '.sp-pr{max-width:860px}.sp-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px 18px;margin:0 0 14px}' +
     '.sp-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.sp-top select,.sp-top button,.sp-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}' +
@@ -82,7 +78,7 @@
     var pre = (lastSecs ? '⏱ Thời gian nói: ' + mmss(lastSecs) + (c ? ' · Đề: ' + c[1] : '') : (c ? 'Đề: ' + c[1] : '')); if(pre && tx) tx = pre + '\n\n' + tx; else if(pre && !tx && !band) tx = pre;
     btn2.disabled = true; msg.textContent = 'Đang gửi…'; msg.className = 'sp-st';
     Promise.resolve(auth.db.collection('books/' + u.uid + '/spfb').doc('w' + wk).set({ week: wk, band: band.slice(0, 6), comment: tx.slice(0, 6000), link: link.slice(0, 800), at: now, fbAt: now })).then(function(){
-      msg.textContent = 'Đã gửi vào tài khoản của ' + u.name + ' (Speaking Tuần ' + wk + ').'; msg.className = 'sp-st good'; btn2.disabled = false; form.comment.value = ''; form.band.value = ''; form.link.value = '';
+      msg.textContent = 'Đã gửi vào tài khoản của ' + u.name + ' (Speaking Tuần ' + wk + ').'; msg.className = 'sp-st good'; btn2.disabled = false; try{ var rf = document.getElementById('clsRefresh'); if(rf) rf.click(); }catch(e){} form.comment.value = ''; form.band.value = ''; form.link.value = '';
     }, function(){ btn2.disabled = false; msg.textContent = 'Chưa gửi được, thầy thử lại.'; msg.className = 'sp-st warn'; });
   }
   function loadRoster(){
@@ -164,26 +160,10 @@
 
   }
 
-  /* ---------- chuyển tab kỹ năng ---------- */
-  var HOSTS = ['practiceHost', 'practiceHostL', 'practiceHostW', 'practiceHostGP', 'practiceHostB', 'practiceHostLG'];
-  function show(){
-    host.hidden = false; stopOthersBtn();
-    HOSTS.forEach(function(id){ var h = document.getElementById(id); if(h) h.hidden = true; });
-    var bar = document.querySelector('.gp-sub'); if(bar) bar.hidden = true;
-    btn.classList.add('on'); btn.setAttribute('aria-selected', 'true');
-    if(S.idx < 0) newCard(); else draw();
-  }
-  function stopOthersBtn(){ skillBar.querySelectorAll('.pr-sk,.pr-sw').forEach(function(x){ if(x !== btn){ x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); } }); }
-  btn.addEventListener('click', show);
-  skillBar.addEventListener('click', function(e){
-    var b = e.target.closest('.pr-sk,.pr-sw'); if(!b || b === btn) return;
-    host.hidden = true; btn.classList.remove('on'); btn.setAttribute('aria-selected', 'false'); if(ph === 'prep' || ph === 'speak') reset();
-  }, true);
-  window.addEventListener('i8:openspeaking', show);
+  function show(){ if(S.idx < 0) newCard(); else draw(); }
 
-  /* ---------- dữ liệu của em ---------- */
   window.CLS_AUTH.then(function(a){
-    auth = a; if(!a.db || !a.isOwner) return;
-    btn.hidden = false;
+    auth = a; if(!a.db || !a.isOwner){ host.hidden = true; return; }
+    show();
   });
 })();
