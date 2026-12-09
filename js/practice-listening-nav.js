@@ -69,6 +69,45 @@
           marks: [[21, 470, 150, 'Beacon Hill'], [22, 1040, 240, 'Ashby Farm (small hill)'], [23, 600, 395, 'the fountain']] },
         { q: 5, tp: [6], start: 'FOUNT', head: [0, -1], goal: ['HIDE'], route: ['FOUNT', 'CAFE', 'LAKEE', 'HIDE'],
           marks: [[25, 220, 400, 'the lake'], [25, 190, 110, 'the trees']] }
+      ] },
+    4: { sc: .7,
+      nodes: { GATE: [600, 845], GIN: [600, 790], HC: [548, 790], BK: [652, 790], CLOCK: [600, 535], HJ: [600, 260], LIB: [600, 222], ARTS: [292, 510], HALL: [110, 200],
+        UNION: [880, 510], NE: [1085, 205], CPE: [1040, 600], SPORT: [1040, 705] },
+      edges: [['GATE', 'GIN', []], ['GIN', 'HC', []], ['GIN', 'BK', []], ['GIN', 'CLOCK', [[600, 690], [600, 600]]], ['CLOCK', 'ARTS', [[450, 510]]],
+        ['CLOCK', 'UNION', [[760, 510]]], ['CLOCK', 'HJ', [[600, 400]]], ['HJ', 'LIB', []], ['HJ', 'HALL', [[110, 260]], 'về góc tây bắc'],
+        ['UNION', 'NE', [[880, 480], [900, 440], [975, 410], [1050, 370], [1075, 300]], 'qua sân tennis'], ['UNION', 'CPE', [[880, 600], [1000, 600]]], ['CPE', 'SPORT', [], 'rẽ phải (xuống phía nam)']],
+      tasks: [
+        { q: 0, tp: [0, 1], start: 'GATE', head: [0, -1], goal: ['HC'], route: ['GATE', 'GIN', 'HC'],
+          marks: [[4, 600, 815, 'main gate'], [4, 1000, 876, 'College Road'], [5, 470, 420, 'the Quad'], [5, 640, 590, 'clock tower']] },
+        { q: 1, tp: [2], start: 'GATE', head: [0, -1], goal: ['LIB'], route: ['GATE', 'GIN', 'CLOCK', 'HJ', 'LIB'],
+          marks: [[11, 640, 590, 'clock tower'], [11, 470, 420, 'the Quad']] },
+        { q: 2, tp: [3], start: 'CLOCK', head: [0, -1], goal: ['UNION'], route: ['CLOCK', 'UNION'],
+          marks: [[15, 470, 420, 'the Quad'], [15, 220, 440, 'Arts Building (west)']] },
+        { q: 3, tp: [4], start: 'UNION', head: [1, 0], goal: ['NE'], route: ['UNION', 'NE'],
+          marks: [[17, 960, 235, 'tennis courts'], [17, 940, 600, "Students' Union"]] },
+        { q: 4, tp: [5], start: 'UNION', head: [1, 0], goal: ['SPORT'], route: ['UNION', 'CPE', 'SPORT'],
+          marks: [[20, 1117, 440, 'car park'], [20, 940, 600, "Students' Union"]] },
+        { q: 5, tp: [6], start: 'CLOCK', head: [0, -1], goal: ['HALL'], route: ['CLOCK', 'HJ', 'HALL'],
+          marks: [[23, 300, 120, 'the lake']] }
+      ] },
+    5: { sc: .7,
+      nodes: { STN: [130, 435], COR: [195, 435], PHN: [195, 395], PH: [195, 475], BNS: [300, 435], INFN: [300, 395], DS: [510, 435], BK: [510, 395], BS: [510, 475],
+        SQC: [650, 435], ST: [925, 435], TD: [925, 395], BRG: [1010, 435], LT: [650, 520], LT2: [650, 620], SH: [690, 620], GF: [610, 620] },
+      edges: [['STN', 'COR', []], ['COR', 'PHN', []], ['COR', 'PH', []], ['COR', 'BNS', []], ['BNS', 'INFN', []], ['BNS', 'DS', []], ['DS', 'BK', []], ['DS', 'BS', []],
+        ['DS', 'SQC', [[560, 435]]], ['SQC', 'ST', [[740, 435], [830, 435]]], ['ST', 'TD', []], ['ST', 'BRG', []], ['SQC', 'LT', [], 'vào ngõ Mill'], ['LT', 'LT2', []], ['LT2', 'SH', []], ['LT2', 'GF', []]],
+      tasks: [
+        { q: 0, tp: [0, 1], start: 'STN', head: [1, 0], goal: ['PH'], route: ['STN', 'COR', 'PH'],
+          marks: [[4, 76, 440, 'Train Station'], [5, 650, 500, 'fountain square'], [8, 195, 345, 'phone shop']] },
+        { q: 1, tp: [2], start: 'STN', head: [1, 0], goal: ['BK'], route: ['STN', 'COR', 'BNS', 'DS', 'BK'],
+          marks: [[11, 650, 500, 'fountain square']] },
+        { q: 2, tp: [3], start: 'DS', head: [1, 0], goal: ['BS'], route: ['DS', 'BS'],
+          marks: [[14, 510, 345, 'bakery'], [14, 650, 500, 'fountain square']] },
+        { q: 3, tp: [4], start: 'SQC', head: [1, 0], goal: ['SH'], route: ['SQC', 'LT', 'LT2', 'SH'],
+          marks: [[17, 650, 500, 'fountain square'], [19, 575, 640, 'gift shop (west)']] },
+        { q: 4, tp: [5], start: 'SQC', head: [1, 0], goal: ['TD'], route: ['SQC', 'ST', 'TD'],
+          marks: [[21, 650, 500, 'fountain square'], [21, 1010, 280, 'footbridge']] },
+        { q: 5, tp: [6], start: 'STN', head: [1, 0], goal: ['INFN'], route: ['STN', 'COR', 'BNS', 'INFN'],
+          marks: [[23, 76, 440, 'Train Station'], [24, 195, 345, 'phone shop']] }
       ] }
   };
 
