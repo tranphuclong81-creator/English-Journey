@@ -11,7 +11,7 @@
   /* nút kỹ năng + khung */
   var btn = el('button', 'pr-sw', ''); btn.type = 'button'; btn.id = 'prSkS'; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-selected', 'false'); btn.setAttribute('data-ps', 's');
   btn.innerHTML = '🎤 Speaking <small>Part 2 · ' + C.length + ' đề · bấm giờ</small>';
-  skillBar.appendChild(btn);
+  btn.hidden = true; skillBar.appendChild(btn);
   var host = el('div', 'sp-pr'); host.id = 'practiceHostS'; host.hidden = true; hostW.parentNode.insertBefore(host, hostW.nextSibling);
   var st = el('style'); st.textContent =
     '.sp-pr{max-width:860px}.sp-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px 18px;margin:0 0 14px}' +
@@ -27,7 +27,7 @@
     '.sp-pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;background:var(--accent);color:var(--accent-ink)}.sp-pill.g{background:var(--good-bg);color:var(--good)}' +
     '.sp-fb{border-left:4px solid var(--primary);background:var(--surface-2);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 10px}.sp-fb .k{font-size:13px;color:var(--ink-muted);margin:0 0 4px}.sp-fb .band{font-weight:800;color:var(--primary)}.sp-fb .tx{white-space:pre-wrap;line-height:1.55}' +
     '.sp-fbk{margin:0}.sp-tc{border:2px solid var(--primary);background:var(--surface)}.sp-pick{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:8px 0}.sp-pick button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-weight:700;cursor:pointer;text-align:left}.sp-pick button.on{border-color:var(--primary);background:var(--surface-2)}' +
-    '.sp-f label{display:block;margin:0 0 8px;font-size:13px;font-weight:700}.sp-f input,.sp-f textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}' +
+    '.sp-f label{display:block;margin:0 0 8px;font-size:13px;font-weight:700}.sp-f select,.sp-f input,.sp-f textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}' +
     '.sp-st{font-size:13px;margin-left:8px}.sp-st.good{color:var(--good)}.sp-st.warn{color:var(--warn)}';
   document.head.appendChild(st);
 
@@ -78,10 +78,11 @@
     var band = form.band.value.trim(), tx = form.comment.value.trim(), link = form.link.value.trim();
     if(!band && !tx && !link){ msg.textContent = 'Thầy ghi band hoặc nhận xét trước nhé.'; msg.className = 'sp-st warn'; return; }
     if(link && !/^https:\/\/\S+$/.test(link)){ msg.textContent = 'Link phải bắt đầu bằng https://'; msg.className = 'sp-st warn'; return; }
-    var c = card(), now = new Date().toISOString();
+    var c = card(), now = new Date().toISOString(), wk = +form.week.value || 1;
+    var pre = (lastSecs ? '⏱ Thời gian nói: ' + mmss(lastSecs) + (c ? ' · Đề: ' + c[1] : '') : (c ? 'Đề: ' + c[1] : '')); if(pre && tx) tx = pre + '\n\n' + tx; else if(pre && !tx && !band) tx = pre;
     btn2.disabled = true; msg.textContent = 'Đang gửi…'; msg.className = 'sp-st';
-    Promise.resolve(auth.db.collection('books/' + u.uid + '/spprfb').add({ band: band.slice(0, 6), comment: tx.slice(0, 6000), link: link.slice(0, 800), at: now, cid: S.idx, title: c ? c[1] : '', secs: Math.round(lastSecs || 0) })).then(function(){
-      msg.textContent = 'Đã gửi vào tài khoản của ' + u.name + '.'; msg.className = 'sp-st good'; btn2.disabled = false; form.comment.value = ''; form.band.value = ''; form.link.value = '';
+    Promise.resolve(auth.db.collection('books/' + u.uid + '/spfb').doc('w' + wk).set({ week: wk, band: band.slice(0, 6), comment: tx.slice(0, 6000), link: link.slice(0, 800), at: now, fbAt: now })).then(function(){
+      msg.textContent = 'Đã gửi vào tài khoản của ' + u.name + ' (Speaking Tuần ' + wk + ').'; msg.className = 'sp-st good'; btn2.disabled = false; form.comment.value = ''; form.band.value = ''; form.link.value = '';
     }, function(){ btn2.disabled = false; msg.textContent = 'Chưa gửi được, thầy thử lại.'; msg.className = 'sp-st warn'; });
   }
   function loadRoster(){
@@ -133,9 +134,7 @@
       else if(ph === 'prep'){ b('⏭ Bỏ qua, nói luôn', '', startSpeak); b('Hủy', 'alt', reset); }
       else if(ph === 'speak'){ b('⏹ Em nói xong', 'stop', function(){ stopClock(false); }); b('Hủy', 'alt', reset); }
       else {
-        var msg = el('span', 'sp-st');
-        var sb = b('💾 Lưu lần nói này', '', function(){ saveSession(sb, msg); });
-        b('↺ Nói lại đề này', 'alt', reset); b('🔀 Đề khác', 'alt', newCard); act.appendChild(msg);
+        b('↺ Nói lại đề này', 'alt', reset); b('🔀 Đề khác', 'alt', newCard);
       }
       clk.appendChild(act); top.appendChild(clk); host.appendChild(top);
     }
@@ -152,9 +151,8 @@
         tc.appendChild(el('div', 'sp-note', 'Bấm tên em để chọn. Nhận xét sẽ vào thẳng tài khoản của em đó.')); tc.appendChild(pk);
         if(picked){
           tc.appendChild(el('div', 'sp-note', 'Đang chọn: ' + picked.name + (c ? ' · đề: ' + c[1] : '') + (lastSecs ? ' · thời gian nói ' + mmss(lastSecs) : '')));
-          var lh = el('div'); tc.appendChild(lh); loadSessions(picked, lh);
           var f = el('form', 'sp-f'); f.noValidate = true;
-          f.innerHTML = '<label>Band (không bắt buộc)<input name="band" maxlength="6" placeholder="vd: 6.0" autocomplete="off"></label><label>Link (không bắt buộc)<input name="link" type="url" maxlength="800" placeholder="https://drive.google.com/…" autocomplete="off"></label><label>Nhận xét gửi em<textarea name="comment" rows="4" maxlength="6000" placeholder="Fluency, từ vựng, ngữ pháp, phát âm… và 1-2 điều cần sửa"></textarea></label>';
+          f.innerHTML = '<label>Tuần<select name="week">' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function(w){ return '<option value="' + w + '"' + (w === (window.CLS_CUR_WEEK || 1) ? ' selected' : '') + '>Tuần ' + w + '</option>'; }).join('') + '</select></label><label>Band (không bắt buộc)<input name="band" maxlength="6" placeholder="vd: 6.0" autocomplete="off"></label><label>Link (không bắt buộc)<input name="link" type="url" maxlength="800" placeholder="https://drive.google.com/…" autocomplete="off"></label><label>Nhận xét gửi em<textarea name="comment" rows="4" maxlength="6000" placeholder="Fluency, từ vựng, ngữ pháp, phát âm… và 1-2 điều cần sửa"></textarea></label>';
           f.comment.value = draft;
           var sub = el('button', 'sp-btn', 'Gửi nhận xét cho ' + picked.name); sub.type = 'submit'; var m2 = el('span', 'sp-st'); f.appendChild(sub); f.appendChild(m2);
           f.addEventListener('submit', function(ev){ ev.preventDefault(); sendFb(picked, f, m2, sub); });
@@ -164,23 +162,6 @@
       host.appendChild(tc);
     }
 
-    /* em: nhận xét của thầy + lịch sử */
-    if(auth && auth.myId && !auth.isOwner){
-      if(fbs.length){
-        var fc = el('div', 'sp-card'); fc.appendChild(el('h3', 'sp-h', 'Nhận xét của thầy cho các lần luyện nói'));
-        fbs.forEach(function(x){ var b2 = el('div', 'sp-fb'); b2.dataset.fbk = 'spp/' + x.id;
-          b2.appendChild(el('div', 'k', when(x.at) + (x.title ? ' · ' + x.title : '') + (x.secs ? ' · em nói ' + mmss(x.secs) : '')));
-          if(x.band) b2.appendChild(el('div', 'band', 'Band ' + x.band)); if(x.comment) b2.appendChild(el('div', 'tx', x.comment));
-          if(x.link){ var a = el('a', null, '🎧 Mở phần thầy chữa'); a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; b2.appendChild(a); }
-          fc.appendChild(b2); });
-        host.appendChild(fc);
-      }
-      if(hist.length){
-        var hc = el('div', 'sp-card'); hc.appendChild(el('h3', 'sp-h', 'Các lần em đã luyện nói'));
-        hist.forEach(function(x){ var r = el('div', 'sp-row'); r.appendChild(el('span', 'sp-pill' + (x.secs >= 120 ? ' g' : ''), mmss(x.secs))); r.appendChild(el('span', null, x.title)); r.appendChild(el('span', 'sp-note', when(x.at))); hc.appendChild(r); });
-        host.appendChild(hc);
-      }
-    }
   }
 
   /* ---------- chuyển tab kỹ năng ---------- */
@@ -202,18 +183,7 @@
 
   /* ---------- dữ liệu của em ---------- */
   window.CLS_AUTH.then(function(a){
-    auth = a; if(!a.db || !a.myId){ return; }
-    var db = a.db, me = a.myId;
-    if(a.isOwner){ if(!host.hidden) draw(); return; }
-    db.collection('books/' + me + '/spprac').orderBy('at', 'desc').limit(8).onSnapshot(function(snap){
-      hist = snap.docs.map(function(d){ var x = d.data() || {}; return { secs: +x.secs || 0, title: String(x.title || '').slice(0, 140), at: String(x.at || '') }; }); if(!host.hidden && ph !== 'prep' && ph !== 'speak') draw();
-    }, function(){});
-    db.collection('books/' + me + '/spprfb').orderBy('at', 'desc').limit(20).onSnapshot(function(snap){
-      fbs = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, seen: String(x.seen || ''), band: String(x.band || '').slice(0, 6), comment: String(x.comment || '').slice(0, 6000), at: String(x.at || ''), title: String(x.title || '').slice(0, 140), secs: +x.secs || 0,
-        link: /^https:\/\/\S+$/.test(String(x.link || '')) ? String(x.link).slice(0, 800) : '' }; });
-      if(!host.hidden && ph !== 'prep' && ph !== 'speak') draw();
-      try{ window.I8_FBPUSH && window.I8_FBPUSH('sprac', fbs.map(function(x){ return { key: 'spp/' + x.id, path: 'books/' + me + '/spprfb/' + x.id, stamp: x.at, seen: x.seen, week: window.CLS_CUR_WEEK || 1, when: x.at, hash: '#practice',
-        label: 'Luyện nói Speaking Part 2', what: x.band ? 'Band ' + x.band : 'nhận xét', prep: function(){ show(); } }; })); }catch(e){}
-    }, function(){});
+    auth = a; if(!a.db || !a.isOwner) return;
+    btn.hidden = false;
   });
 })();
