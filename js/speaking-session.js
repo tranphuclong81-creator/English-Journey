@@ -157,12 +157,12 @@
     if(hosts.length && !best) best = hosts[0];
     if(!hosts.length) return;
     db.collection('books/' + me + '/spsess').orderBy('at', 'desc').limit(30).onSnapshot(function(snap){
-      var all = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; }).filter(function(x){ return x.status === 'sent'; });
+      var all = snap.docs.map(function(d){ var x = Object.assign({}, d.data() || {}); x.id = d.id; return x; }).filter(function(x){ return x.status === 'sent'; });
       // gói gọn theo tuần: mỗi buổi nằm ở mục Speaking của đúng tuần em được chấm (không có mục của tuần đó thì vào mục gần nhất trước nó)
       function wkOf(x){ return window.CLS_WEEK_OF ? window.CLS_WEEK_OF(x.sentAt || x.at) : 1; }
       function hostFor(w){ var c = null; hosts.forEach(function(h){ if(h._w <= w && (!c || h._w > c._w)) c = h; }); return c || hosts[0]; }
       var by = new Map(); hosts.forEach(function(h){ by.set(h, []); h.textContent = ''; h.hidden = true; });
-      all.forEach(function(x){ x._w = wkOf(x); by.get(hostFor(x._w)).push(x); });
+      all.forEach(function(x){ var w = +wkOf(x); x._w = w > 0 ? w : (window.CLS_CUR_WEEK || 1); by.get(hostFor(x._w)).push(x); });
       hosts.forEach(function(h){
         var list = by.get(h); if(!list.length) return; h.hidden = false;
         h.appendChild(el('h3', null, '📝 Feedback Speaking của thầy'));
