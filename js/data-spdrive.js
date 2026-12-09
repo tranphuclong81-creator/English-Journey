@@ -150,6 +150,7 @@ document.querySelectorAll('details.skill[data-skill]').forEach(function(d){
     var n = Math.floor(Math.floor((Date.now() - START.getTime())/86400000)/7)+1;
     return Math.max(1, Math.min(TOTAL_WEEKS, n));
   }
+  window.CLS_WEEK_OF = function(t){ var d = new Date(t); if(isNaN(d)) return currentWeekNum(); var n = Math.floor(Math.floor((d.getTime() - START.getTime())/86400000)/7)+1; return Math.max(1, Math.min(TOTAL_WEEKS, n)); };
   var CUR = window.CLS_CUR_WEEK = currentWeekNum();
   document.querySelectorAll('#wordbox .wc-box').forEach(function(b){ b.dataset.week = String(CUR); });
   var trail = document.getElementById('trail');

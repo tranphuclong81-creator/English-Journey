@@ -21,7 +21,7 @@
     '.ss-tm{font-variant-numeric:tabular-nums;font-weight:800;min-width:48px;text-align:center}.ss-tm.on{color:var(--warn)}.ss-quick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.ss-quick button{border:1px dashed var(--line);background:transparent;color:var(--ink-muted);border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}' +
     '.ss-part2{font-size:12px;color:var(--ink-muted)}.ss-fl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:7px 16px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:80}.ss-fl.on{opacity:.95}' +
     '.ss-say{border-left:4px solid var(--line);padding:6px 10px;margin:6px 0 0;white-space:pre-wrap}.ss-fb{background:var(--surface-2);border-radius:10px;padding:8px 10px;margin:6px 0 0;white-space:pre-wrap}.ss-up{border-left:4px solid var(--good);padding:6px 10px;margin:6px 0 0;white-space:pre-wrap}.ss-sm{font-size:12px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;margin:10px 0 2px}' +
-    '.ss-stu details{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--surface)}.ss-stu summary{padding:12px;cursor:pointer;font-weight:800}.ss-in{padding:0 12px 12px}';
+    '.ss-wk{margin:14px 0 6px;font-weight:700;font-size:15px;color:var(--primary)}.ss-stu details{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--surface)}.ss-stu summary{padding:12px;cursor:pointer;font-weight:800}.ss-in{padding:0 12px 12px}';
   document.head.appendChild(st);
   var fl = el('div', 'ss-fl'); fl.setAttribute('role', 'status'); document.body.appendChild(fl); var flT = null;
   function flash(m){ fl.textContent = m; fl.classList.add('on'); clearTimeout(flT); flT = setTimeout(function(){ fl.classList.remove('on'); }, 1500); }
@@ -158,14 +158,23 @@
     if(!hosts.length) return;
     db.collection('books/' + me + '/spsess').orderBy('at', 'desc').limit(30).onSnapshot(function(snap){
       var all = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; }).filter(function(x){ return x.status === 'sent'; });
-      hosts.forEach(function(h, hi){
-        h.textContent = ''; h.hidden = !all.length; if(!all.length) return;
-        h.appendChild(el('h3', null, '📝 Feedback các buổi Speaking của thầy'));
-        all.forEach(function(x, i){
-          var d = el('details'); d.dataset.fbk = h === best ? 'sps/' + x.id : ''; if(i === 0) d.open = true;
+      // gói gọn theo tuần: mỗi buổi nằm ở mục Speaking của đúng tuần em được chấm (không có mục của tuần đó thì vào mục gần nhất trước nó)
+      function wkOf(x){ return window.CLS_WEEK_OF ? window.CLS_WEEK_OF(x.sentAt || x.at) : 1; }
+      function hostFor(w){ var c = null; hosts.forEach(function(h){ if(h._w <= w && (!c || h._w > c._w)) c = h; }); return c || hosts[0]; }
+      var by = new Map(); hosts.forEach(function(h){ by.set(h, []); h.textContent = ''; h.hidden = true; });
+      all.forEach(function(x){ x._w = wkOf(x); by.get(hostFor(x._w)).push(x); });
+      hosts.forEach(function(h){
+        var list = by.get(h); if(!list.length) return; h.hidden = false;
+        h.appendChild(el('h3', null, '📝 Feedback Speaking của thầy'));
+        var lastW = 0;
+        list.forEach(function(x, i){
+          if(x._w !== lastW){ lastW = x._w; h.appendChild(el('div', 'ss-wk', 'Tuần ' + lastW)); }
+          var d = el('details'); d.dataset.fbk = 'sps/' + x.id; if(i === 0) d.open = true;
           var tot = (x.items || []).reduce(function(s, it){ return s + (+it.secs || 0); }, 0);
-          d.appendChild(el('summary', null, 'Buổi ' + when(x.at) + (tot ? ' · em nói ' + mmss(tot) : ''))); var inn = el('div', 'ss-in'), lp = 0;
+          d.appendChild(el('summary', null, 'Buổi ' + when(x.sentAt || x.at) + (tot ? ' · em nói ' + mmss(tot) : ''))); var inn = el('div', 'ss-in'), lp = 0;
           (x.items || []).forEach(function(it){
+            var has = ['answer', 'feedback', 'upgrade'].some(function(k){ return String(it[k] || '').trim(); }) || +it.secs;
+            if(!has) return;
             if(it.part !== lp){ lp = it.part; inn.appendChild(el('div', 'ss-part', 'Part ' + lp)); }
             var q = el('div', 'ss-q'); q.appendChild(el('div', 'ss-qt', String(it.q || '')));
             if(it.points){ var ul = el('ul'); it.points.forEach(function(p){ ul.appendChild(el('li', null, String(p))); }); q.appendChild(ul); }
