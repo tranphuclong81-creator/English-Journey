@@ -6,10 +6,12 @@
 (function(){
   var READ = 'https://drive.google.com/drive/folders/1SoscXKsv_JD1IA-qFy68YtaOVPhamYLC?usp=sharing';
   var WRIT = 'https://drive.google.com/drive/folders/1sxwd7Qcw5k_V3cm6EHuqeZ8gULPchdVV?usp=sharing';
+  var LINE = 'https://drive.google.com/file/d/1E3VdaZ_eLjtN2AUjlY0LXDx0KY2H-e6o/view?usp=sharing';
 
   var TRK = [
     { id: 'd-read-p3', label: 'Reading · Cam 15 Test 1 · Sửa Passage 3 (Drive)', url: READ, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
-    { id: 'd-writ-t1', label: 'Writing Task 1 · Video bài giảng (Drive)', url: WRIT, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] }
+    { id: 'd-writ-t1', label: 'Writing Task 1 · Video bài giảng (Drive)', url: WRIT, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
+    { id: 'd-writ-line', label: 'Writing Task 1 · Line graph · Video bài giảng (Drive)', url: LINE, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] }
   ];
   window.I8_VIDEOS = window.I8_VIDEOS || [];
   TRK.forEach(function(T){ if(!window.I8_VIDEOS.some(function(x){ return x.id === T.id; })) window.I8_VIDEOS.push({ id: T.id, label: T.label, file: '', dur: 0 }); });
@@ -108,13 +110,14 @@
   }
   var RC = { url: READ, k: '🎬 VIDEO CHỮA BÀI · CAMBRIDGE 15 · TEST 1', h: 'Sửa bài <mark>Passage 3</mark>', s: 'Xem hook 30 giây trước, rồi bấm nút bên dưới để xem video chữa đầy đủ trên Google Drive. Làm bài kiểm tra xong thì xem để hiểu vì sao đúng, vì sao sai.', b: 'Bấm vào đây xem video chữa', aria: 'Mở video sửa bài Passage 3 trên Google Drive (tab mới)' };
   var WC = { url: WRIT, alt: true, k: '🎬 VIDEO BÀI GIẢNG · WRITING TASK 1', h: 'Video gốc <mark>Writing Task 1</mark>', s: 'Cách viết Mở bài, Overview và Topic Sentence cho Body. Bấm vào để mở thư mục video trên Google Drive.', b: 'Bấm vào đây xem video', aria: 'Mở video Writing Task 1 trên Google Drive (tab mới)' };
+  var LC = { url: LINE, alt: false, k: '🎬 VIDEO BÀI GIẢNG · WRITING TASK 1 · LINE GRAPH', h: 'Bài giảng <mark>Line graph</mark>', s: 'Xem video để biết cách viết bài Task 1 dạng Line graph, rồi sang Luyện tập làm 5 bài Line graph nhé. Bấm vào để mở video trên Google Drive.', b: 'Bấm vào đây xem video Line graph', aria: 'Mở video Writing Task 1 Line graph trên Google Drive (tab mới)' };
   function mount(){
     var w = document.getElementById('week4');
     if(w && !w.querySelector('.dv-read')){ var row = w.querySelector('.w4t-row'); if(row){ var c = readCard(); c.classList.add('dv-read'); row.parentNode.insertBefore(c, row.nextSibling); } }
-    ['sk-w3writing', 'sk-w4writing'].forEach(function(id){
+    ['sk-w3writing', 'sk-w4writing', 'sk-w5writing'].forEach(function(id){
       var sk = document.getElementById(id); if(!sk || sk.querySelector('.dv-writ')) return;
       var body = sk.querySelector('.sk-body'); if(!body) return;
-      var guide = body.querySelector('.sk-guide'), c = card(WC); c.classList.add('dv-writ');
+      var guide = body.querySelector('.sk-guide'), c = card(id === 'sk-w5writing' ? LC : WC); c.classList.add('dv-writ');
       if(guide) guide.parentNode.insertBefore(c, guide.nextSibling); else body.insertBefore(c, body.firstChild);
       var sum = sk.querySelector('summary .sk-name'); if(sum && !sum.querySelector('.dv-pill')){ var p = document.createElement('span'); p.className = 'dv-pill'; p.textContent = '🎬 Video'; sum.appendChild(p); }
     });

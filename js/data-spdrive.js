@@ -131,7 +131,7 @@ document.querySelectorAll('details.skill[data-skill]').forEach(function(d){
 (function(){
   var START = new Date(2026,10,16);   // Thứ Hai 16/11/2026 — bắt đầu Tuần 1
   var TOTAL_WEEKS = 12;
-  var READY = [1, 2, 3, 4];                    // các tuần đã có bài
+  var READY = [1, 2, 3, 4, 5];                    // các tuần đã có bài
   var FOCUS = {};
   function fmt(d){ return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); }
   function weekRange(n){
@@ -160,7 +160,7 @@ document.querySelectorAll('details.skill[data-skill]').forEach(function(d){
     })(i);
   }
   var emptyTpl = document.getElementById('tpl-empty');
-  var weekEls = {1: document.getElementById('week1'), 2: document.getElementById('week2'), 3: document.getElementById('week3'), 4: document.getElementById('week4')};
+  var weekEls = {1: document.getElementById('week1'), 2: document.getElementById('week2'), 3: document.getElementById('week3'), 4: document.getElementById('week4'), 5: document.getElementById('week5')};
   var contentEl = document.getElementById('content');
   var views = { road: document.getElementById('viewRoad'), words: document.getElementById('viewWords'), ach: document.getElementById('viewAch'), docs: document.getElementById('viewDocs'), practice: document.getElementById('viewPractice'), grammar: document.getElementById('viewGrammar'), room: document.getElementById('viewRoom'), 'class': document.getElementById('viewClass'), fd: document.getElementById('viewFd') || document.createElement('div'), gt: document.getElementById('viewGt') || document.createElement('div') };
   var tabs = { road: document.getElementById('tabRoad'), words: document.getElementById('tabWords'), ach: document.getElementById('tabAch'), docs: document.getElementById('tabDocs'), practice: document.getElementById('tabPractice'), grammar: document.getElementById('tabGrammar'), room: document.getElementById('tabRoom'), 'class': document.getElementById('tabClass'), fd: document.createElement('a') , gt: document.createElement('a')};

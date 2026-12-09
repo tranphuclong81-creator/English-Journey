@@ -23,7 +23,8 @@
     ] },
     { skill: 'Writing', groups: [
       { name: 'Video', items: [
-        { t: 'Writing Task 1: video bài giảng', d: 'Cách viết Mở bài, Overview và Topic Sentence cho Body. Bấm để mở thư mục video trên Google Drive.', url: 'https://drive.google.com/drive/folders/1sxwd7Qcw5k_V3cm6EHuqeZ8gULPchdVV?usp=sharing', ic: 'VIDEO' }
+        { t: 'Writing Task 1: video bài giảng', d: 'Cách viết Mở bài, Overview và Topic Sentence cho Body. Bấm để mở thư mục video trên Google Drive.', url: 'https://drive.google.com/drive/folders/1sxwd7Qcw5k_V3cm6EHuqeZ8gULPchdVV?usp=sharing', ic: 'VIDEO' },
+        { t: 'Writing Task 1: video bài giảng Line graph', d: 'Cách viết bài Task 1 dạng Line graph (Tuần 5). Bấm để mở video trên Google Drive.', url: 'https://drive.google.com/file/d/1E3VdaZ_eLjtN2AUjlY0LXDx0KY2H-e6o/view?usp=sharing', ic: 'VIDEO' }
       ] },
       { name: 'Task 1', items: [
         { t: 'Hướng dẫn chung: Line · Bar · Table · Pie', d: 'Bố cục 4 đoạn dùng cho cả 4 dạng biểu đồ, cách viết Overview và chia nhóm tăng/giảm.', id: '1vcR6keg-rzySeHUp5KFDK8_j7WGkIXQx' },
