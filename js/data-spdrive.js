@@ -92,16 +92,17 @@ window.I8_SCORE = function(week, attempts, essays, trans){
 
 /* ---------- đăng nhập dùng chung: tra một lần cho mọi phần của trang ---------- */
 window.CLS_AUTH = (function(){
-  var none = { db: null, user: null, myId: null, isOwner: false, canWrite: false };
+  var none = { db: null, user: null, myId: null, isOwner: false, isEditor: false, canWrite: false };
   if(!window.claude || typeof window.claude.use !== 'function') return Promise.resolve(none);
   return Promise.all([
     window.claude.use('db').catch(function(){ return null; }),
     window.claude.use('user').catch(function(){ return null; })
   ]).then(function(r){
-    var a = { db: r[0], user: r[1], myId: null, isOwner: false, canWrite: true }, p = [];
+    var a = { db: r[0], user: r[1], myId: null, isOwner: false, isEditor: false, canWrite: true }, p = [];
     if(a.user){
       p.push(Promise.resolve(a.user.id()).then(function(v){ a.myId = v || null; }, function(){}));
       p.push(Promise.resolve(a.user.isOwner()).then(function(v){ a.isOwner = !!v; }, function(){}));
+      p.push(Promise.resolve(a.user.canEdit ? a.user.canEdit() : false).then(function(v){ a.isEditor = !!v; }, function(){}));
       p.push(Promise.resolve(a.user.can('data.write')).then(function(v){ if(v === false) a.canWrite = false; }, function(){}));
     }
     return Promise.all(p).then(function(){
@@ -162,8 +163,8 @@ document.querySelectorAll('details.skill[data-skill]').forEach(function(d){
   var emptyTpl = document.getElementById('tpl-empty');
   var weekEls = {1: document.getElementById('week1'), 2: document.getElementById('week2'), 3: document.getElementById('week3'), 4: document.getElementById('week4'), 5: document.getElementById('week5')};
   var contentEl = document.getElementById('content');
-  var views = { road: document.getElementById('viewRoad'), words: document.getElementById('viewWords'), ach: document.getElementById('viewAch'), docs: document.getElementById('viewDocs'), practice: document.getElementById('viewPractice'), grammar: document.getElementById('viewGrammar'), room: document.getElementById('viewRoom'), 'class': document.getElementById('viewClass'), fd: document.getElementById('viewFd') || document.createElement('div'), gt: document.getElementById('viewGt') || document.createElement('div') };
-  var tabs = { road: document.getElementById('tabRoad'), words: document.getElementById('tabWords'), ach: document.getElementById('tabAch'), docs: document.getElementById('tabDocs'), practice: document.getElementById('tabPractice'), grammar: document.getElementById('tabGrammar'), room: document.getElementById('tabRoom'), 'class': document.getElementById('tabClass'), fd: document.createElement('a') , gt: document.createElement('a')};
+  var views = { road: document.getElementById('viewRoad'), words: document.getElementById('viewWords'), ach: document.getElementById('viewAch'), docs: document.getElementById('viewDocs'), practice: document.getElementById('viewPractice'), grammar: document.getElementById('viewGrammar'), room: document.getElementById('viewRoom'), 'class': document.getElementById('viewClass'), speak: document.getElementById('viewSpk') || document.createElement('div'), fd: document.getElementById('viewFd') || document.createElement('div'), gt: document.getElementById('viewGt') || document.createElement('div') };
+  var tabs = { road: document.getElementById('tabRoad'), words: document.getElementById('tabWords'), ach: document.getElementById('tabAch'), docs: document.getElementById('tabDocs'), practice: document.getElementById('tabPractice'), grammar: document.getElementById('tabGrammar'), room: document.getElementById('tabRoom'), 'class': document.getElementById('tabClass'), speak: document.getElementById('tabSpk') || document.createElement('a'), fd: document.createElement('a') , gt: document.createElement('a')};
 
   var MARK = document.querySelector('.station.current .bell-mark');
   function showWeek(n){
@@ -187,7 +188,7 @@ document.querySelectorAll('details.skill[data-skill]').forEach(function(d){
   }
   function route(){
     var h = (location.hash || '').replace(/^#/, '');
-    var v = /^gt(\/|$)/.test(h) ? 'gt' : /^fd(\/|$)/.test(h) ? 'fd' : (h === 'words') ? 'words' : (h === 'achievements' && !tabs.ach.hidden) ? 'ach' : (h === 'docs') ? 'docs' : (h === 'practice') ? 'practice' : /^grammar(\/|$)/.test(h) ? 'grammar' : (h === 'room') ? 'room' : (h === 'class' && !tabs['class'].hidden) ? 'class' : 'road';
+    var v = /^gt(\/|$)/.test(h) ? 'gt' : /^fd(\/|$)/.test(h) ? 'fd' : (h === 'words') ? 'words' : (h === 'achievements' && !tabs.ach.hidden) ? 'ach' : (h === 'docs') ? 'docs' : (h === 'practice') ? 'practice' : /^grammar(\/|$)/.test(h) ? 'grammar' : (h === 'room') ? 'room' : (h === 'class' && !tabs['class'].hidden) ? 'class' : (h === 'speakcheck' && !tabs.speak.hidden) ? 'speak' : 'road';
     Object.keys(views).forEach(function(k){
       views[k].hidden = (k !== v);
       if(k === v) tabs[k].setAttribute('aria-current', 'page'); else tabs[k].removeAttribute('aria-current');
@@ -201,6 +202,7 @@ document.querySelectorAll('details.skill[data-skill]').forEach(function(d){
   }
   window.addEventListener('hashchange', route);
   route();
+  window.CLS_AUTH.then(function(a){ if(a.isOwner || a.isEditor){ tabs.speak.hidden = false; route(); } });
   window.CLS_AUTH.then(function(a){ if(a.isOwner){ tabs['class'].hidden = false; tabs.ach.hidden = true; if(location.hash === '#achievements') location.hash = '#class'; route(); } });
 
   // reveal answers

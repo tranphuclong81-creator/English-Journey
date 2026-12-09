@@ -28,12 +28,18 @@
 
   /* ================= THẦY ================= */
   function teacher(a){
-    var anchor = document.getElementById('clsSp'); if(!anchor) return;
-    var db = a.db, host = el('div'); host.id = 'clsSpSes'; anchor.parentNode.insertBefore(host, anchor);
+    var host = document.getElementById('spkHost'); if(!host) return;
+    var db = a.db; host.id = 'spkHost';
     var roster = null, picked = null, list = [], ses = null, sid = null, saveT = null, tm = null, dict = null, dictT = null, dictB = null, wired = false;
-    function nameOf(uid, x){ var n = ''; try{ n = window.I8_CLS_NAME ? window.I8_CLS_NAME(uid) : ''; }catch(e){} if(!n || /^Học sinh chưa ghi tên/.test(n)) n = String((x && (x.alias || x.name)) || n || ('Học sinh ' + uid.slice(2, 6))); return n; }
+    var prof = {};
+    function nameOf(uid, x){ var n = ''; try{ n = window.I8_CLS_NAME ? window.I8_CLS_NAME(uid) : ''; }catch(e){} if(!n || /^Học sinh chưa ghi tên/.test(n)) n = String((x && (x.alias || x.name)) || (prof[uid] && prof[uid].name) || ('Học sinh ' + uid.slice(2, 6))); return n; }
     function loadRoster(){ if(roster) return; roster = [];
-      Promise.resolve(db.collection('books').get()).then(function(s){ roster = s.docs.filter(function(d){ return d.id !== a.myId; }).map(function(d){ return { uid: d.id, name: nameOf(d.id, d.data() || {}) }; }).sort(function(x, y){ return x.name.localeCompare(y.name, 'vi'); }); home(); }, function(){ roster = null; }); }
+      Promise.resolve(db.collection('books').get()).then(function(s){
+        var docs = s.docs.filter(function(d){ return d.id !== a.myId; });
+        var ids = docs.map(function(d){ return d.id; });
+        return Promise.resolve(a.user && a.user.profiles ? a.user.profiles(ids) : {}).then(function(ps){ prof = ps || {}; }, function(){}).then(function(){
+          roster = docs.map(function(d){ return { uid: d.id, name: nameOf(d.id, d.data() || {}) }; }).sort(function(x, y){ return x.name.localeCompare(y.name, 'vi'); }); home(); });
+      }, function(){ roster = null; }); }
     function loadList(){ list = []; return Promise.resolve(db.collection('books/' + picked.uid + '/spsess').orderBy('at', 'desc').limit(30).get()).then(function(s){ list = s.docs.map(function(d){ var x = d.data() || {}; x.sid = d.id; return x; }); }, function(){ list = []; }); }
     function strip(o){ var c = {}; Object.keys(o).forEach(function(k){ if(k !== 'sid') c[k] = o[k]; }); return c; }
     function save(){ clearTimeout(saveT); return Promise.resolve(db.collection('books/' + picked.uid + '/spsess').doc(ses.sid).set(strip(ses))).then(function(){ flash('Đã lưu'); }, function(){ flash('Chưa lưu được, thầy kiểm tra mạng'); }); }
@@ -43,7 +49,7 @@
     function home(){
       stopTimer(); ses = null; host.textContent = '';
       var box = el('div', 'ss-box'); box.appendChild(el('h3', null, '🎤 Buổi Speaking: random đề, bấm giờ, feedback vào tài khoản em'));
-      box.appendChild(el('div', 'ss-m', 'Bấm tên em trong lớp. Thầy hỏi random Part 1, 2, 3, ghi câu em nói, viết feedback rồi bấm Gửi. Em thấy trong khung Speaking của tài khoản em.'));
+      box.appendChild(el('div', 'ss-m', 'Bấm tên em trong lớp. Hỏi random Part 1, 2, 3, ghi câu em nói, viết feedback rồi bấm Gửi. Em thấy trong khung Speaking của tài khoản em. Hai người cùng sửa một buổi một lúc thì người lưu sau sẽ ghi đè, nên chia nhau mỗi người một em nhé.'));
       if(!roster){ loadRoster(); box.appendChild(el('div', 'ss-m', 'Đang tải danh sách lớp…')); host.appendChild(box); return; }
       if(!roster.length){ box.appendChild(el('div', 'ss-m', 'Chưa có em nào trong lớp.')); host.appendChild(box); return; }
       var pk = el('div', 'ss-pick');
@@ -169,5 +175,5 @@
     }, function(){});
   }
 
-  window.CLS_AUTH.then(function(a){ if(!a.db) return; if(a.isOwner) teacher(a); else if(a.myId) student(a); });
+  window.CLS_AUTH.then(function(a){ if(!a.db) return; if(a.isOwner || a.isEditor) teacher(a); else if(a.myId) student(a); });
 })();
