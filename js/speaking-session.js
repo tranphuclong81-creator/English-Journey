@@ -146,7 +146,15 @@
   /* ================= EM ================= */
   function student(a){
     var db = a.db, me = a.myId, hosts = [];
-    document.querySelectorAll('details.skill[data-skill="speaking"] .sk-body').forEach(function(b){ var h = el('div', 'ss-stu'); h.hidden = true; b.insertBefore(h, b.firstChild); hosts.push(h); });
+    // gắn vào mục Speaking của MỌI tuần (speaking, w4speaking, w5speaking …), không chỉ tuần 1
+    var cur = window.CLS_CUR_WEEK || 1, best = null;
+    document.querySelectorAll('details.skill[data-skill$="speaking"] .sk-body').forEach(function(b){
+      var h = el('div', 'ss-stu'); h.hidden = true; b.insertBefore(h, b.firstChild); hosts.push(h);
+      var sec = b.closest('section[data-week]'), m = /^w(\d+)speaking$/.exec((b.closest('details.skill') || {}).dataset ? b.closest('details.skill').dataset.skill : '');
+      h._w = sec ? +sec.dataset.week : m ? +m[1] : 1;
+      if(h._w <= cur && (!best || h._w >= best._w)) best = h;
+    });
+    if(hosts.length && !best) best = hosts[0];
     if(!hosts.length) return;
     db.collection('books/' + me + '/spsess').orderBy('at', 'desc').limit(30).onSnapshot(function(snap){
       var all = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; }).filter(function(x){ return x.status === 'sent'; });
@@ -154,7 +162,7 @@
         h.textContent = ''; h.hidden = !all.length; if(!all.length) return;
         h.appendChild(el('h3', null, '📝 Feedback các buổi Speaking của thầy'));
         all.forEach(function(x, i){
-          var d = el('details'); d.dataset.fbk = hi === 0 ? 'sps/' + x.id : ''; if(i === 0) d.open = true;
+          var d = el('details'); d.dataset.fbk = h === best ? 'sps/' + x.id : ''; if(i === 0) d.open = true;
           var tot = (x.items || []).reduce(function(s, it){ return s + (+it.secs || 0); }, 0);
           d.appendChild(el('summary', null, 'Buổi ' + when(x.at) + (tot ? ' · em nói ' + mmss(tot) : ''))); var inn = el('div', 'ss-in'), lp = 0;
           (x.items || []).forEach(function(it){

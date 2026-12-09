@@ -102,7 +102,13 @@ window.CLS_AUTH = (function(){
     if(a.user){
       p.push(Promise.resolve(a.user.id()).then(function(v){ a.myId = v || null; }, function(){}));
       p.push(Promise.resolve(a.user.isOwner()).then(function(v){ a.isOwner = !!v; }, function(){}));
-      p.push(Promise.resolve(a.user.canEdit ? a.user.canEdit() : false).then(function(v){ a.isEditor = !!v; }, function(){}));
+      // Chấm Speaking: chỉ chủ + đúng 1 Editor (khoá theo email), người khác kể cả Editor khác không thấy
+      p.push(Promise.resolve(a.user.canEdit ? a.user.canEdit() : false).then(function(v){
+        if(!v) return;
+        return Promise.resolve(a.user.id()).then(function(id){ return a.user.profiles([id]).then(function(ps){
+          var e = ps && ps[id] && ps[id].email; a.isEditor = String(e || '').toLowerCase() === 'tgciysoul@gmail.com';
+        }); });
+      }).catch(function(){}));
       p.push(Promise.resolve(a.user.can('data.write')).then(function(v){ if(v === false) a.canWrite = false; }, function(){}));
     }
     return Promise.all(p).then(function(){
