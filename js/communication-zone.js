@@ -466,11 +466,19 @@
       sec.appendChild(el('h4', 'gt-h4', 'Dialogues · Vietnamese to English')); sec.appendChild(el('p', 'fd-d', 'Read each Vietnamese line and write the English in the box under it. Then press Show answers to compare.'));
       sec.appendChild(dlgBlock(SH.dlg.vi, 'vi'));
     }
-    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Speaking practised this week ✓' : 'Save my speaking practice'); done.type = 'button'; done.disabled = !!PROG.sp[n];
-    function spRows(){ return [].slice.call(sec.querySelectorAll('.sp-q')).map(function(q){ var ta = q.querySelector('.sp-idea'), qt = q.querySelector('.sp-qt'), u = q.querySelector('.sp-use b'); return { t: (qt ? qt.textContent.replace('🔊', '').trim() : '') + (u ? '\nIdiom: ' + u.textContent : ''), ok: ta && ta.value.trim() ? 1 : 0, fb: ta && ta.value.trim() ? 'My ideas: ' + ta.value.trim().slice(0, 400) : '' }; }); }
-    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); var rs = spRows(), filled = rs.filter(function(r){ return r.ok; }).length; hiSave('sp', n, '', filled, rs.length, rs); done.textContent = 'Saved ✓ Speaking practised this week'; sysact(1, 1); });
-    if(PROG.sp[n]){ done.disabled = false; done.textContent = 'Practised ✓ · save my ideas again'; }
-    sec.appendChild(done); host.appendChild(sec);
+    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Sent to teacher ✓ · send again' : 'Send to teacher'); done.type = 'button';
+    function spRows(){ return [].slice.call(sec.querySelectorAll('.sp-q')).map(function(q){ var ta = q.querySelector('.sp-idea'), qt = q.querySelector('.sp-qt'), u = q.querySelector('.sp-use b'); return { t: (qt ? qt.textContent.replace(/🔊/g, '').trim() : '') + (u ? '\n' + (COLL ? 'Phrase: ' : 'Idiom: ') + u.textContent : ''), ok: ta && ta.value.trim() ? 1 : 0, fb: ta && ta.value.trim() ? 'My answer: ' + ta.value.trim().slice(0, 400) : '' }; }); }
+    /* bản nháp: tự lưu mọi ô, có thể dừng giữa chừng rồi quay lại làm tiếp (máy này hoặc máy khác) */
+    var stat = el('span', 'gt-cnt'); stat.style.marginLeft = '10px';
+    function filledN(){ var rs = spRows(); return rs.filter(function(r){ return r.ok; }).length + '/' + rs.length; }
+    function stamp(t){ var d = new Date(); stat.textContent = t + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ' · answered ' + filledN(); }
+    var stT = 0; sec.addEventListener('input', function(){ clearTimeout(stT); stat.textContent = 'Saving draft…'; stT = setTimeout(function(){ stamp('Draft saved ✓'); }, 900); });
+    var dr = el('button', 'fd-btn ghost', 'Save draft'); dr.type = 'button';
+    dr.addEventListener('click', function(){ dr.disabled = true; Promise.resolve(fmFlush()).then(function(ok){ dr.disabled = false; stamp(ok === false ? 'Saved on this device (will sync when online)' : 'Draft saved to your account ✓'); }); });
+    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); var rs = spRows(), filled = rs.filter(function(r){ return r.ok; }).length; hiSave('sp', n, '', filled, rs.length, rs); fmFlush(); done.textContent = 'Sent to teacher ✓ · send again'; stamp('Sent'); sysact(1, 1); });
+    var note = el('p', 'fd-note', 'Your answers save automatically as you type. You can stop at any time, do something else, and come back later to continue. Press Send to teacher when you want the teacher to see your work (you can send again after changing it).');
+    sec.insertBefore(note, sec.children[1]);
+    var bar2 = el('div', 'gt-bar'); bar2.style.marginTop = '12px'; bar2.appendChild(dr); bar2.appendChild(done); bar2.appendChild(stat); sec.appendChild(bar2); host.appendChild(sec);
   }
   function stepWriting(host, n, d){
     d.writing.forEach(function(w, i){
