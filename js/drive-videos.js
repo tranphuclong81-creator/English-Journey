@@ -11,6 +11,7 @@
   var TRK = [
     { id: 'd-read-p3', label: 'Reading · Cam 15 Test 1 · Sửa Passage 3 (Drive)', url: READ, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
     { id: 'd-writ-t1', label: 'Writing Task 1 · Video bài giảng (Drive)', url: WRIT, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
+    { id: 'd-writ-rescue-1', label: 'Writing Task 2 · Cứu bài · Mở bài + Thân bài 1 (Drive)', url: 'https://drive.google.com/file/d/1ZbpicOTRrZO0Z9Tp0hNeAwCiHziJyTsw/view?usp=drive_link', S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
     { id: 'd-writ-line', label: 'Writing Task 1 · Line graph · Video bài giảng (Drive)', url: LINE, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] }
   ];
   window.I8_VIDEOS = window.I8_VIDEOS || [];
