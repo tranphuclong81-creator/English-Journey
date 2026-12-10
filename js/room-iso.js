@@ -1131,7 +1131,7 @@ function vkState(o){var S=o._vk;if(!S)S=o._vk={t0:-9999,cd:-9999};return S;}
 function vkCel(o){var S=o._vk;return !!S&&tick-S.t0>=40&&tick-S.t0<100;}
 function vkHx(o){return (o.dir==='sw'||o.dir==='nw')?-1:1;}
 function vkPlay(o){var S=vkState(o);S.t0=tick;
- try{if(!VKAUD){VKAUD=new Audio('audio/haaland-theme.mp3');VKAUD.preload='auto';}VKAUD.currentTime=0;var pr=(window.I8_SND&&I8_SND.prefs&&I8_SND.prefs().sfx===false)?null:VKAUD.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+ try{if(!VKAUD){VKAUD=new Audio('audio/viking9-theme.mp3');VKAUD.preload='auto';}VKAUD.currentTime=0;var pr=(window.I8_SND&&I8_SND.prefs&&I8_SND.prefs().sfx===false)?null:VKAUD.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
 function vkSkill(o){var S=vkState(o);if(tick-S.cd<150)return false;S.cd=tick;vkPlay(o);
  try{if(o.mine&&hooks&&hooks.onEmote)hooks.onEmote(o.id,'⚔ VIKING 9',0);}catch(e){}
  return true;}
