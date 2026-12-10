@@ -158,7 +158,7 @@
   function frac(f, k){ var x = PROG[f][k]; return x && x[1] ? x[0] / x[1] : 0; }
   function weekProg(n){
     var ss = savedSet(), wd = W[n].words.concat(W[n].phrases), saved = wd.filter(function(w){ return ss[norm(w.w)]; }).length;
-    var parts = [saved / wd.length, frac('gap', n), frac('tr', n), frac('rd', n), frac('ls', n), PROG.sp[n] ? 1 : 0, PROG.wr[n] ? 1 : 0];
+    var parts = [frac('ls', n), PROG.sp[n] ? 1 : 0];
     return { saved: saved, total: wd.length, pct: Math.round(100 * parts.reduce(function(a, b){ return a + Math.min(1, b); }, 0) / parts.length) };
   }
   function ring(pct, size){
@@ -283,7 +283,7 @@
   }
 
   /* ===== các bước trong một tuần ===== */
-  var STEP = 'v';
+  var STEP = 'l';
   function stepVocab(host, n, d){
     var sec = el('section', 'card fd-sec'), wd = d.words.concat(d.phrases);
     var vh = el('div', 'fd-sec-h'); vh.appendChild(el('h3', null, 'Vocabulary & phrases (' + wd.length + ')'));
@@ -396,8 +396,8 @@
   /* Speaking tuần 2+: mỗi phần có 5 collocation + 5 idiom; mỗi idiom có câu hỏi, ô ghi ý tưởng tiếng Việt và nút gợi ý */
   function stepSpeaking(host, n, d){
     var S = d.speaking, SH = S.sheet; if(!SH || !SH.idioms){ stepSpeakingOld(host, n, d); return; }
-    var sec = el('section', 'card fd-sec'); sec.appendChild(el('h3', null, 'Speaking · Idioms + collocations'));
-    sec.appendChild(el('p', 'fd-d', 'For each question: write your ideas in Vietnamese in the box (or press the idea hint if you are stuck), then answer ALOUD in English for 30–45 seconds and try to use the idiom. Hide your idea while you speak, then show it again to compare.'));
+    var sec = el('section', 'card fd-sec'); var COLL = SH.kind === 'coll'; sec.appendChild(el('h3', null, COLL ? 'Speaking · Collocations + phrasal verbs' : 'Speaking · Idioms + collocations'));
+    sec.appendChild(el('p', 'fd-d', 'For each question: write your ideas in Vietnamese in the box (or press the idea hint if you are stuck), then answer ALOUD in English for 30–45 seconds and try to use the ' + (COLL ? 'phrase' : 'idiom') + '. Hide your idea while you speak, then show it again to compare.'));
     function spk(txt){ return String(txt).replace(/…/g, '').replace(/\s*\/\s*/g, ' '); }
     function sbtn(txt, fn, cls){ var b = el('button', cls || 'gt-spk', txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
     function qcard(q, hint, idiom){
@@ -436,9 +436,36 @@
     }
     var ph = el('div', 'sp-ph'); ph.appendChild(el('h4', 'gt-h4', 'Collocations')); ph.appendChild(copyBtn(SH)); sec.appendChild(ph);
     sec.appendChild(cols(SH.cols));
-    sec.appendChild(el('h4', 'gt-h4', 'Idioms · answer the questions'));
+    sec.appendChild(el('h4', 'gt-h4', COLL ? 'Phrasal verbs and collocations · answer the questions' : 'Idioms · answer the questions'));
     var box = el('div', 'sp-col sp-c1');
     SH.idioms.forEach(function(x){ var id3 = [x[0], x[1], x[2]]; box.appendChild(qcard(x[3], x[4], id3)); (x[5] || []).forEach(function(q){ box.appendChild(qcard(q[0], q[1], id3)); }); }); sec.appendChild(box);
+    /* hội thoại 2 người có ô dịch dưới từng câu: Anh → Việt và Việt → Anh */
+    function dlgBlock(arr, mode){
+      var wrap = el('div', 'sp-col sp-c1');
+      arr.forEach(function(dl, di){
+        var card = el('div', 'sp-dlg'); card.style.cssText = 'margin:0 0 16px;padding:12px;border-radius:12px;background:rgba(128,128,128,.08)';
+        card.appendChild(el('h5', null, 'Dialogue ' + (di + 1) + ' · ' + dl.t));
+        var ans = [];
+        dl.l.forEach(function(x){
+          var q = el('div', 'sp-q'), qt = el('div', 'sp-qt'); qt.appendChild(el('b', null, x[0] + ': ')); qt.appendChild(document.createTextNode(x[1] + ' '));
+          if(mode === 'en') qt.appendChild(sbtn('🔊', function(){ speak(x[1]); }));
+          if(mode === 'vi') qt.setAttribute('data-ugc', '1');
+          q.appendChild(qt);
+          var ta = el('textarea', 'gt-ta sp-idea'); ta.rows = 2; ta.placeholder = mode === 'en' ? 'Your Vietnamese…' : 'Your English…'; q.appendChild(ta);
+          var a = el('div', 'sp-vi'); a.setAttribute('data-ugc', '1'); a.hidden = true; a.textContent = '→ ' + x[2]; q.appendChild(a); ans.push(a);
+          card.appendChild(q);
+        });
+        var sb = sbtn('Show answers', function(){ var h = !ans[0].hidden; ans.forEach(function(a){ a.hidden = h; }); sb.textContent = h ? 'Show answers' : 'Hide answers'; }, 'fd-btn ghost sp-sm'); card.appendChild(sb);
+        wrap.appendChild(card);
+      });
+      return wrap;
+    }
+    if(SH.dlg){
+      sec.appendChild(el('h4', 'gt-h4', 'Dialogues · English to Vietnamese')); sec.appendChild(el('p', 'fd-d', 'Read each line of the dialogue and write the Vietnamese in the box under it. Then press Show answers to compare.'));
+      sec.appendChild(dlgBlock(SH.dlg.en, 'en'));
+      sec.appendChild(el('h4', 'gt-h4', 'Dialogues · Vietnamese to English')); sec.appendChild(el('p', 'fd-d', 'Read each Vietnamese line and write the English in the box under it. Then press Show answers to compare.'));
+      sec.appendChild(dlgBlock(SH.dlg.vi, 'vi'));
+    }
     var done = el('button', 'fd-btn', PROG.sp[n] ? 'Speaking practised this week ✓' : 'Save my speaking practice'); done.type = 'button'; done.disabled = !!PROG.sp[n];
     function spRows(){ return [].slice.call(sec.querySelectorAll('.sp-q')).map(function(q){ var ta = q.querySelector('.sp-idea'), qt = q.querySelector('.sp-qt'), u = q.querySelector('.sp-use b'); return { t: (qt ? qt.textContent.replace('🔊', '').trim() : '') + (u ? '\nIdiom: ' + u.textContent : ''), ok: ta && ta.value.trim() ? 1 : 0, fb: ta && ta.value.trim() ? 'My ideas: ' + ta.value.trim().slice(0, 400) : '' }; }); }
     done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); var rs = spRows(), filled = rs.filter(function(r){ return r.ok; }).length; hiSave('sp', n, '', filled, rs.length, rs); done.textContent = 'Saved ✓ Speaking practised this week'; sysact(1, 1); });
@@ -492,7 +519,7 @@
   /* ===== trang ===== */
   function drawRoad(){
     view.textContent = '';
-    view.appendChild(head('Communication Roadmap · A2', 'One topic per week: vocabulary, reading, listening, speaking and writing. A little every day is enough.'));
+    view.appendChild(head('Communication Roadmap · A2', 'One topic per week: listening and speaking. A little every day is enough.'));
     var tot = 0; WN.forEach(function(n){ tot += weekProg(n).pct; });
     var ov = el('div', 'fd-over'); ov.appendChild(ring(Math.round(tot / WN.length), 56));
     var nx = WN[0]; for(var i = 0; i < WN.length; i++){ if(weekProg(WN[i]).pct < 100){ nx = WN[i]; break; } nx = WN[WN.length - 1]; }
@@ -504,13 +531,12 @@
       var top = el('div', 'fd-u-top'); top.appendChild(el('span', 'fd-u-n', 'Week ' + n)); top.appendChild(ring(p.pct, 40)); c.appendChild(top);
       c.appendChild(el('h3', null, d.topic)); c.appendChild(el('p', 'fd-u-goal', d.note.split('. ')[0].replace(/\.$/, '') + '.'));
       var ch = el('div', 'fd-chips');
-      ch.appendChild(el('span', 'fd-chip' + (p.saved >= p.total ? ' ok' : ''), '🔤 ' + p.saved + '/' + p.total + ' words'));
-      ch.appendChild(el('span', 'fd-chip' + (frac('rd', n) >= 0.8 ? ' ok' : ''), '📖 Reading'));
-      ch.appendChild(el('span', 'fd-chip' + (PROG.sp[n] ? ' ok' : ''), '🗣️ Speaking')); ch.appendChild(el('span', 'fd-chip' + (PROG.wr[n] ? ' ok' : ''), '✍️ Writing'));
+      ch.appendChild(el('span', 'fd-chip' + (frac('ls', n) >= 0.8 ? ' ok' : ''), '🎧 Listening'));
+      ch.appendChild(el('span', 'fd-chip' + (PROG.sp[n] ? ' ok' : ''), '🗣️ Speaking'));
       c.appendChild(ch); grid.appendChild(c);
     });
     view.appendChild(grid);
-    view.appendChild(el('p', 'fd-note', 'Tip: save words to your notebook, do the vocabulary exercises, read, listen, then practise speaking out loud. Study in the Study Room to track your time and earn XP with the class.'));
+    view.appendChild(el('p', 'fd-note', 'Tip: listen first, then practise speaking out loud. Study in the Study Room to track your time and earn XP with the class.'));
   }
   function drawWeek(n){
     var d = W[n]; view.textContent = '';
@@ -519,7 +545,8 @@
     view.appendChild(A('#gt', 'gr-back', '← Communication Roadmap'));
     var hd = el('div', 'fd-uhead'); var t = el('div'); t.appendChild(el('div', 'fd-kicker', 'Week ' + n)); t.appendChild(el('h2', null, d.topic)); hd.appendChild(t); hd.appendChild(ring(p.pct, 60)); view.appendChild(hd);
     view.appendChild(html('div', 'gt-note', d.note));
-    var steps = [['v', 'Vocabulary', '🔤'], ['r', 'Reading', '📖'], ['l', 'Listening', '🎧'], ['s', 'Speaking', '🗣️'], ['w', 'Writing', '✍️']];
+    var steps = [['l', 'Listening', '🎧'], ['s', 'Speaking', '🗣️']];
+    if(STEP !== 'l' && STEP !== 's') STEP = 'l';
     var bar = el('div', 'fd-steps gt-steps'), panel = el('div', 'fd-panel'); view.appendChild(bar); view.appendChild(panel);
     function show(k){
       STEP = k; bar.textContent = ''; panel.textContent = '';
@@ -541,12 +568,11 @@
       host.textContent = '';
       var nSub = Object.keys(sub).length, nDone = 0; WN.forEach(function(n){ if(weekProg(n).pct >= 100) nDone++; });
       var sm = el('div', 'fd-chips'); sm.style.margin = '0 0 14px';
-      sm.appendChild(el('span', 'fd-chip ok', '✍️ ' + nSub + ' writing sent'));
-      sm.appendChild(el('span', 'fd-chip' + (nDone ? ' ok' : ''), '✅ ' + nDone + '/' + WN.length + ' weeks complete'));
+            sm.appendChild(el('span', 'fd-chip' + (nDone ? ' ok' : ''), '✅ ' + nDone + '/' + WN.length + ' weeks complete'));
       host.appendChild(sm);
       WN.forEach(function(n){
         var d = W[n], p = weekProg(n);
-        var rows = [['🔤 Vocabulary', PROG.gap[n]], ['📖 Reading', PROG.rd[n]], ['🎧 Listening', PROG.ls[n]]];
+        var rows = [['🎧 Listening', PROG.ls[n]]];
         var any = ATT.some(function(h){ return +h.wk === n; }) || rows.some(function(r){ return r[1]; }) || PROG.sp[n] || (d.writing || []).some(function(w, i){ return sub['w' + n + '_' + i] || drafts['w' + n + '_' + i]; });
         var sec = el('section', 'card fd-sec');
         var top = el('div', 'fd-u-top'); top.appendChild(el('span', 'fd-u-n', 'Week ' + n)); top.appendChild(ring(p.pct, 40)); sec.appendChild(top);
