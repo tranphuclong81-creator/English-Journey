@@ -31,7 +31,7 @@
     [3000, 'Trạng Nguyên Nhí', 'Diều chữ bay theo em, chữ vàng ghép thành từ vựng. Bấm phím Q để thả diều', 41, 'vn'],
     [3000, 'Cristiano Ronaldo', 'Tri ân anh số 7 sắp tròn 1000 bàn thắng. Mỗi bài Reading, Listening, Writing, ôn từ là một bàn thắng. Bấm Q hoặc bấm vào mình để SIUUU', 42, 'gl'],
     [3000, 'Học Bá Phá Học Đường', 'Áo trắng, khăn quàng đỏ, cặp sách xanh. Sách và sao bay quanh em, học càng nhiều càng nhiều. Bấm Q hoặc bấm vào mình để nổ 10 ĐIỂM', 43, 'gl'],
-    [3000, 'Chiến Binh Viking 9', 'Thân hình to con, áo xanh da trời số 9, tóc vàng vuốt ngược, vằn sơn chiến binh. Bấm Q hoặc bấm vào mình để ăn mừng và phát nhạc', 44, 'gl']];
+    [3000, 'Erling Haaland', 'Tri ân số 9. Thân hình to con, áo xanh da trời số 9, tóc vàng vuốt ngược, vằn sơn chiến binh. Bấm Q hoặc bấm vào mình để ăn mừng và phát nhạc', 44, 'gl']];
   var GROUPS = [['rr', '✨ Bộ sưu tập rực rỡ', 'Mở khoá bằng XP, em tự chọn mặc bộ nào cũng được', [10, 11, 12]], ['noel', '🎄 Bộ sưu tập Noel', 'Năm bộ đồ mùa Giáng sinh', [13, 14, 15, 16, 17]], ['zd', '🐲 12 con giáp', 'Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi', [18, 19, 9, 20, 8, 21, 22, 23, 24, 25, 26, 27]], ['vip', '💎 Bộ sưu tập Hoàng kim', 'Hàng cao cấp: bóng loáng, chói loá, cần nhiều XP', [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]], ['vn', '📜 Sử Việt: học để lên cao', 'Nhân vật lịch sử Việt Nam, mỗi bộ có câu chuyện riêng', [41]], ['gl', '⚽ Tinh thần không bỏ cuộc', 'Học đều từng ngày, ghi bàn từng bài', [42, 43, 44]]];
   /* câu chuyện của skin Trạng Nguyên Nhí: hiện khi mua xong, hoặc bấm nút trên thẻ */
   function tnStory(){
