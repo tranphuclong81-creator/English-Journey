@@ -83,8 +83,8 @@
     try{ return window.I8_SYSQ ? I8_SYSQ() : []; }catch(e){ return []; }
   }
   var KEYS = {
-    r: { c20: 'i8-prac-v1', c20w1: 'i8-prac-v3-c20w1', c19: 'i8-prac-v2-c19' },
-    l: { c20: 'i8-pracl-v1', c21: 'i8-pracl-v2-c21', c20w1: 'i8-pracl-v3-c20w1' }
+    r: { c20: 'i8-prac-v1', c20w1: 'i8-prac-v3-c20w1', c19: 'i8-prac-v2-c19', c18: 'i8-prac-v4-c18', w5t2: 'i8-prac-v5-ielts2' },
+    l: { c20: 'i8-pracl-v1', c21: 'i8-pracl-v2-c21', c20w1: 'i8-pracl-v3-c20w1', c17: 'i8-pracl-v4-c17' }
   };
   /* trạng thái một đề: chưa có kết quả = Not started; có kết quả ở một số dạng = In progress; mọi dạng đều đạt từ 70% = Completed */
   function bookState(sk, bk){
