@@ -15,16 +15,17 @@
   function unitOf(n){ for(var i = 0; i < FD.units.length; i++) if(FD.units[i].n === n) return FD.units[i]; return null; }
 
   /* ===== khu đang mở ===== */
-  function storedZone(){ try{ var z = localStorage.getItem(ZK); return z === 'gt' ? z : 'ielts'; }catch(e){ return 'ielts'; } }
+  function storedZone(){ try{ var z = localStorage.getItem(ZK); return z === 'gt' || z === 'g9' ? z : 'ielts'; }catch(e){ return 'ielts'; } }
   function hashZone(h){
     if(/^fd(\/|$)/.test(h)) return 'ielts';
     if(/^gt(\/|$)/.test(h)) return 'gt';
+    if(/^g9(\/|$)/.test(h)) return 'g9';
     if(/^(week-\d+|practice|achievements|class|docs)$/.test(h)) return 'ielts';
     return null;
   }
   if(/^#fd(\/|$)/.test(location.hash)){ try{ history.replaceState(null, '', '#week-1'); }catch(e){ location.hash = '#week-1'; } }
   var zone = storedZone();
-  function setBody(z){ document.body.classList.toggle('zone-fd', z === 'fd'); document.body.classList.toggle('zone-gt', z === 'gt'); document.body.classList.toggle('zone-ielts', z !== 'fd' && z !== 'gt'); }
+  function setBody(z){ document.body.classList.toggle('zone-fd', z === 'fd'); document.body.classList.toggle('zone-gt', z === 'gt'); document.body.classList.toggle('zone-g9', z === 'g9'); document.body.classList.toggle('zone-ielts', z !== 'fd' && z !== 'gt' && z !== 'g9'); }
   setBody(zone);
 
   /* ===== công tắc + thanh tab Foundation ===== */
@@ -35,7 +36,10 @@
   bI.innerHTML = '<span class="zs-ic">⛰️</span><span class="zs-t"><b>IELTS</b></span>';
   bF.innerHTML = '<span class="zs-ic">🌱</span><span class="zs-t"><b>Foundation A2</b></span>';
   bG.innerHTML = '<span class="zs-ic">💬</span><span class="zs-t"><b>Communication</b></span>';
-  sw.appendChild(bI); if(window.I8_GT) sw.appendChild(bG); /* khu Foundation A2 đã ẩn: giữ mã và dữ liệu, chỉ bỏ nút */
+  sw.appendChild(bI); if(window.I8_GT) sw.appendChild(bG);
+  /* khu Lớp 9 (js/grade9-zone.js) */
+  var bN = null;
+  if(window.I8_G9){ bN = el('button', 'zs-b', null); bN.type = 'button'; bN.setAttribute('role', 'tab'); bN.innerHTML = '<span class="zs-ic">📘</span><span class="zs-t"><b>Lớp 9</b></span>'; sw.appendChild(bN); bN.addEventListener('click', function(){ location.hash = '#g9'; setZone('g9'); }); } /* khu Foundation A2 đã ẩn: giữ mã và dữ liệu, chỉ bỏ nút */
   tabsIelts.parentNode.insertBefore(sw, tabsIelts);
   var fdTabs = el('nav', 'tabs fd-tabs'); fdTabs.id = 'fdTabs'; fdTabs.setAttribute('aria-label', 'Chọn trang Foundation');
   var TAB_DEFS = [['road', '#fd', 'Lộ trình'], ['words', '#words', 'Sổ từ vựng'], ['grammar', '#grammar', 'Ngữ pháp'], ['room', '#room', 'Phòng học'], ['docs', '#fd/docs', 'Tài liệu'], ['class', '#fd/class', 'Lớp của thầy']];
@@ -56,8 +60,9 @@
   }, 1000);
 
   function paintSwitch(){
-    bI.classList.toggle('on', zone !== 'fd' && zone !== 'gt'); bF.classList.toggle('on', zone === 'fd'); bG.classList.toggle('on', zone === 'gt');
-    bI.setAttribute('aria-selected', zone !== 'fd' && zone !== 'gt' ? 'true' : 'false'); bF.setAttribute('aria-selected', zone === 'fd' ? 'true' : 'false'); bG.setAttribute('aria-selected', zone === 'gt' ? 'true' : 'false');
+    if(bN){ bN.classList.toggle('on', zone === 'g9'); bN.setAttribute('aria-selected', zone === 'g9' ? 'true' : 'false'); }
+    bI.classList.toggle('on', zone !== 'fd' && zone !== 'gt' && zone !== 'g9'); bF.classList.toggle('on', zone === 'fd'); bG.classList.toggle('on', zone === 'gt');
+    bI.setAttribute('aria-selected', zone !== 'fd' && zone !== 'gt' && zone !== 'g9' ? 'true' : 'false'); bF.setAttribute('aria-selected', zone === 'fd' ? 'true' : 'false'); bG.setAttribute('aria-selected', zone === 'gt' ? 'true' : 'false');
   }
   function saveZone(z){
     try{ localStorage.setItem(ZK, z); }catch(e){}
@@ -558,7 +563,7 @@
   function route(){
     var h = (location.hash || '').replace(/^#/, ''), hz = hashZone(h);
     if(hz){ if(hz !== zone) setZone(hz); if(hz === 'ielts'){ try{ localStorage.setItem(LAST_IELTS, h); }catch(e){} } }
-    else if(h === '' && (zone === 'fd' || zone === 'gt')){ location.replace('#' + zone); return; }
+    else if(h === '' && (zone === 'fd' || zone === 'gt' || zone === 'g9')){ location.replace('#' + zone); return; }
     else if(/^(words|grammar|room)/.test(h)){ /* dùng chung: giữ khu hiện tại */ }
     paintSwitch();
     var ct = curTab(h);

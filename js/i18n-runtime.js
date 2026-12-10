@@ -57,7 +57,7 @@
     var t = e.tagName;
     if(t === 'SCRIPT' || t === 'STYLE' || t === 'NOSCRIPT' || (!attr && t === 'TEXTAREA')) return true;
     if(e.closest('.vc-tag,.lbl,.gm-eq')) return !!e.closest('#viewFd');
-    return !!e.closest('#viewFd, [data-ugc], .gm-mean, .gm-opt, .vc-mean, .vc-ex, .nb-ex, #rvMean, #rvEx, .wc-chip span');
+    return !!e.closest('#viewFd, #viewG9, #g9Tabs, [data-ugc], .gm-mean, .gm-opt, .vc-mean, .vc-ex, .nb-ex, #rvMean, #rvEx, .wc-chip span');
   }
   function doText(n){
     var v = n.nodeValue; if(!v || !VI.test(v) || skip(n)) return;
