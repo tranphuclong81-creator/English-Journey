@@ -41,3 +41,28 @@ html[data-skin="xmas"] body::after{content:""; position:fixed; inset:0; z-index:
 @keyframes xmSnow{from{background-position:0 0}to{background-position:-60px 260px}}
 @media (prefers-reduced-motion:reduce){html[data-skin="xmas"] body::after{animation:none}}
 html[data-skin="xmas"] .skin-btn{background:#C8283B;border-color:#E8B84A;color:#fff}
+/* ===== Thanh bên (tab) Giáng sinh: chỉ đổi giao diện, không đụng dữ liệu ===== */
+html[data-skin="xmas"] body.dash .dsb{background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' preserveAspectRatio='xMidYMax meet'><path d='M0 104 Q60 92 120 102 T240 98 V120 H0Z' fill='%23F7F3EA' opacity='.92'/><g transform='translate(30 36)'><path d='M0 66 L26 22 L52 66Z' fill='%231E6B3F'/><path d='M6 44 L26 6 L46 44Z' fill='%23258050'/><circle cx='20' cy='42' r='3' fill='%23D62839'/><circle cx='34' cy='56' r='3' fill='%23E8B84A'/><circle cx='26' cy='24' r='2.5' fill='%23fff'/><rect x='23' y='66' width='6' height='10' fill='%236B3F1D'/></g><g transform='translate(130 52) scale(.8)'><path d='M0 66 L26 22 L52 66Z' fill='%231E6B3F'/><path d='M6 44 L26 6 L46 44Z' fill='%23258050'/><circle cx='20' cy='42' r='3' fill='%23E8B84A'/><circle cx='34' cy='56' r='3' fill='%23D62839'/><rect x='23' y='66' width='6' height='10' fill='%236B3F1D'/></g><rect x='88' y='88' width='26' height='20' fill='%23D62839'/><rect x='99' y='88' width='4' height='20' fill='%23E8B84A'/><rect x='186' y='92' width='20' height='16' fill='%23E8B84A'/><rect x='194' y='92' width='4' height='16' fill='%23D62839'/></svg>") center bottom/100% auto no-repeat,
+  linear-gradient(180deg,#14502F 0%,#0F3D24 60%,#0A2C19 100%)}
+html[data-skin="xmas"] body.dash .dsb-brand{position:relative; padding-top:26px; border-bottom:1px solid rgba(255,255,255,.14)}
+html[data-skin="xmas"] body.dash .dsb-brand::before{content:""; position:absolute; left:0; right:0; top:0; height:12px;
+  background:radial-gradient(circle at 10px 7px,#ff4d5e 0 3px,transparent 3.5px) 0 0/28px 12px repeat-x, radial-gradient(circle at 24px 5px,#ffd24a 0 3px,transparent 3.5px) 0 0/28px 12px repeat-x, radial-gradient(circle at 17px 8px,#5fe08c 0 3px,transparent 3.5px) 0 0/28px 12px repeat-x;
+  border-top:2px solid #0A2C19; animation:xmTw 1.6s ease-in-out infinite alternate}
+@keyframes xmTw{from{opacity:.55}to{opacity:1}}
+html[data-skin="xmas"] body.dash .dsb-brand::after{content:""; position:absolute; left:20px; top:8px; width:30px; height:24px; transform:rotate(-12deg);
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'><path d='M3 21 Q4 4 18 3 Q24 3 27 8 Q18 8 22 21Z' fill='%23D62839' stroke='%237a1020' stroke-width='1'/><rect x='1' y='18' width='23' height='5' rx='2.5' fill='%23fff' stroke='%23d9d2c5' stroke-width='.8'/><circle cx='26' cy='7' r='3.4' fill='%23fff' stroke='%23d9d2c5' stroke-width='.8'/></svg>") center/contain no-repeat}
+html[data-skin="xmas"] body.dash .dsb-nav .tab{position:relative}
+html[data-skin="xmas"] body.dash .dsb-nav .tab svg.ti{display:none}
+html[data-skin="xmas"] body.dash .dsb-nav .tab::before{content:"🎄"; flex:none; width:22px; text-align:center; font-size:17px; line-height:1}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(2)::before{content:"🎁"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(3)::before{content:"🧦"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(4)::before{content:"⭐"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(5)::before{content:"☃️"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(6)::before{content:"🍪"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(7)::before{content:"🔔"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(8)::before{content:"🎅"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(9)::before{content:"🦌"}
+html[data-skin="xmas"] body.dash .dsb-nav .tab.on, html[data-skin="xmas"] body.dash .dsb-nav .tab[aria-current=page], html[data-skin="xmas"] body.dash .dsb-nav .tab.active{background:repeating-linear-gradient(135deg,#C8283B 0 12px,#A81F31 12px 24px); box-shadow:0 4px 14px rgba(200,40,59,.45), inset 0 0 0 1.5px rgba(255,255,255,.55)}
+html[data-skin="xmas"] body.dash .dsb-foot{border-top:1px solid rgba(255,255,255,.14); background:rgba(10,44,25,.55)}
+@media (prefers-reduced-motion:reduce){html[data-skin="xmas"] body.dash .dsb-brand::before{animation:none}}
