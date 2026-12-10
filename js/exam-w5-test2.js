@@ -34,7 +34,7 @@
     sub.textContent = txt;
   }
   function mount(){
-    var w = document.getElementById('week5'); if(!w || w.querySelector('.w4t-bn')) return;
+    var w = document.getElementById('week5'); if(!w || w.querySelector('.w4t-bn') || !document.getElementById('w5readhost')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'w4t-bn';
     b.innerHTML = '<span class="w4t-ic" aria-hidden="true">📝</span><span class="w4t-tx"><span class="w4t-k">BÀI KIỂM TRA · IELTS READING TEST 2</span><b>Làm bài kiểm tra ngay</b><span class="w4t-d">Đề thi thật như IELTS: 3 passage, 40 câu, đếm ngược 60 phút.</span><span class="w4t-s"></span></span><span class="w4t-go">Vào thi →</span>';
     sub = b.querySelector('.w4t-s');
@@ -44,7 +44,7 @@
     rvb.innerHTML = '<span class="w4t-ri" aria-hidden="true">🔍</span><span><b>Review Reading</b><br><small></small></span>';
     rvb.addEventListener('click', function(){ if(rvb.classList.contains('off')){ alert('Em nộp bài thi xong thì mới xem lại được nhé.'); return; } if(window.I8_EXAM_REVIEW) window.I8_EXAM_REVIEW(ID); });
     row.appendChild(b); row.appendChild(rvb);
-    w.insertBefore(row, w.firstChild); line();
+    var hh = document.getElementById('w5readhost'); if(hh) hh.appendChild(row); else w.insertBefore(row, w.firstChild); line();
   }
   mount(); document.addEventListener('DOMContentLoaded', mount); window.addEventListener('load', mount);
   window.addEventListener('i8:exam-done', line);
