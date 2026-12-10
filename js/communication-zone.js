@@ -397,7 +397,7 @@
   function stepSpeaking(host, n, d){
     var S = d.speaking, SH = S.sheet; if(!SH || !SH.idioms){ stepSpeakingOld(host, n, d); return; }
     var sec = el('section', 'card fd-sec'); var COLL = SH.kind === 'coll'; sec.appendChild(el('h3', null, COLL ? 'Speaking · Collocations + phrasal verbs' : 'Speaking · Idioms + collocations'));
-    sec.appendChild(el('p', 'fd-d', 'For each question: write your ideas in Vietnamese in the box (or press the idea hint if you are stuck), then answer ALOUD in English for 30–45 seconds and try to use the ' + (COLL ? 'phrase' : 'idiom') + '. Hide your idea while you speak, then show it again to compare.'));
+    sec.appendChild(el('p', 'fd-d', COLL ? 'Pick a tab: learn the phrases, answer the questions aloud, then translate the dialogues.' : 'For each question: write your ideas in Vietnamese in the box (or press the idea hint if you are stuck), then answer ALOUD in English for 30–45 seconds and try to use the idiom. Hide your idea while you speak, then show it again to compare.'));
     function spk(txt){ return String(txt).replace(/…/g, '').replace(/\s*\/\s*/g, ' '); }
     function sbtn(txt, fn, cls){ var b = el('button', cls || 'gt-spk', txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
     function qcard(q, hint, idiom){
@@ -434,38 +434,49 @@
         try{ navigator.clipboard.writeText(tx).then(ok, function(){ cp.textContent = 'Could not copy'; }); }catch(e){ cp.textContent = 'Could not copy'; }
       }); return cp;
     }
-    var ph = el('div', 'sp-ph'); ph.appendChild(el('h4', 'gt-h4', 'Collocations')); ph.appendChild(copyBtn(SH)); sec.appendChild(ph);
-    sec.appendChild(cols(SH.cols));
-    sec.appendChild(el('h4', 'gt-h4', COLL ? 'Phrasal verbs and collocations · answer the questions' : 'Idioms · answer the questions'));
-    var box = el('div', 'sp-col sp-c1');
-    SH.idioms.forEach(function(x){ var id3 = [x[0], x[1], x[2]]; box.appendChild(qcard(x[3], x[4], id3)); (x[5] || []).forEach(function(q){ box.appendChild(qcard(q[0], q[1], id3)); }); }); sec.appendChild(box);
-    /* hội thoại 2 người có ô dịch dưới từng câu: Anh → Việt và Việt → Anh */
+    /* hội thoại 2 người, mỗi bài là một khung gập lại được, ô dịch gọn dưới từng câu */
     function dlgBlock(arr, mode){
-      var wrap = el('div', 'sp-col sp-c1');
+      var wrap = el('div', 'sp-dl-wrap');
       arr.forEach(function(dl, di){
-        var card = el('div', 'sp-dlg'); card.style.cssText = 'margin:0 0 16px;padding:12px;border-radius:12px;background:rgba(128,128,128,.08)';
-        card.appendChild(el('h5', null, 'Dialogue ' + (di + 1) + ' · ' + dl.t));
-        var ans = [];
+        var card = document.createElement('details'); card.className = 'sp-dlg';
+        var sm = document.createElement('summary'); var cnt = el('span', 'sp-dcnt', '0/' + dl.l.length);
+        sm.appendChild(el('b', null, (di + 1) + '. ' + dl.t)); sm.appendChild(cnt); card.appendChild(sm);
+        var ans = [], tas = [];
         dl.l.forEach(function(x){
-          var q = el('div', 'sp-q'), qt = el('div', 'sp-qt'); qt.appendChild(el('b', null, x[0] + ': ')); qt.appendChild(document.createTextNode(x[1] + ' '));
+          var q = el('div', 'sp-q sp-ql'), qt = el('div', 'sp-qt'); qt.appendChild(el('b', 'sp-who', x[0])); qt.appendChild(document.createTextNode(x[1] + ' '));
           if(mode === 'en') qt.appendChild(sbtn('🔊', function(){ speak(x[1]); }));
           if(mode === 'vi') qt.setAttribute('data-ugc', '1');
           q.appendChild(qt);
-          var ta = el('textarea', 'gt-ta sp-idea'); ta.rows = 2; ta.placeholder = mode === 'en' ? 'Your Vietnamese…' : 'Your English…'; q.appendChild(ta);
-          var a = el('div', 'sp-vi'); a.setAttribute('data-ugc', '1'); a.hidden = true; a.textContent = '→ ' + x[2]; q.appendChild(a); ans.push(a);
+          var ta = el('textarea', 'gt-ta sp-idea'); ta.rows = 1; ta.placeholder = mode === 'en' ? 'Tiếng Việt…' : 'English…'; q.appendChild(ta); tas.push(ta);
+          var a = el('div', 'sp-vi sp-ans'); a.setAttribute('data-ugc', '1'); a.hidden = true; a.textContent = '→ ' + x[2]; q.appendChild(a); ans.push(a);
           card.appendChild(q);
         });
+        function cn(){ cnt.textContent = tas.filter(function(t){ return t.value.trim(); }).length + '/' + tas.length; }
+        card.addEventListener('input', cn); card.addEventListener('toggle', cn); setTimeout(cn, 600);
         var sb = sbtn('Show answers', function(){ var h = !ans[0].hidden; ans.forEach(function(a){ a.hidden = h; }); sb.textContent = h ? 'Show answers' : 'Hide answers'; }, 'fd-btn ghost sp-sm'); card.appendChild(sb);
         wrap.appendChild(card);
       });
       return wrap;
     }
-    if(SH.dlg){
-      sec.appendChild(el('h4', 'gt-h4', 'Dialogues · English to Vietnamese')); sec.appendChild(el('p', 'fd-d', 'Read each line of the dialogue and write the Vietnamese in the box under it. Then press Show answers to compare.'));
-      sec.appendChild(dlgBlock(SH.dlg.en, 'en'));
-      sec.appendChild(el('h4', 'gt-h4', 'Dialogues · Vietnamese to English')); sec.appendChild(el('p', 'fd-d', 'Read each Vietnamese line and write the English in the box under it. Then press Show answers to compare.'));
-      sec.appendChild(dlgBlock(SH.dlg.vi, 'vi'));
+    /* chia thành các tab nhỏ để khỏi phải cuộn dài */
+    var tabs = [], panes = [], tbar = el('div', 'sp-tabs');
+    function addPane(label, node){
+      var i = panes.length, b = el('button', 'sp-tab' + (i ? '' : ' on'), label); b.type = 'button';
+      node.hidden = !!i; node.className = (node.className ? node.className + ' ' : '') + 'sp-pane';
+      b.addEventListener('click', function(){ tabs.forEach(function(t, j){ t.classList.toggle('on', j === i); panes[j].hidden = j !== i; }); });
+      tabs.push(b); panes.push(node); tbar.appendChild(b);
     }
+    var pn1 = el('div'); var ph = el('div', 'sp-ph'); ph.appendChild(el('h4', 'gt-h4', 'Collocations')); ph.appendChild(copyBtn(SH)); pn1.appendChild(ph); pn1.appendChild(cols(SH.cols));
+    var pn2 = el('div'); pn2.appendChild(el('p', 'fd-d', COLL ? 'Answer each question aloud, using the phrase.' : 'Answer each question aloud, using the idiom.'));
+    var box = el('div', 'sp-col sp-c1');
+    SH.idioms.forEach(function(x){ var id3 = [x[0], x[1], x[2]]; box.appendChild(qcard(x[3], x[4], id3)); (x[5] || []).forEach(function(q){ box.appendChild(qcard(q[0], q[1], id3)); }); }); pn2.appendChild(box);
+    addPane('1 · Phrases', pn1); addPane('2 · Questions', pn2);
+    if(SH.dlg){
+      var pn3 = el('div'); pn3.appendChild(el('p', 'fd-d', 'English to Vietnamese: read each line and write the Vietnamese under it. Open a dialogue to start; press Show answers to compare.')); pn3.appendChild(dlgBlock(SH.dlg.en, 'en'));
+      var pn4 = el('div'); pn4.appendChild(el('p', 'fd-d', 'Vietnamese to English: read each line and write the English under it. Open a dialogue to start; press Show answers to compare.')); pn4.appendChild(dlgBlock(SH.dlg.vi, 'vi'));
+      addPane('3 · EN → VI (' + SH.dlg.en.length + ')', pn3); addPane('4 · VI → EN (' + SH.dlg.vi.length + ')', pn4);
+    }
+    sec.appendChild(tbar); panes.forEach(function(pn){ sec.appendChild(pn); });
     var done = el('button', 'fd-btn', PROG.sp[n] ? 'Sent to teacher ✓ · send again' : 'Send to teacher'); done.type = 'button';
     function spRows(){ return [].slice.call(sec.querySelectorAll('.sp-q')).map(function(q){ var ta = q.querySelector('.sp-idea'), qt = q.querySelector('.sp-qt'), u = q.querySelector('.sp-use b'); return { t: (qt ? qt.textContent.replace(/🔊/g, '').trim() : '') + (u ? '\n' + (COLL ? 'Phrase: ' : 'Idiom: ') + u.textContent : ''), ok: ta && ta.value.trim() ? 1 : 0, fb: ta && ta.value.trim() ? 'My answer: ' + ta.value.trim().slice(0, 400) : '' }; }); }
     /* bản nháp: tự lưu mọi ô, có thể dừng giữa chừng rồi quay lại làm tiếp (máy này hoặc máy khác) */
