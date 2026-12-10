@@ -212,6 +212,7 @@
     host.querySelectorAll('.mq-ln').forEach(function(el){ el.setAttribute('data-i', el.getAttribute('data-i2')); });
   }
   function finish(){
+    try{ window.I8_ACT && I8_ACT.done('mcq', 'Trắc nghiệm MCQ'); }catch(e){} 
     var g = grp(), sc = score(g); st.sub = true;
     var b = best[g.id]; if(!b || sc[0] > b[0]) best[g.id] = sc;
     save(); draw(); var el = host.querySelector('.mq-sc'); if(el) el.scrollIntoView({ block: 'start' });

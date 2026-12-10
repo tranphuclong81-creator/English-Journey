@@ -15,8 +15,8 @@
     var bd = ok(b.d); Object.keys(bd).forEach(function(day){ if(!/^\d{4}-\d{2}-\d{2}$/.test(day)) return; var x = ok(bd[day]), y = a.d[day] = a.d[day] || {};
       ['m', 'g', 'p'].forEach(function(k){ var v = Math.round(+x[k] || 0); if(v > (y[k] || 0)) y[k] = v; }); });
     var bi = ok(b.it); ['m', 'g', 'p'].forEach(function(k){ var src = ok(bi[k]); Object.keys(src).slice(0, 80).forEach(function(key){
-      var x = ok(src[key]), y = a.it[k][key] = a.it[k][key] || { l: '', s: 0, n: 0 };
-      if(!y.l && x.l) y.l = String(x.l).slice(0, 80); if((+x.s || 0) > y.s) y.s = Math.round(+x.s); if((+x.n || 0) > y.n) y.n = Math.round(+x.n); }); });
+      var x = ok(src[key]), y = a.it[k][key] = a.it[k][key] || { l: '', s: 0, n: 0, c: 0 };
+      if(!y.l && x.l) y.l = String(x.l).slice(0, 80); if((+x.s || 0) > y.s) y.s = Math.round(+x.s); if((+x.n || 0) > y.n) y.n = Math.round(+x.n); if((+x.c || 0) > (y.c || 0)) y.c = Math.round(+x.c); }); });
     ['last', 'first'].forEach(function(f){ var src = ok(b[f]); ['m', 'g', 'p'].forEach(function(k){ var v = String(src[k] || ''); if(!v) return;
       if(f === 'last' ? v > (a[f][k] || '') : (!a[f][k] || v < a[f][k])) a[f][k] = v; }); });
     return a;
@@ -40,6 +40,14 @@
   var inter = Date.now();
   ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function(ev){ window.addEventListener(ev, function(){ inter = Date.now(); }, { passive: true, capture: true }); });
   var cur = {}, pItem = null, lastT = Date.now();
+  /* Suy ra học sinh đang ở phần nào của Practice (khi module chưa tự khai báo), để không dồn hết thời gian vào "màn chọn bài". */
+  var INF = [['practiceHostR', 'wres', 'Writing · Cứu bài Task 2'], ['practiceHostB', 'wbody', 'Writing · Viết body Task 2'], ['practiceHostLG', 'wlg', 'Writing · Task 1 Line graph'],
+             ['practiceHostGP', 'wgp', 'Writing · Grammar Practice'], ['practiceHostW', 'wt1', 'Writing · Task 1 Process diagram']];
+  var lastInf = '';
+  function inferred(){
+    for(var i = 0; i < INF.length; i++){ var h = document.getElementById(INF[i][0]); if(h && !h.hidden) return { key: INF[i][1], label: INF[i][2] }; }
+    return null;
+  }
   function practiceOpen(){ var v = document.getElementById('viewPractice'); return !!(v && !v.hidden); }
   function tick(){
     var now = Date.now(), dt = Math.min(6, Math.max(0, Math.round((now - lastT) / 1000))); lastT = now;
@@ -47,7 +55,11 @@
     var active = !document.hidden && now - inter < IDLE_MS;
     if(cur.m) add('m', cur.m.key, cur.m.label, dt);               // nhạc chạy nền thì vẫn tính
     if(cur.g && active) add('g', cur.g.key, cur.g.label, dt);
-    if(practiceOpen() && active){ var pi = pItem || { key: 'hub', label: 'Màn chọn bài' }; add('p', pi.key, pi.label, dt); }
+    if(practiceOpen() && active){
+      var inf = pItem ? null : inferred(), pi = pItem || inf || { key: 'hub', label: 'Màn chọn bài (Reading / Listening)' };
+      if(inf && inf.key !== lastInf){ hit('p', inf.key, inf.label); } lastInf = inf ? inf.key : '';
+      add('p', pi.key, pi.label, dt);
+    } else lastInf = '';
     if(dirty) saveLocal();
     if(dirty && synced && now - lastFlush > 60000) flush();
   }
@@ -64,6 +76,7 @@
     begin: function(kind, key, label, noHit){ cur[kind] = { key: key, label: label }; if(!noHit) hit(kind, key, label); },
     end: function(kind){ tick(); delete cur[kind]; },
     hit: hit,
+    done: function(key, label){ var it = A.it.p[key] = A.it.p[key] || { l: String(label || key).slice(0, 80), s: 0, n: 0, c: 0 }; it.c = (it.c || 0) + 1; var iso = new Date().toISOString(); A.last.p = iso; if(!A.first.p) A.first.p = iso; dirty = true; },
     practice: function(key, label){ pItem = key ? { key: key, label: label } : null; if(key) hit('p', key, label); },
     snapshot: function(){ return JSON.parse(JSON.stringify(A)); }
   };

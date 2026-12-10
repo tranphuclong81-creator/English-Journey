@@ -382,6 +382,7 @@
 
   function finishTest(){
     var a = S.active; if(!a || a.i < a.qids.length) return;
+    try{ window.I8_ACT && I8_ACT.done('wgp', 'Writing · Grammar Practice'); }catch(e){} 
     var sum = a.ans.reduce(function(s, x){ return s + x.sc; }, 0);
     var rec = { id: a.id, at: new Date().toISOString(), start: a.start, dur: Math.round((Date.now() - a.start) / 1000), score: Math.round(sum / (TOTAL * 10) * 100),
       sum: sum, correct: a.ans.filter(function(x){ return x.pass; }).length, max: a.ans.filter(function(x){ return x.sc === 10; }).length, items: a.ans };
@@ -558,6 +559,7 @@
   var pseq = 0;
   function submitPractice(q, ans){
     var A = S.prAct; if(!A || A.q !== q.id) return;
+    try{ window.I8_ACT && I8_ACT.done('wgp', 'Writing · Grammar Practice'); }catch(e){} 
     var res = GPG.grade(q, ans, {});
     if(!aiOn(q)) return finishPractice(q, ans, res, null);
     window.AICORR.css();

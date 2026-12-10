@@ -524,7 +524,7 @@
     });
     try{ var b = JSON.parse(localStorage.getItem(BESTK) || 'null'); if(!b || sc > b[0]) localStorage.setItem(BESTK, JSON.stringify([sc, QS.length])); }catch(e){}
     try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', t: 'l', n: QS.length, ok: sc } })); }catch(e){}
-    plog({ title: LTITLE, mode: 'exam', sc: sc, total: QS.length });
+    plog({ title: LTITLE, mode: 'exam', sc: sc, total: QS.length }); try{ window.I8_ACT && I8_ACT.done('map', 'Map · ' + LTITLE); }catch(e){} 
     document.getElementById('mpXr').innerHTML = '<div class="mp-res"><div class="mp-big">' + sc + '/' + QS.length + '</div><p>' + (sc === QS.length ? 'Tuyệt vời, em nghe chỉ đường rất chắc!' : sc >= 3 ? 'Khá tốt. Xem lại các câu sai bên dưới.' : 'Em xem lại từng câu rồi sang phần Luyện tập để nghe kèm hình nhé.') + '</p>' + h +
       '<div class="pr-row"><button type="button" class="pr-start" data-mp="prac">Sang phần luyện tập</button><button type="button" class="pr-chip" data-mp="exam">Làm lại</button></div></div>';
     try{ document.getElementById('mpXr').scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}

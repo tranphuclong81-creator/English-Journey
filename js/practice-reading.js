@@ -166,6 +166,7 @@
   }
   function next(){ st.locked = false; st.i++; if(st.i >= st.list.length) result(); else q(); }
   function result(){
+    try{ window.I8_ACT && I8_ACT.done(st.mode, MODES[st.mode] && MODES[st.mode].t); }catch(e){} 
     var n = st.list.length, pct = Math.round(100 * st.ok / n);
     saveBest(st.mode + '|' + st.pf, st.ok, n);
     try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', t: 'r', n: n, ok: st.ok } })); }catch(e){}

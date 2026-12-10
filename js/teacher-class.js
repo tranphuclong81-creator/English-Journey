@@ -703,10 +703,84 @@
     vals.forEach(function(v, i){ var b = el('i'); b.style.height = v > 0 ? Math.max(14, Math.round(v / mx * 100)) + '%' : '0'; if(v <= 0) b.className = 'z'; b.title = fmtMin(v); if(i === vals.length - 1) b.className += ' now'; wrap.appendChild(b); });
     return wrap;
   }
+  /* --- Luyện tập: từng phần, từng học sinh làm được bao nhiêu bài --- */
+  var PSECT = [
+    { g: 'Reading', ic: '📖', it: [['a1', 'Cụm → paraphrase'], ['a2', 'Paraphrase → cụm'], ['a3', 'Từ đồng nghĩa'], ['a4', 'Từ trái nghĩa'], ['B', 'Bấm tìm câu trong bài'], ['C', 'Cùng nghĩa / khác nghĩa'], ['D', 'Điền câu viết lại']] },
+    { g: 'Listening', ic: '🎧', it: [['L1', 'Nghe cụm → cụm cùng nghĩa'], ['L2', 'Nghe câu → câu viết lại'], ['L3', 'Nghe và điền từ'], ['map', 'Map'], ['mcq', 'Trắc nghiệm MCQ'], ['rf', 'Nghe phản xạ ngẫu nhiên']] },
+    { g: 'Writing', ic: '✍️', it: [['wt1', 'Task 1 · Process diagram'], ['wgp', 'Grammar Practice'], ['wbody', 'Viết body Task 2'], ['wlg', 'Task 1 · Line graph'], ['wres', 'Cứu bài Task 2 (đã mở video)']] }
+  ];
+  function pstat(s, key){ var x = (s.act && s.act.it && s.act.it.p && s.act.it.p[key]) || null; return x ? { c: +x.c || 0, n: +x.n || 0, s: +x.s || 0 } : { c: 0, n: 0, s: 0 }; }
+  function pgroup(s, g){ var r = { c: 0, n: 0, s: 0 }; g.it.forEach(function(k){ var x = pstat(s, k[0]); r.c += x.c; r.n += x.n; r.s += x.s; }); return r; }
+  function renderPrac(rows, range){
+    var host = document.getElementById('clsAct');
+    var data = rows.map(function(r){ return { s: r.s, a: actOf(r.s, 'p', range) }; });
+    data.forEach(function(x){ x.g = PSECT.map(function(g){ return pgroup(x.s, g); }); x.c = x.g.reduce(function(n, y){ return n + y.c; }, 0); x.min = x.a.sec; });
+    var users = data.filter(function(x){ return x.a.sec > 0 || x.a.plays > 0; });
+    var totSec = data.reduce(function(n, x){ return n + x.a.sec; }, 0), totC = data.reduce(function(n, x){ return n + x.c; }, 0);
+    var tiles = el('div', 'cls-tiles act-tiles');
+    function tile(v, l, cls){ var t = el('div', 'cls-tile' + (cls ? ' ' + cls : '')); t.appendChild(el('div', 'v', v)); t.appendChild(el('div', 'l', l)); tiles.appendChild(t); }
+    tile(users.length + '/' + data.length, 'em đã vào phần Luyện tập', users.length ? '' : 'attn');
+    tile(String(totC), 'bài đã làm xong (cả lớp)');
+    tile(fmtMin(totSec), 'tổng thời gian luyện tập');
+    tile(String(data.filter(function(x){ return x.a.spark[6] > 0; }).length), 'em luyện hôm nay');
+    host.appendChild(tiles);
+    host.appendChild(el('p', 'act-note', '“Bài xong” = số lần em làm xong một bài luyện tập, tính từ khi thầy bật theo dõi mới (10/12). Phút lấy theo khoảng thời gian ở ô chọn phía trên; số bài thì tính từ đầu đến giờ.'));
+    // 1) từng phần: cả lớp
+    PSECT.forEach(function(g){
+      var box = el('div', 'act-top pr-grp'); box.appendChild(el('h4', null, g.ic + ' ' + g.g));
+      var head = el('div', 'pr-row pr-h'); ['Phần', 'Số em', 'Bài xong', 'Thời gian'].forEach(function(t){ head.appendChild(el('span', null, t)); }); box.appendChild(head);
+      var mx = 1; g.it.forEach(function(k){ var c = 0; data.forEach(function(x){ c += pstat(x.s, k[0]).c; }); mx = Math.max(mx, c); });
+      g.it.forEach(function(k){
+        var who = 0, c = 0, sec = 0; data.forEach(function(x){ var y = pstat(x.s, k[0]); if(y.c > 0 || y.s > 0 || y.n > 0) who++; c += y.c; sec += y.s; });
+        var r = el('div', 'pr-row' + (who ? '' : ' pr-zero')); r.appendChild(el('span', 'pr-n', k[1])); r.appendChild(el('span', null, who + ' em'));
+        var cc = el('span', 'pr-c'); cc.appendChild(el('b', null, String(c))); var bar = el('span', 'act-tbar'); var f = el('i'); f.style.width = (c ? Math.max(5, Math.round(c / mx * 100)) : 0) + '%'; bar.appendChild(f); cc.appendChild(bar); r.appendChild(cc);
+        r.appendChild(el('span', null, sec ? fmtMin(sec) : '–')); box.appendChild(r);
+      });
+      host.appendChild(box);
+    });
+    var other = 0; data.forEach(function(x){ var y = pstat(x.s, 'hub'); other += y.s; });
+    if(other > 0) host.appendChild(el('p', 'act-note', 'Ngoài ra ' + fmtMin(other) + ' nằm ở “màn chọn bài” (số liệu cũ và thời gian em đứng ở màn chọn bài, chưa vào phần nào).'));
+    // 2) từng học sinh
+    host.appendChild(el('h4', 'pr-sub', 'Từng học sinh làm được bao nhiêu bài'));
+    data.sort(function(a, b){ return b.c - a.c || b.a.sec - a.a.sec || nameOf(a.s.uid).localeCompare(nameOf(b.s.uid), 'vi'); });
+    var tb = el('table', 'sc-table act-table pr-table'), hr = el('tr');
+    ['#', 'Học sinh'].concat(PSECT.map(function(g){ return g.ic + ' ' + g.g; }), ['Tổng bài xong', 'Thời gian', 'Gần nhất']).forEach(function(h){ hr.appendChild(el('th', null, h)); });
+    var th = el('thead'); th.appendChild(hr); tb.appendChild(th);
+    var body = el('tbody'), ncol = 7 + 1;
+    data.forEach(function(x, i){
+      var used = x.a.sec > 0 || x.a.plays > 0 || x.c > 0, tr = el('tr', used ? '' : 'act-none');
+      tr.appendChild(el('td', 'sc-no', String(i + 1)));
+      var nt = el('td', 'sc-name'); var nb = el('button', null, nameOf(x.s.uid)); nb.type = 'button'; nb.title = 'Bấm để xem chi tiết từng phần';
+      var detail = null;
+      nb.addEventListener('click', function(){
+        if(detail){ detail.remove(); detail = null; return; }
+        detail = el('tr', 'pr-detail'); var td = el('td'); td.colSpan = ncol + 1;
+        PSECT.forEach(function(g){
+          var col = el('div', 'pr-dcol'); col.appendChild(el('b', null, g.ic + ' ' + g.g));
+          g.it.forEach(function(k){ var y = pstat(x.s, k[0]); var line = el('div', 'pr-dl' + (y.c || y.s ? '' : ' pr-zero')); line.appendChild(el('span', null, k[1])); line.appendChild(el('span', null, y.c + ' bài' + (y.s ? ' · ' + fmtMin(y.s) : ''))); col.appendChild(line); });
+          td.appendChild(col);
+        });
+        var go = el('button', 'pr-go', 'Mở hồ sơ học sinh →'); go.type = 'button'; go.addEventListener('click', function(){ openSet[x.s.uid] = true; render(true); var d = list.querySelector('details.stu[data-uid="' + x.s.uid + '"]'); window.I8_CLS_OPEN(list); if(d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        td.appendChild(go); detail.appendChild(td); tr.parentNode.insertBefore(detail, tr.nextSibling);
+      });
+      nt.appendChild(nb); tr.appendChild(nt);
+      x.g.forEach(function(y){ var td = el('td', 'pr-cell' + (y.c || y.s ? '' : ' pr-zero')); td.appendChild(el('b', null, y.c ? y.c + ' bài' : '–')); if(y.s) td.appendChild(el('small', null, fmtMin(y.s))); tr.appendChild(td); });
+      var tt = el('td', 'pr-cell pr-total'); tt.appendChild(el('b', null, used ? String(x.c) : '–')); tr.appendChild(tt);
+      tr.appendChild(el('td', 'act-min', x.a.sec ? fmtMin(x.a.sec) : '–'));
+      tr.appendChild(el('td', 'act-last', x.a.last ? relDay(dayFromIso(x.a.last)) : '–'));
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); var wrap = el('div', 'sc-wrap'); wrap.appendChild(tb); host.appendChild(wrap);
+    host.appendChild(el('p', 'act-note', 'Bấm vào tên một em để xem em đó làm từng phần cụ thể bao nhiêu bài.'));
+    if(!document.getElementById('prStyle')){ var st = document.createElement('style'); st.id = 'prStyle';
+      st.textContent = '.pr-grp{margin-top:12px}.pr-row{display:grid;grid-template-columns:2.2fr .8fr 2fr 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(0,0,0,.07);font-size:14px}.pr-row.pr-h{border-top:0;font-size:12px;font-weight:700;color:var(--ink-muted,#666);text-transform:none}.pr-n{font-weight:600}.pr-c{display:flex;align-items:center;gap:8px}.pr-c b{min-width:28px;font-size:16px}.pr-c .act-tbar{flex:1}.pr-zero{opacity:.45}.pr-sub{margin:22px 0 8px;font-size:17px}.pr-cell b{display:block;font-size:15px}.pr-cell small{color:var(--ink-muted,#666);font-size:12px}.pr-total b{font-size:18px}.pr-detail td{background:rgba(0,0,0,.035);padding:12px 14px!important}.pr-dcol{display:inline-block;vertical-align:top;min-width:210px;margin:0 22px 8px 0}.pr-dl{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0;border-bottom:1px dashed rgba(0,0,0,.08)}.pr-go{margin-top:6px;border:0;background:transparent;color:var(--primary,#0f766e);font-weight:700;cursor:pointer}@media(max-width:640px){.pr-row{grid-template-columns:1.6fr .7fr 1.6fr .9fr;font-size:13px}}';
+      document.head.appendChild(st); }
+  }
   function renderAct(rows){
     var host = document.getElementById('clsAct'); if(!host) return;
     var kind = actKind, range = +actRange.value || 0, info = ACT[kind];
     host.textContent = '';
+    if(kind === 'p'){ renderPrac(rows, range); return; }
     var data = rows.map(function(r){ return { s: r.s, a: actOf(r.s, kind, range) }; });
     var users = data.filter(function(x){ return x.a.sec > 0 || x.a.plays > 0; });
     var tot = data.reduce(function(n, x){ return n + x.a.sec; }, 0), t0 = today();

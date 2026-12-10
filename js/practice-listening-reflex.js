@@ -119,7 +119,7 @@
     stop();
     var text = cur.run.map(function(s){ return s[4]; }).join(' '), g = grade(text, ans), pct = g.n ? g.hit / g.n : 0;
     var cls = pct >= .6 ? 'rf-ok' : pct >= .35 ? 'rf-mid' : 'rf-bad', msg = pct >= .6 ? 'Tốt, em bắt được ý chính' : pct >= .35 ? 'Tạm được, còn thiếu vài từ khóa' : 'Chưa bắt kịp, nghe lại đối chiếu nhé';
-    stat.n++; stat.sum += pct; save();
+    stat.n++; stat.sum += pct; save(); try{ window.I8_ACT && I8_ACT.done('rf', 'Nghe phản xạ'); }catch(e){}
     var gk = {}; g.ks.forEach(function(k){ gk[k.st] = k; });
     function hl(sent){ return esc(sent).split(/(\s+)/).map(function(w){ var t = toks(w)[0]; var k = t && gk[stem(t)]; return k ? '<mark>' + w + '</mark>' : w; }).join(''); }
     host.querySelector('.rf-out').innerHTML = '<div class="rf-res"><div class="rf-big ' + cls + '">' + g.hit + '/' + g.n + ' từ khóa · ' + msg + '</div>' +
@@ -129,7 +129,7 @@
       '<div class="rf-row"><button type="button" class="rf-b" data-a="all">▶ Nghe lại cả đoạn</button><button type="button" class="rf-b p" data-a="go">🎲 Đoạn tiếp theo</button></div></div>';
   }
   function open(h, back){
-    host = h; back0 = back; css(); home();
+    host = h; back0 = back; css(); try{ window.I8_ACT && I8_ACT.practice('rf', 'Nghe phản xạ'); }catch(e){} home();
     if(host.__rf) return; host.__rf = 1;
     host.addEventListener('click', function(ev){
       var t = ev.target.closest('[data-a],[data-len],[data-slow]'); if(!t || !host.querySelector('.rf-wrap')) return;
@@ -140,7 +140,7 @@
         return;
       }
       var a = t.dataset.a;
-      if(a === 'back'){ stop(); if(back0) back0(); }
+      if(a === 'back'){ stop(); try{ window.I8_ACT && I8_ACT.practice(null); }catch(e){} if(back0) back0(); }
       else if(a === 'home') home();
       else if(a === 'go') round();
       else if(a === 'play'){ if(tm){ stop(); } else { playAll(); t.classList.add('on'); t.textContent = '⏸ Đang phát'; } }

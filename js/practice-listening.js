@@ -124,7 +124,7 @@
     host.querySelectorAll('[data-act="check"],[data-act="show"]').forEach(function(b){ b.disabled = true; });
     fb(ok, c, ok ? '' : 'Từ cần điền: <b>' + esc(c.a.split('|')[0]) + '</b>.');
   }
-  function res(){
+  function res(){ try{ window.I8_ACT && I8_ACT.done(st.m || st.mode, MODES[st.m || st.mode] && MODES[st.m || st.mode].t); }catch(e){} 
     stopClip(); var n = st.list.length, sc = st.ok;
     saveBest(st.m + '|' + st.pf, sc, n); st.done = true;
     try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', t: 'l', n: n, ok: sc } })); }catch(e){}

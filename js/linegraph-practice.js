@@ -140,7 +140,7 @@
       R.res.forEach(function(r){ fb.appendChild(h('div', 'lg-ck', [h('i', null, r.ok ? '✅' : '❌'), h('span', null, r.m)])); });
       var g = h('div'); g.innerHTML = '<h3>🧩 Ngữ pháp: ' + (R.nerr ? R.nerr + ' lỗi' : '0 lỗi ✔') + '</h3>' + (R.nerr ? errHtml(R.G) : '<p class="gp-ok">Không phát hiện lỗi ngữ pháp.</p>'); fb.appendChild(g);
       out.appendChild(fb);
-      if(R.pass){ S.done[id] = 1; save(); out.appendChild(btn('← Về danh sách bài', 'ok', list)); }
+      if(R.pass){ S.done[id] = 1; save(); try{ window.I8_ACT && I8_ACT.done('wlg', 'Writing · Task 1 Line graph'); }catch(e){}  out.appendChild(btn('← Về danh sách bài', 'ok', list)); }
       try{ fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
     }));
     var hb = btn('💡 Gợi ý', '', function(){ hint.hidden = !hint.hidden; hb.textContent = hint.hidden ? '💡 Gợi ý' : '🙈 Ẩn gợi ý'; });

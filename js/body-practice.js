@@ -135,7 +135,7 @@
     if(R.pass){
       fb.appendChild(h('h3', 'gp-ok', '🎉 Đạt! Đoạn body đủ ý và không có lỗi ngữ pháp.'));
       var firstTime = !S.done[b.id];
-      var d = S.done[b.id] || { n: 0, first: false }; d.n++; if(first) d.first = true; d.at = Date.now(); S.done[b.id] = d; save();
+      var d = S.done[b.id] || { n: 0, first: false }; d.n++; if(first) d.first = true; d.at = Date.now(); S.done[b.id] = d; save(); try{ window.I8_ACT && I8_ACT.done('wbody', 'Writing · Viết body Task 2'); }catch(e){} 
       try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'wself', id: 'body_' + b.id, ok: true } })); }catch(e){}
       var xp = 0; try{ if(typeof window.I8_XPAWARD === 'function' && window.I8_XPAWARD('body_' + b.id, XP_PASS, { b: b.id }, 'Viết body Task 2 đạt')) xp = XP_PASS; }catch(e){}
       if(xp) fb.appendChild(h('p', 'gp-ok', '+' + xp + ' XP'));

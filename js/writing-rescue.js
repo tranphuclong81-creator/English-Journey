@@ -23,6 +23,7 @@
     host.appendChild(h('div', 'gp-card', [h('b', null, 'Cách xem cho có ích: '), 'dừng video ở chỗ thầy chỉ lỗi, tự thử sửa trước, rồi xem thầy sửa thế nào. Sau đó tự soát bài của mình xem có lỗi tương tự không.']));
     RESCUE.forEach(function(r, i){
       var a = h('a', 'gp-btn', '▶ Xem video (mở Drive)', { href: r.url, target: '_blank', rel: 'noopener noreferrer' });
+      a.addEventListener('click', function(){ try{ window.I8_ACT && I8_ACT.done('wres', 'Writing · Cứu bài Task 2'); }catch(e){} });
       a.style.display = 'inline-block'; a.style.textDecoration = 'none';
       host.appendChild(h('div', 'gp-card', [h('h3', null, 'Bài ' + (i + 1) + ' · ' + r.part), h('p', null, r.who + '. ' + r.note), a]));
     });
