@@ -12,6 +12,7 @@
     { id: 'd-read-p3', label: 'Reading · Cam 15 Test 1 · Sửa Passage 3 (Drive)', url: READ, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
     { id: 'd-writ-t1', label: 'Writing Task 1 · Video bài giảng (Drive)', url: WRIT, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
     { id: 'd-writ-rescue-1', label: 'Writing Task 2 · Cứu bài · Mở bài + Thân bài 1 (Drive)', url: 'https://drive.google.com/file/d/1ZbpicOTRrZO0Z9Tp0hNeAwCiHziJyTsw/view?usp=drive_link', S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
+    { id: 'd-writ-coh', label: 'Writing Task 2 · Coherence · Basic → Advanced (Drive)', url: 'https://drive.google.com/file/d/1ZBZkCFgVzE2tIjrAS1QewwMxsIMjxJRQ/view?usp=drive_link', S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] },
     { id: 'd-writ-line', label: 'Writing Task 1 · Line graph · Video bài giảng (Drive)', url: LINE, S: { opens: 0, secs: 0, first: '' }, pend: 0, dirty: false, labels: [] }
   ];
   window.I8_VIDEOS = window.I8_VIDEOS || [];
@@ -112,9 +113,11 @@
   var RC = { url: READ, k: '🎬 VIDEO CHỮA BÀI · CAMBRIDGE 15 · TEST 1', h: 'Sửa bài <mark>Passage 3</mark>', s: 'Xem hook 30 giây trước, rồi bấm nút bên dưới để xem video chữa đầy đủ trên Google Drive. Làm bài kiểm tra xong thì xem để hiểu vì sao đúng, vì sao sai.', b: 'Bấm vào đây xem video chữa', aria: 'Mở video sửa bài Passage 3 trên Google Drive (tab mới)' };
   var WC = { url: WRIT, alt: true, k: '🎬 VIDEO BÀI GIẢNG · WRITING TASK 1', h: 'Video gốc <mark>Writing Task 1</mark>', s: 'Cách viết Mở bài, Overview và Topic Sentence cho Body. Bấm vào để mở thư mục video trên Google Drive.', b: 'Bấm vào đây xem video', aria: 'Mở video Writing Task 1 trên Google Drive (tab mới)' };
   var LC = { url: LINE, alt: false, k: '🎬 VIDEO BÀI GIẢNG · WRITING TASK 1 · LINE GRAPH', h: 'Bài giảng <mark>Line graph</mark>', s: 'Xem video để biết cách viết bài Task 1 dạng Line graph, rồi sang Luyện tập làm 5 bài Line graph nhé. Bấm vào để mở video trên Google Drive.', b: 'Bấm vào đây xem video Line graph', aria: 'Mở video Writing Task 1 Line graph trên Google Drive (tab mới)' };
+  var CC = { url: 'https://drive.google.com/file/d/1ZBZkCFgVzE2tIjrAS1QewwMxsIMjxJRQ/view?usp=drive_link', alt: true, k: '🎬 VIDEO BÀI GIẢNG · WRITING TASK 2', h: 'Coherence <mark>Basic → Advanced</mark>', s: 'Cách viết mạch lạc, các câu nối với nhau tự nhiên. Xem trước khi viết Task 2. Bấm vào để mở video trên Google Drive. Nguồn: Mountain IELTS.', b: 'Bấm vào đây xem video', aria: 'Mở video Coherence Basic Advanced trên Google Drive (tab mới)' };
   function mount(){
     var w = document.getElementById('week4');
     if(w && !w.querySelector('.dv-read')){ var row = w.querySelector('.w4t-row'); if(row){ var c = readCard(); c.classList.add('dv-read'); row.parentNode.insertBefore(c, row.nextSibling); } }
+    var h4 = document.getElementById('w4t2video'); if(h4 && !h4.querySelector('.dv-card')){ var c4 = card(CC); c4.classList.add('dv-coh'); h4.appendChild(c4); }
     ['sk-w3writing', 'sk-w4writing', 'sk-w5writing'].forEach(function(id){
       var sk = document.getElementById(id); if(!sk || sk.querySelector('.dv-writ')) return;
       var body = sk.querySelector('.sk-body'); if(!body) return;
