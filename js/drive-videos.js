@@ -117,7 +117,7 @@
   function mount(){
     var w = document.getElementById('week4');
     if(w && !w.querySelector('.dv-read')){ var row = w.querySelector('.w4t-row'); if(row){ var c = readCard(); c.classList.add('dv-read'); row.parentNode.insertBefore(c, row.nextSibling); } }
-    var h4 = document.getElementById('w4t2video'); if(h4 && !h4.querySelector('.dv-card')){ var c4 = card(CC); c4.classList.add('dv-coh'); h4.appendChild(c4); }
+    var h4 = document.getElementById('w5t2video'); if(h4 && !h4.querySelector('.dv-card')){ var c4 = card(CC); c4.classList.add('dv-coh'); h4.appendChild(c4); }
     ['sk-w3writing', 'sk-w4writing', 'sk-w5writing'].forEach(function(id){
       var sk = document.getElementById(id); if(!sk || sk.querySelector('.dv-writ')) return;
       var body = sk.querySelector('.sk-body'); if(!body) return;
