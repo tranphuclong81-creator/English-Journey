@@ -35,10 +35,10 @@ html[data-skin="xmas"] body.dash .wrap::before{content:""; display:block; height
   box-shadow:0 6px 18px rgba(20,60,40,.25); border-bottom:6px solid #E8B84A}
 @media (max-width:640px){html[data-skin="xmas"] body.dash .wrap::before{height:96px}}
 /* Tuyết rơi */
-html[data-skin="xmas"] body::after{content:""; position:fixed; inset:0; z-index:60; pointer-events:none;
-  background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent 60%),radial-gradient(2px 2px at 90px 120px,#fff,transparent 60%),radial-gradient(3px 3px at 160px 60px,#fff,transparent 60%),radial-gradient(2px 2px at 230px 170px,#fff,transparent 60%),radial-gradient(2.5px 2.5px at 300px 90px,#fff,transparent 60%),radial-gradient(2px 2px at 60px 210px,#fff,transparent 60%);
-  background-size:340px 260px; opacity:.85; animation:xmSnow 9s linear infinite; filter:drop-shadow(0 0 2px rgba(120,150,190,.55))}
-@keyframes xmSnow{from{background-position:0 0}to{background-position:-60px 260px}}
+html[data-skin="xmas"] body::after{content:""; position:fixed; left:0; right:0; top:-260px; height:calc(100% + 260px); z-index:60; pointer-events:none; will-change:transform;
+  background-image:radial-gradient(3px 3px at 20px 30px,#fff 35%,rgba(120,150,190,.5) 65%,transparent 100%),radial-gradient(2px 2px at 90px 120px,#fff 35%,rgba(120,150,190,.5) 65%,transparent 100%),radial-gradient(3px 3px at 160px 60px,#fff 35%,rgba(120,150,190,.5) 65%,transparent 100%),radial-gradient(2px 2px at 230px 170px,#fff 35%,rgba(120,150,190,.5) 65%,transparent 100%),radial-gradient(2.5px 2.5px at 300px 90px,#fff 35%,rgba(120,150,190,.5) 65%,transparent 100%),radial-gradient(2px 2px at 60px 210px,#fff 35%,rgba(120,150,190,.5) 65%,transparent 100%);
+  background-size:340px 260px; opacity:.85; animation:xmSnow 9s linear infinite}
+@keyframes xmSnow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-60px,260px,0)}}
 @media (prefers-reduced-motion:reduce){html[data-skin="xmas"] body::after{animation:none}}
 html[data-skin="xmas"] .skin-btn{background:#C8283B;border-color:#E8B84A;color:#fff}
 /* ===== Thanh bên (tab) Giáng sinh: chỉ đổi giao diện, không đụng dữ liệu ===== */
@@ -70,5 +70,5 @@ html[data-skin="xmas"] body.dash .dsb-foot{border-top:1px solid rgba(255,255,255
 html[data-skin="xmas"] body, html[data-skin="xmas"] body.dash{background-color:#FBF5EA;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'><g opacity='.2'><g transform='translate(40 50)' fill='%2314502F'><path d='M0 50 L22 14 L44 50Z'/><path d='M4 32 L22 2 L40 32Z'/><rect x='19' y='50' width='6' height='9' fill='%236B3F1D'/></g><g transform='translate(220 30)' stroke='%23C8283B' stroke-width='2' fill='none' stroke-linecap='round'><path d='M0 -14V14M-12 -7L12 7M-12 7L12 -7'/></g><g transform='translate(290 150)' fill='%23C8283B'><rect x='0' y='8' width='34' height='26'/><rect x='-3' y='2' width='40' height='9' fill='%23A81F31'/><rect x='14' y='2' width='6' height='32' fill='%23E8B84A'/></g><g transform='translate(110 190)' stroke='%2314502F' stroke-width='2' fill='none' stroke-linecap='round'><path d='M0 -12V12M-10 -6L10 6M-10 6L10 -6'/></g><g transform='translate(30 270)' fill='%23E8B84A'><path d='M16 0l4.7 10.5 11.3 1.2-8.5 7.6 2.5 11.2L16 24.5 6 30.5l2.5-11.2L0 11.7l11.3-1.2Z'/></g><g transform='translate(200 280)'><circle cx='10' cy='18' r='9' fill='none' stroke='%23C8283B' stroke-width='2.5'/><path d='M10 9 V2' stroke='%23C8283B' stroke-width='2.5'/><path d='M10 2 q8 -2 12 4' stroke='%2314502F' stroke-width='2.5' fill='none'/></g><circle cx='320' cy='60' r='3' fill='%23E8B84A'/><circle cx='150' cy='110' r='2.5' fill='%23C8283B'/><circle cx='70' cy='180' r='2' fill='%2314502F'/><circle cx='260' cy='230' r='3' fill='%23E8B84A'/><circle cx='330' cy='320' r='2.5' fill='%2314502F'/></g></svg>"),
   radial-gradient(1200px 500px at 50% -10%,rgba(200,40,59,.07),transparent 70%);
-  background-size:360px 360px,auto; background-attachment:fixed,fixed}
+  background-size:360px 360px,auto}
 html.dk[data-skin="xmas"] body{background-blend-mode:normal}
