@@ -73,3 +73,12 @@ html[data-skin="xmas"] body, html[data-skin="xmas"] body.dash{background-color:#
   background-size:360px 360px,auto}
 html.dk[data-skin="xmas"] body{background-blend-mode:normal}
 
+/* ===== Phòng học (Study Room) mang không khí Noel ===== */
+html[data-skin="xmas"] #viewRoom{--rw-bg:#0F3320; --rw-bg2:#0A2417; --rw-panel:#17492B; --rw-line:#C9962C; --rw-ink:#FFF6E4; --rw-mut:#D8E6C9; --rw-amber:#FFD24A}
+html[data-skin="xmas"] #viewRoom .rm-room{position:relative; border:3px solid transparent!important; background:linear-gradient(var(--rw-bg),var(--rw-bg)) padding-box, repeating-linear-gradient(135deg,#d92d3f 0 12px,#fff 12px 24px) border-box!important; box-shadow:0 8px 26px rgba(120,20,30,.35)}
+html[data-skin="xmas"] #viewRoom .rm-timer{border:3px solid transparent!important; background:linear-gradient(var(--rw-bg),var(--rw-bg)) padding-box, repeating-linear-gradient(135deg,#1e7a45 0 12px,#fff 12px 24px) border-box!important}
+html[data-skin="xmas"] #viewRoom .rm-board{background:#0E3B25; border-color:#B8302F; box-shadow:inset 0 0 0 2px #E7C35A, 0 4px 14px rgba(0,0,0,.35)}
+html[data-skin="xmas"] #viewRoom .rm-board-h::before{content:"🎄 "} html[data-skin="xmas"] #viewRoom .rm-board-h::after{content:" 🎁"}
+html[data-skin="xmas"] #viewRoom .rm-floor{background:#0B2417!important}
+html[data-skin="xmas"] #viewRoom .rm-room::before{content:""; position:absolute; left:0; right:0; top:0; height:12px; z-index:3; pointer-events:none;
+  background:radial-gradient(circle at 10px 7px,#ff4d5e 0 3px,transparent 3.5px) 0 0/28px 12px repeat-x, radial-gradient(circle at 24px 5px,#ffd24a 0 3px,transparent 3.5px) 0 0/28px 12px repeat-x, radial-gradient(circle at 17px 8px,#5fe08c 0 3px,transparent 3.5px) 0 0/28px 12px repeat-x}
