@@ -730,7 +730,8 @@
   var PSECT = [
     { g: 'Reading', ic: '📖', it: [['a1', 'Cụm → paraphrase'], ['a2', 'Paraphrase → cụm'], ['a3', 'Từ đồng nghĩa'], ['a4', 'Từ trái nghĩa'], ['B', 'Bấm tìm câu trong bài'], ['C', 'Cùng nghĩa / khác nghĩa'], ['D', 'Điền câu viết lại']] },
     { g: 'Listening', ic: '🎧', it: [['L1', 'Nghe cụm → cụm cùng nghĩa'], ['L2', 'Nghe câu → câu viết lại'], ['L3', 'Nghe và điền từ'], ['map', 'Map'], ['mcq', 'Trắc nghiệm MCQ'], ['rf', 'Nghe phản xạ ngẫu nhiên']] },
-    { g: 'Writing', ic: '✍️', it: [['wt1', 'Task 1 · Process diagram'], ['wgp', 'Grammar Practice'], ['wbody', 'Viết body Task 2'], ['wlg', 'Task 1 · Line graph'], ['wres', 'Cứu bài Task 2 (đã mở video)']] }
+    { g: 'Writing', ic: '✍️', it: [['wt1', 'Task 1 · Process diagram'], ['wgp', 'Grammar Practice'], ['wbody', 'Viết body Task 2'], ['wlg', 'Task 1 · Line graph'], ['wres', 'Cứu bài Task 2 (đã mở video)']] },
+    { g: 'Speaking', ic: '🗣️', it: [['sd', 'Story Dice · Part 2 (lượt nói đủ 1′30″)']] }
   ];
   function pstat(s, key){ var x = (s.act && s.act.it && s.act.it.p && s.act.it.p[key]) || null; return x ? { c: +x.c || 0, n: +x.n || 0, s: +x.s || 0 } : { c: 0, n: 0, s: 0 }; }
   function pgroup(s, g){ var r = { c: 0, n: 0, s: 0 }; g.it.forEach(function(k){ var x = pstat(s, k[0]); r.c += x.c; r.n += x.n; r.s += x.s; }); return r; }
