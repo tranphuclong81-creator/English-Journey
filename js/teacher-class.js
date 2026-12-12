@@ -335,6 +335,29 @@
       }, function(){ rb.disabled = false; rs.textContent = 'Chưa lưu được.'; rs.className = 'sb-status warn'; });
     });
     body.appendChild(rf);
+    // ---- thầy tặng XP (một dòng mới trong sổ XP của em: books/<id>/xp/<ngày>_gift_<mã>) ----
+    var gf = el('form', 'nm-form gift-form'); gf.noValidate = true;
+    var gl1 = el('label', null, 'Tặng XP'); var gx = el('input'); gx.type = 'number'; gx.min = '1'; gx.max = '10000'; gx.step = '1'; gx.value = '3000'; gx.inputMode = 'numeric'; gl1.appendChild(gx); gl1.style.flex = '0 1 120px';
+    var gl2 = el('label', null, 'Lý do (em sẽ thấy)'); var gr = el('input'); gr.maxLength = 80; gr.value = 'Thưởng vì học hành chăm chỉ'; gr.autocomplete = 'off'; gl2.appendChild(gr);
+    var gb = el('button', 'submit-btn', '🎁 Tặng XP'); gb.type = 'submit';
+    var gs = el('span', 'sb-status'); showFlash('gift/' + s.uid, gs);
+    gf.appendChild(gl1); gf.appendChild(gl2); gf.appendChild(gb); gf.appendChild(gs);
+    var gArm = null;
+    function gDisarm(){ if(gArm){ clearTimeout(gArm); gArm = null; } gb.textContent = '🎁 Tặng XP'; }
+    gx.addEventListener('input', function(){ dirty(gf); gDisarm(); }); gr.addEventListener('input', function(){ dirty(gf); gDisarm(); });
+    gf.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var n = Math.floor(+gx.value), why = gr.value.trim().replace(/\s+/g, ' ').slice(0, 80);
+      if(!(n >= 1 && n <= 10000)){ gs.textContent = 'Nhập số XP từ 1 đến 10000.'; gs.className = 'sb-status warn'; return; }
+      if(!gArm){ gb.textContent = 'Bấm lần nữa để tặng ' + n + ' XP'; gs.textContent = ''; gArm = setTimeout(gDisarm, 6000); return; }
+      gDisarm(); gb.disabled = true;
+      var now = new Date(), day = dayOf(now), id = day + '_gift_' + now.getTime().toString(36);
+      var doc = { day: day, code: 'gift_' + now.getTime().toString(36), xp: n, reason: why, by: 'teacher', at: now.toISOString() };
+      Promise.resolve(db.collection('books/' + s.uid + '/xp').doc(id).set(doc)).then(function(){
+        gb.disabled = false; clean(gf); setFlash('gift/' + s.uid, gs, 'Đã tặng ' + n + ' XP cho ' + nameOf(s.uid) + '.', 'good'); render(true);
+      }, function(){ gb.disabled = false; gs.textContent = 'Chưa tặng được (có thể chưa có quyền ghi sổ XP của em này).'; gs.className = 'sb-status warn'; });
+    });
+    body.appendChild(gf);
     // ---- bài đã nộp / bài chưa nộp ----
     var TASKS = [];
     var lastWeek = Math.min(window.CLS_CUR_WEEK || 1, READY_WEEKS[READY_WEEKS.length - 1]);

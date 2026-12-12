@@ -386,6 +386,15 @@
         var m = {}; s.docs.forEach(function(d){ var x = d.data() || {}; m[d.id] = x; });
         Object.keys(ledger).forEach(function(k){ if(!m[k]) m[k] = ledger[k]; });  // giữ bản vừa ghi tại máy
         ledger = m; loaded = true; refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){}
+        /* quà XP thầy tặng (code gift_*): báo cho em đúng một lần trên máy này */
+        try{
+          var gk = 'i8-gift-seen-' + me, seen = JSON.parse(localStorage.getItem(gk) || '[]'), fresh = [];
+          Object.keys(m).forEach(function(k){ var x = m[k]; if(x && x.by === 'teacher' && /^gift_/.test(String(x.code)) && (+x.xp || 0) > 0 && seen.indexOf(k) < 0) fresh.push(k); });
+          if(fresh.length){
+            localStorage.setItem(gk, JSON.stringify(seen.concat(fresh).slice(-100)));
+            fresh.forEach(function(k, i){ var x = m[k]; setTimeout(function(){ toast('🎁', 'Thầy tặng em +' + (+x.xp || 0) + ' XP' + (x.reason ? ': ' + String(x.reason).slice(0, 80) : '')); }, 1200 + i * 2500); });
+          }
+        }catch(e){}
       }, function(){ loaded = false; root.hidden = true; });
     }catch(e){ root.hidden = true; }
     render();
