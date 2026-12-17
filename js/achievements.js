@@ -58,7 +58,7 @@
 
   var stats = { days:0, best:0, cur:0, words:0, master:0, reads:0, fullTest:0, perfect:0, essays:0, listens:0, lfix:0, lbest:0, dict:0, speaks:0, spfb:0, reviews:0 };
   var ach = {}, days = [], ready = false, mode = 'none', db = null, myId = null, bookRef = null;
-  var queue = [], showing = false, shown = {};
+  var queue = [], showing = false, shown = {}, dirty = false;
 
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
   function p2(n){ return String(n).padStart(2,'0'); }
@@ -156,13 +156,28 @@
 
   /* --- lưu --- */
   var saving = Promise.resolve();
+  var DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  /* Gộp ngày: chỉ cộng thêm, không bao giờ bỏ ngày nào (hợp của 2 danh sách, sắp xếp tăng dần) */
+  function unionDays(a, b){ var set = {}; (a || []).concat(b || []).forEach(function(d){ if(typeof d === 'string' && DAY_RE.test(d)) set[d] = 1; }); return Object.keys(set).sort(); }
+  /* Gộp thành tựu: giữ ngày đạt sớm nhất của mỗi huy hiệu */
+  function unionAch(a, b){ var o = Object.assign({}, a || {}); Object.keys(b || {}).forEach(function(k){ if(!o[k] || (b[k] && b[k] < o[k])) o[k] = b[k]; }); return o; }
   function persist(){
-    var data = { days: days.slice(-400), ach: ach };
     if(mode === 'db'){
+      /* Đọc bản trên máy chủ rồi GỘP trước khi ghi: nhiều tab/máy cùng mở (tab cũ để qua đêm trên laptop, hôm sau học trên điện thoại)
+         trước đây tab cũ ghi đè danh sách ngày của nó lên → mất ngày học ở máy kia → mất chuỗi. Giờ chỉ cộng thêm, không xoá. */
       saving = saving.then(function(){
-        return bookRef.update(data).catch(function(){ return bookRef.set(Object.assign({ joined: new Date().toISOString() }, data)); });
-      }).catch(function(){});
+        return Promise.resolve(bookRef.get()).then(function(snap){
+          var x = (snap && typeof snap.data === 'function' ? snap.data() : null) || {};
+          days = unionDays(x.days, days); ach = unionAch(x.ach, ach);
+          var data = { days: days.slice(-400), ach: ach };
+          var ex = snap ? (typeof snap.exists === 'function' ? snap.exists() : snap.exists) : true;
+          var mk = function(){ return bookRef.set(Object.assign({ joined: new Date().toISOString() }, data)); };
+          if(ex === false) return mk();
+          return bookRef.update(data).catch(function(){ dirty = true; });   /* ghi lỗi: thử lại sau 1 phút, không bao giờ set() đè cả hồ sơ */
+        }, function(){ /* đọc lỗi: KHÔNG ghi, để lần sau thử lại */ dirty = true; });
+      }).then(function(){ try{ evaluate(); }catch(e){} }).catch(function(){ dirty = true; });
     } else {
+      var data = { days: days.slice(-400), ach: ach };
       try{ localStorage.setItem('i8-days', JSON.stringify(data.days)); localStorage.setItem('i8-ach', JSON.stringify(ach)); }catch(e){}
     }
   }
@@ -245,7 +260,9 @@
   function start(){
     if(days.indexOf(today()) < 0){ days.push(today()); persist(); }
     ready = true; evaluate();
-    setInterval(function(){ if(days.indexOf(today()) < 0){ days.push(today()); persist(); evaluate(); } }, 60000);
+    setInterval(function(){ if(days.indexOf(today()) < 0 || dirty){ dirty = false; if(days.indexOf(today()) < 0) days.push(today()); persist(); evaluate(); } }, 60000);
+    /* quay lại tab (tab để lâu, máy ngủ dậy): lấy ngày mới nhất từ máy chủ và ghi nhận hôm nay */
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ if(days.indexOf(today()) < 0) days.push(today()); if(mode === 'db') persist(); evaluate(); } });
   }
   window.CLS_AUTH.then(function(a){
     if(a.db && a.myId && a.canWrite){
