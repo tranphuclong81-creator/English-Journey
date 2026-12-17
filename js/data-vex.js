@@ -423,6 +423,39 @@ GT_WEEKS[4] = {
     {w:"make someone cry", ic:"droplets", pos:"v phr", ipa:"/meɪk ˈsʌmwʌn kraɪ/", m:"to cause someone to cry (làm ai đó khóc)", ex:"Cái kết của phim {made me cry} luôn, cả rạp ai cũng khóc.", col:"The ending made me cry, made everyone cry"},
     {w:"highly recommend", ic:"star", pos:"v phr", ipa:"/ˈhaɪli ˌrekəˈmend/", m:"to strongly say something is good (rất nên xem/dùng)", ex:"Phim hay lắm, tôi {highly recommend}!", col:"I highly recommend it, highly recommend this movie"}
   ],
+  talk: [
+    {w:"action movie", pos:"n", ipa:"/ˈækʃn ˌmuːvi/", m:"a movie with fights, chases and explosions (phim hành động)", ex:"Anh tôi chỉ thích xem {action movie} thôi.", col:"a big action movie, watch action movies"},
+    {w:"romantic movie", pos:"n", ipa:"/rəʊˈmæntɪk ˌmuːvi/", m:"a movie about love (phim tình cảm)", ex:"Tối nay mình xem {romantic movie} nha.", col:"a romantic comedy, a sweet romantic movie"},
+    {w:"science fiction", pos:"n", ipa:"/ˌsaɪəns ˈfɪkʃn/", m:"stories about the future, space or robots; also \"sci-fi\" (phim khoa học viễn tưởng)", ex:"Phim {science fiction} về sao Hỏa này hay lắm.", col:"a sci-fi movie, a big fan of science fiction"},
+    {w:"series", pos:"n", ipa:"/ˈsɪəriːz/", m:"a show with many parts (phim bộ)", ex:"Tôi đang xem một {series} Hàn Quốc 16 tập.", col:"a Korean series, a TV series"},
+    {w:"episode", pos:"n", ipa:"/ˈepɪsəʊd/", m:"one part of a series (một tập phim)", ex:"Mỗi tối tôi xem một {episode}.", col:"the first episode, the last episode"},
+    {w:"main character", pos:"n", ipa:"/ˌmeɪn ˈkærəktə/", m:"the most important person in the story (nhân vật chính)", ex:"{Main character} là một cô bác sĩ trẻ.", col:"the main character is…, play the main character"},
+    {w:"plot", pos:"n", ipa:"/plɒt/", m:"the story of a movie (cốt truyện)", ex:"{Plot} hơi khó hiểu nhưng diễn viên đóng hay.", col:"a simple plot, a great plot"},
+    {w:"scene", pos:"n", ipa:"/siːn/", m:"one part of a movie in one place (cảnh phim)", ex:"{Scene} ở sân bay làm tôi nhớ mãi.", col:"my favourite scene, a funny scene"},
+    {w:"subtitles", pos:"n", ipa:"/ˈsʌbtaɪtlz/", m:"words at the bottom of the screen (phụ đề)", ex:"Xem phim có {subtitles} tiếng Anh giúp học từ mới.", col:"English subtitles, watch with subtitles"},
+    {w:"trailer", pos:"n", ipa:"/ˈtreɪlə/", m:"a short video to advertise a movie (đoạn giới thiệu phim)", ex:"Xem {trailer} thấy phim có vẻ gay cấn lắm.", col:"watch the trailer, the trailer looks good"},
+    {w:"hilarious", pos:"adj", ipa:"/hɪˈleəriəs/", m:"extremely funny (cực kỳ buồn cười)", ex:"Phim hài đó {hilarious}, cả rạp cười lăn.", col:"absolutely hilarious, a hilarious scene"},
+    {w:"scary", pos:"adj", ipa:"/ˈskeəri/", m:"making you feel afraid (đáng sợ)", ex:"Phim này {scary} quá, tôi phải che mắt.", col:"really scary, a scary scene"},
+    {w:"touching", pos:"adj", ipa:"/ˈtʌtʃɪŋ/", m:"making you feel sad or kind (cảm động)", ex:"Câu chuyện về hai mẹ con rất {touching}.", col:"a touching story, really touching"},
+    {w:"predictable", pos:"adj", ipa:"/prɪˈdɪktəbl/", m:"easy to guess what happens next (dễ đoán)", ex:"Phim {predictable} quá, xem 10 phút là biết cái kết.", col:"a bit predictable, a predictable ending"},
+    {w:"a must-see", pos:"n", ipa:"/ə ˈmʌst siː/", m:"something you really should watch (phim nhất định phải xem)", ex:"Phim này là {a must-see} trong năm nay.", col:"a must-see movie, It's a must-see!"},
+    {w:"spoiler", pos:"n", ipa:"/ˈspɔɪlə/", m:"information that tells you what happens in a story (tiết lộ nội dung phim)", ex:"Đừng nói nữa, {spoiler} đó!", col:"No spoilers!, a big spoiler"},
+    {w:"binge-watch", pos:"v", ipa:"/ˈbɪndʒ wɒtʃ/", m:"to watch many episodes at one time (cày phim liền một mạch)", ex:"Cuối tuần rồi tôi {binge-watch} hết cả bộ phim.", col:"binge-watch a series, binge-watch all weekend"},
+    {w:"It's on Netflix", pos:"phrase", ipa:"/ɪts ɒn ˈnetflɪks/", m:"you can watch it on Netflix (Phim có trên Netflix)", ex:"Khỏi ra rạp, {It's on Netflix} rồi.", col:"It's on Netflix now, It's on TV tonight"},
+    {w:"What's it about?", pos:"question", ipa:"/wɒts ɪt əˈbaʊt/", m:"asking for the story of a movie (Phim nói về gì vậy?)", ex:"Tên phim lạ quá, {What's it about}?", col:"What's it about? – It's about a…"},
+    {w:"It's about…", pos:"phrase", ipa:"/ɪts əˈbaʊt/", m:"used to tell the story shortly (Phim nói về…)", ex:"{It's about…} một cậu bé muốn làm đầu bếp.", col:"It's about a girl who…, It's about a family"},
+    {w:"Who's in it?", pos:"question", ipa:"/huːz ɪn ɪt/", m:"asking which actors are in a movie (Ai đóng phim đó?)", ex:"Nghe hay đó, {Who's in it}?", col:"Who's in it? – A famous Korean actor"},
+    {w:"Have you seen…?", pos:"question", ipa:"/həv ju ˈsiːn/", m:"asking if someone watched a movie (Bạn xem… chưa?)", ex:"{Have you seen…} phim hài mới chưa?", col:"Have you seen it yet?, Have you seen the new…?"},
+    {w:"What did you think of it?", pos:"question", ipa:"/wɒt dɪd ju ˈθɪŋk əv ɪt/", m:"asking for someone's opinion (Bạn thấy phim thế nào?)", ex:"Bạn xem rồi hả? {What did you think of it}?", col:"What did you think of the ending?"},
+    {w:"My favourite part was…", pos:"phrase", ipa:"/maɪ ˈfeɪvərɪt pɑːt wəz/", m:"telling the part you liked most (Đoạn tôi thích nhất là…)", ex:"{My favourite part was…} cảnh hai anh em gặp lại.", col:"My favourite part was the ending / the scene when…"},
+    {w:"I'm a big fan of…", pos:"phrase", ipa:"/aɪm ə bɪɡ fæn əv/", m:"saying you love something (Tôi rất mê…)", ex:"{I'm a big fan of…} phim hoạt hình Nhật.", col:"I'm a big fan of comedies, I'm not a big fan of horror"},
+    {w:"not my cup of tea", pos:"idiom", ipa:"/nɒt maɪ kʌp əv tiː/", m:"not the kind of thing I like (không hợp gu tôi)", ex:"Phim kinh dị {not my cup of tea}.", col:"It's not my cup of tea, Horror is not my cup of tea"},
+    {w:"worth watching", pos:"adj phr", ipa:"/wɜːθ ˈwɒtʃɪŋ/", m:"good enough to spend time watching (đáng xem)", ex:"Phim dài 3 tiếng nhưng rất {worth watching}.", col:"really worth watching, It's worth it"},
+    {w:"on the edge of my seat", pos:"idiom", ipa:"/ɒn ði edʒ əv maɪ siːt/", m:"very excited and nervous while watching (hồi hộp nín thở)", ex:"Cảnh cuối làm tôi {on the edge of my seat}.", col:"I was on the edge of my seat the whole time"},
+    {w:"Are you free…?", pos:"question", ipa:"/ɑː ju ˈfriː/", m:"asking if someone has time (Bạn rảnh… không?)", ex:"{Are you free…} tối thứ Bảy không?", col:"Are you free tonight?, Are you free on Sunday?"},
+    {w:"How about…?", pos:"phrase", ipa:"/haʊ əˈbaʊt/", m:"used to suggest something (Hay là… nhé?)", ex:"{How about…} đi xem suất 7 giờ?", col:"How about watching it together?, How about Friday?"},
+    {w:"Sounds good!", pos:"phrase", ipa:"/saʊndz ɡʊd/", m:"used to say yes to an idea (Được đó! / Nghe hay đó!)", ex:"Đi xem phim hả? {Sounds good}!", col:"Sounds good to me!, Sounds great!"}
+  ],
   gap: [
     ["Do you want to watch a","movie","at my place tonight? I've got popcorn!"],
     ["My favourite","actor","won a prize for playing a teacher in his last film."],
@@ -437,7 +470,17 @@ GT_WEEKS[4] = {
     ["The second part of the series","comes out","next summer. I can't wait!"],
     ["The film is","based on a true story","about a doctor who saved hundreds of people during a flood."],
     ["The scene where the old dog comes home always","makes me cry","."],
-    ["If you like action movies, I","highly recommend","this one. It's the best film I've seen this year."]
+    ["If you like action movies, I","highly recommend","this one. It's the best film I've seen this year."],
+    ["Let's watch it with English","subtitles","so we can learn new words."],
+    ["Did you see the","trailer","? The movie looks really exciting."],
+    ["Please don't tell me any","spoilers","! I haven't seen it yet."],
+    ["The","plot","was very simple, but the actors were great."],
+    ["I knew the ending after ten minutes. The story was so","predictable","."],
+    ["Last weekend I","binge-watched","a whole Korean series. I didn't sleep much!"],
+    ["The","main character","is a young doctor who works in a small village."],
+    ["The new comedy was","hilarious",". Everyone in the cinema was laughing."],
+    ["My favourite","scene","is when the two brothers meet again at the airport."],
+    ["I watch one","episode","every night before I go to bed."]
   ],
   trans: [
     ["Cuối tuần tôi thường xem phim ở nhà với gia đình.","movie","On weekends, I usually watch movies at home with my family."],
@@ -449,8 +492,60 @@ GT_WEEKS[4] = {
     ["Bạn đặt vé giúp tôi được không?","book tickets","Can you book the tickets for me?"],
     ["Phim mới đó sẽ ra mắt vào tháng sau.","come out","That new movie comes out next month."],
     ["Bộ phim dựa trên chuyện có thật về một cầu thủ bóng đá.","based on a true story","The movie is based on a true story about a football player."],
-    ["Tôi rất khuyên bạn đọc cuốn sách trước khi xem phim.","highly recommend","I highly recommend reading the book before watching the movie."]
+    ["Tôi rất khuyên bạn đọc cuốn sách trước khi xem phim.","highly recommend","I highly recommend reading the book before watching the movie."],
+    ["Phim đó nói về gì vậy?","about","What is that movie about?"],
+    ["Tối thứ Bảy bạn rảnh không? Hay là mình đi xem phim nhé?","free, how about","Are you free on Saturday evening? How about going to the cinema?"],
+    ["Tôi không mê phim kinh dị lắm.","big fan","I'm not a big fan of horror movies."],
+    ["Phim này rất đáng xem, đừng bỏ lỡ nhé.","worth","This movie is really worth watching. Don't miss it!"],
+    ["Đừng tiết lộ nội dung! Tôi chưa xem tập cuối.","spoiler, episode","No spoilers! I haven't watched the last episode yet."],
+    ["Phim hành động không hợp gu tôi.","cup of tea","Action movies are not my cup of tea."],
+    ["Bạn thấy cái kết thế nào?","think of","What did you think of the ending?"]
   ],
+  reply: [
+    ["Your friend: \"Are you free on Sunday? How about seeing a movie?\"", ["I'm a big fan of Sunday.","Sounds good! What time?","Yes, I saw it on Sunday."], 1],
+    ["Your friend: \"What's the movie about?\"", ["It's two hours long.","It's at the cinema near my house.","It's about a boy who wants to become a chef."], 2],
+    ["Your friend: \"Who's in it?\"", ["A young Korean actor and a famous Vietnamese actress.","It's in Ho Chi Minh City.","At 8 pm on Friday."], 0],
+    ["Your friend: \"What did you think of it?\"", ["I think it's at 7.","It was a bit predictable, but the actors were great.","I watched it yesterday."], 1],
+    ["Your friend: \"Do you like horror movies?\"", ["Yes, I'm a horror.","I like it at home.","Not really. They're not my cup of tea."], 2],
+    ["Your friend: \"Have you seen the new comedy?\"", ["Yes, I have! It was hilarious.","Yes, I see it tomorrow.","No, I don't have."], 0],
+    ["Your friend: \"Wait! Don't tell me the ending!\"", ["The ending is very sad.","OK, no spoilers, I promise.","Me too, I like endings."], 1],
+    ["Your friend: \"Is it worth watching?\"", ["It's 100,000 dong.","It's on Friday.","Definitely! It's a must-see."], 2],
+    ["Your friend: \"Where can I watch it?\"", ["It's on Netflix now.","It's a comedy.","With my sister."], 0],
+    ["Your friend: \"Is it a movie or a series?\"", ["It's about love.","It's a series with ten episodes.","It's very scary."], 1],
+    ["Your friend: \"Do you watch movies with subtitles?\"", ["Yes, I watch subtitles every day.","No, it's at night.","Yes, English subtitles help me learn new words."], 2],
+    ["Your friend: \"How was the ending?\"", ["Amazing! I was on the edge of my seat.","It ended at 10 pm.","I'm on the edge."], 0]
+  ],
+  dialog: {
+    bank: ["Are you free","comes out","How about","big fan","What's it about","trailer","Sounds good","book tickets","Have you seen","touching","made me cry","What did you think of","favourite part","No spoilers","worth watching","highly recommend"],
+    lines: [
+      ["Minh","Hi Lan! [Are you free] on Saturday evening?"],
+      ["Lan","Yes, I think so. Why?"],
+      ["Minh","A new sci-fi movie [comes out] on Friday. [How about] watching it together?"],
+      ["Lan","Hmm, I'm not a [big fan] of sci-fi. [What's it about]?"],
+      ["Minh","It's about a girl who travels to Mars to find her father. The [trailer] looks amazing!"],
+      ["Lan","OK, [Sounds good]! Let's go."],
+      ["Minh","Great! I'll [book tickets] for 7 pm."],
+      ["Hoa","[Have you seen] \"Home Again\"?"],
+      ["Duy","Yes, I watched it last week. It was so [touching]. The ending [made me cry]."],
+      ["Hoa","Really? [What did you think of] the main character?"],
+      ["Duy","She was great. My [favourite part] was the scene at the train station…"],
+      ["Hoa","Stop! [No spoilers]! I haven't seen it yet."],
+      ["Duy","Haha, OK. But it's really [worth watching]. I [highly recommend] it."]
+    ]
+  },
+  ask: {
+    opts: ["What's it about?","Who's in it?","What did you think of it?","Have you seen it?","Where can I watch it?","How many episodes are there?","What kind of movies do you like?","Are you free tonight?"],
+    items: [
+      ["\"It's about a family who moves to the countryside.\"","What's it about?"],
+      ["\"A famous Korean actor plays the main character.\"","Who's in it?"],
+      ["\"I loved it! The plot was great, but the ending was sad.\"","What did you think of it?"],
+      ["\"Yes, I watched it last month with my sister.\"","Have you seen it?"],
+      ["\"It's on Netflix.\"","Where can I watch it?"],
+      ["\"Sixteen. I binge-watched them all last weekend.\"","How many episodes are there?"],
+      ["\"Mostly comedies and action movies.\"","What kind of movies do you like?"],
+      ["\"Yes! Do you want to go to the cinema?\"","Are you free tonight?"]
+    ]
+  },
   reading: {
     title: "Cinema or home?",
     paras: [
@@ -545,3 +640,4 @@ Object.assign(window.I8_I18N, {"Kẻ Hủy Diệt Reading": "Reading Destroyer",
 Object.assign(window.I8_I18N, {"Đồ Tể Writing": "Writing Executioner", "Áo choàng ngọc lục bảo, cây bút lông vũ khổng lồ, hai cây bút bay vòng quanh, danh hiệu Đồ Tể Writing": "Emerald cloak, a giant quill, two pens orbiting you, Writing Executioner title"});
 
 Object.assign(window.I8_I18N, {"Bậc Thầy Speaking": "Speaking Master", "Vòng ma pháp sóng âm, cánh equalizer, vương miện ánh sáng, bong bóng hội thoại và hiệu ứng xuất hiện bung sóng": "Sound-wave magic circle, equalizer wings, a crown of light, speech bubbles and a sound-burst spawn effect"});
+Object.assign(window.I8_I18N, {"“Anh tôi chỉ thích xem action movie thôi.”": "“My brother only likes watching action movies.”", "“Tối nay mình xem romantic movie nha.”": "“Let's watch a romantic movie tonight.”", "“Phim science fiction về sao Hỏa này hay lắm.”": "“This science fiction movie about Mars is really good.”", "“Tôi đang xem một series Hàn Quốc 16 tập.”": "“I'm watching a Korean series with 16 episodes.”", "“Mỗi tối tôi xem một episode.”": "“I watch one episode every evening.”", "“main character là một cô bác sĩ trẻ.”": "“The main character is a young female doctor.”", "“plot hơi khó hiểu nhưng diễn viên đóng hay.”": "“The plot is a bit confusing, but the actors are great.”", "“scene ở sân bay làm tôi nhớ mãi.”": "“I will always remember the scene at the airport.”", "“Xem phim có subtitles tiếng Anh giúp học từ mới.”": "“Watching movies with English subtitles helps you learn new words.”", "“Xem trailer thấy phim có vẻ gay cấn lắm.”": "“The trailer makes the movie look really exciting.”", "“Phim hài đó hilarious, cả rạp cười lăn.”": "“That comedy was hilarious. The whole cinema was laughing.”", "“Phim này scary quá, tôi phải che mắt.”": "“This movie is so scary that I had to cover my eyes.”", "“Câu chuyện về hai mẹ con rất touching.”": "“The story about a mother and her son is very touching.”", "“Phim predictable quá, xem 10 phút là biết cái kết.”": "“The movie is so predictable. After ten minutes you know the ending.”", "“Phim này là a must-see trong năm nay.”": "“This movie is a must-see this year.”", "“Đừng nói nữa, spoiler đó!”": "“Stop talking, that's a spoiler!”", "“Cuối tuần rồi tôi binge-watch hết cả bộ phim.”": "“Last weekend I binge-watched the whole series.”", "“Khỏi ra rạp, It's on Netflix rồi.”": "“No need to go to the cinema. It's on Netflix now.”", "“Tên phim lạ quá, What's it about??”": "“That's a strange title. What's it about?”", "“It's about… một cậu bé muốn làm đầu bếp.”": "“It's about a boy who wants to become a chef.”", "“Nghe hay đó, Who's in it??”": "“Sounds good. Who's in it?”", "“Have you seen…? phim hài mới chưa?”": "“Have you seen the new comedy?”", "“Bạn xem rồi hả? What did you think of it??”": "“You've seen it? What did you think of it?”", "“My favourite part was… cảnh hai anh em gặp lại.”": "“My favourite part was the scene when the two brothers meet again.”", "“I'm a big fan of… phim hoạt hình Nhật.”": "“I'm a big fan of Japanese cartoons.”", "“Phim kinh dị not my cup of tea.”": "“Horror movies are not my cup of tea.”", "“Phim dài 3 tiếng nhưng rất worth watching.”": "“The movie is three hours long, but it's really worth watching.”", "“Cảnh cuối làm tôi on the edge of my seat.”": "“The last scene kept me on the edge of my seat.”", "“Are you free…? tối thứ Bảy không?”": "“Are you free on Saturday evening?”", "“How about…? đi xem suất 7 giờ?”": "“How about the 7 pm show?”", "“Đi xem phim hả? Sounds good!!”": "“Go to the cinema? Sounds good!”"});

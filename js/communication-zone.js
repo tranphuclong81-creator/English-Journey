@@ -27,7 +27,7 @@
   function sysact(n, ok){ try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'practice', n: n, ok: ok } })); }catch(e){} }
 
   /* ===== tiến độ ===== */
-  var PROG = { gap: {}, tr: {}, rd: {}, ls: {}, lg: {}, sp: {}, wr: {} };
+  var PROG = { gap: {}, tr: {}, rp: {}, dl: {}, ak: {}, rd: {}, ls: {}, lg: {}, sp: {}, wr: {} };
   function pkey(){ return 'i8-gt-prog-' + (me || 'anon'); }
   function loadLocal(){ try{ var x = JSON.parse(localStorage.getItem(pkey()) || 'null'); if(x){ Object.keys(PROG).forEach(function(k){ PROG[k] = x[k] || {}; }); } }catch(e){} }
   var saveT = 0;
@@ -152,12 +152,12 @@
   function better(a, b){ return !a || (b && b[1] && b[0] / b[1] > a[0] / a[1]); }
   function mergeProg(x){
     if(!x) return;
-    ['gap', 'tr', 'rd', 'ls', 'lg'].forEach(function(f){ var m = x[f] || {}; Object.keys(m).forEach(function(k){ if(better(PROG[f][k], m[k])) PROG[f][k] = m[k]; }); });
+    ['gap', 'tr', 'rp', 'dl', 'ak', 'rd', 'ls', 'lg'].forEach(function(f){ var m = x[f] || {}; Object.keys(m).forEach(function(k){ if(better(PROG[f][k], m[k])) PROG[f][k] = m[k]; }); });
     ['sp', 'wr'].forEach(function(f){ var m = x[f] || {}; Object.keys(m).forEach(function(k){ if(m[k]) PROG[f][k] = m[k]; }); });
   }
   function frac(f, k){ var x = PROG[f][k]; return x && x[1] ? x[0] / x[1] : 0; }
   function weekProg(n){
-    var ss = savedSet(), wd = W[n].words.concat(W[n].phrases), saved = wd.filter(function(w){ return ss[norm(w.w)]; }).length;
+    var ss = savedSet(), wd = W[n].words.concat(W[n].phrases, W[n].talk || []), saved = wd.filter(function(w){ return ss[norm(w.w)]; }).length;
     var parts = [frac('ls', n), PROG.sp[n] ? 1 : 0];
     return { saved: saved, total: wd.length, pct: Math.round(100 * parts.reduce(function(a, b){ return a + Math.min(1, b); }, 0) / parts.length) };
   }
@@ -285,7 +285,7 @@
   /* ===== các bước trong một tuần ===== */
   var STEP = 'l';
   function stepVocab(host, n, d){
-    var sec = el('section', 'card fd-sec'), wd = d.words.concat(d.phrases);
+    var sec = el('section', 'card fd-sec'), wd = d.words.concat(d.phrases, d.talk || []), nTalk = d.words.length + d.phrases.length;
     var vh = el('div', 'fd-sec-h'); vh.appendChild(el('h3', null, 'Vocabulary & phrases (' + wd.length + ')'));
     var all = el('button', 'fd-btn', 'Save all to notebook'); all.type = 'button'; vh.appendChild(all); sec.appendChild(vh);
     var msg = el('p', 'fd-msg'); msg.setAttribute('aria-live', 'polite'); sec.appendChild(msg);
@@ -293,6 +293,7 @@
     function paint(){
       list.textContent = ''; var ss = savedSet(), left = 0;
       wd.forEach(function(w, i){
+        if(d.talk && d.talk.length && (i === 0 || i === nTalk)){ var gh = el('div', 'gt-vgrp', i === 0 ? '📌 Core words & phrases' : '💬 Words & sentences for real conversations'); gh.style.cssText = 'font-weight:700;margin:14px 0 6px;padding:6px 10px;border-radius:8px;background:rgba(127,127,127,.12)'; list.appendChild(gh); }
         var r = el('div', 'fd-w' + (ss[norm(w.w)] ? ' saved' : '')); r.appendChild(el('span', 'fd-wn', String(i + 1)));
         var m = el('div', 'fd-wm'), l1 = el('div', 'fd-wl'); l1.appendChild(el('b', null, w.w)); l1.appendChild(el('span', 'fd-pos', w.pos)); l1.appendChild(el('span', 'fd-ipa', w.ipa));
         var sp = el('button', 'gt-spk', '🔊'); sp.type = 'button'; sp.setAttribute('aria-label', 'Listen to ' + w.w); sp.addEventListener('click', function(){ speak(w.w); }); l1.appendChild(sp);
@@ -319,6 +320,23 @@
     var t = el('section', 'card fd-sec'); t.appendChild(el('h3', null, 'Exercise 2 · Translate Vietnamese → English'));
     t.appendChild(el('p', 'fd-d', n >= 2 ? 'Translate each sentence using the hint in brackets. Press Check to see if you used the key word, fix your sentence, then Submit to see the model answers.' : 'Translate each sentence using the hint in brackets. Press Check to see a model answer and compare.'));
     runSet(t, function(){ return d.trans.map(mkTrans); }, 'tr', n); host.appendChild(t);
+    var exn = 3;
+    if(d.reply && d.reply.length){
+      var rp = el('section', 'card fd-sec'); rp.appendChild(el('h3', null, 'Exercise ' + (exn++) + ' · Choose the best reply'));
+      rp.appendChild(el('p', 'fd-d', 'Your friend says something. Choose the most natural reply, the one you could really say in a conversation.'));
+      runSet(rp, function(){ return shuffle(d.reply).map(mkMC); }, 'rp', n); host.appendChild(rp);
+    }
+    if(d.dialog && d.dialog.lines){
+      var dl = el('section', 'card fd-sec'); dl.appendChild(el('h3', null, 'Exercise ' + (exn++) + ' · Complete the conversations'));
+      dl.appendChild(el('p', 'fd-d', 'Fill in the gaps with words and sentences from the box. Then read both conversations out loud, or practise them with a friend.'));
+      var bk2 = el('div', 'gt-bank'); RND = seedOf('dbank-' + n); shuffle(d.dialog.bank).forEach(function(w){ bk2.appendChild(el('span', 'fd-chip', w)); }); RND = Math.random; dl.appendChild(bk2);
+      runSet(dl, function(){ return d.dialog.lines.map(mkGapLine); }, 'dl', n); host.appendChild(dl);
+    }
+    if(d.ask && d.ask.items){
+      var ak = el('section', 'card fd-sec'); ak.appendChild(el('h3', null, 'Exercise ' + (exn++) + ' · Ask the right question'));
+      ak.appendChild(el('p', 'fd-d', 'Read each answer and choose the question that comes before it. Asking good questions keeps a conversation going!'));
+      runSet(ak, function(){ return shuffle(d.ask.items).map(function(q){ return mkSel(q, d.ask.opts); }); }, 'ak', n); host.appendChild(ak);
+    }
   }
   function stepReading(host, n, d){
     var r = d.reading, sec = el('section', 'card fd-sec'); sec.appendChild(el('h3', null, 'Reading · ' + r.title));
@@ -512,7 +530,7 @@
           rows.push([low === 0 && txt.length > 0, 'Every sentence starts with a capital letter' + (low ? ' (' + low + ' to fix)' : '')]);
           rows.push([/[.!?]["”']?$/.test(txt), 'The text ends with a full stop (. ! ?)']);
           rows.push([!/(^|[\s(])i(?=[\s',.!?)])/.test(txt), 'The word “I” is always a capital letter']);
-          var low2 = norm(txt), used = d.words.concat(d.phrases).filter(function(x){ var k = norm(x.w); return k.length > 2 && (' ' + low2 + ' ').indexOf(' ' + k + ' ') >= 0; }).map(function(x){ return x.w; });
+          var low2 = norm(txt), used = d.words.concat(d.phrases, d.talk || []).filter(function(x){ var k = norm(x.w); return k.length > 2 && (' ' + low2 + ' ').indexOf(' ' + k + ' ') >= 0; }).map(function(x){ return x.w; });
           var need = lo && lo < 60 ? 2 : 3;
           rows.push([used.length >= need, 'Uses words from this week: ' + used.length + ' found (try at least ' + need + ')' + (used.length ? ' · ' + used.slice(0, 6).join(', ') : '')]);
           wc.textContent = ''; wc.hidden = false;
@@ -565,7 +583,8 @@
     var hd = el('div', 'fd-uhead'); var t = el('div'); t.appendChild(el('div', 'fd-kicker', 'Week ' + n)); t.appendChild(el('h2', null, d.topic)); hd.appendChild(t); hd.appendChild(ring(p.pct, 60)); view.appendChild(hd);
     view.appendChild(html('div', 'gt-note', d.note));
     var steps = [['l', 'Listening', '🎧'], ['s', 'Speaking', '🗣️']];
-    if(STEP !== 'l' && STEP !== 's') STEP = 'l';
+    if(d.talk && d.talk.length) steps.unshift(['v', 'Vocabulary', '🔤']);
+    if(!steps.some(function(x){ return x[0] === STEP; })) STEP = steps[0][0];
     var bar = el('div', 'fd-steps gt-steps'), panel = el('div', 'fd-panel'); view.appendChild(bar); view.appendChild(panel);
     function show(k){
       STEP = k; bar.textContent = ''; panel.textContent = '';
@@ -617,8 +636,8 @@
           bar.appendChild(tg); bar.appendChild(cp); bar.appendChild(el('span', 'gt-cnt', wcount(txt) + ' words')); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Rewrite in Week ' + n));
           box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
         });
-        var NAMES = { gap: '🔤 Vocabulary · Fill in the gaps', tr: '🔤 Vocabulary · Translation', rd: '📖 Reading questions', ls: '🎧 Listening', lg: '🎧 Listening · Gap-fill', sp: '🗣️ Speaking', w: '✍️ Writing' };
-        var ORD = ['gap', 'tr', 'rd', 'ls', 'lg', 'sp', 'w'], groups = {};
+        var NAMES = { gap: '🔤 Vocabulary · Fill in the gaps', tr: '🔤 Vocabulary · Translation', rp: '💬 Choose the best reply', dl: '💬 Complete the conversations', ak: '💬 Ask the right question', rd: '📖 Reading questions', ls: '🎧 Listening', lg: '🎧 Listening · Gap-fill', sp: '🗣️ Speaking', w: '✍️ Writing' };
+        var ORD = ['gap', 'tr', 'rp', 'dl', 'ak', 'rd', 'ls', 'lg', 'sp', 'w'], groups = {};
         ATT.forEach(function(h){ if(+h.wk !== n) return; var g = h.f + '|' + h.lb; (groups[g] = groups[g] || []).push(h); });
         Object.keys(groups).sort(function(x, y){ var a = x.split('|'), b = y.split('|'); return ORD.indexOf(a[0]) - ORD.indexOf(b[0]) || a[1].localeCompare(b[1]); }).forEach(function(g){
           var list = groups[g].slice().sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); }), h0 = list[0];
