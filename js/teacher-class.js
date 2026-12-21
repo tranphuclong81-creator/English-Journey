@@ -1141,9 +1141,23 @@
   }
   var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['plog', 100, mapPL], ['vlog', 10, mapVL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 3, mapAct]];
   var lastPull = 0, pullFail = 0;
+  /* đọc hết một bộ sưu tập theo từng đợt 1000 (sổ từ > 1000 từ vẫn đủ) */
+  function allDocs(ref){
+    var acc = [], seen = {};
+    function next(cut, pages){
+      var q = cut == null ? ref.orderBy('at', 'desc').limit(1000) : ref.where('at', '<=', cut).orderBy('at', 'desc').limit(1000);
+      return Promise.resolve(q.get()).then(function(sn){
+        var ds = sn.docs, nc = ds.length ? (ds[ds.length - 1].data() || {}).at : cut;
+        ds.forEach(function(d){ if(!seen[d.id]){ seen[d.id] = 1; acc.push(d); } });
+        if(ds.length >= 1000 && pages < 40 && nc != null && nc !== cut) return next(nc, pages + 1);
+        return { docs: acc };
+      });
+    }
+    return next(null, 1);
+  }
   function pull(s){
     return Promise.all(PULLS.map(function(j){
-      return Promise.resolve(db.collection('books/' + s.uid + '/' + j[0]).orderBy('at', 'desc').limit(j[1]).get())
+      return Promise.resolve(j[0] === 'words' ? allDocs(db.collection('books/' + s.uid + '/words')) : db.collection('books/' + s.uid + '/' + j[0]).orderBy('at', 'desc').limit(j[1]).get())
         .then(function(snap){ j[2](snap, s); }, function(){ pullFail++; if(j[3]) s[j[3]] = true; });
     })).then(function(){ s.pulled = Date.now(); schedule(); clsEvent(); try{ window.I8_BF_SYNC && window.I8_BF_SYNC(s.uid, nameOf(s.uid), s); }catch(e){} });
   }

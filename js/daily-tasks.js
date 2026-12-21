@@ -382,8 +382,23 @@
     function live(name, n, set){ try{ db.collection('books/' + me + '/' + name).orderBy('at', 'desc').limit(n).onSnapshot(function(s){ set(s.docs.map(function(d){ return d.data() || {}; })); refresh(); }, function(){}); }catch(e){} }
     live('attempts', 80, function(x){ att = x; }); live('essays', 40, function(x){ ess = x; }); live('trans', 40, function(x){ trs = x; });
     try{
-      db.collection('books/' + me + '/xp').orderBy('at', 'desc').limit(600).onSnapshot(function(s){
+      /* sổ XP: 1000 lượt mới nhất theo dõi trực tiếp, lượt cũ hơn tải thêm từng đợt (tổng XP không bị hụt khi quá 1000 lượt) */
+      var xpOld = {}, xpCut = null, xpBusy = false;
+      function xpOlder(cut){
+        if(xpBusy) return; xpBusy = true; var acc = {}, pages = 0;
+        (function next(c){
+          Promise.resolve(db.collection('books/' + me + '/xp').where('at', '<=', c).orderBy('at', 'desc').limit(1000).get()).then(function(sn){
+            sn.docs.forEach(function(d){ acc[d.id] = d.data() || {}; }); pages++;
+            var nc = sn.docs.length ? (sn.docs[sn.docs.length - 1].data() || {}).at : c;
+            if(sn.docs.length >= 1000 && pages < 40 && nc !== c) next(nc);
+            else { xpBusy = false; xpOld = acc; xpCut = cut; Object.keys(acc).forEach(function(k){ if(!ledger[k]) ledger[k] = acc[k]; }); refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){} }
+          }, function(){ xpBusy = false; setTimeout(function(){ xpOlder(cut); }, 8000); });
+        })(cut);
+      }
+      db.collection('books/' + me + '/xp').orderBy('at', 'desc').limit(1000).onSnapshot(function(s){
         var m = {}; s.docs.forEach(function(d){ var x = d.data() || {}; m[d.id] = x; });
+        if(s.docs.length >= 1000){ var c0 = (s.docs[s.docs.length - 1].data() || {}).at; if(c0 && c0 !== xpCut) xpOlder(c0); }
+        Object.keys(xpOld).forEach(function(k){ if(!m[k]) m[k] = xpOld[k]; });
         Object.keys(ledger).forEach(function(k){ if(!m[k]) m[k] = ledger[k]; });  // giữ bản vừa ghi tại máy
         ledger = m; loaded = true; refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){}
         /* quà XP thầy tặng (code gift_*): báo cho em đúng một lần trên máy này */

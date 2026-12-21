@@ -107,6 +107,24 @@
   function loadLocal(){ try{ var a = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); return Array.isArray(a) ? a.map(clean) : []; }catch(e){ return []; } }
   function saveLocal(){ try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(words)); }catch(e){} }
   function col(){ return db.collection('books/' + myId + '/words'); }
+  /* Sổ lớn hơn 1000 từ: 1000 từ mới nhất theo dõi trực tiếp, phần cũ hơn tải thêm từng đợt 1000 (không giới hạn tổng) */
+  var headDocs = [], olderDocs = [], olderCut = null, olderBusy = false, olderWant = null, PAGE = 1000;
+  function mapDoc(d){ var x = Object.assign({}, d.data() || {}); x._id = d.id; return clean(x); }
+  function mergeWords(){ var seen = {}; words = headDocs.concat(olderDocs).filter(function(x){ if(seen[x._id]) return false; seen[x._id] = 1; return true; }); }
+  function fetchOlder(cut){
+    if(olderBusy){ olderWant = cut; return; }
+    olderBusy = true; olderWant = null;
+    var acc = [], pages = 0;
+    function done(){ olderBusy = false; olderDocs = acc; olderCut = cut; mergeWords(); renderAll(); if(olderWant !== null && olderWant !== cut) fetchOlder(olderWant); }
+    (function next(c){
+      Promise.resolve(col().where('at', '<=', c).orderBy('at', 'desc').limit(PAGE).get()).then(function(s){
+        var ds = s.docs.map(mapDoc); acc = acc.concat(ds); pages++;
+        var nc = ds.length ? ds[ds.length - 1].at : c;
+        if(ds.length >= PAGE && pages < 40 && nc !== c) next(nc); else done();
+      }, function(){ olderBusy = false; setTimeout(function(){ fetchOlder(olderWant !== null ? olderWant : cut); }, 5000); });
+    })(cut);
+  }
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible' && olderCut !== null && mode === 'db') fetchOlder(olderCut); });
 
   function setModeNote(text, warn){
     var all = [nbMode].concat(forms.map(function(f){ return f.querySelector('.wc-mode'); }));
@@ -290,7 +308,7 @@
     btn.disabled = true; btn.textContent = 'Đang xoá…'; delete errMsg[d._id];
     Promise.resolve(col().doc(d._id).delete()).then(function(){
       armId = null;
-      words = words.filter(function(x){ return x._id !== d._id; }); renderAll();
+      words = words.filter(function(x){ return x._id !== d._id; }); headDocs = headDocs.filter(function(x){ return x._id !== d._id; }); olderDocs = olderDocs.filter(function(x){ return x._id !== d._id; }); renderAll();
     }, function(err){
       errMsg[d._id] = (err && (err.code === 'not_granted' || err.code === 'revoked' || err.code === 'permission_denied')) ? 'Em chưa có quyền xoá, nhờ thầy kiểm tra quyền "Can edit".' : 'Chưa xoá được do mạng, em thử lại nhé.';
       renderNotebook();
@@ -513,7 +531,7 @@
       saveLocal(); renderAll();
       return Promise.resolve(upd);
     }
-    return col().doc(it._id).update(upd).then(function(){ return upd; });
+    return col().doc(it._id).update(upd).then(function(){ words.forEach(function(d){ if(d._id === it._id){ Object.keys(upd).forEach(function(k){ d[k] = upd[k]; }); } }); return upd; });
   }
   function answer(giveUp){
     if(!session || session.answered) return;
@@ -684,12 +702,15 @@
     var timer = setTimeout(function(){ if(!words.length){ nbList.textContent = ''; nbList.appendChild(el('div', 'nb-empty', 'Chưa tải được sổ, có thể mạng đang chậm.')); } }, 10000);
     var tries = 0, unsub = null;
     function subscribe(){
-      unsub = col().orderBy('at', 'desc').limit(1000).onSnapshot(function(snap){
+      unsub = col().orderBy('at', 'desc').limit(PAGE).onSnapshot(function(snap){
         clearTimeout(timer); tries = 0;
         var fromCache = !!(snap.metadata && snap.metadata.fromCache);
         // một ảnh chụp tạm, rỗng từ bộ nhớ đệm không được làm mất cả sổ đang hiện
         if(fromCache && !snap.docs.length && words.length) return;
-        words = snap.docs.map(function(d){ var x = Object.assign({}, d.data() || {}); x._id = d.id; return clean(x); });
+        headDocs = snap.docs.map(mapDoc);
+        if(headDocs.length >= PAGE){ var cut = headDocs[headDocs.length - 1].at; if(cut !== olderCut) fetchOlder(cut); }
+        else { olderDocs = []; olderCut = null; }
+        mergeWords();
         if(nbMode.className.indexOf('warn') >= 0 && nbMode.dataset.reconnect === '1'){ setModeNote(''); nbMode.dataset.reconnect = ''; }
         renderAll();
       }, function(){

@@ -646,7 +646,7 @@
       try{ window.dispatchEvent(new Event('i8:roomdata')); }catch(e){}
     }, function(){ draw(); });
     if(!isOwner){
-      var D = {}, cols = [['words', 500], ['attempts', 200], ['essays', 60], ['trans', 60], ['spsub', 30]];
+      var D = {}, cols = [['words', 1000], ['attempts', 200], ['essays', 60], ['trans', 60], ['spsub', 30]];
       Promise.all(cols.map(function(c){
         return Promise.resolve(db.collection('books/' + me + '/' + c[0]).orderBy('at', 'desc').limit(c[1]).get()).then(function(snap){
           D[c[0]] = snap.docs.map(function(d){ var x = d.data() || {}; return { at: x.at, secs: x.secs, section: x.section, words: x.words, items: x.items }; });
