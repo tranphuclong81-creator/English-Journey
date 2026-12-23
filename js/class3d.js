@@ -117,7 +117,7 @@ kbd{font:700 13px "Baloo 2",sans-serif;background:#2b2440;color:#fff;border-radi
 .sa{background:#e3f4ee;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px;line-height:1.55;display:flex;gap:10px;align-items:flex-start}.sa span{flex:1}
 .cue{background:#fff;border-radius:16px;padding:12px 18px;box-shadow:inset 0 0 0 2px var(--line)}.cue b{font-size:21px;line-height:1.25}.cue ul{margin:0;padding-left:20px}.stp{margin:0;padding:0;list-style:none;display:grid;gap:8px}.stp li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;font-size:16px;line-height:1.35}.stp button{background:var(--teal);color:#fff;font-size:15px;padding:4px 6px}
 .cl{border-top:2px solid var(--line);padding:12px 0;margin-top:12px;display:grid;gap:3px;justify-items:start}.cl .qs{width:100%}.cl .cv{font-weight:700}.cl .ol{font-size:14px;color:#5d5673}
-#top{z-index:3}#more{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;touch-action:pan-y}#wrap.f #acts,#wrap.f #stick,#wrap.f #btns,#wrap.f .lf,#wrap.f #chat,#wrap.f #tags,#wrap.f #fbar{visibility:hidden}
+#top{z-index:3}#pan,#ward,#fcd,#talk,#chat{z-index:4!important}#more{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;touch-action:pan-y}#wrap.f #acts,#wrap.f #stick,#wrap.f #btns,#wrap.f .lf,#wrap.f #chat,#wrap.f #tags,#wrap.f #fbar{visibility:hidden}
 @media(orientation:portrait){#wrap.f #note{top:14px;bottom:auto}#fcd{right:0;left:0;top:auto;bottom:0;transform:none;width:auto;max-height:56vh;border-radius:24px 24px 0 0;padding:12px 16px 16px}}
 @media(max-width:700px){.fh b{font-size:28px}.fs{font-size:17px}.two{grid-template-columns:1fr}#cov b{font-size:24px}.fg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 `;
@@ -1052,7 +1052,7 @@ async function start(){
   santa=actor({name:'Ông già Noel',x:-3,z:5.4,ry:0,look:{skin:13,hair:0,hc:3,tone:0}});
   me=actor({name:A.me.name||'Em',x:rnd(-1.6,1),z:rnd(5,5.8),ry:PI,look,me:1});yaw=.12;pitch=.3;dist=5;
   quest();skBtn();honorBoard();crowd();count();size();chatOn();
-  if(A.room){A.room.onPeers(onPeers);if(A.room.onConnection)A.room.onConnection(c=>{if(c){sent='';push(1)}})}if(newFace)setTimeout(()=>{if(newFace&&$('note').hidden)note('Em chọn khuôn mặt riêng cho mình nhé!','Chọn mặt',()=>$('bLook').click())},3500);
+  if(A.room){A.room.onPeers(onPeers);if(A.room.onConnection)A.room.onConnection(c=>{if(c){sent='';push(1)}})}if(newFace)setTimeout(()=>{if(newFace&&$('note').hidden)note((A.me.owner?'Thầy':'Em')+' chọn khuôn mặt riêng cho mình nhé!','Chọn mặt',()=>$('bLook').click())},3500);
   $('load').remove();ready=true;last=performance.now();raf=requestAnimationFrame(frame);push(1);setTimeout(()=>say(tea,'Merry Christmas! Come in, please.'),900);setTimeout(()=>vprep(['k']),300)}
 addEventListener('pagehide',()=>{if(shown)leave()});document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 start().catch(e=>{console.error(e);$('lt')&&($('lt').textContent='Lớp chưa mở được trên máy này: '+e.message)});
