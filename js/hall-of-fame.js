@@ -8,6 +8,12 @@
   function levels(){ return (window.I8_XPSTAT && I8_XPSTAT.levels()) || []; }
   function hv(p, per){ var r = rank(per).filter(function(x){ return x.p.id === p.id; })[0]; return r ? r.v : 0; }
   function rank(per){ try{ return I8_ISO.hallRank(per) || []; }catch(e){ return []; } }
+  /* bảng giờ học có thêm tên các bạn đồng hành trong game (js/class3d-pals.js); chỉ lúc hiện bảng, số liệu lớp giữ nguyên */
+  function withPals(rows, per){
+    var P = window.I8_PALS; if(!P) return rows; var d = new Date(), f = function(x){ return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }, s = new Date(d), e = new Date(d);
+    s.setHours(12, 0, 0, 0); e.setHours(12, 0, 0, 0); if(per === 'week' || per === 'last'){ s.setDate(s.getDate() - (s.getDay() + 6) % 7 - (per === 'last' ? 7 : 0)); e = new Date(s); e.setDate(e.getDate() + 6); } else if(per === 'month') s.setDate(1); else s = new Date('2000-01-01T12:00:00');
+    var L = P.mix(rows, f(s), f(e)), rk = 0, pv = -1; if(L === rows) return rows; L.forEach(function(r, i){ if(r.v !== pv){ rk = i + 1; pv = r.v; } r.rank = rk; }); return L;
+  }
   function fmtH(sec){ sec = Math.round(sec || 0); if(sec < 3600) return Math.round(sec / 60) + ' phút'; var h = sec / 3600; return h >= 10 ? Math.round(h) + ' giờ' : (Math.round(h * 10) / 10) + ' giờ'; }
   function avatar(p, k){ try{ if(window.I8_ISO && I8_ISO.ready()){ var c = I8_ISO.thumbLook(p.lk, p.ou | 0, p.hc | 0, k || 2, p.id); if(c){ c.className = 'hl-av'; return c; } } }catch(e){} var s = el('span', 'rk-av', (p.name || '?').trim().slice(0, 2).toUpperCase()); return s; }
   function build(){
@@ -70,16 +76,20 @@
     if(mine){ var bw = el('button', 'fs-btn', 'Xem tường thành tựu'); bw.type = 'button'; bw.onclick = function(){ show('wall'); }; body.appendChild(bw); }
   }
   function vMe(){ var me = data().filter(function(p){ return p.mine; })[0]; if(!me){ titleEl.textContent = 'Hồ sơ'; body.appendChild(el('p', 'hl-sub', 'Chưa có dữ liệu của em, hãy ngồi vào phòng học trước nhé.')); return; } profile(me, true); }
-  function vProfile(id){ var p = data().filter(function(x){ return x.id === id; })[0]; if(!p){ titleEl.textContent = 'Hồ sơ'; body.appendChild(el('p', 'hl-sub', 'Chưa có dữ liệu của bạn này.')); return; } profile(p, !!p.mine); }
+  function palCard(p){
+    titleEl.textContent = '👤 ' + p.name; var top = el('div', 'hl-prof'); top.appendChild(avatar(p, 3)); var tx = el('div'); tx.appendChild(el('h3', null, p.name)); tx.appendChild(el('p', null, 'Bạn đồng hành trong game')); tx.appendChild(el('p', null, 'Em gặp bạn này trong thế giới 3D nhé.')); top.appendChild(tx); body.appendChild(top);
+  }
+  function vProfile(id){ var p = data().filter(function(x){ return x.id === id; })[0]; if(!p && window.I8_PALS && (p = I8_PALS.get(id))){ palCard(p); return; } if(!p){ titleEl.textContent = 'Hồ sơ'; body.appendChild(el('p', 'hl-sub', 'Chưa có dữ liệu của bạn này.')); return; } profile(p, !!p.mine); }
   function vBoard(per){
     if(per) period = per; titleEl.textContent = '🏆 Bảng vàng giờ học';
     var tabs = el('div', 'rk-tabs'); [['week', 'Tuần này'], ['last', 'Tuần trước'], ['month', 'Tháng này'], ['all', 'Tổng cộng']].forEach(function(t){ var b = el('button', 'rk-tab' + (period === t[0] ? ' on' : ''), t[1]); b.type = 'button'; b.onclick = function(){ period = t[0]; stack.pop(); show('board', period); }; tabs.appendChild(b); }); body.appendChild(tabs);
     body.appendChild(el('p', 'hl-sub', period === 'week' ? 'Thời gian tập trung học trong tuần này (từ thứ Hai).' : period === 'last' ? 'Thời gian tập trung học trong tuần vừa rồi (thứ Hai đến Chủ nhật).' : period === 'month' ? 'Thời gian tập trung học trong tháng này.' : 'Tổng thời gian tập trung học từ trước đến nay.'));
-    var rows = rank(period); if(!rows.length){ body.appendChild(el('p', 'rk-empty', 'Chưa có dữ liệu giờ học của lớp.')); return; }
+    var rows = withPals(rank(period), period); if(!rows.length){ body.appendChild(el('p', 'rk-empty', 'Chưa có dữ liệu giờ học của lớp.')); return; }
     function row(r){ var top = r.rank <= 3 && r.v, li = el('div', 'rk-row hl-row' + (r.p.mine ? ' mine' : '') + (top ? ' top' + r.rank : '')); li.style.cursor = 'pointer';
       li.appendChild(el('span', 'rk-n', top ? ['🥇', '🥈', '🥉'][r.rank - 1] : '#' + r.rank)); var crown = (period === 'week' || period === 'last') && r.rank === 1 && r.v > 0; li.appendChild(avatar(r.p, 1)); var nm = el('span', 'rk-nm'); nm.appendChild(el('b', null, (crown ? '👑 ' : '') + r.p.name + (r.p.mine ? ' (em)' : ''))); nm.appendChild(el('small', null, crown ? (period === 'last' ? 'Quán quân tuần vừa rồi' : 'Quán quân tuần này') : 'Cấp ' + ((r.p.lv | 0) + 1))); li.appendChild(nm); li.appendChild(el('span', 'rk-v', fmtH(r.v))); li.onclick = function(){ show('profile', r.p.id); }; return li; }
     rows.slice(0, 10).forEach(function(r){ body.appendChild(row(r)); });
     var mine = rows.filter(function(r){ return r.p.mine; })[0]; if(mine && mine.rank > 10){ body.appendChild(el('div', 'rk-sep', 'Em đang ở hạng #' + mine.rank)); body.appendChild(row(mine)); }
+    if(rows.some(function(r){ return r.p.pal; })) body.appendChild(el('p', 'hl-sub', 'Bảng có cả các bạn đồng hành trong game.'));
   }
   function vTrophy(){
     titleEl.textContent = '🏆 Đại sảnh thành tích Mountain IELTS'; var ps = data();

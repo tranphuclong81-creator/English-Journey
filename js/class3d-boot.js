@@ -102,7 +102,7 @@
     if(a) Object.keys(d).forEach(function(k){ d[k] = a[k] | 0; }); return d;
   }
   function rest(){
-    if(!AU || AU.isOwner || AU.isEditor || !AU.myId || !O) return null; var d = myFace(String(AU.myId)), f = focus.state();
+    if(!AU || AU.isOwner || AU.isEditor || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h) return h; var d = myFace(String(AU.myId)), f = focus.state();
     return { v: 1, u: AU.myId, n: String(window.I8_MYNAME || '').trim().slice(0, 40), o: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
   function beat(force){
@@ -138,7 +138,7 @@
     return Promise.all([Promise.resolve(claude.use('room')).catch(function(){ return null; }), wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 15000)]).then(function(r){
       O = O || window.I8_OUTFIT || null; RM = r[0]; if(!RM) return;
       if(RM.onPeers) RM.onPeers(peersIn); if(RM.onConnection) RM.onConnection(function(c){ if(c) beat(true); });
-      beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close'].forEach(function(k){ window.addEventListener(k, soon); });
+      beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close', 'hashchange'].forEach(function(k){ window.addEventListener(k, soon); });
       document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', gone); window.addEventListener('pageshow', function(){ if(off && !document.hidden){ off = false; beat(true); } });
     });
   }).catch(function(){});

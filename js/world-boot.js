@@ -44,7 +44,7 @@
   function tap(c){ setTimeout(function(){ var b = document.querySelector(c); if(b) b.click(); }, 30); }
   /* mạng chậm hoặc máy yếu: chờ 12 giây chưa vào được thì đưa sẵn lối về trang thường */
   var esc = el('button', 'w3-esc', 'Lâu quá? Mở trang web kiểu cũ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', function(){ esc.hidden = true; stop('#week-' + W.week()); });
-  function up(){ var i = window.C3D && C3D.inst; return !!(i && i.dbg.FD); }
+  function up(){ var h = $('c3dHost'); return !!(window.C3D && C3D.inst && h && !h.shadowRoot.getElementById('load')); }
   function slow(){ clearInterval(slowT); var n = 0; slowT = setInterval(function(){ if(off || up()){ clearInterval(slowT); esc.hidden = true; return; } if(location.hash === '#room' && ++n >= 12) esc.hidden = false; }, 1000); }
 
   /* ---- 4 trò ôn tự do: mang khung trò chơi có sẵn ra trước cảnh 3D ---- */
@@ -95,7 +95,18 @@
   }
   function hm(s){ return window.I8_PROG ? I8_PROG.hm(s) : Math.round(s / 60) + ' phút'; }
 
+  /* em đang làm gì, để bạn cùng lớp nhìn thấy (mã, xem DO trong class3d.js) */
+  function doing(){
+    if(off) return ''; if(B.classList.contains('rv-focus')) return 'voc'; if(ov) return 'game'; var p = panel(); if(p && !p.hidden) return 'word'; if(window.I8_KHO && I8_KHO.isOpen && I8_KHO.isOpen()) return 'kho';
+    var h = (location.hash || '').slice(1).split('/')[0]; if(!h || h === 'room') return ''; if(/^week-/.test(h)) return 'wk';
+    if(h === 'practice'){ var t = document.querySelector('.pr-skill .on[data-sk]'); return { r: 'rd', l: 'ls', w: 'wr', s: 'sp' }[t && t.dataset.sk] || 'web'; }
+    return { docs: 'doc', achievements: 'mine', words: 'voc' }[h] || 'web';
+  }
+  /* mở một trang thì em vẫn đứng nguyên chỗ cũ trong thế giới, bạn khác thấy em đang làm bài */
+  function here(){ var i = window.C3D && C3D.inst, s = !off && i && i.here && i.here(); return s || null; }
+
   var W = window.I8_WORLD = {
+    doing: doing, here: here,
     docs: docs, me: me, hm: hm, task: function(t){ I8_WEEKMSG.go(t); },
     cur: function(){ return window.CLS_CUR_WEEK || 1; }, skills: skills, open: openSkill, books: books, book: book, write: write, prac: prac,
     name: 'Thế giới IELTS', at: 5, on: [], lite: lite, setLite: setLite, owner: function(){ return owner; },
