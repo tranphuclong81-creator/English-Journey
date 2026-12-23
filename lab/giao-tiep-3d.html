@@ -339,7 +339,7 @@ function pose(a,dt,t){const{P,bodyG,head,fm}=a.c,sw=Math.sin(a.ph*9)*a.walk;
   if(a.bubT>0&&(a.bubT-=dt)<=0)a.bub.hidden=true}
 const v3=new T.Vector3();
 function label(a){if(!$('ward').hidden){a.tag.style.visibility=a.bub.style.visibility='hidden';return}v3.set(a.x,(a.g||0)+a.y+a.c.top+(a.sit?.15:0),a.z);const d=v3.distanceTo(cam.position);v3.project(cam);const ok=v3.z<1&&Math.abs(v3.x)<1.15&&Math.abs(v3.y)<1.3&&d<17;
-  a.tag.style.visibility=ok?'':'hidden';a.bub.style.visibility=v3.z<1?'':'hidden';const x=(v3.x+1)/2*innerWidth,y=(1-v3.y)/2*innerHeight;
+  a.tag.style.visibility=ok?'':'hidden';a.bub.style.visibility=v3.z<1&&!(seat&&W<Hh&&a===tea)?'':'hidden';const x=(v3.x+1)/2*innerWidth,y=(1-v3.y)/2*innerHeight;
   a.tag.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;
   if(!a.bub.hidden){const w=a.bub.offsetWidth/2+8;a.bub.style.transform=`translate(${clamp(x,w,innerWidth-w)}px,${clamp(y-28,a.bub.offsetHeight+8,innerHeight)}px) translate(-50%,-100%)`}}
 
