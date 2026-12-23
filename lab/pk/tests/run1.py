@@ -1,5 +1,5 @@
 import sys,json; sys.path.insert(0,'/tmp/pk'); from h import *
-FILES=['@setkit.js','@actkit.js','@doll.js','set.js','arena.js','board.js','gate.js','act.js','intro.js','cam.js','pics.js','draw.js','sound.js','ui.js','type.js','net.js','duel.js','open.js']
+FILES=['@setkit.js','@actkit.js','@doll.js','set.js','arena.js','board.js','gate.js','act.js','intro.js','cam.js','picmap.js','pics.js','draw.js','sound.js','ui.js','type.js','net.js','duel.js','open.js']
 A2={'skin':4,'hood':0,'tone':0,'hair':3,'hc':0,'face':6,'eye':2}; B2={'skin':32,'hood':0,'tone':1,'hair':0,'hc':1,'face':5,'eye':1}
 class G(H):
     def __init__(s,size=(1280,720),mobile=False):

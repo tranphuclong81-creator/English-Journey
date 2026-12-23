@@ -1,5 +1,8 @@
 /* ================= Câu hỏi có hình: ảnh chụp mô hình 3D, biểu đồ, bản đồ, đồng hồ vẽ thẳng lên bảng ================= */
-const IMG={};function img(k){let e=IMG[k];if(!e||e.ok<0){e=IMG[k]=new Image();e.ok=0;e.onload=()=>{e.ok=1;if(D&&D.q&&D.q.pic===k)redrawQ()};e.onerror=()=>{e.ok=-1;if(D&&D.q&&D.q.pic===k)redrawQ()};e.src=K.base+'../img/pk/'+k+'.webp'}return e}
+/* hình nằm chung trong năm tấm lớn; lấy tấm về rồi cắt riêng hình cần dùng. Tấm lớn chỉ giữ một lúc cho nhẹ máy */
+const IMG={},SHI={},SHM={};for(const g in SHT)SHT[g][3].forEach((n,i)=>SHM[g[0]+'_'+n]=[g,i]);
+function sheet(n){let s=SHI[n];if(!s||s.ok<0){s=SHI[n]={ok:0,i:new Image(),w:[]};const f=v=>()=>{s.ok=v;s.w.splice(0).forEach(q=>q());if(v>0)setTimeout(()=>{if(SHI[n]===s)delete SHI[n]},30000)};s.i.onload=f(1);s.i.onerror=f(-1);s.i.src=K.base+'../img/pk/'+n+'.webp'}return s}
+function img(k){let e=IMG[k];if(e&&e.ok>=0)return e;e=IMG[k]=document.createElement('canvas');e.ok=0;const m=SHM[k];if(!m){e.ok=-1;return e}const[w,h,c]=SHT[m[0]],s=sheet(m[0]),fin=()=>{if(s.ok>0){e.width=w;e.height=h;e.getContext('2d').drawImage(s.i,m[1]%c*w,(m[1]/c|0)*h,w,h,0,0,w,h);e.ok=1}else e.ok=-1;if(D&&D.q&&D.q.pic===k)redrawQ()};if(s.ok)fin();else s.w.push(fin);return e}
 const preImg=Q=>Q.forEach(q=>{if(typeof q.pic==='string')img(q.pic)});
 function redrawQ(){if(D&&D.q&&(D.st==='ask'||D.st==='show'||D.st==='wait'))drawQ(D.q,Math.min(D.n,D.tot),D.tot,D.st==='show'?'show':'ask',D.ans)}
 const rrc=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
