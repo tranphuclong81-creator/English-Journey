@@ -48,8 +48,7 @@ R("return{show(){shown=true;", "const lite=v=>{R.shadowMap.enabled=!v;sun.castSh
 R("$('load').remove();ready=true;", "if(A.world){const L=$('load');goRoom(A.world.at||5);setTimeout(()=>L.remove(),700)}else $('load').remove();ready=true;")
 R("async function start(){\n", "async function start(){if(A.world){wrap.classList.add('wd');const L=$('load');L.style.background='#2a8fb8';L.firstChild.textContent=A.world.name;$('lt').textContent='Đang dựng thế giới của em…'}\n")
 
-# 7. thế giới 3D là trang đầu: Thầy chỉ có mặt trước cả lớp khi tự vào phòng học, Food, Cửa hàng, Rạp phim, Writing; 3D hỏng thì về trang thường
-R("lastS<gap)return;const s=state(),", "lastS<gap)return;const s=A.world&&A.me.owner&&(rm>4||moving)?{v:0}:state(),")
+# 7. thế giới 3D là trang đầu: 3D hỏng thì về trang thường
 R("start().catch(e=>{console.error(e);", "start().catch(e=>{console.error(e);if(A.world){A.world.fail();return}")
 
 open(path, 'w', encoding='utf8').write(s)

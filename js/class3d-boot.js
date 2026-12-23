@@ -116,7 +116,7 @@
     if(a) Object.keys(d).forEach(function(k){ d[k] = a[k] | 0; }); return d;
   }
   function rest(){
-    if(!AU || AU.isOwner || AU.isEditor || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h) return h; var d = myFace(String(AU.myId)), f = focus.state();
+    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } if(AU.isOwner || AU.isEditor) return null; var d = myFace(String(AU.myId)), f = focus.state();
     return { v: 1, u: AU.myId, n: String(window.I8_MYNAME || '').trim().slice(0, 40), o: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
   function beat(force){
