@@ -20,7 +20,7 @@
   help.addEventListener('click', function(){ help.setAttribute('aria-pressed', B.classList.toggle('fu-help') ? 'true' : 'false'); });
   var cur = null, week = 0, quiet = 0;
   function kind(d){ var m = /(reading|listening|vocab|speaking|writing)/.exec(d.id); return m ? m[1] : 'reading'; }
-  function skills(){ return [].slice.call(content.querySelectorAll('details.skill')); }
+  function skills(){ return [].slice.call(content.querySelectorAll('details.skill[id]')); }
   function more(){ return [].slice.call(content.querySelectorAll('.w4t-row, #content > div > .dv-card')); }
   function sel(d, from){
     cur = d; skills().concat(more()).forEach(function(x){ x.classList.toggle('fu-on', x === d); });
@@ -46,8 +46,8 @@
     if(w) L.push({ k: 'words', t: w + (w > 1 ? ' words' : ' word'), s: 'Review', go: function(){ location.hash = 'words'; } });
     more().forEach(function(d){ var t = d.classList.contains('w4t-row'); L.push({ k: t ? 'test' : 'video', t: t ? 'Test' : 'Video', s: t ? '60 min' : 'Lesson', x: 1, go: function(){ sel(d); } }); });
     var key = week + JSON.stringify(L.map(function(x){ return [x.k, x.t, x.s, x.p]; })); if(key === sig && home.firstChild) return; sig = key;
-    home.textContent = ''; if(!skills().length){ return; }
-    var i = L.findIndex(function(x){ return !x.ok && !x.x; }), a = i < 0 ? { k: 'room', t: 'All done!', s: 'Meet your friends in the 3D room', go: function(){ var r = $('tab3D') || $('tabRoom'); r && r.click(); } } : L[i];
+    home.textContent = ''; var soon = !skills().length; if(soon) home.appendChild(el('p', 'fu-soon', 'Week ' + week + ' opens soon'));
+    var i = L.findIndex(function(x){ return !x.ok && !x.x; }), a = i < 0 ? { k: 'room', t: soon ? '3D room' : 'All done!', s: 'Meet your friends in the 3D room', go: function(){ var r = $('tab3D') || $('tabRoom'); r && r.click(); } } : L[i];
     var b = el('button', 'fu-b fu-main'); b.type = 'button'; b.appendChild(icon(a.k)); var x = el('span', 'fu-tx'); x.appendChild(el('b', null, a.t)); x.appendChild(el('small', null, [a.s, a.p && a.p.n > 1 ? a.p.d + '/' + a.p.n + ' done' : ''].filter(Boolean).join(' · '))); b.appendChild(x);
     b.appendChild(el('span', 'fu-cta', a.p && a.p.d ? 'Continue' : i < 0 ? 'Go' : 'Start')); b.addEventListener('click', a.go); home.appendChild(b);
     var g = el('div', 'fu-grid'); L.forEach(function(o, j){ if(j === i) return; var t = el('button', 'fu-b fu-t' + (o.ok ? ' ok' : '')); t.type = 'button'; t.appendChild(icon(o.ok ? 'ok' : o.k)); var z = el('span'); z.appendChild(el('b', null, o.t)); z.appendChild(el('small', null, o.ok ? 'Done' : o.p && o.p.n > 1 ? o.p.d + '/' + o.p.n : o.k === 'words' || o.x ? o.s : 'To do')); t.appendChild(z); t.addEventListener('click', o.go); g.appendChild(t); }); home.appendChild(g);

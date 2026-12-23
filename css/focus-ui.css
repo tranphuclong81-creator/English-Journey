@@ -57,3 +57,4 @@ body.fu .mu-mini{bottom:16px!important;right:auto!important;left:var(--fu-x,14px
  body.fu .mu-mini{left:10px!important;bottom:12px!important}body.fu #dpStreak{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.fu-t,.fu-fold::after{transition:none}}
+.fu-soon{margin:0 0 12px;font-size:20px;font-weight:700}
