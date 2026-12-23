@@ -1,3 +1,5 @@
+/* có cược thì mới có hũ xu */
+let coinOn=1;
 /* ================= Võ đài PK: bầu trời hư không, võ đài nổi, khán đài, bảng câu hỏi ================= */
 const BLU='#4da3ff',RED='#ff5d4d',GLD='#ffcf5a',mob=K.mob,rn=(a,b)=>a+Math.random()*(b-a);
 const sm=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)},oB=u=>{u=clamp(u,0,1)-1;return 1+2.6*u*u*u+1.6*u*u},oC=u=>1-Math.pow(1-clamp(u,0,1),3),iC=u=>Math.pow(clamp(u,0,1),3);
