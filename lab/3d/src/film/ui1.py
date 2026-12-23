@@ -16,7 +16,7 @@ with sync_playwright() as p:
     if tag.startswith('hall'): S('hall'); pg.evaluate("()=>__ev('RMOD')[3].menu[0][1]()"); S('list')
     X="__ev('RMOD')[3].dbg"; pg.evaluate("id=>{"+X+".openFilm(id)}",FID); pg.wait_for_function(f"()=>{X}.mode==='menu'&&{X}.show",timeout=90000); pg.wait_for_timeout(900); S('menu')
     Q="document.getElementById('c3dHost').shadowRoot"; clk=lambda t:pg.evaluate(f"t=>{{const b=[...{Q}.querySelectorAll('#fmu button')].filter(e=>!e.hidden).find(e=>e.textContent.trim().startsWith(t)&&e.offsetParent!==null);if(!b)return false;b.click();return true}}",t)
-    print('vai',clk('Chọn vai')); pg.wait_for_timeout(900); S('role')
+    pg.wait_for_function(f"()=>[...{Q}.querySelectorAll('#fmu button')].some(e=>e.textContent.trim().startsWith('Chọn vai')&&e.offsetParent)",timeout=60000); print('vai',clk('Chọn vai')); pg.wait_for_function(f"()=>{Q}.querySelectorAll('.fmc button').length===2",timeout=60000); pg.wait_for_timeout(500); S('role')
     pg.evaluate(f"w=>{Q}.querySelectorAll('.fmc button')[w==='A'?0:1].click()",ROLE); pg.wait_for_function(f"()=>{X}.mode==='rec'",timeout=30000); pg.wait_for_timeout(700); S('rec0')
     for k in range(NL):
         pg.wait_for_function(f"()=>!{X}.clock().on",timeout=30000); pg.wait_for_timeout(300); print('bấm thu',clk('Thu')); pg.wait_for_timeout(1500)
