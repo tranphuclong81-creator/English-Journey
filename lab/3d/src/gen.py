@@ -122,7 +122,7 @@ cut("let last=0,tt=0;function frame(now)","window.__none" if 0 else "\n\n" if 0 
 js=js.replace("R.render(S,cam)}","",1)
 extra=open('/tmp/p3d/extra.js',encoding='utf8').read()
 import glob as _g,os as _o
-_pf={_o.path.basename(f).split('-')[0]:_o.path.basename(f)[:-4] for f in _g.glob('/home/claude/english-journey/img/pets/*.bin')}
+_pf={_o.path.basename(f).split('-')[0]:_o.path.basename(f)[:-3] for f in _g.glob('/home/claude/english-journey/img/pets/*.js')}
 extra=extra.replace('/*PETGAME*/',open('/tmp/p3d/petgame.js',encoding='utf8').read().replace('/*PETF*/',','.join(f"{k}:'{_pf[k]}'" for k in sorted(_pf,key=int))))
 css=css.replace("html,body{height:100%}\nbody{margin:0;","#wrap{position:fixed;inset:0;").replace(":root{color-scheme:light;",":host{color-scheme:light;").replace("body.t ","#wrap.t ")
 css+=open('/tmp/p3d/extra.css',encoding='utf8').read()
