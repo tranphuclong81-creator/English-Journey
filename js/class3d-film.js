@@ -174,7 +174,6 @@ const SETS={cafe:setCafe,station:setStation,street:setStreet,airport:setAirport,
 /* ================= Diễn viên và máy quay ================= */
 const R=K.R,F=new T.Scene(),fcam=new T.PerspectiveCamera(36,16/9,.08,60),hemi=new T.HemisphereLight('#fff','#ccc',1.8),keyL=new T.DirectionalLight('#fff',1.7),fillL=new T.DirectionalLight('#fff',.3);
 keyL.castShadow=true;keyL.shadow.mapSize.set(K.mob?1024:2048,K.mob?1024:2048);Object.assign(keyL.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-5,near:.5,far:22});keyL.shadow.bias=-.0006;keyL.shadow.normalBias=.025;F.add(hemi,keyL,keyL.target,fillL);keyL.target.position.set(0,.6,0);
-const made={};let cur=null;function useSet(n){if(cur&&cur.n===n)return cur;if(cur)F.remove(cur.G);const q=made[n]||(made[n]=Object.assign(SETS[n](),{n}));F.add(q.G);cur=q;lights(q.cfg);return q}
 function lights(c,k=1){F.background=F.background||new T.Color();F.background.set(c.bg);hemi.color.set(c.hemi[0]);hemi.groundColor.set(c.hemi[1]);hemi.intensity=c.hemi[2]*k;keyL.color.set(c.sun[0]);keyL.intensity=c.sun[1]*k;keyL.position.set(...c.sun[2]);fillL.color.set(c.fill[0]);fillL.intensity=c.fill[1];fillL.position.set(...c.fill[2])}
 /* trang phục diễn */
 const WEAR={mia:{id:901,top:'#fffaf0',pants:'#3a3350',shoe:'#e5634d'},ben:{id:902,top:'#4a90d9',hoodie:1,pants:'#3a3350',shoe:'#f4f1ea'},nina:{id:903,top:'#e5634d',pants:'#26304f',scarf:'#ffd23a',shoe:'#8a5429'},leo:{id:904,top:'#26357f',pants:'#1b2450',tie:'#e0222f',shoe:'#1c1c24'},
@@ -218,7 +217,10 @@ const ease=u=>u*u*(3-2*u),lerp=(a,b,u)=>a+(b-a)*u;
 class Track{constructor(){this.k=[]}add(t,v,d){this.k.push([t,v,d||0]);this.k.sort((a,b)=>a[0]-b[0])}at(t,mix){const k=this.k;let v=k.length?k[0][1]:null;for(let i=0;i<k.length&&k[i][0]<=t;i++){const[t0,n,d]=k[i];if(i===0||!d||!mix){v=n;continue}const stop=k[i+1]&&k[i+1][0]<=t?k[i+1][0]:t;v=mix(v,n,ease(clamp((stop-t0)/d,0,1)))}return v}last(t){let q=null;for(const k of this.k)if(k[0]<=t)q=k;return q}}
 const mixN=(a,b,u)=>lerp(a,b,u),mixA=(a,b,u)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return a+d*u},mixV=(a,b,u)=>a.map((q,i)=>lerp(q,b[i],u));
 
-/* ================= Dựng một phim: rãnh diễn xuất + góc máy, mọi thứ là hàm của thời gian nên tua được ================= */
+/* ================= Đổi bối cảnh phim ================= */
+const made={};let cur=null;function useSet(n){if(cur&&cur.n===n)return cur;if(cur)F.remove(cur.G);const q=made[n]||(made[n]=Object.assign(SETS[n](),{n}));F.add(q.G);cur=q;lights(q.cfg);return q}
+
+/* ================= Rãnh diễn xuất: trạng thái nhân vật là hàm của thời gian ================= */
 const CH={x:mixN,y:mixN,z:mixN,ry:mixA,aL:mixV,aR:mixV,hy:mixN,hx:mixN,hz:mixN,lean:mixN,tw:mixN,jump:mixN,sway:mixN,bt:mixN,s:mixN,op:mixN},D0={x:.8,y:.4,z:.8,ry:.4,aL:.28,aR:.28,hy:.35,hx:.35,hz:.35,lean:.35,tw:.35,jump:.3,sway:.3,bt:.4,s:.4,op:.4};
 const D1={ry:0,aL:G1.idle[0],aR:G1.idle[1],hy:0,hx:0,hz:0,lean:0,tw:0,jump:0,sway:0,bt:-.12,s:1,op:1};
 class Doll{constructor(){this.k={}}
@@ -227,6 +229,8 @@ class Doll{constructor(){this.k={}}
   at(t){const s={aL:G1.idle[0],aR:G1.idle[1],x:0,y:0,z:0,ry:0,hy:0,hx:0,hz:0,walk:0,mood:'ok'};for(const n in this.k){const v=this.k[n].at(t,CH[n]);if(v!=null)s[n]=v}
     /* đang đổi chỗ thì bước chân */
     for(const n of['x','z']){const q=this.k[n]&&this.k[n].last(t);if(q&&q[2]>0&&t<q[0]+q[2]&&!s.still){const i=this.k[n].k.indexOf(q),p=i>0?this.k[n].k[i-1][1]:q[1];if(Math.abs(p-q[1])>.05){s.walk=Math.max(s.walk,Math.min(1,(t-q[0])*5,(q[0]+q[2]-t)*5));s.ph=(t-q[0])*(s.run?1.35:1)}}}return s}}
+
+/* ================= Dựng một phim: rãnh diễn xuất + góc máy, mọi thứ là hàm của thời gian nên tua được ================= */
 const pets={};async function getPet(id){if(!pets[id])pets[id]=K.petLoad(id).then(k=>{K.petHi(k);return k});return pets[id]}
 /* I: dữ liệu phim (lời, mốc giọng); cast: {A:look,B:look} thay hình diễn viên; stretch: vai em đóng được thêm thời gian */
 async function makeShow(I,cast,stretch){

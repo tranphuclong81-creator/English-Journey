@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Giao tiếp 3D</title>
-<meta name="claude:search" content="Phòng học tiếng Anh 3D mùa Giáng sinh, nhiều người vào cùng lúc với nhân vật chibi. Học sinh đi lại bằng WASD hoặc cần điều khiển, thấy nhau di chuyển, vẫy chào, đập tay, chat chung, ngồi tự học có đồng hồ, xem bảng vinh danh tuần đổi 45 trang phục có hiệu ứng, chọn 12 kiểu mặt, chơi Điện thoại ồn ào, Lồng tiếng phim, Nghe rồi xếp phòng, làm 100 bài Reading và Listening theo bảng nhiệm vụ, và vào phòng Food học từ vựng món ăn, động từ nấu ăn, collocation và Speaking. Giống trò chơi thế giới ảo dạng lớp học.">
+<meta name="claude:search" content="Phòng học tiếng Anh 3D mùa Giáng sinh, nhiều người vào cùng lúc với nhân vật chibi. Học sinh đi lại bằng WASD hoặc cần điều khiển, thấy nhau di chuyển, vẫy chào, đập tay, chat chung, ngồi tự học có đồng hồ, xem bảng vinh danh tuần đổi 45 trang phục có hiệu ứng, chọn 12 kiểu mặt, chơi Điện thoại ồn ào, Lồng tiếng phim, Nghe rồi xếp phòng, làm 100 bài Reading và Listening theo bảng nhiệm vụ, thách đấu PK từ vựng trên võ đài 3D có cược XP, và vào phòng Food học từ vựng món ăn, động từ nấu ăn, collocation và Speaking. Giống trò chơi thế giới ảo dạng lớp học.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap">
 <link rel="stylesheet" href="css/kho.css"><link rel="stylesheet" href="css/play.css">
@@ -39,6 +39,8 @@ window.I8_LED=(()=>{const K='i8-demo-led',z=n=>String(n).padStart(2,'0'),dk=d=>d
       next(id){const L=I8_KHO.games.filter(e=>!id||e.id[0]===id[0]),i=L.findIndex(e=>e.id===id),n=L.slice(i+1).concat(L.slice(0,Math.max(0,i))).find(e=>!I8_KHO.done(e.id));return n?n.id:''},
       data:()=>window.I8_PLAY_DATA?Promise.resolve(I8_PLAY_DATA):new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/play-data.js';s.onload=()=>ok(window.I8_PLAY_DATA);s.onerror=no;document.head.append(s)})};
     addEventListener('i8:play3d',e=>__c.play(e.detail.id,null))}
-  window.__c=C3D.open({demo:true,me:{id,name:name||(owner?'Thầy Long':'Em'),owner},owned:()=>true,worn:2,hood:0,pet:4,players:()=>demo,focus,db,room,quest,play,busy:()=>[...document.querySelectorAll('.kho-ov,.kq-ov')].some(x=>!x.hidden)});
+  /* võ đài PK bản mẫu: đối thủ do máy đánh, XP là số thử, tải lại trang là về 240 */
+  let pkb=240;const pk={demo:true,max:50,bal:()=>pkb,settle(d){pkb=Math.max(0,pkb+d);return pkb}};
+  window.__c=C3D.open({demo:true,pk,me:{id,name:name||(owner?'Thầy Long':'Em'),owner},owned:()=>true,worn:2,hood:0,pet:4,players:()=>demo,focus,db,room,quest,play,busy:()=>[...document.querySelectorAll('.kho-ov,.kq-ov')].some(x=>!x.hidden)});
 })();
 </script></body></html>

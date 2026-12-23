@@ -1,7 +1,6 @@
 /* ================= Diễn viên và máy quay ================= */
 const R=K.R,F=new T.Scene(),fcam=new T.PerspectiveCamera(36,16/9,.08,60),hemi=new T.HemisphereLight('#fff','#ccc',1.8),keyL=new T.DirectionalLight('#fff',1.7),fillL=new T.DirectionalLight('#fff',.3);
 keyL.castShadow=true;keyL.shadow.mapSize.set(K.mob?1024:2048,K.mob?1024:2048);Object.assign(keyL.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-5,near:.5,far:22});keyL.shadow.bias=-.0006;keyL.shadow.normalBias=.025;F.add(hemi,keyL,keyL.target,fillL);keyL.target.position.set(0,.6,0);
-const made={};let cur=null;function useSet(n){if(cur&&cur.n===n)return cur;if(cur)F.remove(cur.G);const q=made[n]||(made[n]=Object.assign(SETS[n](),{n}));F.add(q.G);cur=q;lights(q.cfg);return q}
 function lights(c,k=1){F.background=F.background||new T.Color();F.background.set(c.bg);hemi.color.set(c.hemi[0]);hemi.groundColor.set(c.hemi[1]);hemi.intensity=c.hemi[2]*k;keyL.color.set(c.sun[0]);keyL.intensity=c.sun[1]*k;keyL.position.set(...c.sun[2]);fillL.color.set(c.fill[0]);fillL.intensity=c.fill[1];fillL.position.set(...c.fill[2])}
 /* trang phục diễn */
 const WEAR={mia:{id:901,top:'#fffaf0',pants:'#3a3350',shoe:'#e5634d'},ben:{id:902,top:'#4a90d9',hoodie:1,pants:'#3a3350',shoe:'#f4f1ea'},nina:{id:903,top:'#e5634d',pants:'#26304f',scarf:'#ffd23a',shoe:'#8a5429'},leo:{id:904,top:'#26357f',pants:'#1b2450',tie:'#e0222f',shoe:'#1c1c24'},

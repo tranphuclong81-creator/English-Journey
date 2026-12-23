@@ -1,6 +1,6 @@
 # soi mọi món ở mọi chỗ (kể cả chỗ sai): mỗi phòng một tấm 7 hàng x 11 cột
 import sys,time,json,io,base64; sys.path.insert(0,'/tmp/film'); sys.path.insert(0,'/tmp/kho/play'); from shot import *; from b import R as RM; from PIL import Image,ImageDraw
-import subprocess; subprocess.run('cd /tmp/film && python3 mk.py site/js/rooms.js setkit.js filmcore.js rooms.js roomcore.js roomtest.js && node --check site/js/rooms.js',shell=True,check=True)
+import subprocess; subprocess.run('cd /tmp/film && python3 mk.py site/js/rooms.js setkit.js actkit.js useset.js doll.js rooms.js roomcore.js roomtest.js && node --check site/js/rooms.js',shell=True,check=True)
 S=Stage.__new__(Stage); prep(); S.port=serve(8300); S.pw=sync_playwright().start(); S.b=S.pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); S.pg=S.b.new_page(viewport={'width':1280,'height':720}); S.err=[]; S.pg.on('pageerror',lambda e:S.err.append(str(e)[:600])); S.pg.on('console',lambda m:m.type=='error' and 'Failed to load' not in m.text and S.err.append(m.text[:300])); S.pg.route('**/fonts.g*',lambda r:r.abort()); S.pg.goto(f'http://127.0.0.1:{S.port}/index.html'); S.pg.wait_for_function('()=>window.__c&&__c.dbg&&__c.dbg.me',timeout=90000); S.pg.evaluate("()=>{__c.hide()}"); S.pg.evaluate("()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/rooms.js';s.onload=ok;s.onerror=no;document.head.append(s)})"); S.pg.evaluate("()=>{window.FM=C3D_FILM(__ev('roomKit()'))}")
 W,H=560,408; tw,th=168,128
 for r in RM:
