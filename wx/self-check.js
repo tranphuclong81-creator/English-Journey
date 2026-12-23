@@ -89,7 +89,7 @@ var LES={
   {k:'harvest',g:2,l:'🚜 cây được thu hoạch (harvested)',a:[/harvest/],h:'Once they are fully grown, the plants are harvested.'},
   {k:'pre',g:3,l:'⚙️ cây được sơ chế (pre-processed)',a:[/pre-?process/],h:'Next, the harvested plants are pre-processed, where they are cut into small pieces.'},
   {k:'cellulose',g:4,l:'🪵 tạo ra cellulose (cellulose)',a:[/cellulose/],h:'This produces cellulose, the fibrous material in plants.'},
-  {k:'process',g:5,l:'🏭 cellulose được xử lý (processed)',a:[/(?<!pre-)(?<!pre)process(ed|ing)?\b/],h:'After that, the cellulose is processed in a factory.'},
+  {k:'process',g:5,l:'🏭 cellulose được xử lý (processed)',a:[/(?:^|[^a-z-])process(ed|ing)?\b/],h:'After that, the cellulose is processed in a factory.'},
   {k:'sugar',g:6,l:'🍬 biến thành đường (converted into sugar)',a:[/sugar/],h:'During this stage, it is converted into sugar.'},
   {k:'microbes',g:7,l:'🦠 thêm vi khuẩn để lên men (microbes added, ferment)',a:[/microbe|bacteria|yeast|ferment/],h:'Microbes are then added to the sugar in order to ferment it.'},
   {k:'ethanol',g:8,l:'⛽ tạo ra ethanol (ethanol is produced)',a:[/ethanol|biofuel/],h:'As a result, ethanol, a type of biofuel, is produced.'},
@@ -139,7 +139,8 @@ function sentences(t){var out=[],paras=[],prev=null;
  });
  paras.forEach(function(p){
   p=p.replace(ABBR,function(m){return m.replace(/\./g,'\u0002');});
-  p.split(/(?<=[a-z]{2}[.!?]["')”’]*|[.!?]["')”’]*(?=\s+[A-Z"(\[“‘']))\s+(?=[A-Za-z"(\[“‘'])/).forEach(function(s){
+  /* không dùng regex nhìn lui: iPhone dưới iOS 16.4 coi đó là lỗi cú pháp và bỏ cả tệp */
+  p.replace(/([a-z]{2}[.!?]["')”’]*)\s+(?=[A-Za-z"(\[“‘'])/g,'$1\u0001').replace(/([.!?]["')”’]*)\s+(?=[A-Z"(\[“‘'])/g,'$1\u0001').split('\u0001').forEach(function(s){
    s=s.replace(/\u0002/g,'.').replace(/^[-•*–—]+\s+/,'').trim();
    if(s&&!(paras.length>1&&s===p&&s.split(' ').length<=6&&!/[.!?:)"\u201d]$/.test(s)))out.push(s);});
  });

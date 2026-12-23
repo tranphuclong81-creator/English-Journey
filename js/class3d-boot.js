@@ -1,3 +1,15 @@
+/* ---------- iPhone đời cũ (iOS 15) chưa có vài hàm mới mà thế giới 3D cần: bù vào, máy nào có sẵn thì giữ nguyên ---------- */
+(function(){
+  function rr(x, y, w, h, r){
+    var q = (Array.isArray(r) ? r : [r]).map(function(v){ return Math.max(0, +(v && typeof v === 'object' ? v.x : v) || 0); }), a = q[0] || 0, b = q.length > 1 ? q[1] : a, c = q.length > 2 ? q[2] : a, d = q.length > 3 ? q[3] : b;
+    if(w < 0){ x += w; w = -w; } if(h < 0){ y += h; h = -h; } var k = Math.min(1, w / (a + b || 1e-9), h / (b + c || 1e-9), w / (c + d || 1e-9), h / (d + a || 1e-9)); a *= k; b *= k; c *= k; d *= k;
+    this.moveTo(x + a, y); this.lineTo(x + w - b, y); this.arcTo(x + w, y, x + w, y + b, b); this.lineTo(x + w, y + h - c); this.arcTo(x + w, y + h, x + w - c, y + h, c); this.lineTo(x + d, y + h); this.arcTo(x, y + h, x, y + h - d, d); this.lineTo(x, y + a); this.arcTo(x, y, x + a, y, a); this.closePath();
+  }
+  [window.CanvasRenderingContext2D, window.Path2D].forEach(function(K){ if(K && !K.prototype.roundRect) K.prototype.roundRect = rr; });
+  if(!Object.hasOwn) Object.hasOwn = function(o, k){ return Object.prototype.hasOwnProperty.call(o, k); };
+  function at(n){ n = Math.trunc(n) || 0; if(n < 0) n += this.length; return this[n]; }
+  [Array, String, window.Float32Array, window.Uint8Array].forEach(function(K){ if(K && !K.prototype.at) Object.defineProperty(K.prototype, 'at', { value: at, writable: true, configurable: true }); });
+})();
 /* ---------- Phòng học 3D: mở khi vào tab Phòng học, dùng dữ liệu thật của lớp ---------- */
 (function(){
   var room = document.getElementById('tabRoom'), view = document.getElementById('viewRoom'); if(!room || !view) return;
