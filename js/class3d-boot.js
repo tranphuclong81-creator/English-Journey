@@ -76,7 +76,7 @@
       inst = window.C3D.open({ keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
-        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu(), quest: questKit(), play: playKit(),
+        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu(), quest: questKit(), play: playKit(),
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });

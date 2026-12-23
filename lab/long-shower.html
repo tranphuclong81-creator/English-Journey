@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>The Long Shower · bản xem thử</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap">
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#bfe9f5;color:#2b2440;font:700 18px "Baloo 2",system-ui,sans-serif;color-scheme:light}#m{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:20px;background:#bfe9f5;transition:opacity .4s}#m b{font-size:clamp(30px,7vw,46px);line-height:1.1;font-weight:800}#m i{display:block;width:190px;height:14px;border-radius:9px;background:#ffffffb0;overflow:hidden;margin-top:12px}#m i::after{content:"";display:block;width:45%;height:100%;border-radius:9px;background:#1f8f86;animation:g 1.2s ease-in-out infinite alternate}@keyframes g{to{transform:translateX(122%)}}#m button{font:inherit;font-size:22px;font-weight:800;color:#fff;background:#1f8f86;border:0;border-radius:999px;line-height:1.3;padding:16px 40px 11px;margin-top:14px;cursor:pointer;box-shadow:0 5px 0 #14655f}#m button:active{transform:translateY(3px);box-shadow:0 2px 0 #14655f}#m button:focus-visible{outline:3px solid #2b2440;outline-offset:3px}</style></head><body>
+<!-- Trang xem thử trên máy: mở thẳng phòng Writing 3D. Thêm ?teacher vào cuối địa chỉ để vào bằng quyền giáo viên (mở được trang viết ngay). -->
+<div id="m" role="status"><b>The Long Shower</b><span>Đang mở vòi sen…</span><i></i></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="../js/w3d/shower-voice.js"></script>
+<script>
+/* Mở bằng cách nhấp đúp (file://) thì trình duyệt không cho game đọc tệp giọng. Ở trang xem thử này ta phát thẳng tệp mp3 và nhảy tới đúng câu
+   (mp3 56 kb/s cố định: vị trí byte / 7000 = giây). Trên web không cần đoạn này. */
+if (location.protocol === 'file:') {
+  const key = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+  const au = new Audio(), dir = new URL('../audio/c3d/', location.href).href; let tab = (window.W3D_VOICE || {}).shower || null, cur = null, wait = null, n = 0, tm = 0, last = {}, src = '';
+  const off = c => { if (c && c.end) c.end(); }, fin = id => { if (id !== n) return; clearInterval(tm); au.pause(); const c = cur, q = wait; cur = wait = null; off(c); if (q && !cur) play(...q); };
+  const play = (o, v) => {
+    const id = ++n, a = v[1] / 7000, b = a + v[3] / 1000 + .05; cur = o; clearInterval(tm);
+    const go = () => { if (id !== n) return; au.currentTime = a; au.volume = 1; au.playbackRate = o.slow ? .78 : 1; au.play().then(() => { if (id !== n) return; if (o.start) o.start(); tm = setInterval(() => { if (au.currentTime >= b || au.ended) fin(id); }, 25); }, () => fin(id)); };
+    const f = dir + tab.p[v[0]]; au.onloadedmetadata = go; au.onerror = () => { src = ''; fin(id); }; if (src !== f) { src = f; au.src = f; } else go();
+  };
+  const hush = () => { n++; clearInterval(tm); au.pause(); const c = cur; cur = wait = null; off(c); };
+  /* Safari chỉ cho phát tiếng sau khi người dùng chạm: lần chạm đầu phát thử không tiếng để mở khóa */
+  const EV = ['mousedown', 'click', 'keydown', 'touchend'], open = () => { if (!tab) return; if (cur) { if (!au.paused) EV.forEach(e => removeEventListener(e, open, true)); return; } const id = n; src = dir + tab.p[0]; au.onloadedmetadata = au.onerror = null; au.src = src; au.volume = 0; au.play().then(() => { EV.forEach(e => removeEventListener(e, open, true)); if (id === n) au.pause(); }, () => { }); }; EV.forEach(e => addEventListener(e, open, true));
+  const player = K => {
+    const voice = (t, o) => { const v = tab && tab.k[key((o.r || 'n') + '|' + t)]; if (!v || !K.snd()) return; o = Object.assign({}, o); if (o.tap) { const z = performance.now(); o.slow = last.t === t && z - last.at < 9000 && !last.slow; last = { t, at: z, slow: o.slow }; } if (cur && o.queue) { wait = [o, v]; return; } const c = cur; cur = wait = null; off(c); play(o, v); };
+    return Object.create(K, { voice: { value: voice }, hush: { value: hush }, vprep: { value() { } }, vadd: { value(o) { tab = o; K.vadd(o); } } });
+  };
+  let F = null; Object.defineProperty(window, 'C3D_WRITE', { get: () => F, set(f) { F = K => f(player(K)); } }); if (window.speechSynthesis) speechSynthesis.speak = () => { };
+}
+</script>
+<script src="../js/class3d.js"></script>
+<script>
+(async () => {
+  const m = document.getElementById('m'), bad = t => { m.replaceChildren(); m.textContent = t; };
+  if (!window.THREE || !window.C3D) return bad('Chưa tải được phần 3D. Kiểm tra mạng rồi tải lại trang nhé.');
+  const wait = f => new Promise(ok => { const t0 = Date.now(); (function go() { if (f() || Date.now() - t0 > 20000) return ok(f()); setTimeout(go, 120); })(); });
+  try {
+    const teacher = /[?&]teacher\b/.test(location.search), focus = { state: () => ({ running: false, left: 1500, min: 25, done: false }), start() { }, pause() { }, week: () => 0 };
+    const c = window.__c = C3D.open({ demo: true, me: { id: teacher ? 'demo-t' : 'demo', name: teacher ? 'Teacher' : 'Student', owner: teacher }, owned: () => true, worn: 2, hood: 0, pet: 0, players: () => [], focus });
+    await wait(() => c.dbg && c.dbg.me && c.dbg.goRoom);
+    /* trình duyệt chỉ cho phát tiếng sau khi người dùng bấm: có nút này thì câu hỏi đầu tiên cũng nghe được */
+    const go = document.createElement('button'), t = m.querySelector('span'), bar = m.querySelector('i'), t0 = t.textContent; go.type = 'button'; go.textContent = 'Bắt đầu'; t.textContent = 'Bật loa để nghe giọng đọc nhé'; bar.replaceWith(go); go.focus();
+    await new Promise(ok => { go.onclick = ok; }); t.textContent = t0; go.replaceWith(bar); await c.dbg.goRoom(4);
+    if (c.dbg.rm !== 4) throw new Error('room');
+    m.style.opacity = 0; setTimeout(() => m.remove(), 450);
+  } catch (e) { console.error(e); bad('Chưa mở được. Tải lại trang nhé.'); }
+})();
+</script></body></html>
