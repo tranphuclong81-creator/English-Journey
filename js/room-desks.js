@@ -239,6 +239,13 @@
   }
   function pause(){ tick(); st.left = remaining(); st.running = false; save(); push(); draw(); }
   function setMode(m){ if(st.running) tick(); st.mode = m; st.running = false; st.pending = false; st.left = m === 'break' ? BREAK_() : FOCUS_(); note = ''; save(); if(st.seated) push(); draw(); }
+  /* cầu nối cho phòng 3D: dùng chung một đồng hồ nên giờ học không bị tính hai lần */
+  window.I8_FOCUS = {
+    start: function(m){ cfg.f = Math.max(10, Math.min(120, +m || cfg.f)); saveCfg(); setMode('focus'); start(); },
+    pause: function(){ if(st.running) pause(); },
+    state: function(){ return { running: st.running && st.mode === 'focus', left: remaining(), min: cfg.f, done: !!st.pending }; },
+    days: function(){ return dmOf(log, myBf); }
+  };
   function finish(){
     st.running = false; st.left = 0;
     if(st.mode === 'focus'){ var k0 = dayKey(); ses[k0] = (ses[k0] || 0) + 1; ls('i8-rm2-ses', ses); lastBook = 0; st.pending = true; note = ''; celebrate(); checkBadges(); try{ window.dispatchEvent(new CustomEvent('i8:focusdone', { detail: { day: k0, min: cfg.f, verified: Math.round(log[k0] || 0), n: ses[k0] } })); }catch(e){} var rt = $('rmTimer'); rt.classList.remove('party'); void rt.offsetWidth; rt.classList.add('party'); }

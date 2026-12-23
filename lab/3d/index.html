@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Giao tiếp 3D</title>
+<meta name="claude:search" content="Phòng học tiếng Anh 3D mùa Giáng sinh, nhiều người vào cùng lúc với nhân vật chibi. Học sinh đi lại bằng WASD hoặc cần điều khiển, thấy nhau di chuyển, vẫy chào, đập tay, chat chung, ngồi tự học có đồng hồ, xem bảng vinh danh tuần và đổi 45 trang phục có hiệu ứng. Giống trò chơi thế giới ảo dạng lớp học.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap">
+<style>html,body{height:100%;margin:0;background:#b3202c;color:#fff;font:700 18px "Baloo 2",system-ui,sans-serif;color-scheme:light}#m{display:grid;place-content:center;height:100%;text-align:center;padding:20px}</style></head><body>
+<p id="m">Đang mở lớp học Giáng sinh…</p>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/class3d.js"></script>
+<script>
+(async()=>{
+  if(!window.THREE||!window.C3D){document.getElementById('m').textContent='Chưa tải được phần 3D. Kiểm tra mạng rồi tải lại trang nhé.';return}
+  const use=n=>window.claude&&claude.use?Promise.race([claude.use(n).catch(()=>null),new Promise(r=>setTimeout(r,6000,null))]):Promise.resolve(null);
+  const [room,db,user]=await Promise.all(['room','db','user'].map(use));
+  let id='x'+Math.random().toString(36).slice(2,8),name='',owner=!user;
+  if(user){try{id=await user.id()||id}catch(e){}try{owner=!!await user.isOwner()}catch(e){}try{name=await user.name()||''}catch(e){}}
+  /* đồng hồ tự học của bản xem thử: chỉ lưu trên máy này */
+  const F={run:false,left:1500,min:25,last:0,done:false,wk:4320};
+  const tick=()=>{if(!F.run)return;const n=Date.now(),d=(n-F.last)/1000;F.last=n;F.left-=d;F.wk+=d;if(F.left<=0){F.run=false;F.left=0;F.done=true}};setInterval(tick,500);
+  const focus={state:()=>({running:F.run,left:Math.max(0,F.left),min:F.min,done:F.done}),start(m){F.min=m;F.left=m*60;F.run=true;F.done=false;F.last=Date.now()},pause(){tick();F.run=false},week:()=>F.wk};
+  /* số mẫu cho bảng vinh danh */
+  const mon=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+n*7);return d},k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const demo=[['An Nhiên',39,13.2,1420],['Bảo Khang',40,11.6,1510],['Chi Mai',32,9.4,980],['Đức Minh',8,8.1,1120],['Gia Hân',17,7.3,860],['Hải Đăng',30,6.2,640],['Khánh Vy',20,5.5,720],['Lâm Phong',43,4.1,390]].map(([n,ou,h,x],i)=>{const dm={};for(let w=0;w>-7;w--){const d=mon(w);for(let q=0;q<3;q++){dm[k(d)]=h*1200*(1+((i*3+w*-5)%4)*.12*(w?1:0));d.setDate(d.getDate()+1)}}return{id:'d'+i,name:n,dm,xp:{[k(mon(0))]:x,[k(mon(-1))]:Math.round(x*(.7+(i*7%5)*.12))},ou,hc:0,tone:i%3,hair:[3,0,2,0,1,0,3,0][i],hcol:i%4}});
+  document.getElementById('m').remove();
+  window.__c=C3D.open({demo:true,me:{id,name:name||(owner?'Thầy Long':'Em'),owner},owned:()=>true,worn:2,hood:0,players:()=>demo,focus,db,room});
+})();
+</script></body></html>
