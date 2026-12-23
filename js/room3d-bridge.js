@@ -1,9 +1,11 @@
 /* ---------- Phòng học 3D thay cho phòng pixel ----------
    Giữ nguyên các "cửa" mà phần còn lại của web đang gọi (ảnh trang phục, thú cưng, bảng xếp hạng),
-   nhưng ảnh lấy từ bộ nhân vật 3D (img/c3d-thumbs.webp: 45 trang phục + 10 thú cưng). */
+   nhưng ảnh lấy từ bộ nhân vật 3D (img/c3d-thumbs.webp: 45 trang phục; img/pets/thumbs.webp: thú cưng, mỗi hàng 8 con, con số 1 ở ô đầu). */
 (function(){
   var W = 138, H = 152, im = new Image(), ok = false;
   im.onload = function(){ ok = true; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} }; im.src = 'img/c3d-thumbs.webp';
+  var pim = new Image(), pok = false; pim.onload = function(){ pok = true; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} }; pim.src = 'img/pets/thumbs.webp';
+  function petCut(id){ var c = document.createElement('canvas'), x = c.getContext('2d'), i = (id | 0) - 1; c.width = 276; c.height = 304; if(pok && i >= 0) x.drawImage(pim, i % 8 * 276, (i / 8 | 0) * 304, 276, 304, 0, 0, 276, 304); return c; }
   function cut(i, k, w, h){ if(!ok) return null; var c = document.createElement('canvas'), x = c.getContext('2d'); k = Math.max(2, k || 2); c.width = w * k; c.height = h * k; x.imageSmoothingQuality = 'high'; var s = Math.min(c.width / W, c.height / H); x.drawImage(im, i % 10 * W, (i / 10 | 0) * H, W, H, (c.width - W * s) / 2, c.height - H * s, W * s, H * s); return c; }
   function skin(id, k){ id = id | 0; return cut(id < 0 || id > 44 ? 0 : id, k, 46, 50); }
   function vnDay(){ try{ return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Saigon' }); }catch(e){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } }
@@ -30,7 +32,7 @@
     setAv: function(a){ var l = [9].concat(a, 0); try{ localStorage.setItem('c3d-av', JSON.stringify(l)); }catch(e){} window.dispatchEvent(new CustomEvent('i8:av', { detail: l })); },
     setPortrait: function(id, x){ var a = AVT[id] = { o: x.o | 0, h: x.h | 0, im: new Image(), ok: false }; a.im.onload = function(){ a.ok = true; window.dispatchEvent(new CustomEvent('i8:avt', { detail: id })); }; a.im.src = x.i; },
     av: function(l){ return Array.isArray(l) && l.length === 7 && l[0] === 9 ? { tone: l[1] | 0, hair: l[2] | 0, hc: l[3] | 0, face: l[4] | 0, eye: l[5] | 0 } : null; }, curMap: function(){ return 'lounge'; }, hasMine: function(){ return true; }, ready: function(){ return ok; },
-    thumb: function(id, k){ return skin(id, k); }, thumbLook: function(raw, ou, hc, k, id){ var c = skin(ou, k); if(c && id) portrait(c, id, ou, hc); return c; }, petThumb: function(id, k){ return cut(44 + (id | 0), k, 96, 84) || document.createElement('canvas'); },
+    thumb: function(id, k){ return skin(id, k); }, thumbLook: function(raw, ou, hc, k, id){ var c = skin(ou, k); if(c && id) portrait(c, id, ou, hc); return c; }, petThumb: function(id){ return petCut(id); },
     hallRank: function(per){ var ps = (window.I8_HALL_DATA && I8_HALL_DATA.players()) || [], rows = ps.map(function(p){ return { p: p, v: val(p, per) }; }), rk = 0, pv = -1; rows.sort(function(a, b){ return b.v - a.v || (a.p.name > b.p.name ? 1 : -1); }); rows.forEach(function(r, i){ if(r.v !== pv){ rk = i + 1; pv = r.v; } r.rank = rk; }); return rows; },
     celebrate: function(){ if(window.C3D && C3D.inst && C3D.inst.dbg.me) C3D.inst.dbg.doShine(C3D.inst.dbg.me); },
     sitNear: function(){ return !!(window.C3D && C3D.inst); }

@@ -516,9 +516,9 @@
     top.appendChild(pv); top.appendChild(info); body.appendChild(top);
     var car = el('div', 'fs-car');
     PT.forEach(function(r){
-      var o = petUnlocked(r[3]), c = el('button', 'fs-card' + (r[3] === row[3] ? ' sel' : '') + (o ? '' : ' lock') + (r[3] === cur ? ' worn' : '')); c.type = 'button';
-      var th = el('div', 'fs-th'); if(ready){ try{ th.appendChild(I8_ISO.petThumb(r[3], 1)); }catch(e){} } if(!o) th.appendChild(el('span', 'wd-l', '🔒'));
-      c.appendChild(th); c.appendChild(el('div', 'fs-cn', r[1])); c.addEventListener('click', function(){ sgPet = r[3]; sgRender(); }); car.appendChild(c);
+      var o = petUnlocked(r[3]), c = el('button', 'fs-card' + (r[3] === row[3] ? ' sel' : '') + (r[3] === cur ? ' worn' : '')); c.type = 'button';
+      var th = el('div', 'fs-th'); if(ready){ try{ th.appendChild(I8_ISO.petThumb(r[3], 1)); }catch(e){} }
+      c.appendChild(th); c.appendChild(el('div', 'fs-cn', r[1])); var pz = el('small', null, o ? 'Đã sở hữu' : r[0] + ' XP'); pz.style.cssText = 'display:block;margin-top:2px;font-size:11px;font-weight:700;color:' + (o ? '#8fd6a8' : '#ffd979'); c.appendChild(pz); c.addEventListener('click', function(){ sgPet = r[3]; sgRender(); }); car.appendChild(c);
     });
     body.appendChild(car);
   }

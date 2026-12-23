@@ -19,7 +19,7 @@ R1("w.replaceChildren(el('h3','','Kiểu tóc'),","""const fg=el('div','grid fg'
   w.replaceChildren(el('h3','','Khuôn mặt'),fg,el('h3','','Màu mắt'),sw(EYC.map(c=>c[1]),'eye'),el('h3','','Kiểu tóc'),""")
 R1("w.querySelector('.grid')){w.querySelectorAll('.grid button')","w.querySelector('.grid:not(.fg)')){w.querySelectorAll('.grid:not(.fg) button')")
 E1("look.hc,look.pet|0]","look.hc,look.pet|0,look.face|0,look.eye|0]")
-E1("pet:num(l[5],0,10)|0}","pet:num(l[5],0,10)|0,face:num(l[6],0,11)|0,eye:num(l[7],0,7)|0}")
+E1("pet:num(l[5],0,PMAX)|0}","pet:num(l[5],0,PMAX)|0,face:num(l[6],0,11)|0,eye:num(l[7],0,7)|0}")
 E1("tone:p.tone|0,hair:p.hair|0,hc:p.hcol|0})","...(A.demo?{tone:p.tone|0,hair:p.hair|0,hc:p.hcol|0,face:p.face|0,eye:p.eye|0}:defLook(p.id)),...(p.av||{})})")
 E1("function closePan(){$('pan').hidden=true;panK=''}","function closePan(){$('pan').hidden=true;panK='';if(FD)FD.closed()}")
 E1("  for(const[k,a]of peers)if(!seen.has(k))","""  /* hai người giống hệt nhau: người vào sau tự đổi */
@@ -64,7 +64,6 @@ E1("if(ready&&!s.g)say(a,'Hello everyone!',1)","if(ready&&!s.g&&!gone(a))say(a,'
 R1("if(a.y>.02&&!a.sit&&a.vy){lz=1.1;rz=-1.1}","const wr=a.sit&&a.peer&&(a.bg||a.fend>Date.now()/1000);if(wr){rx=-.98+Math.sin(t*7+a.x)*.05;rz=-.3+Math.sin(t*2.3+a.z)*.1}if(a.y>.02&&!a.sit&&a.vy){lz=1.1;rz=-1.1}")
 R1("a.sit?-.1:0;","wr?.2:a.sit?-.1:0;")
 E1("const g=a.z<ZF+2.6&&Math.abs(a.x)<6.05?.2:0;","const g=!a.rm&&a.z<ZF+2.6&&Math.abs(a.x)<6.05?.2:0;")
-E1("const g=p.z<ZF+2.6&&Math.abs(p.x)<6.05?.2:0,f=t*","const g=!a.rm&&p.z<ZF+2.6&&Math.abs(p.x)<6.05?.2:0,f=t*")
 E1("m.root.visible=a.c.root.visible||a===me;","m.root.visible=a.c.root.visible||a===me&&!(FD&&FD.focus);")
 E1("for(const a of actors)if(!a.off)pose(a,dt,tt);else a.tag.style.visibility=a.bub.style.visibility='hidden';","for(const a of actors){const h=gone(a);if(a.fx&&a.fx.g)a.fx.g.visible=!h&&!(FD&&FD.focus);if(!h)pose(a,dt,tt);else a.tag.style.visibility=a.bub.style.visibility='hidden'}")
 E1("for(const f of anim)f(tt,dt);","if(rm)FD&&FD.step(dt,tt);else for(const f of anim)f(tt,dt);")
