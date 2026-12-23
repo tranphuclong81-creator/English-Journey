@@ -341,7 +341,7 @@ function crownTo(H,s,y){const t=s.tall,n=t?8:6,m=GOLDC[s.crown]?'metal':s.crown=
   if(m==='metal')H.as('velvet',M('crv',()=>new T.SphereGeometry(.24,22,10,0,TAU,0,PI/2)),t?'#8a1226':'#a3182f',0,y+.03,0,0,0,0,1,.62,1)}
 const ANIM={9:1,18:1,19:1,20:1,21:1,22:1,23:1,24:1,25:1,26:1,27:1,14:1,8:1,10:1};
 function chibi(o){ // o={skin,hood,tone,hair,hc}
-  const s=o.sk||SK.find(k=>k.id===o.skin)||SK[2],top=s.top==='hood'?HOOD[o.hood||0]:s.top,tone=SKINC[o.tone||0],hc=HAIRC[o.hc||0],shoe=s.shoe||'#3a2c3a',an=ANIM[s.id],lux=!!s.crown,dark=(c,l)=>'#'+new T.Color(c).offsetHSL(0,0,l).getHexString();
+  const s=o.sk||SK.find(k=>k.id===o.skin)||SK[2],top=s.top==='hood'?HOOD[o.hood||0]:s.top,tone=SKINC[o.tone||0],hc=o.hcx||HAIRC[o.hc||0],shoe=s.shoe||'#3a2c3a',an=ANIM[s.id],lux=!!s.crown,dark=(c,l)=>'#'+new T.Color(c).offsetHSL(0,0,l).getHexString();
   const ty=an?'fur':s.fur?'velvet':s.wool?'knit':lux||s.cape?'velvet':s.hoodie||s.scarf?'knit':s.id===28?'metal':'cloth',V=1.27;
   const root=new T.Group(),bodyG=new T.Group(),TG=new T.Group(),head=new T.Group(),P={};root.add(bodyG);bodyG.add(TG);TG.scale.y=V;
   const B=new Cut(ty),H=new Cut('cloth'),G=new Build(),HG=new Build();

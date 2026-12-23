@@ -104,9 +104,9 @@
   }
   /* phòng của em ở khu Communication và Lớp 9: điểm từng phần của tuần, việc còn lại; giờ học, huy hiệu, XP dùng chung */
   function meT(t, w){
-    var P = window.I8_PROG, A = window.I8_ACH, m = A ? A.mine() : { ach: {}, stats: {} }, x = window.I8_XPSTAT ? I8_XPSTAT.get() : {}, L = t.skills(w).slice(0, 6), D = due().length, todo = L.filter(function(q){ return !q.ok; }).map(function(q){ return { w: w, kind: 'trk', key: q.el, label: 'Làm ' + q.n + ' tuần ' + w }; }), days = [0, 0, 0, 0, 0, 0, 0];
+    var P = window.I8_PROG, A = window.I8_ACH, m = A ? A.mine() : { ach: {}, stats: {} }, x = window.I8_XPSTAT ? I8_XPSTAT.get() : {}, L = t.skills(w).slice(0, 6), D = due().length, todo = L.filter(function(q){ return !q.ok; }).map(function(q){ return { w: w, kind: 'trk', key: q.el, label: q.n + ' tuần ' + w }; }), days = [0, 0, 0, 0, 0, 0, 0];
     try{ if(P) days = P.days(w); }catch(e){} if(D) todo.push({ w: w, kind: 'words', key: 'words', label: 'Ôn ' + D + ' từ đến hạn' });
-    return { name: window.I8_MYNAME || '', sc: L.map(function(q){ return [q.n, q.p && q.p.d ? { main: q.p.n > 1 ? q.p.d + '/' + q.p.n : 'xong' } : null]; }), files: [], days: days, todo: todo, done: L.filter(function(q){ return q.ok; }).length, bad: A ? A.badges() : [], ach: m.ach, st: m.stats, xp: x.a || 0, xn: x.next || 0, xb: x.base || 0, lv: x.name || '', max: t.max() };
+    return { name: window.I8_MYNAME || '', sc: L.map(function(q){ return [q.n, q.sc ? { main: q.sc[0] + '/' + q.sc[1] } : q.p && q.p.d ? { main: q.p.n > 1 ? q.p.d + '/' + q.p.n : 'xong' } : null]; }), files: [], days: days, todo: todo, done: L.filter(function(q){ return q.ok; }).length, bad: A ? A.badges() : [], ach: m.ach, st: m.stats, xp: x.a || 0, xn: x.next || 0, xb: x.base || 0, lv: x.name || '', max: t.max() };
   }
   function hm(s){ return window.I8_PROG ? I8_PROG.hm(s) : Math.round(s / 60) + ' phút'; }
 

@@ -13,7 +13,7 @@ window.I8_TRACKS = (function(){
     skills: function(n){
       var Z = window.I8_GTZ, t = Z && Z.topic(n); if(!t) return []; var L = [], S = Z.state(n);
       if(S.voc) L.push({ k: 'vocab', n: 'Vocabulary', s: t, p: { d: S.voc[0], n: S.voc[1] }, ok: S.voc[0] >= S.voc[1], el: 'v' });
-      L.push({ k: 'listening', n: 'Listening', s: t, p: { d: S.ls[0], n: S.ls[1] || 1 }, ok: S.ls[1] > 0 && S.ls[0] / S.ls[1] >= .8, el: 'l' });
+      L.push({ k: 'listening', n: 'Listening', s: t, p: { d: S.ls[0], n: S.ls[1] || 1 }, ok: S.ls[1] > 0 && S.ls[0] / S.ls[1] >= .8, el: 'l', sc: S.ls[1] ? S.ls : null });
       L.push({ k: 'speaking', n: 'Speaking', s: t, p: { d: S.sp ? 1 : 0, n: 1 }, ok: !!S.sp, el: 's' }); return L;
     },
     open: function(n, k){ if(window.I8_GTZ) I8_GTZ.open(n, k); }, home: 'gt', mine: 'gt/class'
@@ -25,7 +25,7 @@ window.I8_TRACKS = (function(){
     max: function(){ var Z = window.I8_G9Z; return Z ? Z.weeks.length : 0; },
     skills: function(n){
       var Z = window.I8_G9Z; if(!Z) return [];
-      return Z.topics(n).map(function(t){ var s = SHORT[t.id] || [t.t.replace(/\s*\(.*$/, ''), 'writing']; return { k: s[1], n: s[0], s: t.vi, p: { d: t.done, n: t.n }, ok: t.ok, el: t.id }; });
+      return Z.topics(n).map(function(t){ var s = SHORT[t.id] || [t.t.replace(/\s*\(.*$/, ''), 'writing']; return { k: s[1], n: s[0], s: t.vi, p: { d: t.done, n: t.n }, ok: t.ok, el: t.id, sc: t.best }; });
     },
     open: function(n, id){ location.hash = '#g9/week-' + n + '/' + id; }, home: 'g9', mine: 'g9/class'
   });

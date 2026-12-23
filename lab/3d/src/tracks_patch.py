@@ -25,6 +25,9 @@ R("a.fend=num(s.f,0,1e11);", "a.tk=num(s.t,0,3)|0;a.fend=num(s.f,0,1e11);")
 R("if(a.lab!==t+lab){a.lab=t+lab;a.tag.replaceChildren(document.createTextNode(t));", "if(a.lab!==t+lab+a.tk){a.lab=t+lab+a.tk;a.tag.replaceChildren(document.createTextNode(t));if(a.tk&&!a.owner)a.tag.append(el('u','k'+a.tk,TKN[a.tk]));")
 R(".tag{position:absolute;", ".tag u{text-decoration:none;display:inline-block;margin-left:6px;border-radius:7px;padding:0 6px;font-size:11px;line-height:17px;color:#2b2440;background:#ffc53d}.tag .k2{background:#ff9dbb}.tag .k3{background:#5fdcab}.tag{position:absolute;")
 
+# 2b. nhân vật ngoài phố có màu tóc riêng (tóc bạc của ông cụ, cô hàng xóm)
+R("hc=HAIRC[o.hc||0],shoe=", "hc=o.hcx||HAIRC[o.hc||0],shoe=")
+
 # 3. trang ngoài cho đi tới một phòng (đổi khu ở cổng thì về sảnh)
 R("return{lite,here:()=>", "return{lite,go:async n=>{for(let i=0;i<100&&(!ready||moving);i++)await new Promise(r=>setTimeout(r,60));return goRoom(n)},here:()=>")
 
