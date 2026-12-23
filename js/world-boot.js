@@ -124,7 +124,7 @@
     doing: doing, here: here,
     /* khu đang học: mã, tên, góc luyện riêng; đổi khu thì mở lại cổng */
     track: function(){ return GATE ? GATE.id() : 'ielts'; }, trackName: function(){ return GATE ? GATE.name() : 'IELTS'; }, corner: function(){ var t = trk(); return t ? t.room : 8; }, T: trk, kho: TRK.kho,
-    gate: function(){ if(GATE) GATE.open({ again: 1 }); }, gated: function(){ return !!(GATE && GATE.isOpen()); }, landed: function(){ var L = land || []; land = null; L.forEach(function(f){ f(); }); },
+    gate: GATE ? function(){ GATE.open({ again: 1 }); } : null, gated: function(){ return !!(GATE && GATE.isOpen()); }, landed: function(){ var L = land || []; land = null; L.forEach(function(f){ f(); }); },
     docs: docs, me: me, hm: hm, task: function(t){ if(t.kind === 'trk'){ var q = trk(); if(q) q.open(t.w, t.key); return; } I8_WEEKMSG.go(t); },
     cur: function(){ var t = trk(); return t ? t.max() : window.CLS_CUR_WEEK || 1; }, skills: function(n){ var t = trk(); return t ? t.skills(n) : skills(n); }, open: function(n, d){ var t = trk(); if(t) t.open(n, d); else openSkill(n, d); }, books: books, book: book, write: write, prac: prac,
     name: 'Lớp của thầy Long', at: 5, on: [], lite: lite, setLite: setLite, owner: function(){ return owner; },
