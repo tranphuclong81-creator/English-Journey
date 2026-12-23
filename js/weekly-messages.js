@@ -73,7 +73,7 @@
     var n = 0;
     (function look(){
       var e = document.querySelector(sel);
-      if((!e || !e.offsetParent) && ++n < 25){ setTimeout(look, 120); return; }
+      var c = document.getElementById('content'); if((!e || !(e.offsetParent || (c && c.contains(e)))) && ++n < 25){ setTimeout(look, 120); return; }
       if(!e) return;
       var p = e; while(p){ if(p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
       var f = (t.kind === 'read' || t.kind === 'essay') ? (e.closest('section') || e) : e;

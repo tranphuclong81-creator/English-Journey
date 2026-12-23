@@ -113,6 +113,7 @@
     var words = (window.I8_WORDS || []).filter(function(d){ var k = String(d.at || '').slice(0, 10); try{ k = dk(new Date(d.at)); }catch(e){} return k >= lo && k <= hi; }).length;
     return { tk: tk, done: done, left: left, hasV: hasV, vSub: vSub, dueNow: dueNow, due: due, secs: secs, active: active, words: words };
   }
+  window.I8_WEEKDATA = function(w){ return window.I8_WEEKMSG ? { stat: weekStat(w), D: D, loaded: loaded } : null; };
   function weeklyCard(w, onGo){
     var WM = window.I8_WEEKMSG; if(!WM) return null;
     var S = weekStat(w), cur = window.CLS_CUR_WEEK || 1, past = w < cur;
