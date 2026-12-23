@@ -67,11 +67,13 @@
     var gc = document.querySelectorAll('#grHub .gr-cat'); if(gc.length && !$('grHub').dataset.fu){ $('grHub').dataset.fu = 1; gc[0].classList.add('fu-o'); }
     document.querySelectorAll('.wu-todo').forEach(function(t){ var n = t.querySelectorAll('.wu-go').length; if(n < 3 || t.dataset.fu) return; t.dataset.fu = 1; var b = el('button', 'fu-more', '+' + (n - 2) + ' more'); b.type = 'button'; b.addEventListener('click', function(){ t.classList.add('all'); b.remove(); }); t.appendChild(b); });
     var w = document.querySelector('.wrap'); if(w) B.style.setProperty('--fu-x', Math.round(w.getBoundingClientRect().left + parseFloat(getComputedStyle(w).paddingLeft)) + 'px');
-    var S = { tabRoad: 'This week', tabWords: 'Words', tabRoom: 'Study room', tabDocs: 'Files', tabAch: 'My progress' }; Object.keys(S).forEach(function(i){ var t = $(i), s = t && t.querySelector('span:not(.cnt)'); if(s && s.textContent !== S[i]) s.textContent = S[i]; });
+    var S = { tabRoad: 'This week', tabWords: 'Words', tabRoom: window.I8_WORLD ? '3D world' : 'Study room', tabDocs: 'Files', tabAch: 'My progress' }; Object.keys(S).forEach(function(i){ var t = $(i), s = t && t.querySelector('span:not(.cnt)'); if(s && s.textContent !== S[i]) s.textContent = S[i]; });
   }
   function route(){ var on = !road.hidden; B.classList.toggle('fu-home', on); if(!on) B.classList.remove('fu-in'); else { sig = ''; sel(null); } extras(); }
   window.addEventListener('hashchange', function(){ setTimeout(route, 0); });
   new MutationObserver(function(){ if(!road.hidden !== B.classList.contains('fu-home')) route(); }).observe(road, { attributes: true, attributeFilter: ['hidden'] });
+  /* thế giới 3D hỏi tiến độ từng kỹ năng và mở thẳng một phần */
+  window.I8_FU = { prog: prog, kind: kind, name: NAME, sel: sel };
   folds(); route(); setInterval(function(){ extras(); folds(); if(!road.hidden && !cur) draw(); }, 1500);
   window.addEventListener('resize', extras);
 })();

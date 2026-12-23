@@ -196,6 +196,8 @@
     sm.textContent = 'chuỗi ' + cur + ' ngày' + (cnt ? ' · ' + cnt + ' huy hiệu' : '');
   }
   try{ ['achCur', 'achCnt'].forEach(function(id){ var n = document.getElementById(id); if(n) new MutationObserver(achSum).observe(n, { childList: true, characterData: true, subtree: true }); }); }catch(e){}
+  /* phòng riêng trong thế giới 3D đọc cùng số liệu với trang này */
+  window.I8_PROG = { scores: scores, files: files, hm: hm, max: maxWeek, days: function(w){ var s = window.I8_DAYSECS ? window.I8_DAYSECS() : {}; return weekDays(w).map(function(k){ return s[k] || 0; }); } };
   render();
   setInterval(function(){ if(host.offsetParent) render(); }, 60000);
   window.addEventListener('hashchange', function(){ if(/achievements/.test(location.hash)) render(); });

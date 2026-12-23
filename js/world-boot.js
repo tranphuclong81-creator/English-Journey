@@ -1,0 +1,144 @@
+/* ---------- Thế giới 3D: cả trang web là một thế giới, mỗi mục là một nơi để tới ----------
+   Mở web IELTS là vào thẳng đây. Ngoại lệ, trang chạy như cũ: khu Lớp 9 và Communication; máy không có WebGL; địa chỉ có ?web.
+   Em bấm "Trang web kiểu cũ" thì máy nhớ lựa chọn đó, muốn quay lại thì bấm tab "3D world" (tên tab đặt ở js/focus-ui.js).
+   Tệp này nối thế giới với dữ liệu thật của trang: sổ từ, tuần học, và các trang có sẵn (mở ra thành màn hình phẳng ngay trước cảnh 3D). */
+(function(){
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function put(k, v){ try{ if(v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  function gl(){ try{ var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), x = g && g.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); return !!g; }catch(e){ return false; } }
+  var force = /[?&]world\b/.test(location.search), FLAT = 'i8-flat';
+  if(/[?&]web\b/.test(location.search) || !force && (/^(gt|g9)$/.test(get('i8-zone') || '') || /^#(gt|g9)(\/|$)/.test(location.hash)) || !gl()) return;
+  var H = document.documentElement, B = document.body, KEY = 'i8-world-lite', off = !force && get(FLAT) === '1';
+  function $(i){ return document.getElementById(i); }
+  function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
+  function pad(n){ return String(n).padStart(2, '0'); }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function words(){ return window.I8_WORDS || []; }
+  function due(){ var t = today(), now = Date.now(); return words().filter(function(d){ return d.stage < 5 && d.due && d.due <= t && !(d.due === t && d.retryAt && new Date(d.retryAt).getTime() > now); }); }
+  var owner = false; if(window.CLS_AUTH) CLS_AUTH.then(function(a){ owner = !!(a && a.isOwner); });
+  function lite(){ try{ return localStorage.getItem(KEY) === '1'; }catch(e){ return false; } }
+  function setLite(v){ try{ localStorage.setItem(KEY, v ? '1' : '0'); }catch(e){} if(window.C3D && C3D.inst) C3D.inst.lite(v); H.classList.toggle('w3-lite', v); W.on.forEach(function(f){ f('lite'); }); }
+
+  /* ---- trang có sẵn hiện thành màn hình phẳng, cảnh 3D đứng yên phía sau ---- */
+  var bar = el('div', 'w3-bar'), back = el('button', 'w3-back'), ttl = el('b', 'w3-ttl'), add = el('button', 'w3-add');
+  back.type = add.type = 'button'; back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span>Về thế giới 3D</span>';
+  add.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Thêm từ</span>';
+  bar.appendChild(back); bar.appendChild(ttl); bar.appendChild(add); B.appendChild(bar);
+  back.addEventListener('click', function(){ location.hash = '#room'; });
+  /* khung thêm từ tự đóng khi bấm ra ngoài, nên bấm nút lần nữa thì để nó đóng luôn */
+  var wasOpen = false; function panel(){ return document.querySelector('.vs-panel'); }
+  document.addEventListener('mousedown', function(){ var p = panel(); wasOpen = !!p && !p.hidden; }, true);
+  function word(){ if(wasOpen){ wasOpen = false; return; } if(window.I8_VSEARCH) I8_VSEARCH.open(); }
+  add.addEventListener('click', word);
+  var NAME = { practice: 'Khu tự luyện', docs: 'Thư viện', achievements: 'Phòng của em', words: 'Sổ từ vựng', grammar: 'Ngữ pháp', 'class': 'Lớp của Thầy', speakcheck: 'Chấm Speaking' };
+  function name(h){ var m = /^week-(\d+)/.exec(h); return m ? 'Tuần ' + m[1] : NAME[h.split('/')[0]] || 'Lộ trình'; }
+  var was = false, w0 = document.querySelector('.c3d-wait'); function emit(k, x){ W.on.forEach(function(f){ f(k, x); }); }
+  function route(){
+    if(off){ if(location.hash !== '#room') return; off = false; put(FLAT, null); H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); if(w0 && !up()) w0.hidden = false; slow(); }
+    var h = (location.hash || '').slice(1), flat = h !== 'room'; if(was && !flat) setTimeout(emit, 60, 'back'); was = flat; H.classList.toggle('w3-scr', flat); if(flat) ttl.textContent = name(h); B.classList.remove('dsb-open');
+    var host = $('c3dHost'); if(!host) return; host.style.zIndex = flat ? '-1' : '2147482000'; if(flat) host.style.display = ''; var wr = host.shadowRoot.getElementById('wrap'); if(wr) wr.classList.toggle('bk', flat);
+  }
+  window.addEventListener('hashchange', route);
+  /* rời thế giới 3D, về trang thường ngay tại chỗ (không tải lại trang) */
+  function stop(h){ off = true; was = false; if(ov) ov.shut(); H.classList.remove('w3', 'w3-scr', 'w3-lite', 'c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; location.hash = h; window.scrollTo(0, 0); }
+  function tap(c){ setTimeout(function(){ var b = document.querySelector(c); if(b) b.click(); }, 30); }
+  /* mạng chậm hoặc máy yếu: chờ 12 giây chưa vào được thì đưa sẵn lối về trang thường */
+  var esc = el('button', 'w3-esc', 'Lâu quá? Mở trang web kiểu cũ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', function(){ esc.hidden = true; stop('#week-' + W.week()); });
+  function up(){ var i = window.C3D && C3D.inst; return !!(i && i.dbg.FD); }
+  function slow(){ clearInterval(slowT); var n = 0; slowT = setInterval(function(){ if(off || up()){ clearInterval(slowT); esc.hidden = true; return; } if(location.hash === '#room' && ++n >= 12) esc.hidden = false; }, 1000); }
+
+  /* ---- 4 trò ôn tự do: mang khung trò chơi có sẵn ra trước cảnh 3D ---- */
+  var ov = null;
+  function free(i){
+    var box = $('freePlay'); if(!box || !window.I8_OPEN_FREE) return; if(ov) ov.shut();
+    var home = box.parentNode, next = box.nextSibling, o = el('div', 'w3-ov'), c = el('div', 'w3-card'); I8_OPEN_FREE(); c.appendChild(box); o.appendChild(c); B.appendChild(o);
+    var mo = new MutationObserver(function(){ if(box.hidden) o.shut(); }); mo.observe(box, { attributes: true, attributeFilter: ['hidden'] });
+    o.shut = function(){ mo.disconnect(); if(!box.hidden) box.querySelector('.gm-x').click(); home.insertBefore(box, next && next.parentNode === home ? next : null); o.remove(); ov = null; W.on.forEach(function(f){ f('free'); }); }; ov = o;
+    var t = c.querySelectorAll('.gm-tile')[i]; if(t) t.click();
+  }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && ov) ov.shut(); });
+
+  /* ---- bài của một tuần, và mở thẳng vào đúng bài đó ---- */
+  /* trang tuần gỡ các tuần khác ra khỏi trang khi đổi tuần, nên giữ sẵn cả 12 tuần từ lúc mở */
+  var WK = {}; for(var wi = 1; wi <= 12; wi++) if($('week' + wi)) WK[wi] = $('week' + wi);
+  function until(f, g){ var n = 0; (function go(){ if(f()) return setTimeout(g, 90); if(n++ < 80) setTimeout(go, 50); })(); }
+  function skills(n){
+    var box = WK[n], F = window.I8_FU; if(!box || !F) return [];
+    var L = [].map.call(box.querySelectorAll('details.skill[id]'), function(d){ var k = F.kind(d), p = null, c = d.querySelector('.sk-cam'); try{ p = F.prog(n, k); }catch(e){} return { k: k, n: F.name[k], s: c ? c.textContent.trim() : '', p: p, ok: !!p && p.d >= p.n, el: d }; });
+    [].forEach.call(box.children, function(d){ if(d.classList.contains('w4t-row')) L.push({ k: 'test', n: 'Test', s: '60 phút', x: 1, el: d }); else if(d.classList.contains('dv-card')) L.push({ k: 'video', n: 'Video', s: 'Bài giảng', x: 1, el: d }); }); return L;
+  }
+  function openSkill(n, d){ location.hash = '#week-' + n; until(function(){ var m = document.querySelector('.station.selected'); return m && +m.dataset.week === n && B.classList.contains('fu-home'); }, function(){ I8_FU.sel(d); }); }
+  /* khu tự luyện: chọn kỹ năng, rồi mở đúng cuốn hoặc đúng mục trong trang Luyện tập */
+  var HOST = { r: 'practiceHost', l: 'practiceHostL', w: 'practiceHostW' };
+  function books(sk){ return [].map.call(document.querySelectorAll('#' + HOST[sk] + ' .pr-card[data-act]'), function(c){ var b = c.querySelector('b'), d = c.dataset; return { act: d.act, bk: d.bk || '', n: (b ? b.firstChild.textContent : '').trim(), st: d.st || '' }; }).filter(function(b){ return /^(book|map|mcq|reflex)$/.test(b.act); }); }
+  var LAST = {}; /* mở lại đúng bài đang làm dở thì giữ nguyên chỗ đang làm */
+  function prac(sk, pick, key){
+    location.hash = '#practice'; until(function(){ return !$('viewPractice').hidden; }, function(){
+      var t = document.querySelector('.pr-skill [data-sk="' + sk + '"]'), host = $(HOST[sk]), n = 0; if(!t || !host) return; if(host.hidden || !t.classList.contains('on')) t.click();
+      setTimeout(function step(){ var c = pick && pick(host), b = [].filter.call(host.querySelectorAll('button'), function(x){ return /^\s*‹/.test(x.textContent); })[0]; if(b && !c && key && LAST[sk] === key){ c = b; n = 9; } else if(c) c.click(); else if(pick && b && n++ < 5){ b.click(); return setTimeout(step, 90); } if(key) LAST[sk] = key; setTimeout(function(){ (c && sk === 'w' || !c ? t : host).scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); }, 60); }, 160); });
+  }
+  function book(sk, o){ prac(sk, function(h){ return h.querySelector('.pr-card[data-act="' + o.act + '"]' + (o.bk ? '[data-bk="' + o.bk + '"]' : '')); }, o.act + o.bk); }
+  function write(t){ prac('w', function(){ return [].filter.call(document.querySelectorAll('#viewPractice .gp-sub .gp-st'), function(b){ return b.textContent.indexOf(t) >= 0; })[0]; }); }
+  window.addEventListener('i8:kho', function(){ setTimeout(emit, 50, 'kho'); }); window.addEventListener('i8:kho-close', function(){ setTimeout(emit, 50, 'kho'); });
+
+  /* ---- thư viện: đọc thẳng từ trang Tài liệu, thêm tài liệu ở đó là phòng này có ---- */
+  function docs(){ return [].map.call(document.querySelectorAll('#docsList .docs-skill'), function(s){ return { n: s.querySelector('.docs-sk').textContent.trim(), items: [].map.call(s.querySelectorAll('a.doc-card'), function(a){ return { t: a.querySelector('b').textContent.trim(), d: a.querySelector('.doc-tx span').textContent.trim(), ic: a.querySelector('.doc-ic').textContent.trim(), a: a }; }) }; }); }
+  /* ---- phòng của em: cùng số liệu với trang Tiến độ. Số mẫu chỉ có khi mở trang xem thử trên máy ---- */
+  var DEMO = null; if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) try{ DEMO = JSON.parse(sessionStorage.getItem('w3-demo')); }catch(e){}
+  function me(w){
+    var P = window.I8_PROG, q = window.I8_WEEKDATA && I8_WEEKDATA(w), S = q && q.stat, A = window.I8_ACH, m = A ? A.mine() : { ach: {}, stats: {} }, x = window.I8_XPSTAT ? I8_XPSTAT.get() : {}, todo = [], files = [], sc = [], days = [0, 0, 0, 0, 0, 0, 0], mx = P ? P.max() : W.cur();
+    try{ if(P){ sc = P.scores(w); days = P.days(w); for(var i = mx; i > 0; i--) P.files(i).forEach(function(f){ files.push(Object.assign({ w: i }, f)); }); } }catch(e){}
+    if(S){ todo = S.left.slice(); if(S.hasV && !S.vSub) todo.push({ w: w, kind: 'vx', key: 'vx', label: 'Bài tập từ vựng' }); if(S.dueNow) todo.push({ w: w, kind: 'words', key: 'words', label: 'Ôn ' + S.due + ' từ đến hạn' }); }
+    var o = { name: window.I8_MYNAME || '', sc: sc, files: files, days: days, todo: todo, done: S ? S.done.length : 0, bad: A ? A.badges() : [], ach: m.ach, st: m.stats, xp: x.a || 0, xn: x.next || 0, xb: x.base || 0, lv: x.name || '', max: mx };
+    if(DEMO){ var d = DEMO; o.demo = 1; o.name = o.name || d.name; o.sc = o.sc.map(function(s, i){ return [s[0], s[1] || (d.sc[w] || [])[i] || null]; }); if(!days.some(function(v){ return v > 600; })) o.days = (d.days[w] || days); if(!o.xp){ o.xp = d.xp; o.xn = d.xn; o.xb = d.xb; } o.st = Object.assign({}, o.st, d.st); o.ach = Object.assign({}, d.ach, o.ach); }
+    return o;
+  }
+  function hm(s){ return window.I8_PROG ? I8_PROG.hm(s) : Math.round(s / 60) + ' phút'; }
+
+  var W = window.I8_WORLD = {
+    docs: docs, me: me, hm: hm, task: function(t){ I8_WEEKMSG.go(t); },
+    cur: function(){ return window.CLS_CUR_WEEK || 1; }, skills: skills, open: openSkill, books: books, book: book, write: write, prac: prac,
+    name: 'Thế giới IELTS', at: 5, on: [], lite: lite, setLite: setLite, owner: function(){ return owner; },
+    words: words, due: due, /* tuần đang học: tuần này chưa có bài thì lấy tuần mới nhất đã có bài */
+    week: function(){ var c = window.CLS_CUR_WEEK || 1; for(var n = c; n > 0; n--) if(WK[n]) return n; return c; },
+    /* tuần n đã làm được bao nhiêu phần bài */
+    prog: function(n){ try{ var w = window.I8_WEEKDATA && I8_WEEKDATA(n); if(!w) return null; var s = w.stat, d = s.done.length, k = s.tk.length; if(s.hasV){ k++; if(s.vSub) d++; } return { d: d, n: k }; }catch(e){ return null; } },
+    today: function(){ var t = today(); return words().filter(function(d){ return String(d.at || '').slice(0, 10) === t || (d.at && new Date(d.at).toDateString() === new Date().toDateString()); }).length; },
+    once: function(k){ try{ if(localStorage.getItem('i8-world-' + k)) return false; localStorage.setItem('i8-world-' + k, '1'); }catch(e){} return true; },
+    exit: function(){ put(FLAT, '1'); stop('#week-' + W.week()); },
+    /* 3D hỏng giữa chừng: lần này dùng trang thường, lần sau mở web vẫn thử lại */
+    fail: function(){ esc.hidden = true; stop('#week-' + W.week()); },
+    page: function(h){ location.hash = '#' + h; }, word: word, free: free,
+    review: function(){ var b = $('rvStart'); if(b && !b.disabled){ b.click(); return true; } return false; },
+    menu: function(){
+      var M = [{ t: owner ? 'Bài mới nộp' : 'Bài Thầy đã chữa', f: function(){ tap('.fb-bell'); } }], sp = $('tabSpk');
+      if(owner) M.push({ t: 'Lớp của Thầy', f: function(){ W.page('class'); } }, { t: 'Nhắn cả lớp', f: function(){ tap('.nt-btn'); } });
+      if(sp && !sp.hidden) M.push({ t: 'Chấm Speaking', f: function(){ W.page('speakcheck'); } });
+      if(window.I8_G9) M.push({ t: 'Sang khu Lớp 9', f: function(){ stop('#g9'); } }); if(window.I8_GT) M.push({ t: 'Sang Communication', f: function(){ stop('#gt'); } });
+      return M.concat([{ t: 'Chế độ nhẹ: ' + (lite() ? 'bật' : 'tắt'), f: function(b){ var v = !lite(); setLite(v); b.lastChild.textContent = 'Chế độ nhẹ: ' + (v ? 'bật' : 'tắt'); } }]);
+    }
+  };
+  window.addEventListener('i8:words', function(){ W.on.forEach(function(f){ f('words'); }); });
+  new MutationObserver(function(){ var on = B.classList.contains('rv-focus'); if(on !== W.busy){ W.busy = on; W.on.forEach(function(f){ f(on ? 'review' : 'reviewed'); }); } }).observe(B, { attributes: true, attributeFilter: ['class'] });
+
+  if(w0){ w0.querySelector('b').textContent = W.name; w0.querySelector('span').textContent = 'Đang mở cổng…'; w0.style.background = '#2a8fb8'; }
+  var st = el('style'); st.textContent =
+    '.w3-bar{display:none}.w3-esc{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483300;min-height:52px;border:0;border-radius:18px;padding:8px 24px;font:800 17px/1.2 "Baloo 2",system-ui,sans-serif;color:#2b2440;background:#ffc53d;box-shadow:0 4px 0 #2b244040;white-space:nowrap;cursor:pointer}.w3-esc[hidden]{display:none}'
+  + 'html.c3d-on body>.ach-modal,html.c3d-on body>.fb-toast,html.c3d-on body>.fb-panel,html.c3d-on body>.nt-panel{z-index:2147483200!important}html.c3d-on body>.nt-ov{z-index:2147483250!important}'
+  + 'html.w3-scr{background:#2a8fb8!important}html.w3-scr body{background:none!important}html.w3-scr body::before,html.w3-scr body::after,html.w3-scr .bg-gym{display:none!important}'
+  + 'html.w3-scr .dsb,html.w3-scr .dsb-burger,html.w3-scr .dsb-scrim,html.w3-scr nav.tabs,html.w3-scr header.top,html.w3-scr .hype,html.w3-scr .vs-btn,html.w3-scr .theme-btn,html.w3-scr .skin-btn,html.w3-scr #zoneSw,html.w3-scr .dp-gstreak,html.w3-scr body.dash .wrap::before{display:none!important}'
+  + 'html.w3-scr .fb-bell{top:13px;right:148px}html.w3-scr .nt-btn{top:13px;right:204px}@media(max-width:640px){html.w3-scr .nt-btn{display:none}}'
+  + 'html.w3-scr body>.wrap,html.w3-scr body.dash>.wrap{max-width:1180px!important;margin:78px auto 40px!important;padding:24px clamp(14px,2.6vw,34px) 60px!important;background:var(--d-bg,var(--bg,#fffaf0));border-radius:28px;box-shadow:0 10px 0 #1b244030,0 30px 60px #1b244040;min-height:calc(100vh - 130px);animation:w3In .32s cubic-bezier(.2,.9,.3,1.1)}'
+  + '@keyframes w3In{from{transform:translateY(26px) scale(.985);opacity:0}}html.w3-scr body>.wrap{animation-fill-mode:backwards}'
+  + 'html.w3-scr .w3-bar{display:flex;position:fixed;left:14px;right:14px;top:12px;z-index:88;align-items:center;gap:10px;pointer-events:none;font:700 16px/1.2 "Baloo 2",system-ui,sans-serif;color:#2b2440}'
+  + '.w3-bar>*{pointer-events:auto}.w3-bar button{display:flex;align-items:center;gap:7px;min-height:48px;border:0;border-radius:18px;padding:6px 18px 6px 12px;font:inherit;font-weight:800;color:#2b2440;background:#fffaf0;box-shadow:0 4px 0 #2b244030;cursor:pointer}.w3-bar button:active{transform:translateY(2px);box-shadow:0 2px 0 #2b244030}.w3-bar button:focus-visible{outline:3px solid #2b2440;outline-offset:2px}'
+  + '.w3-bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.w3-bar .w3-add{background:#ffc53d;margin-left:auto}.w3-ttl{background:#fffaf0;border-radius:18px;padding:12px 18px;box-shadow:0 4px 0 #2b244030}'
+  + 'html.c3d-on body>.vs-panel,html.c3d-on body>#rv{z-index:2147483200!important}.w3-ov{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;padding:14px;background:#16263c66}html.w3-scr .vs-panel{top:72px;z-index:95}'
+  + '.w3-card{width:min(760px,100%);max-height:calc(100vh - 28px);overflow-y:auto;border-radius:26px;background:var(--surface,#fff);box-shadow:0 10px 0 #1b244040}.w3-card .gm-box{margin:0!important;border-radius:26px!important}'
+  + 'html.c3d-on body.rv-focus #rv{inset:0!important;margin:auto!important;width:min(780px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 28px);padding:20px clamp(16px,4vw,40px) 26px!important;border-radius:26px!important;box-shadow:0 10px 0 #1b244040,0 0 0 200vmax #16263c66}'
+  + '@media(max-width:640px){.w3-bar .w3-ttl{display:none}html.w3-scr body>.wrap,html.w3-scr body.dash>.wrap{margin:70px 0 0!important;border-radius:24px 24px 0 0;padding-inline:12px!important}}';
+  document.head.appendChild(st);
+  if(off) return;
+  H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); slow();
+  if(!location.hash || location.hash === '#world') location.hash = '#room'; else route();
+})();
