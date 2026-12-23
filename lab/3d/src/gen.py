@@ -179,7 +179,7 @@ wrap.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tag
 const T=window.THREE,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),clamp=T.MathUtils.clamp;
 %s
 %s
-return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,dbg}}
+return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;hush();host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,dbg}}
 return{open(A){if(inst){inst.show();return inst}return inst=mount(A)},get inst(){return inst}}})();
 """%(css.replace('\\','\\\\').replace('`','\\`'),html,js,extra)
 open('/home/claude/english-journey/js/class3d.js','w',encoding='utf8').write(out)

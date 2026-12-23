@@ -9,7 +9,7 @@
   function hv(p, per){ var r = rank(per).filter(function(x){ return x.p.id === p.id; })[0]; return r ? r.v : 0; }
   function rank(per){ try{ return I8_ISO.hallRank(per) || []; }catch(e){ return []; } }
   function fmtH(sec){ sec = Math.round(sec || 0); if(sec < 3600) return Math.round(sec / 60) + ' phút'; var h = sec / 3600; return h >= 10 ? Math.round(h) + ' giờ' : (Math.round(h * 10) / 10) + ' giờ'; }
-  function avatar(p, k){ try{ if(window.I8_ISO && I8_ISO.ready()){ var c = I8_ISO.thumbLook(p.lk, p.ou | 0, p.hc | 0, k || 2); if(c){ c.className = 'hl-av'; return c; } } }catch(e){} var s = el('span', 'rk-av', (p.name || '?').trim().slice(0, 2).toUpperCase()); return s; }
+  function avatar(p, k){ try{ if(window.I8_ISO && I8_ISO.ready()){ var c = I8_ISO.thumbLook(p.lk, p.ou | 0, p.hc | 0, k || 2, p.id); if(c){ c.className = 'hl-av'; return c; } } }catch(e){} var s = el('span', 'rk-av', (p.name || '?').trim().slice(0, 2).toUpperCase()); return s; }
   function build(){
     if(ov) return;
     ov = el('div', 'fs-ov hl-ov'); ov.hidden = true;

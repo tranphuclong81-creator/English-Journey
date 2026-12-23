@@ -36,9 +36,9 @@
   /* đổi đồ, mua đồ, đổi thú cưng ở web: nhân vật 3D đổi theo ngay */
   window.addEventListener('i8:outfit', function(){ setTimeout(function(){ if(inst && inst.sync && O) inst.sync({ skin: worn(), hood: O.hood(), pet: pet() }); }, 0); });
   function menu(){
-    var m = [{ t: 'Cửa hàng', f: function(){ stage('skin'); } }, { t: 'Thú cưng', f: function(){ stage('pet'); } }, { t: 'Điểm danh', f: function(){ stage('board'); } }];
-    if(!own) m.push({ t: 'Thành tích', f: function(){ if(window.I8_HALL) I8_HALL.open('wall'); } });
-    m.push({ t: 'Video lớp', f: function(){ if(window.I8_TV) I8_TV(); } });
+    var m = [{ t: 'Cửa hàng', x: 1, f: function(){ stage('skin'); } }, { t: 'Thú cưng', x: 1, f: function(){ stage('pet'); } }, { t: 'Điểm danh', x: 1, f: function(){ stage('board'); } }];
+    if(!own) m.push({ t: 'Thành tích', x: 1, f: function(){ if(window.I8_HALL) I8_HALL.open('wall'); } });
+    m.push({ t: 'Video lớp', x: 1, f: function(){ if(window.I8_TV) I8_TV(); } });
     if(window.I8_SND && I8_SND.set) m.push({ t: 'Nhạc nền: ' + (I8_SND.prefs().music ? 'bật' : 'tắt'), f: function(b){ var on = !I8_SND.prefs().music; I8_SND.set('music', on); b.lastChild.textContent = 'Nhạc nền: ' + (on ? 'bật' : 'tắt'); } });
     return m;
   }
@@ -54,10 +54,18 @@
       var au = r[2] || {}; own = !!au.isOwner; O = window.I8_OUTFIT; var mine = players().filter(function(p){ return p.mine; })[0], name = String(window.I8_MYNAME || '').trim() || (own ? 'Thầy Long' : mine && mine.name) || 'Em';
       document.documentElement.classList.add('c3d-on');
       inst = window.C3D.open({ keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
+        onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
+        duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
         addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, busy: layer, menu: menu(),
         shop: function(id){ stage('skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
     }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); alertBox('Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
+  }
+  /* gửi ảnh chân dung nhỏ của em (khoảng 5 KB) để bảng xếp hạng hiện đúng mặt; chỉ gửi khi em đổi đồ hoặc đổi mặt */
+  function portrait(au, c, s){
+    if(!au.db || !au.myId) return; var x = { o: O.worn() | 0, h: O.hood() | 0, i: '' }, k = s + '|' + x.o + '|' + x.h; try{ if(localStorage.getItem('c3d-avs') === k) return; }catch(e){}
+    var t = document.createElement('canvas'); t.width = 104; t.height = 114; var g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 104, 114); x.i = t.toDataURL('image/webp', .82); if(!/^data:image\/(webp|png)/.test(x.i)) return;
+    Promise.resolve(au.db.collection('avt').doc(au.myId).set(x)).then(function(){ try{ localStorage.setItem('c3d-avs', k); }catch(e){} if(window.I8_ISO && I8_ISO.setPortrait) I8_ISO.setPortrait(au.myId, x); }).catch(function(){});
   }
   function alertBox(t){ var b = document.createElement('div'); b.setAttribute('role', 'alert'); b.textContent = t; b.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#8f1d2c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:14px;z-index:99999;max-width:90vw'; document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 5000); }
   var st = document.createElement('style'); st.textContent = 'html.c3d-on{overflow:hidden}html.c3d-on body>*:not(#c3dHost):not(.fs-ov):not(.tv-ov):not(.qs-toast){visibility:hidden!important}html.c3d-on .fs-ov,html.c3d-on .tv-ov,html.c3d-on .qs-toast{z-index:2147483100!important}'

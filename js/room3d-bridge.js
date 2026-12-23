@@ -11,12 +11,26 @@
   function wk(t){ var a = t.split('-'), d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); return shift(t, -((d.getUTCDay() + 6) % 7)); }
   function val(p, per){ var dm = p.dm || {}, t = vnDay(), wn = wk(t), pw = shift(wn, -7), v = 0; Object.keys(dm).forEach(function(k){ var x = +dm[k] || 0; if(per === 'all') v += x; else if(per === 'month'){ if(k.slice(0, 7) === t.slice(0, 7) && k <= t) v += x; } else if(per === 'last'){ if(k >= pw && k < wn) v += x; } else if(k >= wn && k <= t) v += x; }); return per === 'all' && !v ? (p.hr || 0) : v; }
   function none(){}
+  /* ảnh chân dung do chính máy của em chụp trong phòng 3D (đúng mặt, tóc, màu da): avt/{id} = { o: trang phục, h: màu hoodie, i: ảnh nhỏ }.
+     Chưa có ảnh, hoặc em vừa đổi đồ ngoài web, thì vẫn dùng ảnh trang phục chung. Chỉ tải khi mở bảng xếp hạng. */
+  var AVT = {}, asked = false;
+  function put(c, a){ var x = c.getContext('2d'), s = Math.min(c.width / a.im.naturalWidth, c.height / a.im.naturalHeight), w = a.im.naturalWidth * s, h = a.im.naturalHeight * s; x.clearRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(a.im, (c.width - w) / 2, c.height - h, w, h); }
+  function portrait(c, id, ou, hc){
+    var fit = function(){ var a = AVT[id]; return a && a.ok && a.o === (ou | 0) && (a.o !== 2 || a.h === (hc | 0)) ? a : null; };
+    if(fit()){ put(c, fit()); return; }
+    window.addEventListener('i8:avt', function on(e){ if(e.detail !== id) return; window.removeEventListener('i8:avt', on); if(fit()) put(c, fit()); });
+    if(asked) return; asked = true;
+    Promise.resolve(window.CLS_AUTH).then(function(au){ return au && au.db && au.db.collection('avt').get(); }).then(function(s){
+      (s && s.docs || []).forEach(function(d){ var x = d.data() || {}, u = String(x.i || ''); if(!/^data:image\/(webp|png);base64,/.test(u) || u.length > 60000) return; var a = AVT[d.id] = { o: x.o | 0, h: x.h | 0, im: new Image(), ok: false }; a.im.onload = function(){ a.ok = true; window.dispatchEvent(new CustomEvent('i8:avt', { detail: d.id })); }; a.im.src = u; });
+    }).catch(function(){ asked = false; });
+  }
   window.I8_ISO = {
     mount: none, update: none, setPreview: none, look: function(){ try{ var l = JSON.parse(localStorage.getItem('c3d-av') || 'null'); return Array.isArray(l) && l.length === 7 ? l : null; }catch(e){ return null; } },
     /* gương mặt trong phòng 3D: [9, da, tóc, màu tóc, mặt, mắt, 0], lưu chung ô lk của lớp để cả lớp thấy và không ai trùng ai */
     setAv: function(a){ var l = [9].concat(a, 0); try{ localStorage.setItem('c3d-av', JSON.stringify(l)); }catch(e){} window.dispatchEvent(new CustomEvent('i8:av', { detail: l })); },
+    setPortrait: function(id, x){ var a = AVT[id] = { o: x.o | 0, h: x.h | 0, im: new Image(), ok: false }; a.im.onload = function(){ a.ok = true; window.dispatchEvent(new CustomEvent('i8:avt', { detail: id })); }; a.im.src = x.i; },
     av: function(l){ return Array.isArray(l) && l.length === 7 && l[0] === 9 ? { tone: l[1] | 0, hair: l[2] | 0, hc: l[3] | 0, face: l[4] | 0, eye: l[5] | 0 } : null; }, curMap: function(){ return 'lounge'; }, hasMine: function(){ return true; }, ready: function(){ return ok; },
-    thumb: function(id, k){ return skin(id, k); }, thumbLook: function(raw, ou, hc, k){ return skin(ou, k); }, petThumb: function(id, k){ return cut(44 + (id | 0), k, 96, 84) || document.createElement('canvas'); },
+    thumb: function(id, k){ return skin(id, k); }, thumbLook: function(raw, ou, hc, k, id){ var c = skin(ou, k); if(c && id) portrait(c, id, ou, hc); return c; }, petThumb: function(id, k){ return cut(44 + (id | 0), k, 96, 84) || document.createElement('canvas'); },
     hallRank: function(per){ var ps = (window.I8_HALL_DATA && I8_HALL_DATA.players()) || [], rows = ps.map(function(p){ return { p: p, v: val(p, per) }; }), rk = 0, pv = -1; rows.sort(function(a, b){ return b.v - a.v || (a.p.name > b.p.name ? 1 : -1); }); rows.forEach(function(r, i){ if(r.v !== pv){ rk = i + 1; pv = r.v; } r.rank = rk; }); return rows; },
     celebrate: function(){ if(window.C3D && C3D.inst && C3D.inst.dbg.me) C3D.inst.dbg.doShine(C3D.inst.dbg.me); },
     sitNear: function(){ return !!(window.C3D && C3D.inst); }
