@@ -549,7 +549,7 @@ async function warm(on){const lk=K.look,rt=new T.WebGLRenderTarget(24,16),L=figh
 const lookOf=p=>({skin:p.ou|0,hood:p.hc|0,tone:p.tone|0,hair:p.hair|0,hc:p.hcol|0,face:p.face|0,eye:p.eye|0,...(p.av||{})});
 const xpOf=p=>{const x=p.xp||{};let m=0;for(const k in x)m=Math.max(m,+x[k]||0);return m};
 /* ba đối thủ máy để đấu tập, mỗi bạn một mức */
-const BOTS=[{id:'b1',name:'Bống',lv:'Dễ',ou:20,hair:2,hcol:2,face:7,eye:1,ai:{acc:.5,a:4.5,b:10.5}},{id:'b2',name:'Tí Sét',lv:'Vừa',ou:30,hair:0,hcol:1,face:4,eye:5,tone:1,ai:{acc:.68,a:2.6,b:7.8}},{id:'b3',name:'Boss Kai',lv:'Khó',ou:8,hair:0,hcol:0,face:10,eye:4,ai:{acc:.87,a:1.8,b:5.2}}];
+const BOTS=[{id:'b1',name:'Thầy Long',lv:'Dễ',ou:20,hair:2,hcol:2,face:7,eye:1,ai:{acc:.5,a:4.5,b:10.5}},{id:'b2',name:'Thầy Long',lv:'Vừa',ou:30,hair:0,hcol:1,face:4,eye:5,tone:1,ai:{acc:.68,a:2.6,b:7.8}},{id:'b3',name:'Thầy Long',lv:'Khó',ou:8,hair:0,hcol:0,face:10,eye:4,ai:{acc:.87,a:1.8,b:5.2}}];
 function challenge(){const pk=A.pk||{},bal=pk.bal?pk.bal():0,Pl=pk.tap?BOTS:(A.players()||[]).filter(p=>!p.mine).slice(0,12),b=K.pan('pk','Thách đấu PK');b.replaceChildren();b.classList.add('pkp');
   if(!Pl.length){b.append(el('p','','Chưa có bạn nào để thách đấu.'));return}if(!sel||!Pl.some(p=>p.id===sel))sel=Pl[pk.tap?1:0].id;
   b.append(el('h3','','Đối thủ'));const g=el('div','pko');Pl.forEach(p=>{const e=el('button',p.id===sel?'on':'');e.type='button';e.setAttribute('aria-pressed',p.id===sel);const c=el('canvas');e.append(c,el('b','',p.name));if(p.lv)e.append(el('i','',p.lv));e.onclick=()=>{sel=p.id;g.querySelectorAll('button').forEach(q=>{q.classList.toggle('on',q===e);q.setAttribute('aria-pressed',q===e)})};g.append(e);p.c0=c});b.append(g);

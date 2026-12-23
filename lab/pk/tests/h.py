@@ -9,7 +9,7 @@ def serve(p0=8600):
         except OSError: continue
     threading.Thread(target=srv.serve_forever,daemon=True).start(); return p
 def prep():
-    s=open('/home/claude/english-journey/js/class3d.js',encoding='utf8').read(); i=s.index("return{lite,show(){shown=true;"); s=s[:i]+"window.__ev=q=>eval(q);\n"+s[i:]; open('/tmp/pk/site/js/class3d.js','w',encoding='utf8').write(s)
+    s=open('/home/claude/english-journey/js/class3d.js',encoding='utf8').read(); i=s.index("return{lite,"); s=s[:i]+"window.__ev=q=>eval(q);\n"+s[i:]; open('/tmp/pk/site/js/class3d.js','w',encoding='utf8').write(s)
 class H:
     def __init__(s,files,size=(1280,720)):
         import subprocess; subprocess.run(['python3','/tmp/pk/mk.py','/tmp/pk/site/js/pk.js',*files],check=True); subprocess.run(['node','--check','/tmp/pk/site/js/pk.js'],check=True)
