@@ -6,5 +6,5 @@ base=dict(me=dict(look=dict(A2),name='Em'),stake=30,mode='mix'); T=0
 for i in range(int(sys.argv[2]) if len(sys.argv)>2 else 14):
     sk=[5,7,9,11,13,14,20,24,27,30,33,36,40,41,44,2,0,1][i%18]; op=dict(look=dict(B2,skin=[8,10,12,15,16,18,19,21,22,23,25,26,28,29,31,34,35,37][i%18]),name='Bạn',ai=dict(acc=[.7,1,0,.5][i%4],a=2,b=6)); me=dict(look=dict(A2,skin=sk),name='Em')
     my=[[[1,1.5],[1,2],[0,2],[1,3]],[[0,1]],[[1,2]],[[-1,0]],[[1,1],[-1,0],[0,3]]][i%5]
-    r=g.pg.evaluate("o=>play(o)",dict(base,me=me,op=op,seed=100+i,my=my,mode='voc' if i%3==2 else 'mix',**{'from':18.5})); T+=1; print(i,sk,r['q'],r['hp'],r['win'],r['h2'],r['xp'],r['kinds'],[e for e in g.err][:3],flush=True); g.err.clear(); assert len(set(r['ids']))==len(r['ids']); assert r['st']=='end'
+    r=g.pg.evaluate("o=>play(o)",dict(base,me=me,op=op,seed=100+i,my=my,mode=['mix','voc','com','g9'][i%4],**{'from':18.5})); T+=1; print(i,sk,r['q'],r['hp'],r['win'],r['h2'],r['xp'],r['kinds'],[e for e in g.err][:3],flush=True); g.err.clear(); assert len(set(r['ids']))==len(r['ids']); assert r['st']=='end'
 g.close()

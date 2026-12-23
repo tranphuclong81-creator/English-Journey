@@ -24,8 +24,16 @@ for v in VOC:
 for k,(a,l) in V.items():
     if k.startswith('l:'): putv(k,VA[int(a*24000):int((a+l)*24000)].copy())
 enc(np.concatenate(X),24000,'pk-voice',6)
+# câu nghe mới: tệp riêng, chỉ tải khi trận có câu nghe
+H=[np.zeros(2400)]; t=.1; X=H; B2=json.load(open('/tmp/pk/bank2.json',encoding='utf8'))+json.load(open('/tmp/pk/bank3.json',encoding='utf8'))
+for q in B2:
+    if q['k']!='hear' and not q.get('say'): continue
+    a=np.load(f"/tmp/pk/au/h/{q['id']}.npy").astype(float); m=np.abs(a)>.012; a=a*(10**(-19/20)/np.sqrt(np.mean(a[m]**2))); a=np.tanh(a*1.1)/1.1; n=int(.006*24000); a[:n]*=np.linspace(0,1,n); e=int(.03*24000); a[-e:]*=np.linspace(1,0,e); snd['l:'+q['id']]=['pk-hear',round(t,3),round(len(a)/24000,3)]; H.append(a); H.append(np.zeros(2880)); t+=len(a)/24000+.12
+enc(np.concatenate(H),24000,'pk-hear',7)
 m=np.load('/tmp/pk/au/music.npy'); N=int(.3*44100); enc(np.concatenate([m[-N:],m,m[:N*2]]),44100,'pk-music',5)
 Q=[]
-for q in bank():
-    q={k:v for k,v in q.items() if k not in('say','vo','p','ipa')}; Q.append(q)
-open(OUT+'/js/pk-data.js','w',encoding='utf8').write('/* ---------- Câu hỏi võ đài PK: từ vựng tuần 1, 2 và vài câu 4 kỹ năng (tệp dựng tự động từ lab/pk/bank.py) ---------- */\nwindow.I8_PK_DATA='+json.dumps(dict(q=Q,snd=snd,loop=round(len(m)/44100,4)),ensure_ascii=False,separators=(',',':'))+';\n'); print('câu hỏi',len(Q),os.path.getsize(OUT+'/js/pk-data.js')//1024,'KB')
+for q in bank()+B2:
+    q={k:v for k,v in q.items() if k not in('say','vo','p','ipa','aud','lv')}
+    if 'al' in q: snd['l:'+q['id']]=snd[q.pop('al')]
+    Q.append(q)
+open(OUT+'/js/pk-data.js','w',encoding='utf8').write('/* ---------- Câu hỏi võ đài PK: từ vựng, hình ảnh, nghe, ngữ pháp, giao tiếp (tệp dựng tự động từ lab/pk/bank.py và bank2.py) ---------- */\nwindow.I8_PK_DATA='+json.dumps(dict(q=Q,snd=snd,loop=round(len(m)/44100,4)),ensure_ascii=False,separators=(',',':'))+';\n'); print('câu hỏi',len(Q),os.path.getsize(OUT+'/js/pk-data.js')//1024,'KB')

@@ -180,7 +180,7 @@ wrap.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tag
 const T=window.THREE,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),clamp=T.MathUtils.clamp;
 %s
 %s
-return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;hush();host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,cheer,play,dbg}}
+return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;if(OV&&OV.left)OV.left();hush();host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,cheer,play,pkBusy:()=>PKI?PKI.busy():0,pkSay(q,was){if(PKI&&PKI.busy()===2)return false;if(was&&PQ&&PQ.id!==was.id)return false;PQ=q;sent='';return true},pkAccept,dbg}}
 return{open(A){if(inst){inst.show();return inst}return inst=mount(A)},get inst(){return inst}}})();
 """%(css.replace('\\','\\\\').replace('`','\\`'),html,js,extra)
 open('/home/claude/english-journey/js/class3d.js','w',encoding='utf8').write(out)

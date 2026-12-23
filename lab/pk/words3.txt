@@ -1,0 +1,103 @@
+pollution|n|ô nhiễm|damage to air, water or land from dirty or harmful things|Air ___ in big cities makes many children cough.|tradition;equality;tuition
+emission|n|khí thải|gas that is sent out into the air|Electric buses help to cut carbon ___.|luggage;curriculum;discount
+landfill|n|bãi chôn rác|a place where rubbish is buried under the ground|Most of our plastic still ends up in ___.|surgery;literacy;custom
+conserve|v|bảo tồn, tiết kiệm|to protect something and not waste it|Take shorter showers to ___ water.|persuade;resign;complain
+species|n|loài|a group of animals or plants of the same kind|Over a thousand ___ of birds live in this forest.|receipts;colleagues;symptoms
+habitat|n|môi trường sống|the natural home of an animal or plant|When forests are cut down, animals lose their ___.|salary;deadline;budget
+extinct|adj|tuyệt chủng|no longer living anywhere on Earth|Dinosaurs have been ___ for millions of years.|flexible;stubborn;crowded
+recycle|v|tái chế|to use old material again to make something new|We ___ paper, glass and cans at school.|postpone;borrow;recruit
+curriculum|n|chương trình học|all the subjects taught at a school|Coding is now part of the school ___.|emission;border;refund
+compulsory|adj|bắt buộc|that you must do because of a rule or law|Maths is ___, but you can choose art or music.|anxious;extinct;generous
+scholarship|n|học bổng|money given to a good student to pay for studies|She won a ___ and studied in Canada for free.|pavement;landfill;symptom
+deadline|n|hạn chót|the last date or time when something must be finished|Hurry up! The ___ for this essay is midnight.|destination;habitat;profit
+literacy|n|khả năng đọc viết|the ability to read and write|The charity teaches adults ___ so they can read letters and forms.|congestion;obesity;luggage
+graduate|v|tốt nghiệp|to finish a university course successfully|He will ___ from university next summer.|recycle;prescribe;refund
+colleague|n|đồng nghiệp|a person you work with|I often have lunch with a ___ from my office.|landmark;suburb;souvenir
+flexible|adj|linh hoạt|able to change easily to suit a new situation|My hours are ___, so I can start at eight or ten.|extinct;jealous;rural
+workload|n|khối lượng công việc|the amount of work you have to do|My ___ is so heavy that I work every weekend.|passport;species;charity
+resign|v|từ chức, xin nghỉ việc|to tell your boss that you are leaving your job|She decided to ___ because she had found a better job.|recycle;afford;predict
+recruit|v|tuyển dụng|to find new people to work for a company|The hotel wants to ___ twenty new waiters before summer.|conserve;digest;delay
+retire|v|nghỉ hưu|to stop working because you are old enough|My grandfather plans to ___ at sixty and grow roses.|commute;enrol;invent
+commute|v|đi làm hằng ngày|to travel to work and back every day|I ___ by train, and it takes an hour each way.|retire;resign;compare
+obesity|n|béo phì|the condition of being very overweight|Too much fast food is one cause of ___ in children.|literacy;tradition;privacy
+symptom|n|triệu chứng|a sign that you have an illness|A high temperature is a common ___ of flu.|purchase;landmark;colleague
+prescription|n|đơn thuốc|a note from a doctor that lets you get medicine|The doctor wrote me a ___ for some strong tablets.|suburb;scholarship;discount
+sedentary|adj|ít vận động|with a lot of sitting and little exercise|Office workers often have a ___ lifestyle.|compulsory;generous;virtual
+recover|v|hồi phục|to get better after an illness|It took him two weeks to ___ from the operation.|recruit;ignore;borrow
+nutrition|n|dinh dưỡng|the food your body needs to stay healthy|Good ___ helps children grow tall and strong.|congestion;debt;departure
+device|n|thiết bị|a machine or tool made for one job|Please turn off every electronic ___ before the exam.|species;citizen;border
+privacy|n|sự riêng tư|the right to keep your personal life secret|Many people worry about their ___ on social media.|sightseeing;obesity;pavement
+artificial|adj|nhân tạo|made by people, not by nature|The flowers look real, but they are ___.|punctual;elderly;anxious
+addiction|n|sự nghiện|the need to keep doing something you cannot stop|Phone ___ can stop teenagers from sleeping well.|accommodation;invention;charity
+invention|n|phát minh|a thing that somebody made for the first time|The telephone was a great ___ of the nineteenth century.|symptom;refund;suburb
+poverty|n|sự nghèo khó|the state of being very poor|The family lived in ___ and often went to bed hungry.|promotion;nutrition;luxury
+elderly|adj|cao tuổi|old, said politely about a person|Young people should give up their seats for ___ passengers.|virtual;artificial;punctual
+generation|n|thế hệ|all the people who were born at about the same time|My grandparents' ___ grew up without the internet.|departure;emission;receipt
+equality|n|sự bình đẳng|the state of having the same rights as others|Women fought for ___ with men at work.|accommodation;pollution;luggage
+tradition|n|truyền thống|something a group of people has done for a long time|Giving lucky money at Tet is an old ___ in Vietnam.|workload;symptom;device
+volunteer|n|tình nguyện viên|a person who works without being paid|As a ___, she teaches English to children for free.|landlord;receipt;landfill
+charity|n|tổ chức từ thiện|an organisation that helps people in need|He gave all his old clothes to ___.|privacy;poverty;congestion
+citizen|n|công dân|a person who belongs to a country|Every ___ over eighteen can vote.|habitat;budget;itinerary
+congestion|n|sự tắc nghẽn giao thông|the state of being full of traffic|Traffic ___ is worst at five, when everyone goes home.|literacy;equality;tuition
+infrastructure|n|cơ sở hạ tầng|roads, power, water and other basic systems of a country|The country needs better ___, such as roads and power lines.|generosity;nutrition;addiction
+pedestrian|n|người đi bộ|a person who is walking in the street|Drivers must stop when a ___ is on the crossing.|deadline;profit;curriculum
+suburb|n|vùng ngoại ô|an area on the edge of a city where people live|They live in a quiet ___ and drive into the city to work.|discount;colleague;device
+rural|adj|thuộc nông thôn|in or about the countryside|Life in ___ areas is slower than in the city.|virtual;compulsory;sedentary
+landmark|n|địa danh nổi bật|a famous building or place that is easy to see|The Eiffel Tower is the best-known ___ in Paris.|prescription;workload;refund
+accommodation|n|chỗ ở|a place to live or stay|The price includes flights and ___ in a small hotel.|congestion;pollution;literacy
+destination|n|điểm đến|the place you are travelling to|Da Nang is a popular ___ for families in summer.|receipt;deadline;symptom
+itinerary|n|lịch trình chuyến đi|a plan of a trip, with places and times|Our ___ says we visit two museums on Monday.|emission;colleague;landfill
+souvenir|n|quà lưu niệm|something you buy to remember a trip|I bought a small wooden boat as a ___ of Hoi An.|suburb;citizen;deadline
+luggage|n|hành lý|the bags you take on a journey|Please do not leave your ___ alone at the airport.|curriculum;pollution;equality
+departure|n|sự khởi hành|the act of leaving a place|Be at the airport two hours before ___.|nutrition;invention;charity
+budget|n|ngân sách|a plan of how much money you can spend|We have a small ___, so we will camp instead of using hotels.|habitat;tradition;species
+purchase|v|mua|to buy something|You can ___ tickets online or at the door.|resign;recover;graduate
+afford|v|đủ tiền chi trả|to have enough money for something|I can't ___ a new laptop until I get paid.|commute;participate;recycle
+profit|n|lợi nhuận|the money you make after paying all the costs|The café made a ___ of two thousand pounds last month.|suburb;species;symptom
+debt|n|khoản nợ|money that you owe to somebody|He borrowed too much and is now deep in ___.|luggage;habitat;privacy
+discount|n|giảm giá|an amount taken off the usual price|Students get a ten per cent ___ with this card.|colleague;landfill;generation
+refund|n|tiền hoàn lại|money given back to you when you return something|The shoes were broken, so I asked for a ___.|landmark;deadline;volunteer
+receipt|n|hóa đơn|a piece of paper that shows what you paid|Keep the ___ in case you want to bring the shirt back.|species;suburb;itinerary
+confident|adj|tự tin|sure about your own ability|After weeks of practice, I felt ___ about the speaking test.|extinct;crowded;rural
+generous|adj|hào phóng|happy to give money, time or help|It was ___ of her to pay for everyone's dinner.|sedentary;anxious;compulsory
+stubborn|adj|cứng đầu|not willing to change your mind|He is so ___ that he never says he is wrong.|flexible;elderly;artificial
+reliable|adj|đáng tin cậy|that you can trust to do what is needed|This old car is very ___. It has never broken down.|jealous;extinct;exhausted
+ambitious|adj|có tham vọng|wanting very much to be successful|She is ___ and wants to run her own company one day.|artificial;rural;crowded
+anxious|adj|lo lắng|worried and nervous|I always feel ___ the night before an exam.|punctual;virtual;generous
+exhausted|adj|kiệt sức|very, very tired|After the marathon, they were completely ___.|ambitious;compulsory;reliable
+embarrassed|adj|xấu hổ, ngượng|feeling shy or silly in front of others|I was ___ when my phone rang in the exam room.|extinct;flexible;rural
+curious|adj|tò mò|wanting to know more about something|Children are naturally ___ and ask a hundred questions a day.|punctual;sedentary;artificial
+jealous|adj|ghen tị|unhappy because someone has what you want|He was ___ of his brother's new bike.|reliable;compulsory;rural
+punctual|adj|đúng giờ|arriving at the right time, not late|Please be ___. The bus will not wait.|extinct;jealous;curious
+prevent|v|ngăn chặn|to stop something from happening|Washing your hands helps to ___ colds.|purchase;encourage;achieve
+encourage|v|khuyến khích|to give someone hope or support to do something|My parents always ___ me to try new things.|prevent;ignore;postpone
+participate|v|tham gia|to take part in something|Over fifty schools will ___ in the competition.|afford;persuade;consume
+achieve|v|đạt được|to succeed in doing something after hard work|Work a little every day and you will ___ your goal.|ignore;delay;commute
+predict|v|dự đoán|to say what you think will happen|Nobody can ___ exactly when an earthquake will happen.|borrow;recruit;enrol
+contribute|v|đóng góp|to give something to help a group or a plan|Everyone should ___ one idea to the project.|commute;resign;retire
+ignore|v|phớt lờ|to pay no attention to someone or something|If strangers send you rude messages, just ___ them.|achieve;conserve;recruit
+persuade|v|thuyết phục|to make someone agree to do something by giving reasons|I finally managed to ___ my dad to get a dog.|purchase;consume;predict
+postpone|v|hoãn lại|to move something to a later time|It is raining, so we will ___ the picnic until Sunday.|recover;contribute;graduate
+complain|v|phàn nàn|to say that you are unhappy about something|Guests often ___ about the noise from the street.|participate;conserve;invent
+apologise|v|xin lỗi|to say that you are sorry|You should ___ to her for being so late.|persuade;recycle;afford
+borrow|v|mượn|to take something and give it back later|Can I ___ your pen for a minute?|lend;resign;predict
+consume|v|tiêu thụ|to eat, drink or use something|Big cars ___ a lot of petrol.|persuade;apologise;enrol
+enrol|v|ghi danh|to put your name on the list for a course|You can ___ on the evening course until Friday.|consume;ignore;retire
+fluctuate|v|dao động|to go up and down again and again|Fruit prices ___ from season to season.|resign;enrol;apologise
+decline|v|giảm sút|to become less, lower or weaker|The number of tigers continues to ___ every year.|persuade;graduate;apologise
+steady|adj|đều đặn, ổn định|happening slowly and regularly, without sudden changes|There was a ___ rise in sales, about two per cent each month.|jealous;elderly;extinct
+approximately|adv|khoảng, xấp xỉ|a little more or a little less than a number|The journey takes ___ two hours, maybe a bit more.|gradually;suddenly;rarely
+gradually|adv|dần dần|slowly, over a long time|Her English ___ got better over the year.|approximately;hardly;suddenly
+majority|n|phần lớn, đa số|more than half of a group|The ___ of students, about eighty per cent, walk to school.|minority;suburb;refund
+alternative|n|lựa chọn thay thế|something you can choose instead|Cycling is a cheap ___ to driving.|symptom;receipt;citizen
+consequence|n|hậu quả|a result of something you did|Losing my job was a ___ of coming in late every day.|discount;landmark;species
+influence|n|ảnh hưởng|the power to change what someone thinks or does|Friends have a strong ___ on what teenagers wear.|luggage;receipt;departure
+benefit|n|lợi ích|a good result that something gives you|One ___ of living near work is that you save time.|debt;symptom;deadline
+advertise|v|quảng cáo|to tell people about a product so that they buy it|Companies ___ on social media because it is cheap.|recover;retire;borrow
+audience|n|khán giả|the people who watch or listen to a show|The ___ clapped for five minutes after the concert.|luggage;landfill;curriculum
+celebrity|n|người nổi tiếng|a famous person, such as a singer or an actor|Fans waited outside the hotel to see the ___.|receipt;suburb;symptom
+headline|n|tiêu đề báo|the title of a news story|I only read the ___, not the whole article.|luggage;habitat;fare
+fare|n|tiền vé xe, tàu|the money you pay to travel by bus, train or taxi|The bus ___ has gone up to eight thousand dong.|species;privacy;audience
+renovate|v|sửa sang, cải tạo|to repair an old building so that it looks new|They bought an old farmhouse and want to ___ it.|persuade;commute;predict
+spacious|adj|rộng rãi|with a lot of room inside|The flat is so ___ that we can hold parties for thirty people.|jealous;punctual;cramped
+affordable|adj|giá phải chăng|cheap enough for ordinary people to buy|Young couples need more ___ homes in the city.|exhausted;stubborn;extinct
