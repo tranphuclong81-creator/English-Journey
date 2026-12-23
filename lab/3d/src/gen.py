@@ -112,9 +112,8 @@ rep("let look={skin:2,hood:0,tone:0,hair:0,hc:0};try{Object.assign(look,JSON.par
 rep("localStorage.setItem('gt3d-look',","localStorage.setItem(LK,")
 rep("dress(me);me.joyT=1.2;ward(","dress(me);me.joyT=1.2;if('skin'in p){const q=SHN[look.skin];if(q)boom(me,q[0],q[1],q[2],24);skBtn()}push(1);ward(")
 rep("w.querySelectorAll('.grid button').forEach((b,i)=>b.classList.toggle('on',SK[i].id===look.skin))","w.querySelectorAll('.grid button').forEach(b=>b.classList.toggle('on',+b.dataset.id===look.skin))")
-rep("  SK.forEach(s=>{const b=el('button',s.id===look.skin?'on':''),c=el('canvas');","  const own=SK.filter(s=>A.owned(s.id)),lock=SK.filter(s=>!A.owned(s.id)&&s.id!==7),g2=el('div','grid lk');\n  own.concat(lock).forEach(s=>{const ok=A.owned(s.id),b=el('button',s.id===look.skin?'on':''),c=el('canvas');b.dataset.id=s.id;b.disabled=!ok;")
-rep("b.onclick=()=>setLook({skin:s.id});g.append(b);","b.onclick=()=>setLook({skin:s.id});(ok?g:g2).append(b);")
-rep("hr,el('h3','',`Trang phục (${SK.length} bộ, dựng lại từ skin pixel)`),g);","el('span'),hr,el('h3','',`Trang phục của em (${own.length} bộ)`),g);if(lock.length)w.append(el('h3','',`Chưa có (${lock.length} bộ, đổi bằng XP ở Tủ đồ của web)`),g2);")
+rep("  SK.forEach(s=>{const b=el('button',s.id===look.skin?'on':''),c=el('canvas');","  const own=SK.filter(s=>A.owned(s.id));\n  own.forEach(s=>{const b=el('button',s.id===look.skin?'on':''),c=el('canvas');b.dataset.id=s.id;")
+rep("hr,el('h3','',`Trang phục (${SK.length} bộ, dựng lại từ skin pixel)`),g);","el('span'),hr,el('h3','',`Trang phục của em (${own.length} bộ)`),g);if(A.shop)w.append(btn('Mua thêm ở cửa hàng',()=>{$('wx').click();shop()},'sh'));")
 rep("thumb({...look,skin:id},c)","thumb({...look,skin:id,xm:0},c)")
 rep("$('ward').hidden=false;ward(1);faceCam=1}","closePan();$('ward').hidden=false;wrap.classList.add('w');ward(1);faceCam=1}")
 rep("$('ward').hidden=true;faceCam=0}","$('ward').hidden=true;wrap.classList.remove('w');faceCam=0}")
@@ -134,8 +133,6 @@ function quest(k){if(k)qd[k]=1;const Q=Q0.filter(q=>q[0]!=='pal'||qd.pal||[...pe
 """+js[j0:]
 js=js.replace("$('bSnd').textContent='Giọng đọc: '","$('bSnd').lastChild.textContent='Giọng đọc: '")
 # ---------- thú cưng, cửa hàng, nối web ----------
-js=js.replace("b.disabled=!ok;c.width=208","b.disabled=!ok&&!A.shop;c.width=208").replace("b.onclick=()=>setLook({skin:s.id});(ok?g:g2)","b.onclick=()=>ok?setLook({skin:s.id}):A.shop(s.id);(ok?g:g2)").replace("`Chưa có (${lock.length} bộ, đổi bằng XP ở Tủ đồ của web)`","`Đổi bằng XP (${lock.length} bộ)`")
-assert "A.shop(s.id)" in js and "Đổi bằng XP" in js
 js=js.replace("function setLook(p){Object.assign(look,p);","function setLook(p){Object.assign(look,p);if('skin'in p&&A.onSkin)A.onSkin(p.skin);if('hood'in p&&A.onHood)A.onHood(p.hood);")
 js=js.replace("if(!shown||e.ctrlKey","if(!shown||A.busy&&A.busy()||e.ctrlKey")
 assert "A.onSkin(p.skin)" in js and "A.busy()" in js

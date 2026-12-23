@@ -36,7 +36,7 @@
   /* đổi đồ, mua đồ, đổi thú cưng ở web: nhân vật 3D đổi theo ngay */
   window.addEventListener('i8:outfit', function(){ setTimeout(function(){ if(inst && inst.sync && O) inst.sync({ skin: worn(), hood: O.hood(), pet: pet() }); }, 0); });
   function menu(){
-    var m = [{ t: 'Cửa hàng', x: 1, f: function(){ stage('skin'); } }, { t: 'Thú cưng', x: 1, f: function(){ stage('pet'); } }, { t: 'Điểm danh', x: 1, f: function(){ stage('board'); } }];
+    var m = [{ t: 'Thú cưng', x: 1, f: function(){ stage('pet'); } }, { t: 'Điểm danh', x: 1, f: function(){ stage('board'); } }];
     if(!own) m.push({ t: 'Thành tích', x: 1, f: function(){ if(window.I8_HALL) I8_HALL.open('wall'); } });
     m.push({ t: 'Video lớp', x: 1, f: function(){ if(window.I8_TV) I8_TV(); } });
     if(window.I8_SND && I8_SND.set) m.push({ t: 'Nhạc nền: ' + (I8_SND.prefs().music ? 'bật' : 'tắt'), f: function(b){ var on = !I8_SND.prefs().music; I8_SND.set('music', on); b.lastChild.textContent = 'Nhạc nền: ' + (on ? 'bật' : 'tắt'); } });
@@ -57,7 +57,7 @@
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
         addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu(),
-        shop: function(id){ stage('skin', id); }, onHood: function(i){ O.setHood(i); },
+        shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
     }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); alertBox('Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
   }

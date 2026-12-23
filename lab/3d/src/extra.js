@@ -56,7 +56,7 @@ function chatOn(){drawChat();if(!A.db)return;A.db.collection('c3d_chat').orderBy
 /* ================= Bảng điều khiển nổi ================= */
 let panK='';function pan(k,t){panK=k;endTalkSoft();$('pan').hidden=false;$('pt').textContent=t;const b=$('pb');b.replaceChildren();b.scrollTop=0;$('px').focus({preventScroll:true});return b}
 function closePan(){$('pan').hidden=true;panK=''}$('px').onclick=closePan;function endTalkSoft(){if(talking)endTalk()}
-$('bHon').onclick=()=>honorPanel();$('bStu').onclick=()=>studyPanel();(A.menu||[]).forEach(m=>{const b=btn('',()=>{shut('bMore','more');m.f(b)});b.append(el('span','',m.t));$('more').insertBefore(b,$('bOut'))});$('bOut').onclick=()=>A.onExit?A.onExit():note('Đây là bản xem thử nên chưa có trang để quay về.');
+$('bHon').onclick=()=>honorPanel();{const b=btn('',()=>{shut('bMore','more');honorPanel()},'ph');b.append(el('span','','Bảng vinh danh'));$('more').prepend(b)}const shop=(k,id)=>{if(!A.shop)return note('Bản xem thử chưa nối với cửa hàng của lớp.');A.shop(id,k)};$('bShop').onclick=()=>shop();$('bStu').onclick=()=>studyPanel();(A.menu||[]).forEach(m=>{const b=btn('',()=>{shut('bMore','more');m.f(b)});b.append(el('span','',m.t));$('more').insertBefore(b,$('bOut'))});$('bOut').onclick=()=>A.onExit?A.onExit():note('Đây là bản xem thử nên chưa có trang để quay về.');
 
 /* ================= Bảng vinh danh ================= */
 function week(p,k,n){if(k==='h'){let s=0;const d=wkS(n);for(let i=0;i<7;i++){s+=+(p.dm&&p.dm[dk(d)])||0;d.setDate(d.getDate()+1)}return s}return +(p.xp&&p.xp[dk(wkS(n))])||0}

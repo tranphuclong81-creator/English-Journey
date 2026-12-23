@@ -540,7 +540,7 @@
   function sgOpen(tab){
     if(!sgOv){
       sgOv = el('div', 'fs-ov'); sgOv.hidden = true;
-      sgOv.innerHTML = '<div class="fs-box" role="dialog" aria-label="Sàn diễn thời trang"><div class="fs-bar"><div class="fs-tabs"><button type="button" class="fs-tab" data-t="skin">👗 Thử đồ</button><button type="button" class="fs-tab" data-t="ci">📅 Điểm danh</button><button type="button" class="fs-tab" data-t="pet">🐾 Thú cưng</button></div><button type="button" class="fs-x" aria-label="Đóng">✕</button></div><div class="fs-body"></div></div>';
+      sgOv.innerHTML = '<div class="fs-box" role="dialog" aria-label="Cửa hàng"><div class="fs-bar"><div class="fs-tabs"><button type="button" class="fs-tab" data-t="skin">👗 Trang phục</button><button type="button" class="fs-tab" data-t="pet">🐾 Thú cưng</button><button type="button" class="fs-tab" data-t="ci">📅 Điểm danh</button></div><button type="button" class="fs-x" aria-label="Đóng">✕</button></div><div class="fs-body"></div></div>';
       document.body.appendChild(sgOv);
       sgOv.addEventListener('click', function(e){ if(e.target === sgOv) sgClose(); });
       sgOv.querySelector('.fs-x').onclick = sgClose;

@@ -41,3 +41,7 @@
 @media(hover:hover) and (pointer:fine){#stick{display:none}#chat{bottom:16px}}@media(pointer:coarse){#wrap kbd{display:none}}
 @media(max-width:700px){#top{flex-wrap:nowrap;gap:6px;left:8px;right:8px}#goal b{font-size:15px}#goal{padding-right:13px;gap:7px;min-height:44px}#gn{width:34px;height:34px;font-size:12px}#goal b{white-space:nowrap;font-size:14px}#goal{padding-right:10px;gap:5px}#btns>button{padding:4px 7px!important;font-size:11px!important;min-height:44px}#btns>button .i{width:20px;height:20px}#fbar{position:fixed;top:72px;left:50%;transform:translateX(-50%)}.lf{flex:1}#emo{grid-template-columns:auto auto}#bOut{grid-column:auto!important}#more button{font-size:14px!important}}
 #wrap.t .lf,#wrap.t #btns{visibility:hidden}
+
+#more .ph{display:none}@media(max-width:700px){#bHon{display:none!important}#more .ph{display:flex}}#wb .sh{display:block;width:100%;margin:14px 0 4px;min-height:48px;background:var(--teal);color:#fff;font-size:16px;font-weight:800;border-radius:14px}
+@media(max-width:700px){#top .lf{min-width:0;flex:1 1 0}#btns{flex:none!important}#goal{max-width:100%}#goal b{min-width:0;overflow:hidden;text-overflow:ellipsis}#fbar *{white-space:nowrap}}@media(max-width:380px){#goal b{display:none}#goal{padding-right:5px!important}}
+#btns>button span{white-space:nowrap}@media(max-height:480px) and (min-width:701px){#top{gap:6px}#goal b{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#btns>button{padding:4px 7px!important;font-size:11px!important}#fbar *{white-space:nowrap}}
