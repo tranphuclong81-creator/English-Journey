@@ -1,0 +1,104 @@
+# ---------- khuôn mặt, avatar không trùng ----------
+def R1(a,b,n=1):
+    global js
+    assert js.count(a)==n,('js',a[:80],js.count(a)); js=js.replace(a,b)
+def E1(a,b,n=1):
+    global extra
+    assert extra.count(a)==n,('ex',a[:80],extra.count(a)); extra=extra.replace(a,b)
+R1("fm.material=face(fk,a.c.girl)","fm.material=face(fk,a.c.girl,a.c.fs,a.c.ec)")
+R1("let look={skin:A.worn==null?2:A.worn,hood:A.hood||0,tone:0,hair:0,hc:0};","""const hId=(()=>{let h=7;for(const c of String(A.me.id||'x'))h=(h*31+c.charCodeAt(0))>>>0;return h})();
+/* chưa chọn mặt thì mỗi em có sẵn một gương mặt riêng tính từ mã tài khoản */
+let look={skin:A.worn==null?2:A.worn,hood:A.hood||0,tone:hId%3,hair:0,hc:(hId>>3)%3,face:(hId>>5)%12,eye:(hId>>9)%8},newFace=true;""")
+R1("try{Object.assign(look,JSON.parse(localStorage.getItem(LK)||'{}'))}catch(e){}if(!SK.some","try{const q=JSON.parse(localStorage.getItem(LK)||'{}');newFace=q.face==null;Object.assign(look,q)}catch(e){}if(A.av){Object.assign(look,A.av);newFace=false}if(!SK.some")
+R1("function setLook(p){Object.assign(look,p);","""const FKEY=['tone','hair','hc','face','eye'],fsig=l=>FKEY.map(k=>l[k]|0).join();
+/* gương mặt này đã có bạn khác dùng chưa: xem cả lớp và người đang trong phòng */
+function faceBy(l){const s=fsig(l);for(const p of peers.values())if(fsig(p.look)===s)return p.name;for(const p of(A.players()||[]))if(!p.mine&&p.av&&fsig(p.av)===s)return p.name;return''}
+function freeFace(){const l={...look};for(let i=0;i<96;i++){l.face=(look.face+i)%12;l.eye=(look.eye+(i/12|0))%8;if(!faceBy(l))return{face:l.face,eye:l.eye}}return null}
+function setLook(p){if(FKEY.some(k=>k in p)){const n=faceBy({...look,...p});if(n){note(n+' đang dùng đúng gương mặt này. Em đổi thêm mắt, tóc hoặc kiểu mặt nhé.');return}newFace=false}Object.assign(look,p);if(FKEY.some(k=>k in p)&&A.onFace)A.onFace(FKEY.map(k=>look[k]|0));""")
+R1("w.replaceChildren(el('h3','','Kiểu tóc'),","""const fg=el('div','grid fg');FST.forEach((f,i)=>{const b=el('button',look.face===i?'on':''),c=el('canvas');b.type='button';c.width=c.height=120;const x=c.getContext('2d');x.fillStyle=SKINC[look.tone||0];x.beginPath();x.ellipse(60,60,56,54,0,0,7);x.fill();x.drawImage(face('open',look.hair>0,i,look.eye|0).map.image,-6,-6,132,132);b.append(c,el('span','',f.n));b.onclick=()=>setLook({face:i});fg.append(b)});
+  w.replaceChildren(el('h3','','Khuôn mặt'),fg,el('h3','','Màu mắt'),sw(EYC.map(c=>c[1]),'eye'),el('h3','','Kiểu tóc'),""")
+R1("w.querySelector('.grid')){w.querySelectorAll('.grid button')","w.querySelector('.grid:not(.fg)')){w.querySelectorAll('.grid:not(.fg) button')")
+E1("look.hc,look.pet|0]","look.hc,look.pet|0,look.face|0,look.eye|0]")
+E1("pet:num(l[5],0,10)|0}","pet:num(l[5],0,10)|0,face:num(l[6],0,11)|0,eye:num(l[7],0,7)|0}")
+E1("hair:p.hair|0,hc:p.hcol|0})","hair:p.hair|0,hc:p.hcol|0,face:p.face|0,eye:p.eye|0,...(p.av||{})})")
+E1("  for(const[k,a]of peers)if(!seen.has(k))","""  /* hai người giống hệt nhau: người vào sau tự đổi */
+  if(ready&&myPeer&&!A.me.owner)for(const[k,a]of peers)if(fsig(a.look)===fsig(look)&&(a.owner||String(k)<String(myPeer))){const f=freeFace();if(f){const nm=a.name;setLook(f);note('Avatar của em vừa đổi mặt cho khỏi trùng với '+nm+'.','Tự chọn',()=>$('bLook').click());break}}
+  for(const[k,a]of peers)if(!seen.has(k))""")
+R1("closePan();$('ward').hidden=false;","closePan();$('note').hidden=true;$('ward').hidden=false;")
+# ---------- hai phòng ----------
+R1("{x:-1.6,n:'Quán cà phê',v:'Café',c:'#ffc94f'}","{x:-1.6,n:'Phòng Food',v:'Food',c:'#ffc94f',go:1}")
+js=js.replace("c.fillText('Sắp mở',w/2,300)","c.fillText(d.go?'Vào chơi':'Sắp mở',w/2,300)")
+R1("()=>say(me,d.v+' is coming soon!')","()=>d.go?goRoom(1):say(me,d.v+' is coming soon!')")
+R1("  if(!seat){t(tea.x,","  if(rm){if(FD){for(const p of peers.values())if(p.rm===rm)t(p.x,p.z,1.3,'Tương tác với '+p.name,()=>meet(p));if(!FD.focus)FD.near(t);else best=null}}else if(!seat){t(tea.x,")
+R1("for(const p of peers.values())t(p.x,p.z,1.6,","for(const p of peers.values())if(!p.rm)t(p.x,p.z,1.6,")
+R1("for(const[x0,x1,z0,z1]of solid)","for(const[x0,x1,z0,z1]of rm&&FD?FD.solid:solid)")
+R1("for(const p of[tea,santa,...pals]){if(p.sit||p.off)continue;","for(const p of rm?actors.filter(a=>a.rm===1&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;")
+R1("const g=me.z<ZF+2.6&&Math.abs(me.x)<6.05?.2:0;me.g","const g=!rm&&me.z<ZF+2.6&&Math.abs(me.x)<6.05?.2:0;me.g")
+R1("if(l>.12&&seat&&!talking)stand();","if(FD&&FD.focus){if(l>.3&&performance.now()-foT>500&&!joy.x&&!joy.y)FD.shut();else l=0}if(l>.12&&seat&&!talking)stand();")
+R1("  if(seat&&seat.k==='desk'&&!FC.state().running){gp.set(","  if(rm&&FD&&FD.view(gp,gt,port)){}else if(seat&&seat.k==='desk'&&!FC.state().running){gp.set(")
+R1("oz=gt.z-7.2,","oz=rm?99:gt.z-7.2,")
+R1("me.c.root.visible=cp.distanceTo(ct)>.95||!!seat;","me.c.root.visible=(cp.distanceTo(ct)>.95||!!seat)&&!(FD&&FD.focus);")
+R1("if(a!==me)a.c.root.visible=!a.off&&","if(a!==me)a.c.root.visible=!gone(a)&&!(FD&&FD.focus)&&")
+R1("const g=p.z<ZF+2.6&&Math.abs(p.x)<6.05?.2:0,f=t*" if False else "function jump(){","function jump(){if(FD&&FD.focus)return;")
+R1("  if(k==='Escape'){","  if(k==='Escape'){if(FD&&FD.focus){FD.shut();return}")
+R1("else endTalkSoft" if False else "p.delete(e.pointerId);pd=0});cv.addEventListener('wheel'","const o=p.get(e.pointerId);p.delete(e.pointerId);pd=0;if(n==='pointerup'&&dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<7&&performance.now()-dn[2]<400&&rm&&FD&&!talking){RC0.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);FD.click(RC0)}});cv.addEventListener('wheel'")
+js=js.replace("const o=p.get(e.pointerId);p.delete(e.pointerId)","p.delete(e.pointerId)")
+R1("{const p=new Map();let pd=0;cv.addEventListener('pointerdown',e=>{","{const p=new Map(),RC0=new T.Raycaster();let pd=0,dn=null;cv.addEventListener('pointerdown',e=>{dn=p.size?null:[e.clientX,e.clientY,performance.now()];")
+R1("function quest(k){if(k)qd[k]=1;","function quest(k){if(k)qd[k]=1;if(rm&&FD){FD.quests();return}")
+R1("const actors=[],tags=","let rm=0,FD=null,RM0=[],foT=0;const gone=a=>a.off||(a.rm|0)!==rm;const actors=[],tags=")
+E1("s:seat?seat.i:-1,l:","s:seat?seat.i:-1,r:rm,l:")
+E1("const sn=num(s.s,","const nr=num(s.r,0,1)|0;if(nr!==(a.rm|0)){a.rm=nr;a.x=tx;a.z=tz}const sn=num(s.s,")
+E1("if(okAct[e.k])react(","if(okAct[e.k]&&(!gone(a)||e.k==='invite'))react(")
+E1("if(ready)say(a,'Hello everyone!',1)","if(ready&&!gone(a))say(a,'Hello everyone!',1)")
+E1("const g=a.z<ZF+2.6&&Math.abs(a.x)<6.05?.2:0;","const g=!a.rm&&a.z<ZF+2.6&&Math.abs(a.x)<6.05?.2:0;")
+E1("const g=p.z<ZF+2.6&&Math.abs(p.x)<6.05?.2:0,f=t*","const g=!a.rm&&p.z<ZF+2.6&&Math.abs(p.x)<6.05?.2:0,f=t*")
+E1("m.root.visible=a.c.root.visible||a===me;","m.root.visible=a.c.root.visible||a===me&&!(FD&&FD.focus);")
+E1("for(const a of actors)if(!a.off)pose(a,dt,tt);else a.tag.style.visibility=a.bub.style.visibility='hidden';","for(const a of actors){const h=gone(a);if(a.fx&&a.fx.g)a.fx.g.visible=!h&&!(FD&&FD.focus);if(!h)pose(a,dt,tt);else a.tag.style.visibility=a.bub.style.visibility='hidden'}")
+E1("for(const f of anim)f(tt,dt);","if(rm)FD&&FD.step(dt,tt);else for(const f of anim)f(tt,dt);")
+E1("for(const a of actors)if(!a.off)label(a);","for(const a of actors)if(!gone(a))label(a);")
+E1("function goStudy(){","function goStudy(){if(rm){goRoom(0).then(goStudy);return}")
+E1("buildRoom();plane(boardTex","const had=new Set(S.children);buildRoom();plane(boardTex")
+E1("ZF+.175,0,1);fxInit();","ZF+.175,0,1);RM0=S.children.filter(c=>!had.has(c));fxInit();")
+E1("  let p=null,h=2.5;if(goalK==='hi')","  let p=null,h=2.5;if(rm){p=FD&&FD.target();h=p?p.h:h}else if(goalK==='hi')")
+E1("if(A.room.onConnection)A.room.onConnection(c=>{if(c){sent='';push(1)}})}","if(A.room.onConnection)A.room.onConnection(c=>{if(c){sent='';push(1)}})}if(newFace)setTimeout(()=>{if(newFace&&$('note').hidden)note('Em chọn khuôn mặt riêng cho mình nhé!','Chọn mặt',()=>$('bLook').click())},3500);")
+E1("const dbg={get me(){return me},","const dbg={goRoom,get FD(){return FD},get rm(){return rm},look,FST,faceBy,get me(){return me},")
+E1("R.render(S,cam);\n","if(!moving)R.render(S,cam);\n")
+E1("  acc+=raw;fr++;","  if(!moving)acc+=raw,fr++;")
+extra+='''
+/* ================= Đi qua phòng Food ================= */
+const roomSrc=C3D_BASE+'class3d-food.js';let moving=false;
+function cover(t){let c=$('cov');if(!c){c=el('div');c.id='cov';c.append(el('b'),el('i'));wrap.append(c)}if(t===null){c.classList.remove('on');return c}c.firstChild.textContent=t;c.lastChild.style.setProperty('--p','0%');c.classList.add('on');return c}
+async function goRoom(n){if(moving||n===rm)return;moving=true;$('note').hidden=true;if(seat)stand();endTalk();closePan();if(FD)FD.hide();const c=cover(n?'Đang bày chợ và bếp…':'Về phòng học…');await new Promise(r=>setTimeout(r,320));
+  try{if(n&&!FD){if(!window.C3D_FOOD)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=roomSrc;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('food'))};document.head.append(s)});
+      const f=window.C3D_FOOD({T,S,Build,Cut,MT,M0:M,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,note,say,talk,endTalk,tip,voice,burst,puff,G_,GOLD,RB,actor,wrap,pan,closePan:()=>{if(!$('pan').hidden)closePan()},A,PI,TAU,CO,SI,clamp,goRoom,event,talking:()=>talking,snd:()=>snd,get me(){return me},cam(y,p,d){yaw=y;pitch=p;dist=d},goals(Q,now){const n=Q.filter(q=>q[2]).length,g=Q.find(q=>!q[2]);$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=now||(g?g[1]:'Tự khám phá');$('ql').replaceChildren(...Q.map(q=>{const l=el('li',q[2]?'ok':'',q[1]);return l}));goalK=now?'x':g?g[0]:''}});
+      await f.build(p=>c.lastChild.style.setProperty('--p',p*100+'%'));FD=f;for(const[t,fn]of f.menu){const b=btn('',()=>{shut('bMore','more');fn()});b.append(el('span','',t));b.className='fm';$('more').prepend(b)}}
+    rm=n;me.rm=n;RM0.forEach(o=>o.visible=!n);if(FD)FD.group.visible=!!n;$('more').querySelectorAll('.fm').forEach(b=>b.hidden=!n);S.background.set(n?'#f2d8a8':'#24345c');sun.color.set(n?'#fff1d8':'#ffdca8');me.x=n?rnd(-.6,1):-1.6+rnd(-.4,.4);me.z=n?5.6:6.6;me.ry=PI;me.y=0;yaw=0;pitch=.26;dist=5;snap=true;if(me.pt){me.pt.x=me.x-.8;me.pt.z=me.z}quest();push(1);
+    if(n)say(me,'I\\'m hungry!',1)}
+  catch(e){console.error(e);note('Chưa mở được phòng Food. Em kiểm tra mạng rồi thử lại nhé.')}
+  await new Promise(r=>setTimeout(r,200));cover(null);moving=false}
+{const b=btn('',()=>{shut('bMore','more');goRoom(rm?0:1)});b.id='bGo';b.append(el('span','','Phòng Food'));$('more').prepend(b);const o=$('bMore').onclick;$('bMore').onclick=()=>{b.firstChild.textContent=rm?'Về phòng học':'Phòng Food';o()}}
+'''
+html=html.replace('<div id="talk" hidden','<section id="fcd" hidden aria-label="Thẻ từ"></section>\n<div id="talk" hidden')
+css+='''
+.fg{grid-template-columns:repeat(4,minmax(0,1fr))!important}.fg canvas{width:100%;aspect-ratio:1}.fg button span{font-size:12px;line-height:1.15}
+#cov{position:fixed;inset:0;background:#d9643f;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;opacity:0;pointer-events:none;transition:opacity .28s;z-index:9}#cov.on{opacity:1;pointer-events:auto}#cov b{font-size:30px}#cov i{width:220px;height:10px;border-radius:9px;background:linear-gradient(90deg,#fff var(--p,0%),#ffffff40 0)}
+#fcd{position:fixed;right:16px;top:50%;transform:translateY(-50%);width:min(390px,44vw);max-height:calc(100vh - 32px);overflow-y:auto;touch-action:pan-y;background:var(--paper);border-radius:24px;box-shadow:0 8px 0 #2b244030;padding:16px 20px 18px;user-select:text;-webkit-user-select:text}
+#fcd p{margin:0}.fh{display:flex;align-items:center;gap:8px}.fh b{font-size:33px;line-height:1.05;font-weight:800;overflow-wrap:anywhere}.fh .fx{margin-left:auto;background:none;box-shadow:none;font-size:14px;padding:4px 8px}
+.spk{width:44px;height:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;border-radius:50%;background:var(--teal);color:#fff;flex:none;box-shadow:none}
+.ip{color:#5d5673;font-size:16px}.fv{font-size:20px;font-weight:700;margin-bottom:10px!important}
+.fc{background:#ffe9bd;border-radius:16px;padding:9px 14px 11px;margin:8px 0 12px;display:grid}.fc small,#vres small{font-size:13px;color:#6b4a12;font-weight:700}.fc b{font-size:21px;line-height:1.2}.fc span{font-size:15px}#vres small{color:#14695f}
+.fs{display:flex;gap:10px;align-items:center;font-size:19px;line-height:1.35;font-weight:700}.fs span{flex:1}mark{background:#ffd86a;color:inherit;border-radius:5px;padding:0 3px}.ev{color:#5d5673;font-size:15px}
+.sv{background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-size:15px;margin-top:10px}.fn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.fn span{font-size:14px;color:#5d5673;font-variant-numeric:tabular-nums}
+.dt{display:flex;gap:8px;justify-content:center;margin:12px 0 10px}.dt i{width:34px;height:10px;border-radius:9px;background:#2b24401f}.dt .on{background:var(--teal)!important;outline:0!important;box-shadow:none!important;border:0!important}.rs{color:#a83a1c;font-weight:800;font-size:15px}.hint{font-size:14px;color:#5d5673}.f3{font-weight:800;margin-top:8px!important}#vgo.big{font-size:21px;min-height:56px}.nx{background:#a83a1c}
+.ls{display:grid;gap:8px;margin-top:12px}.ls button{display:grid;text-align:left;background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:11px 16px}.ls b{font-size:17px;line-height:1.3}.ls span{font-size:14px;color:#5d5673}
+.qs{display:flex;gap:10px;align-items:center;justify-content:space-between}.qs b{font-size:22px;line-height:1.25}.cps{display:flex;flex-wrap:wrap;gap:7px}.cps button{background:#ffe9bd;box-shadow:none;font-size:15px}.cps.vb button{background:var(--teal);color:#fff}
+.tm{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:8px 10px 8px 16px;margin-top:14px;box-shadow:inset 0 0 0 2px var(--line)}.tm>b{font-size:27px;font-variant-numeric:tabular-nums}.tm .big{margin:0;font-size:16px;width:auto;flex:1}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sa{background:#e3f4ee;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px;line-height:1.55;display:flex;gap:10px;align-items:flex-start}.sa span{flex:1}
+.cue{background:#fff;border-radius:16px;padding:12px 18px;box-shadow:inset 0 0 0 2px var(--line)}.cue b{font-size:21px;line-height:1.25}.cue ul{margin:0;padding-left:20px}.stp{margin:0;padding:0;list-style:none;display:grid;gap:8px}.stp li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;font-size:16px;line-height:1.35}.stp button{background:var(--teal);color:#fff;font-size:15px;padding:4px 6px}
+.cl{border-top:2px solid var(--line);padding:12px 0;margin-top:12px;display:grid;gap:3px;justify-items:start}.cl .qs{width:100%}.cl .cv{font-weight:700}.cl .ol{font-size:14px;color:#5d5673}
+#wrap.f #acts,#wrap.f #stick,#wrap.f #btns,#wrap.f .lf,#wrap.f #chat,#wrap.f #tags,#wrap.f #fbar{visibility:hidden}
+@media(orientation:portrait){#fcd{right:0;left:0;top:auto;bottom:0;transform:none;width:auto;max-height:56vh;border-radius:24px 24px 0 0;padding:12px 16px 16px}}
+@media(max-width:700px){.fh b{font-size:28px}.fs{font-size:17px}.two{grid-template-columns:1fr}#cov b{font-size:24px}.fg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+'''
+fd="/* ---------- Phòng Food của phòng học 3D: chợ, bếp, góc Speaking (tệp dựng tự động) ---------- */\nwindow.C3D_FOOD=K=>{const{T,S,Build,Cut,MT,M0,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,A,PI,TAU,CO,SI,clamp,wrap}=K;const M=(k,f)=>M0('F:'+k,f),lath=(k,p,n=32)=>M('la'+k,()=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),n));\n"+''.join(open('/tmp/p3d/'+f,encoding='utf8').read()+'\n' for f in ['foodm.js','foodm2.js','fooddata.js','foodverb.js','foodroom.js'])
+open('/home/claude/english-journey/js/class3d-food.js','w',encoding='utf8').write(fd)

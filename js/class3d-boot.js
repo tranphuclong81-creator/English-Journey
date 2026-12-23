@@ -12,7 +12,7 @@
     return L.map(function(p){
       var xp = {}; if(/^\d{4}-\d\d-\d\d$/.test(p.xd || '')){ var d = new Date(p.xd + 'T12:00:00'); xp[monday(d)] = +p.xw || 0; xp[monday(d, -1)] = +p.xl || 0; }
       var h = 0; String(p.id).split('').forEach(function(c){ h = (h * 31 + c.charCodeAt(0)) >>> 0; });
-      return { id: p.id, name: p.name, dm: p.dm || {}, xp: xp, ou: p.ou, hc: p.hc, mine: p.mine, tone: h % 3, hair: (h >> 3) % 4, hcol: (h >> 6) % 3 };
+      return { id: p.id, name: p.name, dm: p.dm || {}, xp: xp, ou: p.ou, hc: p.hc, mine: p.mine, av: window.I8_ISO && I8_ISO.av ? I8_ISO.av(p.lk) : null, tone: h % 3, hair: (h >> 3) % 4, hcol: (h >> 6) % 3 };
     });
   }
   var focus = {
@@ -53,7 +53,8 @@
       if(location.hash !== '#room') return; /* em đã sang trang khác trong lúc chờ */
       var au = r[2] || {}; own = !!au.isOwner; O = window.I8_OUTFIT; var mine = players().filter(function(p){ return p.mine; })[0], name = String(window.I8_MYNAME || '').trim() || (own ? 'Thầy Long' : mine && mine.name) || 'Em';
       document.documentElement.classList.add('c3d-on');
-      inst = window.C3D.open({ keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), players: players, focus: focus, db: au.db, room: r[3], onExit: close, busy: layer, menu: menu(),
+      inst = window.C3D.open({ keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
+        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, busy: layer, menu: menu(),
         shop: function(id){ stage('skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
     }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); alertBox('Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });

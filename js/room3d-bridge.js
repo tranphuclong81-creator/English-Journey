@@ -12,7 +12,10 @@
   function val(p, per){ var dm = p.dm || {}, t = vnDay(), wn = wk(t), pw = shift(wn, -7), v = 0; Object.keys(dm).forEach(function(k){ var x = +dm[k] || 0; if(per === 'all') v += x; else if(per === 'month'){ if(k.slice(0, 7) === t.slice(0, 7) && k <= t) v += x; } else if(per === 'last'){ if(k >= pw && k < wn) v += x; } else if(k >= wn && k <= t) v += x; }); return per === 'all' && !v ? (p.hr || 0) : v; }
   function none(){}
   window.I8_ISO = {
-    mount: none, update: none, setPreview: none, look: function(){ return null; }, curMap: function(){ return 'lounge'; }, hasMine: function(){ return true; }, ready: function(){ return ok; },
+    mount: none, update: none, setPreview: none, look: function(){ try{ var l = JSON.parse(localStorage.getItem('c3d-av') || 'null'); return Array.isArray(l) && l.length === 7 ? l : null; }catch(e){ return null; } },
+    /* gương mặt trong phòng 3D: [9, da, tóc, màu tóc, mặt, mắt, 0], lưu chung ô lk của lớp để cả lớp thấy và không ai trùng ai */
+    setAv: function(a){ var l = [9].concat(a, 0); try{ localStorage.setItem('c3d-av', JSON.stringify(l)); }catch(e){} window.dispatchEvent(new CustomEvent('i8:av', { detail: l })); },
+    av: function(l){ return Array.isArray(l) && l.length === 7 && l[0] === 9 ? { tone: l[1] | 0, hair: l[2] | 0, hc: l[3] | 0, face: l[4] | 0, eye: l[5] | 0 } : null; }, curMap: function(){ return 'lounge'; }, hasMine: function(){ return true; }, ready: function(){ return ok; },
     thumb: function(id, k){ return skin(id, k); }, thumbLook: function(raw, ou, hc, k){ return skin(ou, k); }, petThumb: function(id, k){ return cut(44 + (id | 0), k, 96, 84) || document.createElement('canvas'); },
     hallRank: function(per){ var ps = (window.I8_HALL_DATA && I8_HALL_DATA.players()) || [], rows = ps.map(function(p){ return { p: p, v: val(p, per) }; }), rk = 0, pv = -1; rows.sort(function(a, b){ return b.v - a.v || (a.p.name > b.p.name ? 1 : -1); }); rows.forEach(function(r, i){ if(r.v !== pv){ rk = i + 1; pv = r.v; } r.rank = rk; }); return rows; },
     celebrate: function(){ if(window.C3D && C3D.inst && C3D.inst.dbg.me) C3D.inst.dbg.doShine(C3D.inst.dbg.me); },
