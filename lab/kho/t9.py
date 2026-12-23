@@ -1,0 +1,18 @@
+# nghe thật: phát cả băng, phát từng đoạn đúng mốc, dừng khi rời bài, đổi tốc độ
+import sys,json
+sys.path.insert(0,'/tmp/kho'); from srv import start
+from playwright.sync_api import sync_playwright
+v,U=start(); seed=open('/tmp/mock/seed.json').read(); mock=open('/tmp/mock/mock.js').read(); ME='u_3NyhzZWpMuu9op6E7onSOg'
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); er=[]; pg=b.new_page(viewport={'width':1280,'height':820}); pg.on('pageerror',lambda e:er.append(str(e)[:300])); pg.on('response',lambda r:r.status>=400 and 'kho' in r.url and er.append(r.url))
+    pg.add_init_script("window.__AU=[];{const A=window.Audio;window.Audio=function(s){const a=new A(s);__AU.push(a);return a};window.Audio.prototype=A.prototype}window.__dt=0;{const d0=Date.now.bind(Date);Date.now=()=>d0()+window.__dt;}window.__SEED="+seed+";window.__ME='"+ME+"';window.__OWNER=false;\n"+mock); pg.goto(U+'/index.html#practice'); pg.wait_for_timeout(5000); pg.add_script_tag(path='/tmp/kho/solve.js')
+    A="(()=>{const a=__AU.find(a=>a.src.startsWith('blob:')||a.src.includes('/kho/'));return a?[a.paused,+a.currentTime.toFixed(2),+a.duration.toFixed(1),a.playbackRate]:null})()"
+    def op(i): pg.evaluate("i=>I8_KHO.open(i)",i); pg.wait_for_function("i=>{const c=document.querySelector('.kho-ov .kh-code');return c&&c.textContent===i&&document.querySelector('.kho-ov .kh-go')}",arg=i,timeout=8000); pg.wait_for_timeout(900)
+    op('L02'); print('băng',pg.evaluate(A)); pg.click('.kh-pb'); pg.wait_for_timeout(1500); print('đang phát',pg.evaluate(A),pg.inner_text('.kh-t')); pg.click('.kh-sp'); pg.wait_for_timeout(200); print('chậm lại',pg.evaluate(A)); pg.click('.kh-j >> nth=1'); pg.wait_for_timeout(200); print('tới 5 giây',pg.evaluate(A))
+    pg.evaluate("window.__dt+=60000"); pg.evaluate("async()=>{await __solve('L02',k=>k>1);document.querySelector('.kho-ov .kh-foot .kh-go').click()}"); pg.wait_for_timeout(400); print('chấm xong thì dừng',pg.evaluate(A)); D=pg.evaluate("I8_KHO_DATA.by.L02.i[0].t"); pg.click('.kh-pl.lk'); pg.wait_for_timeout(700); print('gợi ý đoạn',D,pg.evaluate(A),'nút sáng',pg.evaluate("document.querySelectorAll('.kh-pl.on').length")); pg.wait_for_timeout(int((D[1]-D[0])*1000)+400); print('hết đoạn tự dừng',pg.evaluate(A),pg.evaluate("document.querySelectorAll('.kh-pl.on').length"))
+    pg.click('.kh-pb'); pg.wait_for_timeout(600); pg.evaluate("[...document.querySelectorAll('.kho-ov .kh-foot button')].find(b=>/Show/.test(b.textContent)).click()"); pg.wait_for_timeout(300); pg.evaluate("document.querySelector('.kh-sc').open=true"); pg.wait_for_timeout(600); print('lời thoại đang sáng',pg.evaluate("[...document.querySelectorAll('.kh-ln.now')].map(x=>x.textContent)"),'câu chứa đáp án',pg.evaluate("document.querySelectorAll('.kh-ln.ev').length")); pg.locator('.kh-ln').nth(6).click(); pg.wait_for_timeout(500); print('bấm một câu',pg.evaluate("document.querySelectorAll('.kh-ln')[6].textContent"),pg.evaluate(A))
+    pg.click('.kh-top .kh-x >> nth=-1'); pg.wait_for_timeout(300); print('đóng thì tắt',pg.evaluate(A))
+    op('L41'); print('rèn tai',pg.evaluate(A)); T=pg.evaluate("I8_KHO_DATA.by.L41.i[2].t"); pg.locator('.kh-pl').nth(2).click(); pg.wait_for_timeout(500); print('câu 3',T,pg.evaluate(A)); op('L04'); pg.locator('.kh-pl').nth(1).click(); pg.wait_for_timeout(500); print('chép chính tả',pg.evaluate("I8_KHO_DATA.by.L04.i[1].t"),pg.evaluate(A))
+    # nháp còn lại sau khi thoát
+    pg.locator('.kh-in').nth(0).fill('I saw the advert'); pg.wait_for_timeout(100); pg.evaluate("I8_KHO.close()"); op('L04'); print('nháp',pg.evaluate("document.querySelector('.kh-in').value"))
+    print('lỗi',er); b.close()
