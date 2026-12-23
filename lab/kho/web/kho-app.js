@@ -41,8 +41,9 @@ function build(){
   ov.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); if(S && !S.home) home(S.e.id[0]); else close(); } });
   ['keydown', 'keyup', 'keypress'].forEach(k => ov.addEventListener(k, e => e.stopPropagation()));
 }
-function show(){ build(); if(ov.hidden){ lastFocus = document.activeElement; ov.hidden = false; document.documentElement.classList.add('kho-on'); try{ const b = document.querySelector('.mu-mini .mu-pp'); if(b && b.textContent.indexOf('⏸') >= 0) b.click(); }catch(e){} emit('i8:kho-open'); } }
-function close(){ if(!ov || ov.hidden) return; stop(); clearInterval(tick); ov.hidden = true; document.documentElement.classList.remove('kho-on'); try{ I8_ACT.practice(null); }catch(e){} S = null; emit('i8:kho-close'); card(); try{ lastFocus && lastFocus.focus({ preventScroll: true }); }catch(e){} }
+function show(){ build(); if(ov.hidden){ lastFocus = document.activeElement; ov.hidden = false; document.documentElement.classList.add('kho-on'); try{ const b = document.querySelector('.mu-mini .mu-pp'); if(b && b.textContent.indexOf('⏸') >= 0) b.click(); }catch(e){} hushRoom(true); emit('i8:kho-open'); } }
+function hushRoom(v){ try{ window.I8_SND && I8_SND.duck && I8_SND.duck(v); }catch(e){} }
+function close(){ if(!ov || ov.hidden) return; stop(); clearInterval(tick); ov.hidden = true; document.documentElement.classList.remove('kho-on'); try{ I8_ACT.practice(null); }catch(e){} hushRoom(false); S = null; emit('i8:kho-close'); card(); try{ lastFocus && lastFocus.focus({ preventScroll: true }); }catch(e){} }
 const stars = n => { const s = $c('span', 'kh-st'); s.setAttribute('aria-label', 'Level ' + n + ' of 3'); s.append('★'.repeat(n)); s.appendChild($c('i', null, '★'.repeat(3 - n))); return s; };
 
 /* ---- băng nghe ---- */

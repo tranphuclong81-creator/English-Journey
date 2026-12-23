@@ -48,7 +48,7 @@
     for(var i = 0; i < INF.length; i++){ var h = document.getElementById(INF[i][0]); if(h && !h.hidden) return { key: INF[i][1], label: INF[i][2] }; }
     return null;
   }
-  function practiceOpen(){ var v = document.getElementById('viewPractice'); return !!(v && !v.hidden); }
+  function practiceOpen(){ if(window.I8_KHO && I8_KHO.isOpen()) return true; var v = document.getElementById('viewPractice'); return !!(v && !v.hidden); }
   function tick(){
     var now = Date.now(), dt = Math.min(6, Math.max(0, Math.round((now - lastT) / 1000))); lastT = now;
     if(dt <= 0) return;
