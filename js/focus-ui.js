@@ -47,7 +47,7 @@
     more().forEach(function(d){ var t = d.classList.contains('w4t-row'); L.push({ k: t ? 'test' : 'video', t: t ? 'Test' : 'Video', s: t ? '60 min' : 'Lesson', x: 1, go: function(){ sel(d); } }); });
     var key = week + JSON.stringify(L.map(function(x){ return [x.k, x.t, x.s, x.p]; })); if(key === sig && home.firstChild) return; sig = key;
     home.textContent = ''; var soon = !skills().length; if(soon) home.appendChild(el('p', 'fu-soon', 'Week ' + week + ' opens soon'));
-    var i = L.findIndex(function(x){ return !x.ok && !x.x; }), a = i < 0 ? { k: 'room', t: soon ? '3D room' : 'All done!', s: 'Meet your friends in the 3D room', go: function(){ var r = $('tab3D') || $('tabRoom'); r && r.click(); } } : L[i];
+    var i = L.findIndex(function(x){ return !x.ok && !x.x; }), a = i < 0 ? { k: 'room', t: soon ? 'Study room' : 'All done!', s: 'Meet your friends in the study room', go: function(){ location.hash = 'room'; } } : L[i];
     var b = el('button', 'fu-b fu-main'); b.type = 'button'; b.appendChild(icon(a.k)); var x = el('span', 'fu-tx'); x.appendChild(el('b', null, a.t)); x.appendChild(el('small', null, [a.s, a.p && a.p.n > 1 ? a.p.d + '/' + a.p.n + ' done' : ''].filter(Boolean).join(' · '))); b.appendChild(x);
     b.appendChild(el('span', 'fu-cta', a.p && a.p.d ? 'Continue' : i < 0 ? 'Go' : 'Start')); b.addEventListener('click', a.go); home.appendChild(b);
     var g = el('div', 'fu-grid'); L.forEach(function(o, j){ if(j === i) return; var t = el('button', 'fu-b fu-t' + (o.ok ? ' ok' : '')); t.type = 'button'; t.appendChild(icon(o.ok ? 'ok' : o.k)); var z = el('span'); z.appendChild(el('b', null, o.t)); z.appendChild(el('small', null, o.ok ? 'Done' : o.p && o.p.n > 1 ? o.p.d + '/' + o.p.n : o.k === 'words' || o.x ? o.s : 'To do')); t.appendChild(z); t.addEventListener('click', o.go); g.appendChild(t); }); home.appendChild(g);
@@ -55,7 +55,7 @@
 
   /* ---- các phần phụ: một hàng tiêu đề, bấm để mở ---- */
   function fold(s, name){ var x = typeof s === 'string' ? document.querySelector(s) : s; if(!x || x.dataset.fu) return; x.dataset.fu = 1; var b = el('button', 'fu-b fu-fold', name); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.addEventListener('click', function(){ b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'false' ? 'true' : 'false'); window.dispatchEvent(new Event('resize')); }); x.parentNode.insertBefore(b, x); if(x.hidden) b.hidden = true; new MutationObserver(function(){ b.hidden = x.hidden; }).observe(x, { attributes: true, attributeFilter: ['hidden'] }); }
-  function folds(){ fold('#wordbox', 'Add a word'); fold('#viewWords .mt-card', 'My mountain'); fold('#viewPractice .dp-mi', 'Daily missions'); fold('#rmTimer .rt-set', 'Set time'); fold('#rmQuest', "Today's tasks"); fold('#rmIso .rmi-bar', 'Room settings'); fold('#viewRoom .rm-lower', 'Leaderboard'); }
+  function folds(){ fold('#wordbox', 'Add a word'); fold('#viewWords .mt-card', 'My mountain'); fold('#viewPractice .dp-mi', 'Daily missions'); fold('#rmTimer .rt-set', 'Set time'); fold('#rmQuest', "Today's tasks"); fold('#viewRoom .rm-lower', 'Leaderboard'); }
   document.addEventListener('click', function(e){
     var h = e.target.closest && e.target.closest('.gr-cat-h'); if(h){ var c = h.parentNode, o = c.classList.contains('fu-o'); document.querySelectorAll('.gr-cat.fu-o').forEach(function(x){ x.classList.remove('fu-o'); }); if(!o) c.classList.add('fu-o'); }
     var z = $('zoneSw'); if(z){ if(z.contains(e.target) && !z.classList.contains('open')){ e.preventDefault(); e.stopPropagation(); z.classList.add('open'); } else z.classList.remove('open'); }
@@ -65,7 +65,7 @@
     var gc = document.querySelectorAll('#grHub .gr-cat'); if(gc.length && !$('grHub').dataset.fu){ $('grHub').dataset.fu = 1; gc[0].classList.add('fu-o'); }
     document.querySelectorAll('.wu-todo').forEach(function(t){ var n = t.querySelectorAll('.wu-go').length; if(n < 3 || t.dataset.fu) return; t.dataset.fu = 1; var b = el('button', 'fu-more', '+' + (n - 2) + ' more'); b.type = 'button'; b.addEventListener('click', function(){ t.classList.add('all'); b.remove(); }); t.appendChild(b); });
     var w = document.querySelector('.wrap'); if(w) B.style.setProperty('--fu-x', Math.round(w.getBoundingClientRect().left + parseFloat(getComputedStyle(w).paddingLeft)) + 'px');
-    var S = { tabRoad: 'This week', tabWords: 'Words', tabRoom: 'Study room', tab3D: '3D room', tabDocs: 'Files', tabAch: 'My progress' }; Object.keys(S).forEach(function(i){ var t = $(i), s = t && t.querySelector('span:not(.cnt)'); if(s && s.textContent !== S[i]) s.textContent = S[i]; });
+    var S = { tabRoad: 'This week', tabWords: 'Words', tabRoom: 'Study room', tabDocs: 'Files', tabAch: 'My progress' }; Object.keys(S).forEach(function(i){ var t = $(i), s = t && t.querySelector('span:not(.cnt)'); if(s && s.textContent !== S[i]) s.textContent = S[i]; });
   }
   function route(){ var on = !road.hidden; B.classList.toggle('fu-home', on); if(!on) B.classList.remove('fu-in'); else { sig = ''; sel(null); } extras(); }
   window.addEventListener('hashchange', function(){ setTimeout(route, 0); });

@@ -549,7 +549,7 @@
     }
     sgTab = tab; sgSel = -1; sgTh = {}; sgOv.hidden = false; sgRender();
   }
-  window.addEventListener('i8:stage', function(ev){ var z = ev.detail && ev.detail.zone; sgOpen(z === 'board' ? 'ci' : z === 'pet' ? 'pet' : 'skin'); });
+  window.addEventListener('i8:stage', function(ev){ var z = ev.detail && ev.detail.zone; sgOpen(z === 'board' ? 'ci' : z === 'pet' ? 'pet' : 'skin'); if(ev.detail && ev.detail.id > 0){ sgSel = ev.detail.id | 0; sgRender(); var on = sgOv.querySelector('.fs-card.sel'); if(on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } });
   window.addEventListener('i8:outfit', function(){ sgTh = {}; if(sgOv && !sgOv.hidden) setTimeout(sgRender, 80); });
   window.I8_QUEST = { _t: function(){ return { ledger: ledger, quests: function(){ return quests(dkey()); } }; } };
 })();
