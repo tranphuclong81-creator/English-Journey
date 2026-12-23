@@ -9,7 +9,7 @@
   function p2(n){ return String(n).padStart(2, '0'); }
   function dkey(d){ d = d || new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
   function dayOf(at){ try{ var d = at && at.toDate ? at.toDate() : new Date(at); return isNaN(d) ? '' : dkey(d); }catch(e){ return ''; } }
-  var db = null, me = null, ledger = {}, loaded = false, inflight = {};
+  var db = null, me = null, ledger = {}, loaded = false, ledFull = false, ledV = 0, inflight = {};
   var att = [], ess = [], trs = [], pending = {};
   var XP_Q = { focus: 20, vocab: 20, task: 30 }, XP_BONUS = 20, FOCUS_CAP = 180, VALID_MIN = 25, MIN_ANY = 15;
   var MILE = [[25, 5, '25 phút tập trung hôm nay'], [60, 10, '1 giờ tập trung hôm nay'], [120, 15, '2 giờ tập trung hôm nay']];
@@ -252,7 +252,7 @@
     if(!db || !me || !loaded || owned(k) || inflight[lid] || bal() < cost) return;
     inflight[lid] = 1; var doc = { day: day, code: code, xp: 0, cost: cost, at: new Date().toISOString() };
     Promise.resolve(db.collection('books/' + me + '/xp').doc(lid).set(doc)).then(function(){
-      ledger[lid] = doc; delete inflight[lid]; toast('🛍️', 'Đã mua ' + label + ' (−' + cost + ' XP)'); wardKey = ''; if(done) done(); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render();
+      ledger[lid] = doc; ledV++; delete inflight[lid]; toast('🛍️', 'Đã mua ' + label + ' (−' + cost + ' XP)'); wardKey = ''; if(done) done(); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render();
     }, function(){ delete inflight[lid]; });
   }
   function buyBtn(k, cost, label, done, cls){
@@ -267,16 +267,30 @@
     var doc = Object.assign({ day: day, code: code, xp: xp, at: new Date().toISOString() }, extra || {});
     var umBefore = unlockedMax();
     Promise.resolve(db.collection('books/' + me + '/xp').doc(id).set(doc)).then(function(){
-      ledger[id] = doc; delete inflight[id]; toast('+' + xp + ' XP', label); popCard(); var umAfter = unlockedMax(); if(umAfter > umBefore){ setTimeout(function(){ toast('🎁', 'Mở khoá trang phục: ' + OUT[umAfter][1]); }, 1800); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} wardKey = ''; } render(); if(/^(q_|bonus|f)/.test(code)){ try{ window.I8_ISO && I8_ISO.ready() && I8_ISO.celebrate(); }catch(e){} }
+      ledger[id] = doc; ledV++; delete inflight[id]; xpToast(xp, label); popCard(); try{ window.dispatchEvent(new CustomEvent('i8:award', { detail: { code: code, xp: xp, label: label || '' } })); }catch(e){} var umAfter = unlockedMax(); if(umAfter > umBefore){ setTimeout(function(){ toast('🎁', 'Mở khoá trang phục: ' + OUT[umAfter][1]); }, 1800); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} wardKey = ''; } render(); if(/^(q_|bonus|f)/.test(code)){ try{ window.I8_ISO && I8_ISO.ready() && I8_ISO.celebrate(); }catch(e){} }
     }, function(){ delete inflight[id]; });
   }
   /* cho module Grammar Practice: thưởng XP theo mã riêng; trả về true nếu thật sự ghi được */
   window.I8_XPAWARD = function(code, xp, extra, label){ var id = dkey() + '_' + code; if(!db || !me || !loaded || ledger[id] || inflight[id] || !(xp > 0)) return false; award(code, xp, extra, label); return true; };
+  /* nhiều phần thưởng tới cùng lúc: gộp thành một lời báo. Đang ở màn hình kết quả của 100 bài thì phần thưởng hiện ngay tại đó */
+  var tq = [], tqT = 0;
+  function xpToast(xp, label){
+    if(window.I8_KHO && I8_KHO.scoring && I8_KHO.scoring()) return;
+    tq.push([xp, label || '']); clearTimeout(tqT);
+    tqT = setTimeout(function(){
+      var L = tq, s = 0, n = []; tq = []; L.forEach(function(x){ s += x[0]; if(x[1] && n.indexOf(x[1]) < 0) n.push(x[1]); });
+      toast('+' + s + ' XP', n.slice(0, 2).join(' · ') + (n.length > 2 ? ' · và ' + (n.length - 2) + ' việc nữa' : ''));
+    }, 350);
+  }
   function toast(big, msg){
     var t = el('div', 'qs-toast'); var b = el('b', null, big); t.appendChild(b); t.appendChild(document.createTextNode('  ' + msg));
     t.setAttribute('role', 'status'); document.body.appendChild(t); try{ window.I8_SND && I8_SND.sfx(big === '🎁' ? 'unlock' : 'coin'); }catch(e){}
     setTimeout(function(){ t.classList.add('out'); }, 2600); setTimeout(function(){ t.remove(); }, 3100);
   }
+  /* cổng cho js/kho-quests.js: đọc sổ XP và trao thưởng. ready() chỉ đúng khi đã tải đủ sổ, để việc thưởng một lần không bị thưởng lại */
+  window.I8_LED = { ready: function(){ return !!(loaded && ledFull && db && me && !ownerMode); }, ver: function(){ return ledV; }, me: function(){ return me || ''; }, today: dkey, monday: vnWeekStart,
+    rows: function(){ return Object.keys(ledger).map(function(k){ return ledger[k]; }); }, award: award, bal: bal, all: xpAll, on: xpOn,
+    dayq: function(){ if(!loaded || ownerMode) return []; var day = dkey(); return quests(day).map(function(q){ q.key = 'q_' + q.id; return q; }).concat(sysQuests(day)); } };
   function popCard(){ if(!anim) return; root.classList.remove('qs-pop'); void root.offsetWidth; root.classList.add('qs-pop'); }
 
   /* ---- Focus: chỉ thưởng khi đồng hồ đã đếm đủ giờ thật ---- */
@@ -391,7 +405,7 @@
             sn.docs.forEach(function(d){ acc[d.id] = d.data() || {}; }); pages++;
             var nc = sn.docs.length ? (sn.docs[sn.docs.length - 1].data() || {}).at : c;
             if(sn.docs.length >= 1000 && pages < 40 && nc !== c) next(nc);
-            else { xpBusy = false; xpOld = acc; xpCut = cut; Object.keys(acc).forEach(function(k){ if(!ledger[k]) ledger[k] = acc[k]; }); refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){} }
+            else { xpBusy = false; xpOld = acc; xpCut = cut; Object.keys(acc).forEach(function(k){ if(!ledger[k]) ledger[k] = acc[k]; }); ledFull = true; ledV++; refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){} }
           }, function(){ xpBusy = false; setTimeout(function(){ xpOlder(cut); }, 8000); });
         })(cut);
       }
@@ -400,7 +414,7 @@
         if(s.docs.length >= 1000){ var c0 = (s.docs[s.docs.length - 1].data() || {}).at; if(c0 && c0 !== xpCut) xpOlder(c0); }
         Object.keys(xpOld).forEach(function(k){ if(!m[k]) m[k] = xpOld[k]; });
         Object.keys(ledger).forEach(function(k){ if(!m[k]) m[k] = ledger[k]; });  // giữ bản vừa ghi tại máy
-        ledger = m; loaded = true; refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){}
+        ledger = m; loaded = true; ledV++; if(s.docs.length < 1000) ledFull = true; refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){}
         /* quà XP thầy tặng (code gift_*): báo cho em đúng một lần trên máy này */
         try{
           var gk = 'i8-gift-seen-' + me, seen = JSON.parse(localStorage.getItem(gk) || '[]'), fresh = [];
@@ -479,7 +493,7 @@
   function petUnlocked(id){ if(ownerMode) return true; return owned('p' + id); }
   function petRow(id){ for(var i = 0; i < PT.length; i++) if(PT[i][3] === id) return PT[i]; return null; }
   function petSaved(){ try{ var v = +localStorage.getItem('i8-pet-' + me) | 0; return petRow(v) ? v : 0; }catch(e){ return 0; } }
-  window.I8_PET = { cur: function(){ var v = petSaved(); if(!v) return 0; if(!ownerMode && loaded && !petUnlocked(v)) return 0; return v; },
+  window.I8_PET = { list: function(){ return PT.map(function(r){ return { id: r[3], n: r[1], price: r[0], own: petUnlocked(r[3]) }; }); }, cur: function(){ var v = petSaved(); if(!v) return 0; if(!ownerMode && loaded && !petUnlocked(v)) return 0; return v; },
     own: function(id){ return petUnlocked(id | 0); }, price: function(id){ var r = petRow(id | 0); return r ? r[0] : 0; }, bal: bal, isOwner: function(){ return ownerMode; }, ready: function(){ return ownerMode || !!loaded; },
     /* mua từ cửa hàng 3D: cùng một sổ XP với cửa hàng trên web */
     buy: function(id){ var r = petRow(id | 0); return new Promise(function(ok){ if(!r || ownerMode || !loaded || petUnlocked(r[3]) || bal() < r[0]){ ok(false); return; } var t = setTimeout(function(){ ok(owned('p' + r[3])); }, 12000); buy('p' + r[3], r[0], r[1], function(){ clearTimeout(t); window.I8_PET.set(r[3]); ok(true); }); }); },

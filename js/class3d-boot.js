@@ -27,7 +27,7 @@
   var iso = document.getElementById('rmIso'); if(iso){ iso.textContent = ''; iso.appendChild(door); } var dk = document.getElementById('rmDesks'); if(dk) dk.hidden = true;
   var wait0 = document.createElement('div'); wait0.className = 'c3d-wait'; wait0.hidden = true; wait0.setAttribute('role', 'status'); wait0.innerHTML = '<b>Phòng học 3D</b><span>Đang thắp đèn cây thông…</span>'; document.body.appendChild(wait0);
   function close(){ if(inst) inst.hide(); document.documentElement.classList.remove('c3d-on'); window.scrollTo(0, 0); door.focus({ preventScroll: true }); }
-  function layer(){ return [].some.call(document.querySelectorAll('.fs-ov,.tv-ov'), function(x){ return !x.hidden; }); }
+  function layer(){ return [].some.call(document.querySelectorAll('.fs-ov,.tv-ov,.kho-ov,.kq-ov'), function(x){ return !x.hidden; }); }
   function stage(z, id){ window.dispatchEvent(new CustomEvent('i8:stage', { detail: { zone: z, id: id } })); }
   function pet(){ try{ return window.I8_PET ? I8_PET.cur() | 0 : 0; }catch(e){ return 0; } }
   var low = -1; try{ low = +(localStorage.getItem('c3d-low') || -1); }catch(e){}
@@ -41,6 +41,14 @@
     m.push({ t: 'Video lớp', x: 1, f: function(){ if(window.I8_TV) I8_TV(); } });
     if(window.I8_SND && I8_SND.set) m.push({ t: 'Nhạc nền: ' + (I8_SND.prefs().music ? 'bật' : 'tắt'), f: function(b){ var on = !I8_SND.prefs().music; I8_SND.set('music', on); b.lastChild.textContent = 'Nhạc nền: ' + (on ? 'bật' : 'tắt'); } });
     return m;
+  }
+  /* bảng nhiệm vụ trong phòng: nội dung ở js/kho-quests.js. Vừa làm bài xong thì nhân vật ăn mừng số XP kiếm được */
+  function questKit(){
+    if(!window.I8_KHOQ || !window.I8_KHO) return null; var got = 0;
+    window.addEventListener('i8:award', function(e){ if(I8_KHO.isOpen()) got += +e.detail.xp || 0; });
+    window.addEventListener('i8:kho-close', function(){ var n = got; got = 0; if(n > 0 && inst && inst.cheer && in3d()) setTimeout(function(){ inst.cheer(n); }, 350); });
+    return { open: I8_KHOQ.open, did: I8_KHOQ.did, chip: I8_KHOQ.chip, board: I8_KHOQ.board, doing: I8_KHO.doing, cover: I8_KHO.isOpen,
+      on: function(f){ ['i8:khoq', 'i8:roomdata', 'i8:avt'].forEach(function(k){ window.addEventListener(k, f); }); }, onGoto: function(f){ window.addEventListener('i8:kq-goto', function(e){ f(e.detail); }); } };
   }
   function open(){
     document.body.classList.remove('dsb-open');
@@ -56,7 +64,7 @@
       inst = window.C3D.open({ keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
-        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu(),
+        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu(), quest: questKit(),
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
@@ -82,7 +90,7 @@
   }
   function rest(){
     if(!AU || AU.isOwner || AU.isEditor || !AU.myId || !O) return null; var d = myFace(String(AU.myId)), f = focus.state();
-    return { v: 1, u: AU.myId, n: String(window.I8_MYNAME || '').trim().slice(0, 40), o: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0 };
+    return { v: 1, u: AU.myId, n: String(window.I8_MYNAME || '').trim().slice(0, 40), o: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
   function beat(force){
     if(!RM || in3d() || off) return; var s = rest(), j = JSON.stringify(s); if(!s || j === restS && force !== true) return; restS = j;
@@ -117,12 +125,12 @@
     return Promise.all([Promise.resolve(claude.use('room')).catch(function(){ return null; }), wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 15000)]).then(function(r){
       O = O || window.I8_OUTFIT || null; RM = r[0]; if(!RM) return;
       if(RM.onPeers) RM.onPeers(peersIn); if(RM.onConnection) RM.onConnection(function(c){ if(c) beat(true); });
-      beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata'].forEach(function(k){ window.addEventListener(k, soon); });
+      beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close'].forEach(function(k){ window.addEventListener(k, soon); });
       document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', gone); window.addEventListener('pageshow', function(){ if(off && !document.hidden){ off = false; beat(true); } });
     });
   }).catch(function(){});
   function alertBox(t){ var b = document.createElement('div'); b.setAttribute('role', 'alert'); b.textContent = t; b.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#8f1d2c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:14px;z-index:99999;max-width:90vw'; document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 5000); }
-  var st = document.createElement('style'); st.textContent = 'html.c3d-on{overflow:hidden}html.c3d-on body>*:not(#c3dHost):not(.fs-ov):not(.tv-ov):not(.qs-toast){visibility:hidden!important}html.c3d-on .fs-ov,html.c3d-on .tv-ov,html.c3d-on .qs-toast{z-index:2147483100!important}'
+  var st = document.createElement('style'); st.textContent = 'html.c3d-on{overflow:hidden}html.c3d-on body>*:not(#c3dHost):not(.fs-ov):not(.tv-ov):not(.kho-ov):not(.kq-ov):not(.qs-toast){visibility:hidden!important}html.c3d-on .fs-ov,html.c3d-on .tv-ov,html.c3d-on .qs-toast{z-index:2147483100!important}'
     + '.c3d-door{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#b3202c;min-height:260px}.c3d-door img{display:block;width:100%;height:clamp(260px,44vw,520px);object-fit:cover}.c3d-door span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:50px 20px 18px;background:linear-gradient(#0000,#1a0a10d9);color:#fff;text-align:left}.c3d-door b{font-size:26px;line-height:1.15}.c3d-door b{flex:none}.c3d-who{flex:1;min-width:0;font-style:normal;font-weight:700;font-size:15px;line-height:1.3;color:#ffe3a6;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}@media(max-width:560px){.c3d-door span{flex-wrap:wrap}.c3d-who{order:3;flex-basis:100%}}.c3d-door i{font-style:normal;font-weight:800;font-size:18px;background:#ffc53d;color:#2b2440;border-radius:14px;padding:12px 22px;white-space:nowrap}.c3d-door:focus-visible{outline:4px solid #ffc53d;outline-offset:3px}'
     + '#viewRoom .rm-window,#viewRoom .rm-plant{display:none!important}.c3d-wait{position:fixed;inset:0;z-index:99000;display:grid;place-content:center;text-align:center;background:#b3202c;color:#fff;font:700 18px system-ui,sans-serif}.c3d-wait[hidden]{display:none}.c3d-wait b{font-size:40px;line-height:1.1}'
     + '.fs-pv canvas,.fs-th canvas,.hl-av,.dp-av canvas,.wd-c canvas,#qWard canvas{image-rendering:auto!important}'; document.head.appendChild(st);

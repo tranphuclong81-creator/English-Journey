@@ -47,3 +47,5 @@
 #btns>button span{white-space:nowrap}@media(max-height:480px) and (min-width:701px){#top{gap:6px}#goal b{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#btns>button{padding:4px 7px!important;font-size:11px!important}#fbar *{white-space:nowrap}}
 /* nền để 254/255: Chrome che nhầm cả cảnh 3D phía sau khi khung cuộn có nền đục hoàn toàn */
 #fcd,#pan,#ward,#chat,#talk{background-color:#fffaf0fe!important}
+
+#gn{flex:none}@media(max-width:700px){#gt .gq{display:none}}

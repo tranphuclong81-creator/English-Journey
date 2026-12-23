@@ -92,7 +92,7 @@ rep("function use(){if(!near||talking||!$('ward').hidden)return;near.f()}","func
 cut("  if(!seat){t(tea.x","  if((best&&best.n)!==","""  if(!seat){t(-.9,ZF+1.9,2.4,'Học bài trên bảng',lesson);t(-6.1,5.7,1.6,'Câu đố Giáng sinh',santaTalk);pals.forEach(p=>p.off||t(p.x,p.z,1.45,'Nói chuyện với '+p.name,()=>chat(p)));
     for(const p of peers.values())t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));
     SE.forEach((s,i)=>{if(!taken(i))t(s.x,s.z,s.k==='sleigh'?1.5:1.25,s.k==='sleigh'?'Lên xe tuần lộc':s.k==='study'?'Ngồi tự học':'Ngồi vào bàn',()=>sit(i))});
-    t(-8.2,-.2,2.3,'Xem bảng vinh danh',honorPanel);DOORS.forEach(d=>t(d.x,ZB-.5,1.4,'Vào '+d.n,()=>say(me,d.v+' is coming soon!')))}
+    t(-8.2,-.2,2.3,'Xem bảng vinh danh',honorPanel);if(AQ)t(QB.x-.35,QB.z+.75,1.35,'Xem bảng nhiệm vụ',questOpen);DOORS.forEach(d=>t(d.x,ZB-.5,1.4,'Vào '+d.n,()=>say(me,d.v+' is coming soon!')))}
 """)
 rep("a.z=clamp(a.z,-Z+.45,Z-.4);","a.z=clamp(a.z,ZF+.45,ZB-.4);")
 rep("for(const p of[tea,...pals]){if(p.sit)continue;","for(const p of[tea,santa,...pals]){if(p.sit||p.off)continue;")
@@ -132,7 +132,7 @@ html=open('/tmp/p3d/ui.html',encoding='utf8').read()
 import re as _re
 i0=js.index("const Q=[['hi'"); j0=js.index("let me,tea,step=-1",i0)
 js=js[:i0]+"""const Q0=[['les','Học bài trên bảng'],['san','Câu đố Giáng sinh'],['food','Ghé phòng Food'],['shop','Ghé cửa hàng'],['pal','Chào một bạn']],qd={};let goalK='les';
-function quest(k){if(k)qd[k]=1;const Q=Q0.filter(q=>q[0]!=='pal'||qd.pal||[...peers.values()].some(p=>!p.rm)),n=Q.filter(q=>qd[q[0]]).length,g=Q.find(q=>!qd[q[0]]);goalK=g?g[0]:'';$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=g?g[1]:'Tự học thôi';$('ql').replaceChildren(...Q.map(([i,t])=>{const l=document.createElement('li');l.textContent=t;if(qd[i])l.className='ok';return l}))}
+function quest(k){if(k)qd[k]=1;if(AQ){if(k){AQ.did(k);if(goalK===k)goalK=''}const C=AQ.chip();if(C){$('gn').textContent=C.done+'/'+C.all;$('gn').style.setProperty('--p',C.done/C.all*100+'%');$('gt').replaceChildren(el('span',C.xp?'gq':'',C.t+' '),C.xp?'+'+C.xp+' XP':'');$('ql').hidden=true;return}}const Q=Q0.filter(q=>q[0]!=='pal'||qd.pal||[...peers.values()].some(p=>!p.rm)),n=Q.filter(q=>qd[q[0]]).length,g=Q.find(q=>!qd[q[0]]);goalK=g?g[0]:'';$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=g?g[1]:'Tự học thôi';$('ql').replaceChildren(...Q.map(([i,t])=>{const l=document.createElement('li');l.textContent=t;if(qd[i])l.className='ok';return l}))}
 """+js[j0:]
 js=js.replace("$('bSnd').textContent='Giọng đọc: '","$('bSnd').lastChild.textContent='Giọng đọc: '")
 # ---------- thú cưng, cửa hàng, nối web ----------
@@ -180,7 +180,7 @@ wrap.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tag
 const T=window.THREE,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),clamp=T.MathUtils.clamp;
 %s
 %s
-return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;hush();host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,dbg}}
+return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;hush();host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,cheer,dbg}}
 return{open(A){if(inst){inst.show();return inst}return inst=mount(A)},get inst(){return inst}}})();
 """%(css.replace('\\','\\\\').replace('`','\\`'),html,js,extra)
 open('/home/claude/english-journey/js/class3d.js','w',encoding='utf8').write(out)

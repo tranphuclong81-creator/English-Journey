@@ -9,6 +9,7 @@
   var P = { reading: '<path d="M4 5.500C7 4 10 4.500 12 6c2-1.500 5-2 8-.500V19c-3-1.500-6-1-8 .500-2-1.500-5-2-8-.500zM12 6v13.500"/>', listening: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="6" rx="2"/><rect x="16" y="14" width="5" height="6" rx="2"/>', vocab: '<rect x="4" y="4" width="13" height="15" rx="2"/><path d="M20 8v11a2 2 0 0 1-2 2H8M8 9h5M8 13h3"/>', speaking: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', writing: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', words: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>', room: '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>' };
   var NAME = { reading: 'Reading', listening: 'Listening', vocab: 'Vocabulary', speaking: 'Speaking', writing: 'Writing' };
   P.test = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'; P.video = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>';
+  P.climb = '<path d="M3 20l7-11 4 6 2-3 5 8z"/><path d="M10 9V3h5l-1.500 2L15 7h-5"/>';
   function icon(k){ var s = el('span', 'fu-ic'); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (P[k] || P.reading) + '</svg>'; return s; }
 
   /* ---- trang tuần ---- */
@@ -44,13 +45,14 @@
     var m = document.querySelector('.station.selected'); week = m ? +m.dataset.week : 0;
     var L = skills().map(function(d){ var k = kind(d), p = prog(week, k), cam = d.querySelector('.sk-cam'); return { k: k, t: NAME[k], s: cam ? cam.textContent.trim() : '', p: p, ok: !!p && p.d >= p.n, go: function(){ sel(d); } }; }), w = due();
     if(w) L.push({ k: 'words', t: w + (w > 1 ? ' words' : ' word'), s: 'Review', go: function(){ location.hash = 'words'; } });
+    if(window.I8_KHO){ var kn = I8_KHO.count(), ks = window.I8_KHOQ && I8_KHOQ.state(), kx = I8_KHO.next(ks && ks.T.length ? (ks.T.some(function(z){ return z[0] === 'R'; }) ? 'L' : 'R') : null); if(kn < 100) L.push({ k: 'climb', t: 'Climb to 100', s: kn + '/100 · next: ' + kx.id, ok: !!(ks && ks.T.length), go: function(){ I8_KHO.open(kx.id); } }); }
     more().forEach(function(d){ var t = d.classList.contains('w4t-row'); L.push({ k: t ? 'test' : 'video', t: t ? 'Test' : 'Video', s: t ? '60 min' : 'Lesson', x: 1, go: function(){ sel(d); } }); });
-    var key = week + JSON.stringify(L.map(function(x){ return [x.k, x.t, x.s, x.p]; })); if(key === sig && home.firstChild) return; sig = key;
+    var key = week + JSON.stringify(L.map(function(x){ return [x.k, x.t, x.s, x.p, x.ok]; })); if(key === sig && home.firstChild) return; sig = key;
     home.textContent = ''; var soon = !skills().length; if(soon) home.appendChild(el('p', 'fu-soon', 'Week ' + week + ' opens soon'));
     var i = L.findIndex(function(x){ return !x.ok && !x.x; }), a = i < 0 ? { k: 'room', t: soon ? 'Study room' : 'All done!', s: 'Meet your friends in the study room', go: function(){ location.hash = 'room'; } } : L[i];
     var b = el('button', 'fu-b fu-main'); b.type = 'button'; b.appendChild(icon(a.k)); var x = el('span', 'fu-tx'); x.appendChild(el('b', null, a.t)); x.appendChild(el('small', null, [a.s, a.p && a.p.n > 1 ? a.p.d + '/' + a.p.n + ' done' : ''].filter(Boolean).join(' · '))); b.appendChild(x);
     b.appendChild(el('span', 'fu-cta', a.p && a.p.d ? 'Continue' : i < 0 ? 'Go' : 'Start')); b.addEventListener('click', a.go); home.appendChild(b);
-    var g = el('div', 'fu-grid'); L.forEach(function(o, j){ if(j === i) return; var t = el('button', 'fu-b fu-t' + (o.ok ? ' ok' : '')); t.type = 'button'; t.appendChild(icon(o.ok ? 'ok' : o.k)); var z = el('span'); z.appendChild(el('b', null, o.t)); z.appendChild(el('small', null, o.ok ? 'Done' : o.p && o.p.n > 1 ? o.p.d + '/' + o.p.n : o.k === 'words' || o.x ? o.s : 'To do')); t.appendChild(z); t.addEventListener('click', o.go); g.appendChild(t); }); home.appendChild(g);
+    var g = el('div', 'fu-grid'); L.forEach(function(o, j){ if(j === i) return; var t = el('button', 'fu-b fu-t' + (o.ok ? ' ok' : '')); t.type = 'button'; t.appendChild(icon(o.ok ? 'ok' : o.k)); var z = el('span'); z.appendChild(el('b', null, o.t)); z.appendChild(el('small', null, o.ok && o.k !== 'climb' ? 'Done' : o.p && o.p.n > 1 ? o.p.d + '/' + o.p.n : o.k === 'words' || o.k === 'climb' || o.x ? o.s : 'To do')); t.appendChild(z); t.addEventListener('click', o.go); g.appendChild(t); }); home.appendChild(g);
   }
 
   /* ---- các phần phụ: một hàng tiêu đề, bấm để mở ---- */
