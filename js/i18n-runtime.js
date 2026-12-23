@@ -13,9 +13,16 @@
   var re = subs.length ? new RegExp(subs.map(esc).join('|'), 'g') : null;
   var VCH = 'ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠ-ỹ';
   var VI = new RegExp('[' + VCH + ']');
-  var NL = '(?![A-Za-z' + VCH + '])';
+  var NL = '(?![A-Za-z' + VCH + '])', VW = new RegExp('[A-Za-z' + VCH + ']*[' + VCH + '][A-Za-z' + VCH + ']*', 'g');
   var WD = ['', '', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var RULES = [
+    /* câu hay gặp: dịch trọn cả câu, tránh nửa Việt nửa Anh */
+    [/^Đề thi thật như IELTS: 3 passage, 40 câu, đếm ngược 60 phút\.?$/, 'Just like the real IELTS: 3 passages, 40 questions, 60-minute countdown.'],
+    [/audio chạy một mạch, không tua lại/g, 'the audio plays straight through, no rewinding'], [/nộp xong biết số câu đúng và band/g, 'see your score and band after submitting'], [/nộp xong biết số câu đúng và câu sai/g, 'see right and wrong answers after submitting'],
+    [/(\d+) passage, (\d+) câu/g, '$1 passages, $2 questions'], [/(\d+) passage · (\d+) câu/g, '$1 passages · $2 questions'], [/(\d+) phút đếm ngược/g, '$1-minute countdown'],
+    [/BÀI KIỂM TRA/g, 'TEST'], [/VIDEO CHỮA BÀI/g, 'REVIEW VIDEO'], [/Video chữa bài/g, 'Review video'], [/: điền từ$/, ': fill in the gaps'], [/: dịch câu$/, ': translate the sentences'],
+    [/^Có (\d+) words? due/, 'You have $1 words due'], [/^Có (\d+) từ/, 'You have $1 words'], [/^Khoảng (\d+) (phút|min)/, 'About $1 min'], [/^Tuần (\d+) đến hôm nay$/, 'Week $1 so far'], [/^Ôn (\d+) (từ|words) đến hạn$/, 'Review $1 words due'],
+    [/^(✓ )?Học (\d+) ngày$/, '$1Studied on $2 days'], [/(\d+) giờ (\d+) phút/g, '$1 hr $2 min'], [new RegExp('(\\d+) giờ' + NL, 'g'), '$1 hr'],
     [/chuỗi (\d+) ngày/gi, '$1-day streak'], [/^▶ Nghe$/, '▶ Listen'], [/^Tất cả/, 'All'], [/Chuỗi/g, 'Streak'], [/Tuần (\d+)/g, 'Week $1'],
     [/(\d+) đoạn nghe/g, '$1 audio clips'], [/(\d+) tài liệu/g, '$1 resources'], [/(\d+) huy hiệu/g, '$1 badges'],
     [/Next goal: (\d+) ngày/g, 'Next goal: $1 days'], [/Đạt ngày/g, 'Reached on'], [/Chờ ngày (\d+)/g, 'Waiting · day $1'],
@@ -43,6 +50,7 @@
       if(r === undefined){
         r = re ? core.replace(re, function(x){ return exact[x]; }) : core;
         if(VI.test(r)) for(var i = 0; i < RULES.length; i++) r = r.replace(RULES[i][0], RULES[i][1]);
+        if((r.match(VW) || []).length > 3) r = core; /* còn nhiều chữ Việt: đây là câu tiếng Việt (đề bài, lời giảng), để nguyên cả câu */
       }
       if(++cacheN > 6000){ cache = Object.create(null); cacheN = 0; }
       cache[core] = r;

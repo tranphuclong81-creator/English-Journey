@@ -68,7 +68,9 @@
     function log(id, u, d){ if(au.db && u) Promise.resolve(au.db.collection('pk').doc(id + '-' + u).set(d)).catch(function(){}); }
     /* trận bỏ dở lần trước (tắt máy, mất mạng): bạn kia đã ghi thắng thì mình thua, còn không thì trả lại XP cược */
     function sweep(){ if(!X || !X.ready() || !au.db) return; X.stuck().forEach(function(e){ var id = String(e.code).slice(3); Promise.resolve(au.db.collection('pk').doc(id + '-' + e.op).get()).then(function(s){ var x = s && s.exists && s.data() || {}; X.done(id, x.r === 'w' ? 'l' : x.r === 'l' ? 'w' : 'd'); }).catch(function(){}); }); }
-    wait(function(){ return X && X.ready(); }, 60000).then(sweep);
+    /* dòng đối chiếu chỉ cần trong vài ngày: em nào dọn dòng cũ của em đó, để kho dữ liệu của lớp (tối đa 25.000 mục) không đầy dần */
+    function tidy(){ if(own || !au.db || !X || !X.me()) return; var lim = new Date(Date.now() - 3 * 864e5).toISOString(); try{ Promise.resolve(au.db.collection('pk').where('u', '==', X.me()).limit(60).get()).then(function(s){ s.docs.forEach(function(d){ var x = d.data() || {}; if(String(x.at || '') < lim) Promise.resolve(au.db.collection('pk').doc(d.id).delete()).catch(function(){}); }); }).catch(function(){}); }catch(e){} }
+    wait(function(){ return X && X.ready(); }, 60000).then(function(){ sweep(); setTimeout(tidy, 15000); });
     return { net: !!room, owner: own, max: 50, lim: LIM, ready: function(){ return !own && !!X && X.ready(); }, bal: function(){ return X ? X.bal() : 0; }, left: function(){ return X ? Math.max(0, LIM - X.today()) : 0; },
       hold: function(id, st, op){ return X.hold(id, st, op).then(function(){ live[id] = { m: id, u: X.me(), op: op && op.u || '', on: op && op.n || '', s: st, at: new Date().toISOString(), r: '?' }; log(id, X.me(), live[id]); }); },
       done: function(id, r, x){ var b = X.done(id, r, x); if(live[id]) log(id, X.me(), Object.assign(live[id], { r: r }, x || {})); return b; } };
