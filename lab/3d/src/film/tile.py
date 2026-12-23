@@ -1,0 +1,7 @@
+# ảnh ô "Nghe rồi xếp phòng": phòng ngủ với đồ đặt vui (không lộ đáp án), hai chỗ trống sáng vàng
+import sys,io,base64,json; sys.path.insert(0,'/tmp/film'); sys.path.insert(0,'/tmp/kho/play'); from shot import *; from PIL import Image,ImageDraw,ImageFilter
+import subprocess; subprocess.run('cd /tmp/film && python3 mk.py site/js/rooms.js setkit.js filmcore.js rooms.js roomcore.js roomtest.js',shell=True,check=True)
+S=Stage.__new__(Stage); prep(); S.port=serve(8300); S.pw=sync_playwright().start(); S.b=S.pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); S.pg=S.b.new_page(viewport={'width':1280,'height':720}); S.pg.route('**/fonts.g*',lambda r:r.abort()); S.pg.goto(f'http://127.0.0.1:{S.port}/index.html'); S.pg.wait_for_function('()=>window.__c&&__c.dbg&&__c.dbg.me',timeout=90000); S.pg.evaluate("()=>{__c.hide()}"); S.pg.evaluate("()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/rooms.js';s.onload=ok;s.onerror=no;document.head.append(s)})"); S.pg.evaluate("()=>{window.FM=C3D_FILM(__ev('roomKit()'))}")
+W,H=1600,1200; key=[['teddy','bed'],['guitar','cornerR'],['lamp','Rt'],['case','topW'],['clock','chair']]
+S.png("([i,k,f,w,h,c])=>FM.room(i,k,f,w,h,c)",['B01',key,1,W,H,{'y':.16,'p':.4,'d':.8,'ty':1.12}],'/tmp/film/tile0.png'); S.close()
+im=Image.open('/tmp/film/tile0.png').convert('RGB').resize((800,600),Image.LANCZOS); im.save('/home/claude/english-journey/img/play/B.webp',quality=86); im.save('/tmp/film/tile.png')

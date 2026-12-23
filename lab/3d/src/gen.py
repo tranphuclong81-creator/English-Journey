@@ -92,7 +92,7 @@ rep("function use(){if(!near||talking||!$('ward').hidden)return;near.f()}","func
 cut("  if(!seat){t(tea.x","  if((best&&best.n)!==","""  if(!seat){t(-.9,ZF+1.9,2.4,'Học bài trên bảng',lesson);t(-6.1,5.7,1.6,'Câu đố Giáng sinh',santaTalk);pals.forEach(p=>p.off||t(p.x,p.z,1.45,'Nói chuyện với '+p.name,()=>chat(p)));
     for(const p of peers.values())t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));
     SE.forEach((s,i)=>{if(!taken(i))t(s.x,s.z,s.k==='sleigh'?1.5:1.25,s.k==='sleigh'?'Lên xe tuần lộc':s.k==='study'?'Ngồi tự học':'Ngồi vào bàn',()=>sit(i))});
-    t(-8.2,-.2,2.3,'Xem bảng vinh danh',honorPanel);if(AQ)t(QB.x-.35,QB.z+.75,1.35,'Xem bảng nhiệm vụ',questOpen);DOORS.forEach(d=>t(d.x,ZB-.5,1.4,'Vào '+d.n,()=>say(me,d.v+' is coming soon!')))}
+    t(-8.2,-.2,2.3,'Xem bảng vinh danh',honorPanel);if(AQ)t(QB.x-.35,QB.z+.75,1.35,'Xem bảng nhiệm vụ',questOpen);GPR.forEach(g=>t(g.tx,g.tz,1.3,g.n,()=>A.play.go(g.k)));DOORS.forEach(d=>t(d.x,ZB-.5,1.4,'Vào '+d.n,()=>say(me,d.v+' is coming soon!')))}
 """)
 rep("a.z=clamp(a.z,-Z+.45,Z-.4);","a.z=clamp(a.z,ZF+.45,ZB-.4);")
 rep("for(const p of[tea,...pals]){if(p.sit)continue;","for(const p of[tea,santa,...pals]){if(p.sit||p.off)continue;")
@@ -180,7 +180,7 @@ wrap.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tag
 const T=window.THREE,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),clamp=T.MathUtils.clamp;
 %s
 %s
-return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;hush();host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,cheer,dbg}}
+return{show(){shown=true;host.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);push(1)},hide(){shown=false;hush();host.style.display='none';cancelAnimationFrame(raf);if(FC.state().running&&!A.keep)FC.pause();leave()},sync,cheer,play,dbg}}
 return{open(A){if(inst){inst.show();return inst}return inst=mount(A)},get inst(){return inst}}})();
 """%(css.replace('\\','\\\\').replace('`','\\`'),html,js,extra)
 open('/home/claude/english-journey/js/class3d.js','w',encoding='utf8').write(out)

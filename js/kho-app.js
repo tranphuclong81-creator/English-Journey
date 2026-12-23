@@ -247,10 +247,11 @@ function fix(){ S.fixing = true; S.sure = 1; S.st.forEach((s, k) => { if(s !== 1
 /* ---- hai trò chạy trong phòng 3D: lồng tiếng, xếp phòng ---- */
 function go3d(id){ close(); emit('i8:play3d', { id: id }); }
 /* phòng 3D báo kết quả: ghi tiến độ và cộng XP y như bài thường. Trả về hàm gỡ, f nhận từng phần thưởng */
+let repAt = 0;
 function report(id, got, tot, x, f){
-  const e = BY[id]; if(!e) return () => {}; x = x || {}; const ok = got / tot >= PASS, p = P[id] || (P[id] = { b: 0, n: tot, f: got, t: 0, ok: 0, d: day() }), first = x.first !== false; if(first){ p.t++; if(p.t === 1){ p.f = got; p.d = day(); } } p.n = tot; p.b = Math.max(p.b, got); if(ok && !p.ok){ p.ok = 1; p.o = day(); } if(x.s && ok) p.s = Math.max(p.s || 0, x.s); save();
+  const e = BY[id]; if(!e) return () => {}; repAt = Date.now(); x = x || {}; const ok = got / tot >= PASS, p = P[id] || (P[id] = { b: 0, n: tot, f: got, t: 0, ok: 0, d: day() }), first = x.first !== false; if(first){ p.t++; if(p.t === 1){ p.f = got; p.d = day(); } } p.n = tot; p.b = Math.max(p.b, got); if(ok && !p.ok){ p.ok = 1; p.o = day(); } if(x.s && ok) p.s = Math.max(p.s || 0, x.s); save();
   const on = ev => f && f(ev.detail); window.addEventListener('i8:award', on); const off = () => window.removeEventListener('i8:award', on); setTimeout(off, 9000);
-  if(!own){ emit('i8:sysact', { k: 'kho', id: id, y: e.y, on: '', n: tot, ok: got, pass: ok, first: first, t: p.t, all: got === tot, s: x.s || 0 }); if(ok) emit('i8:sysact', { k: 'practice', t: 'l', n: Math.max(5, tot), ok: tot >= 5 ? got : 5 }); }
+  if(!own){ emit('i8:sysact', { k: 'kho', id: id, y: e.y, on: '', n: tot, ok: got, pass: ok, first: first && x.all1 !== false, t: p.t, all: got === tot, s: x.s || 0 }); if(ok) emit('i8:sysact', { k: 'practice', t: 'l', n: Math.max(5, tot), ok: tot >= 5 ? got : 5 }); }
   try{ if(ok) I8_ACT.done('khol', GM[id[0]][1]); }catch(z){} emit('i8:kho', { id: id, ok: ok, n: count() }); return off;
 }
 
@@ -273,6 +274,6 @@ function boot(){
   document.addEventListener('i8-prac-tab', () => setTimeout(card, 0)); window.addEventListener('i8:xp', card);
   if(window.CLS_AUTH) window.CLS_AUTH.then(a => { if(!a) return; db = a.db || null; me = a.myId || ''; own = !!a.isOwner; const old = P; P = lsGet(KEY()) || {}; mergeP(old); card(); if(!db || !me || own) return; Promise.resolve(db.collection('books/' + me + '/act').doc('kho').get()).then(s => { const x = s && s.data && s.data(); if(x && x.p) mergeP(x.p); lsSet(KEY(), P); card(); if(Object.keys(P).length && !(x && x.p)) push(); emit('i8:kho', { n: count() }); }, () => {}); });
 }
-window.I8_KHO = { open: open, list: home, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), games: GX, gcount: gcount, gnext: gnext, report: report, gm: GM, ex: EX, ix: IX, progress: () => P };
+window.I8_KHO = { open: open, list: home, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => Date.now() - repAt < 9000 || !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), games: GX, gcount: gcount, gnext: gnext, report: report, gm: GM, ex: EX, ix: IX, progress: () => P };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
