@@ -51,9 +51,11 @@
       on: function(f){ ['i8:khoq', 'i8:roomdata', 'i8:avt'].forEach(function(k){ window.addEventListener(k, f); }); }, onGoto: function(f){ window.addEventListener('i8:kq-goto', function(e){ f(e.detail); }); } };
   }
   /* trò chơi trong phòng 3D (lồng tiếng, xếp phòng): dữ liệu và XP dùng chung với js/kho-app.js */
+  /* tải tệp trong artifact phải đi qua khả năng downloads; không có thì phòng phim tự ẩn nút Lưu phim */
+  var DL = null; if(window.claude && claude.use) try{ Promise.resolve(claude.use('downloads')).then(function(d){ DL = d || null; }, function(){}); }catch(e){}
   function playKit(){
     if(!window.I8_KHO || !I8_KHO.report) return null;
-    return { owner: own, report: I8_KHO.report, done: I8_KHO.done, go: function(k){ var n = I8_KHO.gnext(k), L = I8_KHO.games.filter(function(e){ return e.id[0] === k; }); if(!n || I8_KHO.gcount(k) >= L.length) I8_KHO.list('G'); else I8_KHO.open(n.id); }, prog: function(id){ return I8_KHO.progress()[id] || null; },
+    return { get save(){ return window.claude && claude.use ? DL && DL.save ? function(b, n){ return DL.save({ filename: n, data: b }); } : null : undefined; }, owner: own, report: I8_KHO.report, done: I8_KHO.done, go: function(k){ var n = I8_KHO.gnext(k), L = I8_KHO.games.filter(function(e){ return e.id[0] === k; }); if(!n || I8_KHO.gcount(k) >= L.length) I8_KHO.list('G'); else I8_KHO.open(n.id); }, prog: function(id){ return I8_KHO.progress()[id] || null; },
       next: function(id){ var L = I8_KHO.games.filter(function(e){ return !id || e.id[0] === id[0]; }), i = L.findIndex(function(e){ return e.id === id; }), M = L.slice(i + 1).concat(L.slice(0, Math.max(0, i))); var n = M.filter(function(e){ return !I8_KHO.done(e.id); })[0]; return n ? n.id : ''; },
       data: function(){ return window.I8_PLAY_DATA ? Promise.resolve(window.I8_PLAY_DATA) : load(base + 'play-data.js').then(function(){ return window.I8_PLAY_DATA; }); } };
   }
@@ -87,7 +89,7 @@
       if(location.hash !== '#room') return; /* em đã sang trang khác trong lúc chờ */
       var au = r[2] || {}; own = !!au.isOwner; O = window.I8_OUTFIT; var mine = players().filter(function(p){ return p.mine; })[0], name = String(window.I8_MYNAME || '').trim() || (own ? 'Thầy Long' : mine && mine.name) || 'Em';
       document.documentElement.classList.add('c3d-on');
-      inst = window.C3D.open({ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
+      inst = window.C3D.open({ demo: !!window.I8_XEMTHU, /* chỉ ở bản xem thử: hai máy cùng tài khoản thấy nhau */ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
         addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
