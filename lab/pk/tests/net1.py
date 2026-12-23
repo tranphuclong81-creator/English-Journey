@@ -13,7 +13,7 @@ with sync_playwright() as p:
     c.route('**/three.min.js',lambda r:r.fulfill(path='/tmp/p3d/node_modules/three/build/three.min.js',content_type='text/javascript')); c.route('**/fonts.g*/**',lambda r:r.abort())
     def open_(nm,me):
         pg=c.new_page(); pg.on('pageerror',lambda e:er[nm].append(str(e)[:500])); pg.on('console',lambda m:m.type=='error' and 'ERR_' not in m.text and '404' not in m.text and er[nm].append(m.text[:400]))
-        pg.add_init_script("window.__SEED="+json.dumps(seed)+";window.__ME='"+me+"';window.__OWNER=false;\n"+mock); pg.goto(U+'/index.html'); pg.wait_for_function("()=>window.C3D&&C3D.inst&&C3D.inst.dbg&&C3D.inst.dbg.me",timeout=120000); pg.evaluate("()=>{C3D.inst.lite&&C3D.inst.lite(true)}"); return pg
+        pg.add_init_script("try{sessionStorage.setItem('i8-gate','1')}catch(e){};window.__SEED="+json.dumps(seed)+";window.__ME='"+me+"';window.__OWNER=false;\n"+mock); pg.goto(U+'/index.html'); pg.wait_for_function("()=>window.C3D&&C3D.inst&&C3D.inst.dbg&&C3D.inst.dbg.me",timeout=120000); pg.evaluate("()=>{C3D.inst.lite&&C3D.inst.lite(true)}"); return pg
     A=open_('A',MA); B=open_('B',MB); P={'A':A,'B':B}; n=[0]
     def S(k): P[k].screenshot(path=f'/tmp/pk/net_{SC}_{n[0]:02d}{k}.jpg',type='jpeg',quality=86,timeout=90000); n[0]+=1
     A.wait_for_timeout(2500); print('thấy nhau',A.evaluate("()=>[...C3D.inst.dbg.peers.values()].map(p=>p.name)"),B.evaluate("()=>[...C3D.inst.dbg.peers.values()].map(p=>p.name)"),'sổ',A.evaluate("()=>[I8_PKX.ready(),I8_PKX.bal(),I8_PKX.today()]"),B.evaluate("()=>[I8_PKX.ready(),I8_PKX.bal(),I8_PKX.today()]"),er,flush=True)
@@ -31,7 +31,7 @@ with sync_playwright() as p:
             if ma[3] and mb[3]: break
             A.wait_for_timeout(2500)
         print('ví',A.evaluate('()=>[I8_PKX.bal(),I8_PKX.today()]'),B.evaluate('()=>[I8_PKX.bal(),I8_PKX.today()]'),er); b.close(); sys.exit()
-    B.wait_for_function("()=>{const e=document.querySelector('.pk-inv');return e&&!e.hidden}",timeout=60000); SC in('no','re') or (B.wait_for_timeout(500),S('B')); print('nhận',B.evaluate("()=>[document.querySelector('.pk-inv').innerText.replace(/\\s+/g,' '),location.hash]"),flush=True)
+    B.wait_for_function("()=>{const e=document.querySelector('.pk-inv');return e&&!e.hidden}",timeout=60000); SC in('no','re','full') or (B.wait_for_timeout(500),S('B')); print('nhận',B.evaluate("()=>[document.querySelector('.pk-inv').innerText.replace(/\\s+/g,' '),location.hash]"),flush=True)
     if SC=='no': B.evaluate("()=>document.querySelectorAll('.pk-inv button')[1].click()"); A.wait_for_timeout(1200); S('A'); print('từ chối',A.evaluate(f"()=>[{Q}.getElementById('note').innerText,!!{D}.MCH,I8_PKX.bal()]"),er); b.close(); sys.exit()
     if SC=='time': A.wait_for_timeout(11500); S('A'); print('hết giờ',B.evaluate("()=>document.querySelector('.pk-inv').hidden"),A.evaluate(f"()=>[{Q}.getElementById('note').innerText,!!{D}.MCH,I8_PKX.bal()]"),er); b.close(); sys.exit()
     B.evaluate("()=>document.querySelector('.pk-inv .go').click()"); t=time.time(); A.wait_for_timeout(1200); S('A'); S('B')
