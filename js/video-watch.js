@@ -59,8 +59,7 @@
         Sx.textContent = 'Nộp bài ' + v.label.split('· ').pop() + ' xong, video sẽ mở ra ở đây nhé.';
         CTA.textContent = ''; return;
       }
-      H.textContent = 'Con ơi, con học xong rồi hả?';
-      Sx.innerHTML = 'Con coi video này để hiểu hơn về ' + v.label.split('· ').pop() + ' nhé<b class="vw-e">eeeeeee</b>';
+      H.textContent = ''; Sx.textContent = ''; /* bỏ câu "Con ơi, con học xong rồi hả?" (cô Esther, 04/12) */
       if(CTA.firstChild) return;
       if(v.file){
         var b = el('button', 'vw-btn', 'Xem video ngay'); b.type = 'button';
