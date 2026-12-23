@@ -31,7 +31,7 @@ with sync_playwright() as p:
             if ma[3] and mb[3]: break
             A.wait_for_timeout(2500)
         print('ví',A.evaluate('()=>[I8_PKX.bal(),I8_PKX.today()]'),B.evaluate('()=>[I8_PKX.bal(),I8_PKX.today()]'),er); b.close(); sys.exit()
-    B.wait_for_function("()=>{const e=document.querySelector('.pk-inv');return e&&!e.hidden}",timeout=60000); SC in('no','re','full') or (B.wait_for_timeout(500),S('B')); print('nhận',B.evaluate("()=>[document.querySelector('.pk-inv').innerText.replace(/\\s+/g,' '),location.hash]"),flush=True)
+    B.wait_for_function("()=>{const e=document.querySelector('.pk-inv');return e&&!e.hidden}",timeout=60000); SC in('no','re','full','quit','close','afk') or (B.wait_for_timeout(500),S('B')); print('nhận',B.evaluate("()=>[document.querySelector('.pk-inv').innerText.replace(/\\s+/g,' '),location.hash]"),flush=True)
     if SC=='no': B.evaluate("()=>document.querySelectorAll('.pk-inv button')[1].click()"); A.wait_for_timeout(1200); S('A'); print('từ chối',A.evaluate(f"()=>[{Q}.getElementById('note').innerText,!!{D}.MCH,I8_PKX.bal()]"),er); b.close(); sys.exit()
     if SC=='time': A.wait_for_timeout(11500); S('A'); print('hết giờ',B.evaluate("()=>document.querySelector('.pk-inv').hidden"),A.evaluate(f"()=>[{Q}.getElementById('note').innerText,!!{D}.MCH,I8_PKX.bal()]"),er); b.close(); sys.exit()
     B.evaluate("()=>document.querySelector('.pk-inv .go').click()"); t=time.time(); A.wait_for_timeout(1200); S('A'); S('B')
