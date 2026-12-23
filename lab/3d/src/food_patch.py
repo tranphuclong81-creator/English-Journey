@@ -40,7 +40,7 @@ E1("b.append(el('span','',m.t));$('more').insertBefore(b,$('bOut'))","b.append(e
 R1("{x:-1.6,n:'Quán cà phê',v:'Café',c:'#ffc94f'}","{x:-1.6,n:'Phòng Food',v:'Food',c:'#ffc94f',go:1}")
 js=js.replace("c.fillText('Sắp mở',w/2,300)","c.fillText(d.go?'Vào chơi':'Sắp mở',w/2,300)")
 R1("()=>say(me,d.v+' is coming soon!')","()=>d.go?goRoom(1):say(me,d.v+' is coming soon!')")
-R1("  if(!seat){t(tea.x,","  if(rm){if(FD){for(const p of peers.values())if(p.rm===rm)t(p.x,p.z,1.3,'Tương tác với '+p.name,()=>meet(p));if(!FD.focus)FD.near(t);else best=null}}else if(!seat){t(tea.x,")
+R1("  if(!seat){t(-.9,ZF+1.9,","  if(rm){if(FD){for(const p of peers.values())if(p.rm===rm)t(p.x,p.z,1.3,'Tương tác với '+p.name,()=>meet(p));if(!FD.focus)FD.near(t);else best=null}}else if(!seat){t(-.9,ZF+1.9,")
 R1("for(const p of peers.values())t(p.x,p.z,1.6,","for(const p of peers.values())if(!p.rm)t(p.x,p.z,1.6,")
 R1("for(const[x0,x1,z0,z1]of solid)","for(const[x0,x1,z0,z1]of rm&&FD?FD.solid:solid)")
 R1("for(const p of[tea,santa,...pals]){if(p.sit||p.off)continue;","for(const p of rm?actors.filter(a=>a.rm===1&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;")
@@ -56,11 +56,13 @@ R1("else endTalkSoft" if False else "p.delete(e.pointerId);pd=0});cv.addEventLis
 js=js.replace("const o=p.get(e.pointerId);p.delete(e.pointerId)","p.delete(e.pointerId)")
 R1("{const p=new Map();let pd=0;cv.addEventListener('pointerdown',e=>{","{const p=new Map(),RC0=new T.Raycaster();let pd=0,dn=null;cv.addEventListener('pointerdown',e=>{dn=p.size?null:[e.clientX,e.clientY,performance.now()];")
 R1("function quest(k){if(k)qd[k]=1;","function quest(k){if(k)qd[k]=1;if(rm&&FD){FD.quests();return}")
-R1("const actors=[],tags=","let rm=0,FD=null,RM0=[],foT=0;const gone=a=>a.off||(a.rm|0)!==rm;const actors=[],tags=")
-E1("s:seat?seat.i:-1,l:","s:seat?seat.i:-1,r:rm,l:")
-E1("const sn=num(s.s,","const nr=num(s.r,0,1)|0;if(nr!==(a.rm|0)){a.rm=nr;a.x=tx;a.z=tz}const sn=num(s.s,")
+R1("const actors=[],tags=","let awayT=0,rm=0,FD=null,RM0=[],foT=0;const gone=a=>a.off||(a.rm|0)!==rm;const actors=[],tags=")
+E1("s:seat?seat.i:-1,g:0,l:","s:seat?seat.i:-1,g:0,r:rm,l:")
+E1("if(!bg)a.seat=num(s.s,","const nr=num(s.r,0,1)|0;if(nr!==(a.rm|0)){a.rm=nr;a.x=tx;a.z=tz}if(!bg)a.seat=num(s.s,")
 E1("if(okAct[e.k])react(","if(okAct[e.k]&&(!gone(a)||e.k==='invite'))react(")
-E1("if(ready)say(a,'Hello everyone!',1)","if(ready&&!gone(a))say(a,'Hello everyone!',1)")
+E1("if(ready&&!s.g)say(a,'Hello everyone!',1)","if(ready&&!s.g&&!gone(a))say(a,'Hello everyone!',1)")
+R1("if(a.y>.02&&!a.sit&&a.vy){lz=1.1;rz=-1.1}","const wr=a.sit&&a.peer&&(a.bg||a.fend>Date.now()/1000);if(wr){rx=-.98+Math.sin(t*7+a.x)*.05;rz=-.3+Math.sin(t*2.3+a.z)*.1}if(a.y>.02&&!a.sit&&a.vy){lz=1.1;rz=-1.1}")
+R1("a.sit?-.1:0;","wr?.2:a.sit?-.1:0;")
 E1("const g=a.z<ZF+2.6&&Math.abs(a.x)<6.05?.2:0;","const g=!a.rm&&a.z<ZF+2.6&&Math.abs(a.x)<6.05?.2:0;")
 E1("const g=p.z<ZF+2.6&&Math.abs(p.x)<6.05?.2:0,f=t*","const g=!a.rm&&p.z<ZF+2.6&&Math.abs(p.x)<6.05?.2:0,f=t*")
 E1("m.root.visible=a.c.root.visible||a===me;","m.root.visible=a.c.root.visible||a===me&&!(FD&&FD.focus);")
@@ -70,13 +72,12 @@ E1("for(const a of actors)if(!a.off)label(a);","for(const a of actors)if(!gone(a
 E1("function goStudy(){","function goStudy(){if(rm){goRoom(0).then(()=>{goStudy();if(FC.state().running)closePan()});return}")
 E1("buildRoom();plane(boardTex","const had=new Set(S.children);buildRoom();plane(boardTex")
 E1("ZF+.175,0,1);fxInit();","ZF+.175,0,1);RM0=S.children.filter(c=>!had.has(c));fxInit();")
-E1("  let p=null,h=2.5;if(goalK==='hi')","  let p=null,h=2.5;if(rm){p=FD&&FD.target();h=p?p.h:h}else if(goalK==='hi')")
+E1("  let p=null,h=2.5;if(goalK==='les')","  let p=null,h=2.5;if(rm){p=FD&&FD.target();h=p?p.h:h}else if(goalK==='les')")
 E1("if(A.room.onConnection)A.room.onConnection(c=>{if(c){sent='';push(1)}})}","if(A.room.onConnection)A.room.onConnection(c=>{if(c){sent='';push(1)}})}if(newFace)setTimeout(()=>{if(newFace&&$('note').hidden)note((A.me.owner?'Thầy':'Em')+' chọn khuôn mặt riêng cho mình nhé!','Chọn mặt',()=>$('bLook').click())},3500);")
-E1("const dbg={get me(){return me},","const dbg={goRoom,voice,vfind,hush,get cur(){return cur},get au(){return au},get vlen(){return Object.keys(VOX.k).length},get FD(){return FD},get rm(){return rm},look,FST,faceBy,get me(){return me},")
+E1("const dbg={get me(){return me},","const dbg={goRoom,actors,meet,voice,vfind,hush,get cur(){return cur},get au(){return au},get vlen(){return Object.keys(VOX.k).length},get FD(){return FD},get rm(){return rm},look,FST,faceBy,get me(){return me},")
 E1("R.render(S,cam);\n","if(!moving)R.render(S,cam);\n")
 E1("  acc+=raw;fr++;","  if(!moving)acc+=raw,fr++;")
-E1("hide(){shown=false;" if False else "addEventListener('pagehide',()=>{if(shown)leave()});","addEventListener('pagehide',()=>{if(shown)leave()});document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});")
-E1("say(tea,'Merry Christmas! Come in, please.',1),900)","say(tea,'Merry Christmas! Come in, please.'),900);setTimeout(()=>vprep(['k']),300)")
+E1("hide(){shown=false;" if False else "addEventListener('pagehide',()=>{if(shown)leave(1)});","addEventListener('pagehide',()=>{if(shown)leave(1)});document.addEventListener('visibilitychange',()=>{clearTimeout(awayT);if(document.hidden){hush();awayT=setTimeout(()=>{if(document.hidden&&shown)leave(1)},90000)}else if(shown){sent='';push(1)}});")
 extra+='''
 /* ================= Đi qua phòng Food ================= */
 const roomSrc=C3D_BASE+'class3d-food.js';let moving=false,warm=false,met=false;
@@ -85,7 +86,7 @@ async function goRoom(n){if(moving||n===rm)return;moving=true;$('note').hidden=t
   try{if(n&&!FD){if(!window.C3D_FOOD)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=roomSrc;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('food'))};document.head.append(s)});
       const f=window.C3D_FOOD({T,S,Build,Cut,MT,M0:M,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,note,say,talk,endTalk,tip,voice:(t,o)=>voice(t,{r:'n',...o}),hush,vprep,halt(){for(const k in key)key[k]=0;joy.x=joy.y=0;foT=performance.now()},burst,puff,G_,GOLD,RB,actor,wrap,pan,closePan:()=>{if(!$('pan').hidden)closePan()},A,PI,TAU,CO,SI,clamp,goRoom,event,talking:()=>talking,snd:()=>snd,get me(){return me},cam(y,p,d){yaw=y;pitch=p;dist=d},goals(Q,now){const n=Q.filter(q=>q[2]).length,g=Q.find(q=>!q[2]);$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=now||(g?g[1]:'Tự khám phá');$('ql').replaceChildren(...Q.map(q=>{const l=el('li',q[2]?'ok':'',q[1]);return l}));goalK=now?'x':g?g[0]:''}});
       await f.build(p=>c.lastChild.style.setProperty('--p',p*100+'%'));FD=f;for(const[t,fn]of f.menu.slice().reverse()){const b=btn('',()=>{shut('bMore','more');fn()});b.append(el('span','',t));b.className='fm';$('bGo').after(b)}}
-    if(n)vprep(['w','v']);rm=n;me.rm=n;RM0.forEach(o=>o.visible=!n);if(FD)FD.group.visible=!!n;$('more').querySelectorAll('.fm').forEach(b=>b.hidden=!n);$('more').querySelectorAll('.am').forEach(b=>b.hidden=!!n);S.background.set(n?'#f2d8a8':'#24345c');sun.color.set(n?'#fff1d8':'#ffdca8');me.x=n?rnd(-.6,1):-1.6+rnd(-.4,.4);me.z=n?5.6:6.6;me.ry=PI;me.y=0;yaw=0;pitch=.26;dist=5;snap=true;if(me.pt){me.pt.x=me.x-.8;me.pt.z=me.z}quest();push(1);
+    if(n)vprep(['w','v']);rm=n;me.rm=n;if(n)qd.food=1;RM0.forEach(o=>o.visible=!n);if(FD)FD.group.visible=!!n;$('more').querySelectorAll('.fm').forEach(b=>b.hidden=!n);$('more').querySelectorAll('.am').forEach(b=>b.hidden=!!n);S.background.set(n?'#f2d8a8':'#24345c');sun.color.set(n?'#fff1d8':'#ffdca8');me.x=n?rnd(-.6,1):-1.6+rnd(-.4,.4);me.z=n?5.6:6.6;me.ry=PI;me.y=0;yaw=0;pitch=.26;dist=5;snap=true;if(me.pt){me.pt.x=me.x-.8;me.pt.z=me.z}quest();push(1);
     if(n&&!warm){warm=true;const L=[];FD.group.traverse(o=>{if(o.isMesh&&o.frustumCulled){o.frustumCulled=false;L.push(o)}});camera(.016);cam.updateMatrixWorld();R.render(S,cam);L.forEach(o=>o.frustumCulled=true)}
     if(n)say(me,'I\\'m hungry!',1);if(n&&!met){met=true;setTimeout(()=>{if(rm&&FD&&!FD.focus&&$('pan').hidden&&!talking)FD.greet()},1300)}}
   catch(e){console.error(e);note('Chưa mở được phòng Food. Em kiểm tra mạng rồi thử lại nhé.')}

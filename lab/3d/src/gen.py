@@ -67,12 +67,13 @@ js=js.replace("document.body.classList","wrap.classList")
 rep("x.onclick=()=>seat?stand():endTalk();","x.onclick=()=>seat&&!d.keep?stand():endTalk();")
 rep("const x=el('button','x',seat?'Đứng dậy':'Đóng')","const x=el('button','x',seat&&!d.keep?'Đứng dậy':'Đóng')")
 cut("function sit(i){","function hello(){","""function sit(i){const q=SE[i];seat=Object.assign({i},q);walkIn=0;me.x=q.x;me.z=q.z;me.ry=q.ry;me.sit=true;me.walk=0;me.y=q.y||0;me.vy=0;endTalk();push(1);
-  if(q.k==='desk'){quest('sit');say(tea,'Good morning! Are you ready?');talk({who:nameTea(),en:'Good morning! Are you ready?',vi:'Em muốn làm gì ở bàn này?',o:[{t:'Học bài Movies với thầy',go:1,f(){say(me,'Yes, I\\'m ready!',1);ask(0)}},{t:'Tự học ở đây',f(){endTalk();studyPanel()}},{t:'Chỉ ngồi chơi',f:endTalk}]})}
+  if(q.k==='desk'){say(tea,'Good morning! Are you ready?');talk({who:'Lớp học',en:'Good morning! Are you ready?',vi:'Em muốn làm gì ở bàn này?',o:[{t:'Học bài Movies trên bảng',go:1,f(){say(me,'Yes, I\\'m ready!',1);ask(0)}},{t:'Tự học ở đây',f(){endTalk();studyPanel()}},{t:'Chỉ ngồi chơi',f:endTalk}]})}
   if(q.k==='study'){yaw=q.ry+PI+.5;pitch=.42;studyPanel()}
   if(q.k==='sleigh'){yaw=PI*.78;say(me,'Ho ho ho! Let\\'s go!');burst(me.x,1.2,me.z,14,['#ffd34a','#fff'],24)}}
 function stand(){if(!seat)return;const s=seat;seat=null;me.sit=false;me.y=0;step=-1;if(s.k==='desk'){me.x=s.x+(s.x>6?-1:1)*.98;yaw=PI;pitch=.34}else if(s.k==='study'){me.x-=Math.sin(s.ry)*.75;me.z-=Math.cos(s.ry)*.75}else me.x-=1.35;if(FC.state().running)FC.pause();endTalk();push(1)}
 """)
-js=js.replace("who:'Thầy Long',","who:nameTea(),").replace("who:`Thầy Long hỏi ·","who:`${nameTea()} hỏi ·")
+js=js.replace("who:'Thầy Long',","who:'Lớp học',").replace("who:`Thầy Long hỏi ·","who:`Bài trên bảng ·")
+js=js.replace("function hello(){","function lesson(){const i=[...Array(12).keys()].find(i=>!taken(i));if(i==null)return note('Hết chỗ ngồi rồi, em chờ một chút nhé.');sit(i);endTalk();ask(0)}\nfunction hello(){",1)
 rep("pals.concat(me)","pals.filter(p=>!p.off).concat(me)")
 rep("pals.forEach(p=>{p.act='clap'","pals.filter(p=>!p.off).forEach(p=>{p.act='clap'")
 # ---------- controls ----------
@@ -88,7 +89,7 @@ rep("function emo(a){me.act=a;me.actT=2.6;if(a==='wave')say(me,'Hello!')}","func
 rep("function jump(){if(!seat&&me.y===0)me.vy=4.3}\n","function jump(){if(!seat&&me.y===0){me.vy=4.3;event('jump')}}\n")
 rep("$('aW').onclick=()=>emo('wave');","$('aW').onclick=()=>emo('wave');$('aD').onclick=()=>emo('dance');$('aQ').onclick=shine;")
 rep("function use(){if(!near||talking||!$('ward').hidden)return;near.f()}","function use(){if(!near||talking||!$('ward').hidden||!$('pan').hidden)return;near.f()}")
-cut("  if(!seat){t(tea.x","  if((best&&best.n)!==","""  if(!seat){t(tea.x,tea.z,2,'Chào '+nameTea(),hello);t(santa.x,santa.z,1.7,'Nói chuyện với ông già Noel',santaTalk);pals.forEach(p=>p.off||t(p.x,p.z,1.45,'Nói chuyện với '+p.name,()=>chat(p)));
+cut("  if(!seat){t(tea.x","  if((best&&best.n)!==","""  if(!seat){t(-.9,ZF+1.9,2.4,'Học bài trên bảng',lesson);t(-6.1,5.7,1.6,'Câu đố Giáng sinh',santaTalk);pals.forEach(p=>p.off||t(p.x,p.z,1.45,'Nói chuyện với '+p.name,()=>chat(p)));
     for(const p of peers.values())t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));
     SE.forEach((s,i)=>{if(!taken(i))t(s.x,s.z,s.k==='sleigh'?1.5:1.25,s.k==='sleigh'?'Lên xe tuần lộc':s.k==='study'?'Ngồi tự học':'Ngồi vào bàn',()=>sit(i))});
     t(-8.2,-.2,2.3,'Xem bảng vinh danh',honorPanel);DOORS.forEach(d=>t(d.x,ZB-.5,1.4,'Vào '+d.n,()=>say(me,d.v+' is coming soon!')))}
@@ -128,8 +129,8 @@ html=open('/tmp/p3d/ui.html',encoding='utf8').read()
 # ---------- giao diện gọn ----------
 import re as _re
 i0=js.index("const Q=[['hi'"); j0=js.index("let me,tea,step=-1",i0)
-js=js[:i0]+"""const Q=[['hi','Chào thầy'],['sit','Ngồi vào bàn'],['les','Trả lời thầy'],['pal','Bắt chuyện'],['san','Tìm ông Noel']],qd={};let goalK='hi';
-function quest(k){if(k)qd[k]=1;const n=Q.filter(q=>qd[q[0]]).length,g=Q.find(q=>!qd[q[0]]);goalK=g?g[0]:'';$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=g?g[1]:'Tự học thôi';$('ql').replaceChildren(...Q.map(([i,t])=>{const l=document.createElement('li');l.textContent=t;if(qd[i])l.className='ok';return l}))}
+js=js[:i0]+"""const Q0=[['les','Học bài trên bảng'],['san','Câu đố Giáng sinh'],['food','Ghé phòng Food'],['pal','Chào một bạn']],qd={};let goalK='les';
+function quest(k){if(k)qd[k]=1;const Q=Q0.filter(q=>q[0]!=='pal'||qd.pal||[...peers.values()].some(p=>!p.rm)),n=Q.filter(q=>qd[q[0]]).length,g=Q.find(q=>!qd[q[0]]);goalK=g?g[0]:'';$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=g?g[1]:'Tự học thôi';$('ql').replaceChildren(...Q.map(([i,t])=>{const l=document.createElement('li');l.textContent=t;if(qd[i])l.className='ok';return l}))}
 """+js[j0:]
 js=js.replace("$('bSnd').textContent='Giọng đọc: '","$('bSnd').lastChild.textContent='Giọng đọc: '")
 # ---------- thú cưng, cửa hàng, nối web ----------
