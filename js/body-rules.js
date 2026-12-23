@@ -73,7 +73,8 @@ function sentences(t){
   var out = [];
   String(t).replace(/\r/g, '').split(/\n+/).forEach(function(p){
     p = p.replace(/\s+/g, ' ').trim(); if(!p) return;
-    p.split(/(?<=[.!?]["')”’]*)\s+(?=[A-Z"(\[“‘'])/).forEach(function(s){ s = s.trim(); if(s) out.push(s); });
+    /* không dùng regex nhìn lui (?<=…): iPhone dưới iOS 16.4 coi đó là lỗi cú pháp và bỏ cả tệp */
+    p.replace(/([.!?]["')”’]*)\s+(?=[A-Z"(\[“‘'])/g, '$1\u0001').split('\u0001').forEach(function(s){ s = s.trim(); if(s) out.push(s); });
   });
   return out;
 }
