@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Giao tiếp 3D</title>
-<meta name="claude:search" content="Phòng học tiếng Anh 3D mùa Giáng sinh, nhiều người vào cùng lúc với nhân vật chibi. Học sinh đi lại bằng WASD hoặc cần điều khiển, thấy nhau di chuyển, vẫy chào, đập tay, chat chung, ngồi tự học có đồng hồ, xem bảng vinh danh tuần đổi 45 trang phục có hiệu ứng, chọn 12 kiểu mặt, và vào phòng Food học từ vựng món ăn, động từ nấu ăn, collocation và Speaking. Giống trò chơi thế giới ảo dạng lớp học.">
+<meta name="claude:search" content="Phòng học tiếng Anh 3D mùa Giáng sinh, nhiều người vào cùng lúc với nhân vật chibi. Học sinh đi lại bằng WASD hoặc cần điều khiển, thấy nhau di chuyển, vẫy chào, đập tay, chat chung, ngồi tự học có đồng hồ, xem bảng vinh danh tuần đổi 45 trang phục có hiệu ứng, chọn 12 kiểu mặt, chơi Điện thoại ồn ào, Lồng tiếng phim, Nghe rồi xếp phòng, làm 100 bài Reading và Listening theo bảng nhiệm vụ, và vào phòng Food học từ vựng món ăn, động từ nấu ăn, collocation và Speaking. Giống trò chơi thế giới ảo dạng lớp học.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap">
-<style>html,body{height:100%;margin:0;background:#b3202c;color:#fff;font:700 18px "Baloo 2",system-ui,sans-serif;color-scheme:light}#m{display:grid;place-content:center;height:100%;text-align:center;padding:20px}</style></head><body>
+<link rel="stylesheet" href="css/kho.css"><link rel="stylesheet" href="css/play.css">
+<style>:root{--bg:#F1F6F5;--surface:#FFFFFF;--surface-2:#E6EFED;--ink:#14282B;--ink-muted:#4C6468;--primary:#0F766E;--on-primary:#FFFFFF;--accent:#F6B73C;--line:#CFDEDB;--font-body:"Baloo 2",system-ui,sans-serif}*{box-sizing:border-box}.kho-ov,.kq-ov{color:#14282B;font-weight:400}
+html,body{height:100%;margin:0;background:#b3202c;color:#fff;font:700 18px "Baloo 2",system-ui,sans-serif;color-scheme:light}#m{display:grid;place-content:center;height:100%;text-align:center;padding:20px}</style></head><body>
 <p id="m">Đang mở lớp học Giáng sinh…</p>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="js/class3d.js"></script>
+<script>
+/* sổ XP của bản xem thử: chỉ lưu trên máy này, không đụng tới web lớp */
+window.I8_LED=(()=>{const K='i8-demo-led',z=n=>String(n).padStart(2,'0'),dk=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),day=()=>dk(new Date());let R=[],v=1;try{R=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+  return{ready:()=>true,ver:()=>v,me:()=>'demo',today:day,monday(s){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return dk(d)},rows:()=>R,bal:()=>R.reduce((a,r)=>a+r.xp,0),all:()=>R.reduce((a,r)=>a+r.xp,0),on:()=>true,dayq:()=>[],
+    award(code,xp,x,label){const id=day()+'_'+code;if(R.some(r=>r.id===id))return;R.push({id,code,day:day(),xp,label:label||''});v++;try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}dispatchEvent(new CustomEvent('i8:award',{detail:{code,xp,label:label||''}}))}}})();
+</script>
+<script src="js/kho-index.js"></script><script src="js/kho-app.js"></script><script src="js/kho-quests.js"></script>
 <script>
 (async()=>{
   if(!window.THREE||!window.C3D){document.getElementById('m').textContent='Chưa tải được phần 3D. Kiểm tra mạng rồi tải lại trang nhé.';return}
@@ -23,6 +32,13 @@
   const mon=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+n*7);return d},k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const demo=[['An Nhiên',39,13.2,1420],['Bảo Khang',40,11.6,1510],['Chi Mai',32,9.4,980],['Đức Minh',8,8.1,1120],['Gia Hân',17,7.3,860],['Hải Đăng',30,6.2,640],['Khánh Vy',20,5.5,720],['Lâm Phong',43,4.1,390]].map(([n,ou,h,x],i)=>{const dm={};for(let w=0;w>-7;w--){const d=mon(w);for(let q=0;q<3;q++){dm[k(d)]=h*1200*(1+((i*3+w*-5)%4)*.12*(w?1:0));d.setDate(d.getDate()+1)}}return{id:'d'+i,name:n,dm,xp:{[k(mon(0))]:x,[k(mon(-1))]:Math.round(x*(.7+(i*7%5)*.12))},ou,hc:0,tone:i%3,hair:[3,0,2,0,1,0,3,0][i],hcol:i%4,face:(i*5+1)%12,eye:i%8}});
   document.getElementById('m').remove();
-  window.__c=C3D.open({demo:true,me:{id,name:name||(owner?'Thầy Long':'Em'),owner},owned:()=>true,worn:2,hood:0,pet:4,players:()=>demo,focus,db,room});
+  /* 100 bài, bảng nhiệm vụ và ba trò chơi: cùng mã với web lớp */
+  let quest=null,play=null;if(window.I8_KHO&&window.I8_KHOQ){let got=0;addEventListener('i8:award',e=>{if(I8_KHO.isOpen())got+=+e.detail.xp||0});addEventListener('i8:kho-close',()=>{const n=got;got=0;if(n>0&&window.__c&&__c.cheer)setTimeout(()=>__c.cheer(n),350)});
+    quest={open:I8_KHOQ.open,did:I8_KHOQ.did,chip:I8_KHOQ.chip,board:I8_KHOQ.board,doing:I8_KHO.doing,cover:I8_KHO.isOpen,on(f){['i8:khoq','i8:roomdata','i8:avt'].forEach(k=>addEventListener(k,f))},onGoto(f){addEventListener('i8:kq-goto',e=>f(e.detail))}};
+    play={owner:false,report:I8_KHO.report,done:I8_KHO.done,prog:i=>I8_KHO.progress()[i]||null,go(k){const n=I8_KHO.gnext(k),L=I8_KHO.games.filter(e=>e.id[0]===k);if(!n||I8_KHO.gcount(k)>=L.length)I8_KHO.list('G');else I8_KHO.open(n.id)},
+      next(id){const L=I8_KHO.games.filter(e=>!id||e.id[0]===id[0]),i=L.findIndex(e=>e.id===id),n=L.slice(i+1).concat(L.slice(0,Math.max(0,i))).find(e=>!I8_KHO.done(e.id));return n?n.id:''},
+      data:()=>window.I8_PLAY_DATA?Promise.resolve(I8_PLAY_DATA):new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/play-data.js';s.onload=()=>ok(window.I8_PLAY_DATA);s.onerror=no;document.head.append(s)})};
+    addEventListener('i8:play3d',e=>__c.play(e.detail.id,null))}
+  window.__c=C3D.open({demo:true,me:{id,name:name||(owner?'Thầy Long':'Em'),owner},owned:()=>true,worn:2,hood:0,pet:4,players:()=>demo,focus,db,room,quest,play,busy:()=>[...document.querySelectorAll('.kho-ov,.kq-ov')].some(x=>!x.hidden)});
 })();
 </script></body></html>
