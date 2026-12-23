@@ -11,6 +11,9 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 | 8 | Khu tự luyện | `js/class3d-practice.js` |
 | 9 | Thư viện (đọc thẳng từ trang Tài liệu) | `js/class3d-library.js` |
 | 10 | Phòng của em (riêng tư, bạn khác không thấy) | `js/class3d-home.js` |
+| 11 | Hải đăng (gửi thư, tâm sự cho thầy) | `js/class3d-beacon.js`, `js/letters.js` |
+| 12 | Phố nói chuyện (khu Communication) | `js/class3d-street.js`, `js/talk-data.js` |
+| 13 | Góc Lớp 9 | `js/class3d-nine.js` |
 
 - `js/world-boot.js` nối thế giới với dữ liệu thật của trang. Các trang có sẵn mở ra thành màn hình phẳng trước cảnh 3D.
 - Trang chạy như cũ khi: đang ở khu Lớp 9 hoặc Communication, máy không có WebGL, địa chỉ có `?web`, hoặc em đã chọn "Trang web kiểu cũ" (nhớ ở `localStorage` `i8-flat`). Quay lại bằng tab "3D world".
@@ -20,3 +23,16 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - Mỗi em gửi kèm mã việc đang làm (`d`, xem `DO` trong `js/class3d.js`), nên bạn khác vẫn thấy em đứng đó khi em mở một trang bài tập.
 - Vá lõi theo thứ tự: `world_patch.py`, rồi `python3 lab/3d/src/pals_patch.py js/class3d.js`.
 - Xem thử trên máy có số liệu mẫu: `lab/the-gioi.html`.
+
+## Phần làm đêm 24/12 (nhánh `xem-truoc`, chưa lên web lớp)
+
+- **Cổng chọn khu**: `js/gate.js` (IELTS, Communication, Lớp 9), lựa chọn nhớ ở `localStorage` `i8-track`. `js/world-tracks.js` đổi biển, việc làm và phòng theo khu; sảnh dùng chung.
+- **PK**: `js/class3d-pk.js` (nguồn `lab/pk`), câu hỏi ở `js/pk-data.js`, lời mời hiện ở mọi trang nhờ `js/pk-invite.js`. Ảnh câu hỏi nằm trong 5 tấm `img/pk/{f,r,p,w1,w2}.webp`, dựng lại bằng `lab/pk/pack_img.py` từ `lab/pk/img`.
+- **Lồng tiếng**: `lab/3d/src/film`. `tape.js` cắt một tệp ghi âm dài thành từng câu theo kịch bản. Thu trực tiếp cần quyền micro (`microphone` trong khai báo); web lớp chưa khai báo vì artifact có quyền này không mở được cho người ngoài tổ chức.
+- **Phố nói chuyện**: `python3 lab/street/build.py` tạo `js/class3d-street.js` và `js/talk-data.js`.
+- **Hải đăng**: thư khoá ngay trên máy học sinh (RSA-OAEP + AES-GCM). Khoá công khai ở `thuK/pub`, khoá riêng của thầy ở `thuR/priv`, thư ở `thu`, trả lời ở `thuTL`. Thầy phải mở web một lần sau khi lên để máy thầy tạo khoá.
+- **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
+- **Giới hạn 512 tệp** cho một phiên bản artifact: web lớp đang có 410 tệp, thêm phần này khoảng 462. Thêm ảnh thì gộp tấm, đừng để lẻ.
+- **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, rồi `writing_patch`, `world_patch`, `pals_patch`, `tracks_patch`, rồi eslint.
+- **Bản xem thử**: `python3 lab/xem-thu/build.py <thư mục>` chép web, thêm `js/xem-thu.js` (thẻ "Xem thử" ở mép trái, chuyển qua lại giữa mắt học sinh và mắt thầy).
+- **Cảnh tuyết** ở `js/class3d-world.js`, tự tắt sau 10/1.
