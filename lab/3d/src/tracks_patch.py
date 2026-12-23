@@ -28,6 +28,9 @@ R(".tag{position:absolute;", ".tag u{text-decoration:none;display:inline-block;m
 # 2b. nhân vật ngoài phố có màu tóc riêng (tóc bạc của ông cụ, cô hàng xóm)
 R("hc=HAIRC[o.hc||0],shoe=", "hc=o.hcx||HAIRC[o.hc||0],shoe=")
 
+# 2c. khung hội thoại: tên người nói và nút Đóng nằm chung một hàng, câu dài không bị nút che
+R("#talk .who{font-size:14px;color:var(--teal);font-weight:800}", "#talk .who{font-size:14px;color:var(--teal);font-weight:800;display:flex;align-items:center;min-height:30px;padding-right:84px}")
+
 # 3. trang ngoài cho đi tới một phòng (đổi khu ở cổng thì về sảnh)
 R("return{lite,here:()=>", "return{lite,go:async n=>{for(let i=0;i<100&&(!ready||moving);i++)await new Promise(r=>setTimeout(r,60));return goRoom(n)},here:()=>")
 

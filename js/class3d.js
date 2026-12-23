@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 #use{background:var(--sun);font-size:18px;font-weight:800;padding:10px 20px}
 kbd{font:700 13px "Baloo 2",sans-serif;background:#2b2440;color:#fff;border-radius:6px;padding:1px 7px;margin-right:7px}
 #talk{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--paper);border-radius:22px;padding:13px 17px 15px;box-shadow:0 6px 0 #2b244030}
-#talk .who{font-size:14px;color:var(--teal);font-weight:800}
+#talk .who{font-size:14px;color:var(--teal);font-weight:800;display:flex;align-items:center;min-height:30px;padding-right:84px}
 #talk .en{font-size:20px;line-height:1.25;font-weight:700}
 #talk .vi{font-size:14px;color:#5d5673}
 #talk .op{display:grid;gap:7px;margin-top:10px}
