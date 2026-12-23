@@ -1,7 +1,9 @@
 /* ---------- Hải đăng: thư học sinh gửi Thầy Long, ghi tên hay không tùy em ----------
    Cảnh 3D nằm ở js/class3d-beacon.js; tệp này là tờ giấy viết thư (học sinh) và hộp thư (Thầy), mở được cả khi máy không chạy 3D.
-   Dữ liệu: bộ 'thu' (học sinh chỉ gửi vào được, riêng Thầy đọc được) và bộ 'thuTL' (lời Thầy viết cho cả lớp, ai cũng đọc được).
-   Khi đăng lên web lớp phải khai quyền: {path:"thu",read:"owner",write:"interact"} và {path:"thuTL",read:"view",write:"owner"}.
+   Nền tảng không cho đặt một bộ dữ liệu mà ai cũng gửi vào được nhưng chỉ Thầy đọc được. Vì vậy thư được khóa ngay trên máy em bằng khóa công khai của Thầy
+   (RSA-OAEP + AES-GCM), bạn khác có mở kho dữ liệu ra cũng chỉ thấy chuỗi mã. Khóa riêng nằm trong 'thuR', chỉ Thầy đọc được; trình duyệt của Thầy tự tạo ở lần mở đầu tiên.
+   Bộ dữ liệu: 'thu' (thư đã khóa), 'thuK' (khóa công khai), 'thuR' (khóa riêng), 'thuTL' (lời Thầy viết cho cả lớp).
+   Khi đăng lên web lớp phải khai quyền: {path:"thu",read:"interact",write:"interact"}, {path:"thuK",read:"view",write:"owner"}, {path:"thuR",read:"owner",write:"owner"}, {path:"thuTL",read:"view",write:"owner"}.
    Thư không ghi tên thì không lưu tên, không lưu mã học sinh, chỉ lưu ngày chứ không lưu giờ, và mã của lá thư là số ngẫu nhiên. */
 (function(){
   var MOOD = [
@@ -27,6 +29,29 @@
   function fire(){ onL.forEach(function(f){ try{ f(); }catch(e){} }); }
   function myName(){ return String(window.I8_MYNAME || '').trim(); }
   function sent(){ return +(get(NK) || 0) || 0; }
+
+  /* ================= Khóa thư ================= */
+  var C = window.crypto && crypto.subtle, OA = { name: 'RSA-OAEP', hash: 'SHA-256' }, PUB = null, PRV = null, OPEN = {};
+  function b64(u){ var s = '', i; u = new Uint8Array(u); for(i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
+  function un64(s){ s = atob(s); var u = new Uint8Array(s.length); for(var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function has(s){ return !!(s && (typeof s.exists === 'function' ? s.exists() : s.exists)); }
+  function seal(o){ var iv = crypto.getRandomValues(new Uint8Array(12)); return C.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']).then(function(k){ return Promise.all([C.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(JSON.stringify(o))), C.exportKey('raw', k)]); }).then(function(r){ return C.encrypt({ name: 'RSA-OAEP' }, PUB.key, r[1]).then(function(w){ return { v: 1, k: PUB.id, w: b64(w), i: b64(iv), c: b64(r[0]), d: today() }; }); }); }
+  function unseal(x){ return C.decrypt({ name: 'RSA-OAEP' }, PRV.key, un64(x.w)).then(function(r){ return C.importKey('raw', r, 'AES-GCM', false, ['decrypt']); }).then(function(k){ return C.decrypt({ name: 'AES-GCM', iv: un64(x.i) }, k, un64(x.c)); }).then(function(u){ return JSON.parse(new TextDecoder().decode(u)); }); }
+  /* khóa công khai: học sinh nào cũng đọc được, dùng để khóa thư */
+  function pub(){ if(PUB) return Promise.resolve(PUB); if(!C) return Promise.reject(new Error('subtle')); return Promise.resolve(au.db.collection('thuK').doc('pub').get()).then(function(s){ if(!has(s)) throw new Error('nokey'); var x = s.data(); return C.importKey('jwk', JSON.parse(x.j), OA, false, ['encrypt']).then(function(k){ return PUB = { id: x.id, key: k }; }); }); }
+  /* máy của Thầy: chưa có cặp khóa thì tạo, có rồi thì lấy khóa riêng ra để đọc thư */
+  function keys(){
+    var R = au.db.collection('thuR').doc('priv'), P = au.db.collection('thuK').doc('pub'); if(!C) return Promise.reject(new Error('subtle'));
+    return Promise.resolve(R.get()).then(function(s){
+      if(has(s) && s.data().j) return s.data(); if(s && s.metadata && s.metadata.fromCache) throw new Error('cache');
+      return C.generateKey({ name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['encrypt', 'decrypt']).then(function(k){ return Promise.all([C.exportKey('jwk', k.publicKey), C.exportKey('jwk', k.privateKey)]); }).then(function(j){ var x = { id: rid(), j: JSON.stringify(j[1]), p: JSON.stringify(j[0]) }; return Promise.resolve(R.set(x)).then(function(){ return x; }); });
+    }).then(function(x){ return Promise.resolve(P.get()).then(function(s){ if(!has(s) || s.data().id !== x.id) return P.set({ id: x.id, j: x.p }); }).then(function(){ return C.importKey('jwk', JSON.parse(x.j), OA, false, ['decrypt']); }).then(function(k){ return PRV = { id: x.id, key: k }; }); });
+  }
+  /* mở khóa từng lá, lá nào mở rồi thì nhớ lại */
+  function letter(d){
+    var x = d.data() || {}, o = { id: d.id, d: String(x.d || ''), r: x.r ? 1 : 0, m: '', t: '', x: '', n: '' }; if(OPEN[d.id]){ var q = OPEN[d.id]; o.m = q.m; o.t = q.t; o.x = q.x; o.n = q.n; return Promise.resolve(o); }
+    return unseal(x).then(function(y){ OPEN[d.id] = y = { m: String(y.m || ''), t: String(y.t || ''), x: String(y.x || ''), n: String(y.n || '') }; o.m = y.m; o.t = y.t; o.x = y.x; o.n = y.n; return o; }, function(){ o.bad = 1; o.x = 'Lá thư này không mở được: nó khóa bằng một chìa khác.'; return o; });
+  }
 
   function css(){
     if(document.getElementById('thuCss')) return; var s = el('style'); s.id = 'thuCss';
@@ -63,15 +88,15 @@
     b.appendChild(el('p', 'thu-w', 'Chuyện cần giúp gấp thì em ghi tên để Thầy biết là ai, hoặc gọi 111 (miễn phí, cả ngày lẫn đêm).'));
     er.hidden = true; er.setAttribute('role', 'alert'); go.type = 'button'; sg.setAttribute('role', 'group'); sg.setAttribute('aria-label', 'Em có muốn ghi tên không?'); v.f.appendChild(sg); v.f.appendChild(nt); v.f.appendChild(er); v.f.appendChild(go); go.addEventListener('click', send);
     function on(p, k){ [].forEach.call(p.children, function(e){ var y = e.k === k; e.classList.toggle('on', y); e.setAttribute('aria-pressed', y); }); }
-    function paint(){ on(mg, D.m); on(tg, D.t); on(sg, D.s); nt.textContent = D.s ? 'Thầy thấy tên em nên có thể trả lời riêng.' : 'Thầy chỉ thấy lời em viết và lúc thư tới.'; go.disabled = !(D.m || D.x.trim()); go.textContent = !D.x.trim() && D.m ? 'Chỉ gửi tâm trạng' : 'Thả thư xuống biển'; }
+    function paint(){ on(mg, D.m); on(tg, D.t); on(sg, D.s); nt.textContent = D.s ? 'Thư khóa kín, chỉ Thầy mở được và biết là của em.' : 'Thư khóa kín, chỉ Thầy mở được. Thầy chỉ thấy lời em viết và lúc thư tới.'; go.disabled = !(D.m || D.x.trim()); go.textContent = !D.x.trim() && D.m ? 'Chỉ gửi tâm trạng' : 'Thả thư xuống biển'; }
     var busy = false;
     function send(){
       if(busy) return; var x = D.x.trim(); if(!D.m && !x) return; er.hidden = true;
       if(own){ done(); return; }
       if(!au || !au.db || !au.canWrite){ er.textContent = 'Chưa gửi được vì em chưa đăng nhập. Lời em viết vẫn còn đây.'; er.hidden = false; return; }
-      busy = true; go.disabled = true; go.textContent = 'Đang gửi…'; var d = { m: D.m, t: D.t, x: x, n: D.s ? nm || 'Học sinh' : '', d: today() }; if(D.s && au.myId) d.u = au.myId;
-      var T = setTimeout(fail, 15000), over = false; function fail(){ if(over) return; over = true; busy = false; clearTimeout(T); er.textContent = 'Chưa gửi được. Lời em viết vẫn còn đây, em kiểm tra mạng rồi bấm lại nhé.'; er.hidden = false; paint(); }
-      Promise.resolve(au.db.collection('thu').doc(rid()).set(d)).then(function(){ if(over) return; over = true; clearTimeout(T); put(NK, sent() + 1); done(); }, fail);
+      busy = true; go.disabled = true; go.textContent = 'Đang gửi…'; var d = { m: D.m, t: D.t, x: x, n: D.s ? nm || 'Học sinh' : '' }; if(D.s && au.myId) d.u = au.myId;
+      var T = setTimeout(fail, 15000), over = false; function fail(e){ if(over) return; over = true; busy = false; clearTimeout(T); var w = e && e.message; er.textContent = w === 'nokey' ? 'Hộp thư chưa mở. Lời em viết vẫn còn đây, em thử lại sau nhé.' : w === 'subtle' ? 'Trình duyệt này không khóa thư được. Em mở web bằng Chrome hoặc Safari bản mới nhé.' : 'Chưa gửi được. Lời em viết vẫn còn đây, em kiểm tra mạng rồi bấm lại nhé.'; er.hidden = false; paint(); }
+      pub().then(function(){ return seal(d); }).then(function(q){ return au.db.collection('thu').doc(rid()).set(q); }).then(function(){ if(over) return; over = true; clearTimeout(T); put(NK, sent() + 1); done(); }, fail);
     }
     function done(){
       var k = D.m; draft = { m: '', t: '', x: '', s: false }; busy = false; if(o.sent){ v.shut(1); o.sent(k, function(){ thanks(o, k); }); } else thanks(o, k); fire();
@@ -111,6 +136,7 @@
   if(window.CLS_AUTH) CLS_AUTH.then(function(a){
     au = a || {}; own = !!au.isOwner; if(!au.db) return;
     try{ au.db.collection('thuTL').orderBy('at', 'desc').limit(30).onSnapshot(function(s){ board = s.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, x: String(x.x || ''), d: String(x.d || '') }; }).filter(function(x){ return x.x; }); if(ov && ov.paint) ov.paint(); fire(); }, function(){}); }catch(e){}
-    if(own) try{ au.db.collection('thu').orderBy('d', 'desc').limit(500).onSnapshot(function(s){ inbox = s.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, m: String(x.m || ''), t: String(x.t || ''), x: String(x.x || ''), n: String(x.n || ''), d: String(x.d || ''), r: x.r ? 1 : 0 }; }); if(ov && ov.paint) ov.paint(); fire(); }, function(){}); }catch(e){}
+    if(!au.isReal && !own){ pub().catch(function(){}); return; }
+    keys().then(function(){ PUB = null; if(!own) return; au.db.collection('thu').orderBy('d', 'desc').limit(500).onSnapshot(function(s){ Promise.all(s.docs.map(letter)).then(function(L){ inbox = L; if(ov && ov.paint) ov.paint(); fire(); }); }, function(){}); }).catch(function(e){ console.warn('thư', e && e.message); });
   });
 })();

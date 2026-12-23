@@ -101,7 +101,7 @@ window.CLS_AUTH = (function(){
     var a = { db: r[0], user: r[1], myId: null, isOwner: false, isEditor: false, canWrite: true }, p = [];
     if(a.user){
       p.push(Promise.resolve(a.user.id()).then(function(v){ a.myId = v || null; }, function(){}));
-      p.push(Promise.resolve(a.user.isOwner()).then(function(v){ a.isOwner = !!v && !(window.I8_XEMTHU && window.I8_XEMTHU.hs); /* bản xem thử: thầy xem như học sinh */ }, function(){}));
+      p.push(Promise.resolve(a.user.isOwner()).then(function(v){ a.isReal = !!v; a.isOwner = !!v && !(window.I8_XEMTHU && window.I8_XEMTHU.hs); /* bản xem thử: thầy xem như học sinh */ }, function(){}));
       // Chấm Speaking: chỉ chủ + đúng 1 Editor (khoá theo email), người khác kể cả Editor khác không thấy
       p.push(Promise.resolve(a.user.canEdit ? a.user.canEdit() : false).then(function(v){
         if(!v) return;
