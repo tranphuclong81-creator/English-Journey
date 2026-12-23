@@ -80,7 +80,7 @@ window.C3D_PALS=K=>{const live=new Map(),PL=new Map();let nv=null,nvR=-1,spawnT=
   function gone(b){const a=live.get(b.i);if(a){K.kill(a);live.delete(b.i)}}
   function add(b){const look={skin:b.ou,hood:b.hc,pet:b.pet,...b.av};if(!K.SK.some(k=>k.id===look.skin))look.skin=2;const a=K.actor({name:b.name,look});a.peer=b.id;a.pal=b;a.rm=K.rm;a.lag=0;a.hold=0;a.o={};a.sl=a.sb=0;a.new=1;live.set(b.i,a);return a}
   const pick=L=>L[Math.random()*L.length|0];
-  function step(dt){const t=now(),r=K.rm;if(r===4||r===10||!K.ready){if(live.size)clear();return}
+  function step(dt){const t=now(),r=K.rm;if(r===4||r===10||r===11||!K.ready){if(live.size)clear();return}
     if((scan-=dt)<0){scan=.7;names((K.A.players()||[]).map(p=>p.name));names([...K.peers.values()].map(p=>p.name));names([K.me.name]);cand=ALL.filter(b=>{if(!ok(b))return false;const s=seg(b,t);return s&&s.rm===r}).slice(0,max());for(const[i,a]of live)if(!cand.includes(a.pal)&&(a.lag<=0||!ok(a.pal)||a.rm!==r))gone(a.pal)}
     if((spawnT-=dt)<0){const b=cand.find(b=>!live.has(b.i));if(b){add(b);spawnT=.12}}
     const seats=new Set();

@@ -754,4 +754,8 @@
     last = ''; route();
   });
   loadLocal(); loadSeedN(); route();
+  /* cho thế giới 3D (js/world-tracks.js) biết tuần nào có gì, đã làm tới đâu, và mở thẳng một phần */
+  window.I8_GTZ = { weeks: WN, topic: function(n){ return W[n] ? W[n].topic : ''; },
+    state: function(n){ var p = weekProg(n), q = PROG.ls[n]; return { voc: W[n].talk && W[n].talk.length ? [p.saved, p.total] : null, ls: q && q[1] ? [q[0], q[1]] : [0, 0], sp: !!PROG.sp[n], pct: p.pct }; },
+    open: function(n, k){ STEP = k; last = ''; var h = '#gt/week-' + n; if(location.hash === h) route(); else location.hash = h; } };
 })();

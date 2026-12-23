@@ -1,6 +1,7 @@
 
 /* ---------- Khu Foundation A2 (Tiếng Anh 9 · Global Success): công tắc khu, lộ trình theo unit, từ vựng, tài liệu, lớp của thầy ---------- */
 (function(){
+  if(window.I8_ENTRY === undefined) window.I8_ENTRY = (location.hash || '').slice(1); /* địa chỉ lúc vừa mở web, cho cổng vào (js/gate.js) */
   var FD = window.I8_FD, view = document.getElementById('viewFd');
   if(!FD || !view) return;
   var ZK = 'i8-zone', LAST_IELTS = 'i8-zone-last';
@@ -27,6 +28,7 @@
   var zone = storedZone();
   function setBody(z){ document.body.classList.toggle('zone-fd', z === 'fd'); document.body.classList.toggle('zone-gt', z === 'gt'); document.body.classList.toggle('zone-g9', z === 'g9'); document.body.classList.toggle('zone-ielts', z !== 'fd' && z !== 'gt' && z !== 'g9'); }
   setBody(zone);
+  window.I8_ZONE = { get: function(){ return zone; }, set: function(z){ setZone(z === 'gt' || z === 'g9' ? z : 'ielts'); } };
 
   /* ===== công tắc + thanh tab Foundation ===== */
   var tabsIelts = document.querySelector('nav.tabs');

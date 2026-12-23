@@ -27,7 +27,7 @@
   var iso = document.getElementById('rmIso'); if(iso){ iso.textContent = ''; iso.appendChild(door); } var dk = document.getElementById('rmDesks'); if(dk) dk.hidden = true;
   var wait0 = document.createElement('div'); wait0.className = 'c3d-wait'; wait0.hidden = true; wait0.setAttribute('role', 'status'); wait0.innerHTML = '<b>Phòng học 3D</b><span>Đang thắp đèn cây thông…</span>'; document.body.appendChild(wait0);
   function close(){ if(inst) inst.hide(); document.documentElement.classList.remove('c3d-on'); window.scrollTo(0, 0); door.focus({ preventScroll: true }); }
-  function layer(){ return [].some.call(document.querySelectorAll('.fs-ov,.tv-ov,.kho-ov,.kq-ov,.w3-ov,.dv-ov,.vs-panel,.ach-modal,.nt-ov,.nt-panel,body>#rv'), function(x){ return !x.hidden; }); }
+  function layer(){ return [].some.call(document.querySelectorAll('.fs-ov,.gate,.thu-ov,.tv-ov,.kho-ov,.kq-ov,.w3-ov,.dv-ov,.vs-panel,.ach-modal,.nt-ov,.nt-panel,body>#rv'), function(x){ return !x.hidden; }); }
   function stage(z, id){ window.dispatchEvent(new CustomEvent('i8:stage', { detail: { zone: z, id: id } })); }
   function pet(){ try{ return window.I8_PET ? I8_PET.cur() | 0 : 0; }catch(e){ return 0; } }
   var low = -1; try{ low = +(localStorage.getItem('c3d-low') || -1); }catch(e){}
@@ -90,7 +90,7 @@
       inst = window.C3D.open({ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
-        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]),
+        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
@@ -117,7 +117,7 @@
   }
   function rest(){
     if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } if(AU.isOwner || AU.isEditor) return null; var d = myFace(String(AU.myId)), f = focus.state();
-    return { v: 1, u: AU.myId, n: String(window.I8_MYNAME || '').trim().slice(0, 40), o: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
+    return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: String(window.I8_MYNAME || '').trim().slice(0, 40), o: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
   function beat(force){
     if(!RM || in3d() || off) return; var s = rest(), j = JSON.stringify(s); if(!s || j === restS && force !== true) return; restS = j;
@@ -138,13 +138,14 @@
     t.appendChild(b); document.body.appendChild(t); setTimeout(function(){ t.classList.add('out'); }, 12000); setTimeout(function(){ t.remove(); }, 12600);
   }
   function peersIn(r){
-    var who = {}, L = r && r.peers || [];
+    var who = {}, tk = {}, L = r && r.peers || [];
     L.forEach(function(p){
       if(p.sameTab){ myPeer = p.peer; return; } var s = p.presence, e = s && s.e; if(!s || s.v !== 1 || p.kind === 'agent') return;
-      if(!p.isMe) who[p.by || s.u || p.peer] = String(s.n || 'Bạn mới').slice(0, 40);
+      if(!p.isMe){ who[p.by || s.u || p.peer] = String(s.n || 'Bạn mới').slice(0, 40); if(!s.o && s.t) tk[p.by || s.u || p.peer] = ['', 'ielts', 'gt', 'g9'][s.t | 0]; }
       if(!e || typeof e.n !== 'number') return; var was = evs[p.peer]; evs[p.peer] = e.n;
       if(was !== undefined && was !== e.n && myPeer && e.to === myPeer && !in3d() && /^(invite|wave|five)$/.test(e.k)) hello(String(s.n || 'Một bạn').slice(0, 40), e.k === 'invite');
     });
+    if(window.I8_GATE){ var nk = {}; Object.keys(tk).forEach(function(k){ nk[tk[k]] = (nk[tk[k]] || 0) + 1; }); I8_GATE.who(nk); }
     var n = Object.keys(who).map(function(k){ return who[k]; }), em = door.querySelector('.c3d-who'); em.textContent = !n.length ? '' : 'Đang có mặt: ' + n.slice(0, 4).join(', ') + (n.length > 4 ? ' và ' + (n.length - 4) + ' bạn nữa' : '');
   }
   if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
@@ -156,12 +157,12 @@
         cap: function(){ var X = window.I8_PKX; return !own && X && X.ready() && X.today() < PKLIM ? Math.min(50, X.bal()) : 0; },
         why: function(){ var X = window.I8_PKX; return own ? 'Thầy đấu thì không tính XP.' : !X || !X.ready() ? '' : X.today() >= PKLIM ? 'Hôm nay em đã đấu đủ ' + PKLIM + ' trận cược, giờ chỉ đấu vui được.' : 'Em còn ' + X.bal() + ' XP nên chưa cược được mức này.'; } });
       if(RM.onPeers) RM.onPeers(peersIn); if(RM.onConnection) RM.onConnection(function(c){ if(c) beat(true); });
-      beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close', 'hashchange'].forEach(function(k){ window.addEventListener(k, soon); });
+      beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close', 'hashchange'].forEach(function(k){ window.addEventListener(k, soon); }); if(window.I8_GATE) I8_GATE.on(soon);
       document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', gone); window.addEventListener('pageshow', function(){ if(off && !document.hidden){ off = false; beat(true); } });
     });
   }).catch(function(){});
   function alertBox(t){ var b = document.createElement('div'); b.setAttribute('role', 'alert'); b.textContent = t; b.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#8f1d2c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:14px;z-index:99999;max-width:90vw'; document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 5000); }
-  var st = document.createElement('style'); st.textContent = 'html.c3d-on{overflow:hidden}html.c3d-on body>*:not(#c3dHost):not(.fs-ov):not(.tv-ov):not(.kho-ov):not(.kq-ov):not(.qs-toast):not(.pk-inv):not(.w3-ov):not(.dv-ov):not(.vs-panel):not(.ach-modal):not(.nt-ov):not(.nt-panel):not(.fb-toast):not(.fb-panel):not(.w3-esc):not(#rv){visibility:hidden!important}html.c3d-on .fs-ov,html.c3d-on .tv-ov,html.c3d-on .qs-toast{z-index:2147483100!important}'
+  var st = document.createElement('style'); st.textContent = 'html.c3d-on{overflow:hidden}html.c3d-on body>*:not(#c3dHost):not(.gate):not(.thu-ov):not(.fs-ov):not(.tv-ov):not(.kho-ov):not(.kq-ov):not(.qs-toast):not(.pk-inv):not(.w3-ov):not(.dv-ov):not(.vs-panel):not(.ach-modal):not(.nt-ov):not(.nt-panel):not(.fb-toast):not(.fb-panel):not(.w3-esc):not(#rv){visibility:hidden!important}html.c3d-on .fs-ov,html.c3d-on .tv-ov,html.c3d-on .qs-toast{z-index:2147483100!important}'
     + '.c3d-door{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#b3202c;min-height:260px}.c3d-door img{display:block;width:100%;height:clamp(260px,44vw,520px);object-fit:cover}.c3d-door span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:50px 20px 18px;background:linear-gradient(#0000,#1a0a10d9);color:#fff;text-align:left}.c3d-door b{font-size:26px;line-height:1.15}.c3d-door b{flex:none}.c3d-who{flex:1;min-width:0;font-style:normal;font-weight:700;font-size:15px;line-height:1.3;color:#ffe3a6;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}@media(max-width:560px){.c3d-door span{flex-wrap:wrap}.c3d-who{order:3;flex-basis:100%}}.c3d-door i{font-style:normal;font-weight:800;font-size:18px;background:#ffc53d;color:#2b2440;border-radius:14px;padding:12px 22px;white-space:nowrap}.c3d-door:focus-visible{outline:4px solid #ffc53d;outline-offset:3px}'
     + '#viewRoom .rm-window,#viewRoom .rm-plant{display:none!important}.c3d-wait{position:fixed;inset:0;z-index:99000;display:grid;place-content:center;text-align:center;background:#b3202c;color:#fff;font:700 18px system-ui,sans-serif}.c3d-wait[hidden]{display:none}.c3d-wait b{font-size:40px;line-height:1.1}'
     + '.fs-pv canvas,.fs-th canvas,.hl-av,.dp-av canvas,.wd-c canvas,#qWard canvas{image-rendering:auto!important}'; document.head.appendChild(st);

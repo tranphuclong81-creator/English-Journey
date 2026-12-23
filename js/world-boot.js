@@ -1,5 +1,6 @@
 /* ---------- Thế giới 3D: cả trang web là một thế giới, mỗi mục là một nơi để tới ----------
-   Mở web IELTS là vào thẳng đây. Ngoại lệ, trang chạy như cũ: khu Lớp 9 và Communication; máy không có WebGL; địa chỉ có ?web.
+   Mở web là qua cổng chọn khu (js/gate.js) rồi vào thẳng đây; ba khu chung một sảnh, bài của Communication và Lớp 9 lấy ở js/world-tracks.js.
+   Ngoại lệ, trang chạy như cũ: máy không có WebGL; địa chỉ có ?web.
    Em bấm "Trang web kiểu cũ" thì máy nhớ lựa chọn đó, muốn quay lại thì bấm tab "3D world" (tên tab đặt ở js/focus-ui.js).
    Tệp này nối thế giới với dữ liệu thật của trang: sổ từ, tuần học, và các trang có sẵn (mở ra thành màn hình phẳng ngay trước cảnh 3D). */
 (function(){
@@ -7,7 +8,10 @@
   function put(k, v){ try{ if(v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
   function gl(){ try{ var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), x = g && g.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); return !!g; }catch(e){ return false; } }
   var force = /[?&]world\b/.test(location.search), FLAT = 'i8-flat';
-  if(/[?&]web\b/.test(location.search) || !force && (/^(gt|g9)$/.test(get('i8-zone') || '') || /^#(gt|g9)(\/|$)/.test(location.hash)) || !gl()) return;
+  var GATE = window.I8_GATE, TRK = window.I8_TRACKS || {}, entry = window.I8_ENTRY !== undefined ? window.I8_ENTRY : (location.hash || '').slice(1);
+  /* đang ở trang phẳng mà bấm công tắc khu thì cổng cũng nhớ khu đó */
+  if(GATE && window.I8_ZONE) window.addEventListener('i8:zone', function(){ if(!window.I8_WORLD || off) GATE.set(I8_ZONE.get()); });
+  if(/[?&]web\b/.test(location.search) || !gl()) return;
   var H = document.documentElement, B = document.body, KEY = 'i8-world-lite', off = !force && get(FLAT) === '1';
   function $(i){ return document.getElementById(i); }
   function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
@@ -30,12 +34,17 @@
   document.addEventListener('mousedown', function(){ var p = panel(); wasOpen = !!p && !p.hidden; }, true);
   function word(){ if(wasOpen){ wasOpen = false; return; } if(window.I8_VSEARCH) I8_VSEARCH.open(); }
   add.addEventListener('click', word);
-  var NAME = { practice: 'Khu tự luyện', docs: 'Thư viện', achievements: 'Phòng của em', words: 'Sổ từ vựng', grammar: 'Ngữ pháp', 'class': 'Lớp của Thầy', speakcheck: 'Chấm Speaking' };
-  function name(h){ var m = /^week-(\d+)/.exec(h); return m ? 'Tuần ' + m[1] : NAME[h.split('/')[0]] || 'Lộ trình'; }
+  var NAME = { gt: 'Communication', g9: 'Lớp 9', practice: 'Khu tự luyện', docs: 'Thư viện', achievements: 'Phòng của em', words: 'Sổ từ vựng', grammar: 'Ngữ pháp', 'class': 'Lớp của Thầy', speakcheck: 'Chấm Speaking' };
+  /* khu đang học: null là IELTS, còn lại là một mục trong js/world-tracks.js */
+  function trk(){ return GATE && TRK[GATE.id()] || null; }
+  function home(){ var t = trk(); return '#' + (t ? t.home : 'week-' + W.week()); }
+  function name(h){ var m = /^g[t9]\/week-(\d+)/.exec(h), t = TRK[h.slice(0, 2)]; if(t) return m ? t.name + ', tuần ' + m[1] : /class/.test(h) ? 'Bài của em' : t.name; m = /^week-(\d+)/.exec(h); return m ? 'Tuần ' + m[1] : NAME[h.split('/')[0]] || 'Lộ trình'; }
   var was = false, w0 = document.querySelector('.c3d-wait'); function emit(k, x){ W.on.forEach(function(f){ f(k, x); }); }
   function route(){
     if(off){ if(location.hash !== '#room') return; off = false; put(FLAT, null); H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); if(w0 && !up()) w0.hidden = false; slow(); }
     var h = (location.hash || '').slice(1), flat = h !== 'room'; if(was && !flat) setTimeout(emit, 60, 'back'); was = flat; H.classList.toggle('w3-scr', flat); if(flat) ttl.textContent = name(h); B.classList.remove('dsb-open');
+    /* về lại sảnh thì trang trở về đúng khu em chọn ở cổng, dù vừa ghé trang của khu khác */
+    if(!flat && GATE && window.I8_ZONE) I8_ZONE.set(GATE.id());
     var host = $('c3dHost'); if(!host) return; host.style.zIndex = flat ? '-1' : '2147482000'; if(flat) host.style.display = ''; var wr = host.shadowRoot.getElementById('wrap'); if(wr) wr.classList.toggle('bk', flat);
   }
   window.addEventListener('hashchange', route);
@@ -43,7 +52,7 @@
   function stop(h){ off = true; was = false; if(ov) ov.shut(); H.classList.remove('w3', 'w3-scr', 'w3-lite', 'c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; location.hash = h; window.scrollTo(0, 0); }
   function tap(c){ setTimeout(function(){ var b = document.querySelector(c); if(b) b.click(); }, 30); }
   /* mạng chậm hoặc máy yếu: chờ 12 giây chưa vào được thì đưa sẵn lối về trang thường */
-  var esc = el('button', 'w3-esc', 'Lâu quá? Mở trang web kiểu cũ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', function(){ esc.hidden = true; stop('#week-' + W.week()); });
+  var esc = el('button', 'w3-esc', 'Lâu quá? Mở trang web kiểu cũ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', function(){ esc.hidden = true; stop(home()); });
   function up(){ var h = $('c3dHost'); return !!(window.C3D && C3D.inst && h && !h.shadowRoot.getElementById('load')); }
   function slow(){ clearInterval(slowT); var n = 0; slowT = setInterval(function(){ if(off || up()){ clearInterval(slowT); esc.hidden = true; return; } if(location.hash === '#room' && ++n >= 12) esc.hidden = false; }, 1000); }
 
@@ -86,19 +95,25 @@
   /* ---- phòng của em: cùng số liệu với trang Tiến độ. Số mẫu chỉ có khi mở trang xem thử trên máy ---- */
   var DEMO = null; if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) try{ DEMO = JSON.parse(sessionStorage.getItem('w3-demo')); }catch(e){}
   function me(w){
-    var P = window.I8_PROG, q = window.I8_WEEKDATA && I8_WEEKDATA(w), S = q && q.stat, A = window.I8_ACH, m = A ? A.mine() : { ach: {}, stats: {} }, x = window.I8_XPSTAT ? I8_XPSTAT.get() : {}, todo = [], files = [], sc = [], days = [0, 0, 0, 0, 0, 0, 0], mx = P ? P.max() : W.cur();
+    var t = trk(); if(t) return meT(t, w); var P = window.I8_PROG, q = window.I8_WEEKDATA && I8_WEEKDATA(w), S = q && q.stat, A = window.I8_ACH, m = A ? A.mine() : { ach: {}, stats: {} }, x = window.I8_XPSTAT ? I8_XPSTAT.get() : {}, todo = [], files = [], sc = [], days = [0, 0, 0, 0, 0, 0, 0], mx = P ? P.max() : W.cur();
     try{ if(P){ sc = P.scores(w); days = P.days(w); for(var i = mx; i > 0; i--) P.files(i).forEach(function(f){ files.push(Object.assign({ w: i }, f)); }); } }catch(e){}
     if(S){ todo = S.left.slice(); if(S.hasV && !S.vSub) todo.push({ w: w, kind: 'vx', key: 'vx', label: 'Bài tập từ vựng' }); if(S.dueNow) todo.push({ w: w, kind: 'words', key: 'words', label: 'Ôn ' + S.due + ' từ đến hạn' }); }
     var o = { name: window.I8_MYNAME || '', sc: sc, files: files, days: days, todo: todo, done: S ? S.done.length : 0, bad: A ? A.badges() : [], ach: m.ach, st: m.stats, xp: x.a || 0, xn: x.next || 0, xb: x.base || 0, lv: x.name || '', max: mx };
     if(DEMO){ var d = DEMO; o.demo = 1; o.name = o.name || d.name; o.sc = o.sc.map(function(s, i){ return [s[0], s[1] || (d.sc[w] || [])[i] || null]; }); if(!days.some(function(v){ return v > 600; })) o.days = (d.days[w] || days); if(!o.xp){ o.xp = d.xp; o.xn = d.xn; o.xb = d.xb; } o.st = Object.assign({}, o.st, d.st); o.ach = Object.assign({}, d.ach, o.ach); }
     return o;
   }
+  /* phòng của em ở khu Communication và Lớp 9: điểm từng phần của tuần, việc còn lại; giờ học, huy hiệu, XP dùng chung */
+  function meT(t, w){
+    var P = window.I8_PROG, A = window.I8_ACH, m = A ? A.mine() : { ach: {}, stats: {} }, x = window.I8_XPSTAT ? I8_XPSTAT.get() : {}, L = t.skills(w).slice(0, 6), D = due().length, todo = L.filter(function(q){ return !q.ok; }).map(function(q){ return { w: w, kind: 'trk', key: q.el, label: 'Làm ' + q.n + ' tuần ' + w }; }), days = [0, 0, 0, 0, 0, 0, 0];
+    try{ if(P) days = P.days(w); }catch(e){} if(D) todo.push({ w: w, kind: 'words', key: 'words', label: 'Ôn ' + D + ' từ đến hạn' });
+    return { name: window.I8_MYNAME || '', sc: L.map(function(q){ return [q.n, q.p && q.p.d ? { main: q.p.n > 1 ? q.p.d + '/' + q.p.n : 'xong' } : null]; }), files: [], days: days, todo: todo, done: L.filter(function(q){ return q.ok; }).length, bad: A ? A.badges() : [], ach: m.ach, st: m.stats, xp: x.a || 0, xn: x.next || 0, xb: x.base || 0, lv: x.name || '', max: t.max() };
+  }
   function hm(s){ return window.I8_PROG ? I8_PROG.hm(s) : Math.round(s / 60) + ' phút'; }
 
   /* em đang làm gì, để bạn cùng lớp nhìn thấy (mã, xem DO trong class3d.js) */
   function doing(){
     if(off) return ''; if(B.classList.contains('rv-focus')) return 'voc'; if(ov) return 'game'; var p = panel(); if(p && !p.hidden) return 'word'; if(window.I8_KHO && I8_KHO.isOpen && I8_KHO.isOpen()) return 'kho';
-    var h = (location.hash || '').slice(1).split('/')[0]; if(!h || h === 'room') return ''; if(/^week-/.test(h)) return 'wk';
+    var h = (location.hash || '').slice(1).split('/')[0]; if(!h || h === 'room') return ''; if(/^week-|^g[t9]$/.test(h)) return 'wk';
     if(h === 'practice'){ var t = document.querySelector('.pr-skill .on[data-sk]'); return { r: 'rd', l: 'ls', w: 'wr', s: 'sp' }[t && t.dataset.sk] || 'web'; }
     return { docs: 'doc', achievements: 'mine', words: 'voc' }[h] || 'web';
   }
@@ -107,28 +122,41 @@
 
   var W = window.I8_WORLD = {
     doing: doing, here: here,
-    docs: docs, me: me, hm: hm, task: function(t){ I8_WEEKMSG.go(t); },
-    cur: function(){ return window.CLS_CUR_WEEK || 1; }, skills: skills, open: openSkill, books: books, book: book, write: write, prac: prac,
-    name: 'Thế giới IELTS', at: 5, on: [], lite: lite, setLite: setLite, owner: function(){ return owner; },
+    /* khu đang học: mã, tên, góc luyện riêng; đổi khu thì mở lại cổng */
+    track: function(){ return GATE ? GATE.id() : 'ielts'; }, trackName: function(){ return GATE ? GATE.name() : 'IELTS'; }, corner: function(){ var t = trk(); return t ? t.room : 8; }, T: trk, kho: TRK.kho,
+    gate: function(){ if(GATE) GATE.open({ again: 1 }); }, gated: function(){ return !!(GATE && GATE.isOpen()); }, landed: function(){ var L = land || []; land = null; L.forEach(function(f){ f(); }); },
+    docs: docs, me: me, hm: hm, task: function(t){ if(t.kind === 'trk'){ var q = trk(); if(q) q.open(t.w, t.key); return; } I8_WEEKMSG.go(t); },
+    cur: function(){ var t = trk(); return t ? t.max() : window.CLS_CUR_WEEK || 1; }, skills: function(n){ var t = trk(); return t ? t.skills(n) : skills(n); }, open: function(n, d){ var t = trk(); if(t) t.open(n, d); else openSkill(n, d); }, books: books, book: book, write: write, prac: prac,
+    name: 'Lớp của thầy Long', at: 5, on: [], lite: lite, setLite: setLite, owner: function(){ return owner; },
     words: words, due: due, /* tuần đang học: tuần này chưa có bài thì lấy tuần mới nhất đã có bài */
-    week: function(){ var c = window.CLS_CUR_WEEK || 1; for(var n = c; n > 0; n--) if(WK[n]) return n; return c; },
+    week: function(){ var t = trk(); if(t) return t.week(); var c = window.CLS_CUR_WEEK || 1; for(var n = c; n > 0; n--) if(WK[n]) return n; return c; },
     /* tuần n đã làm được bao nhiêu phần bài */
-    prog: function(n){ try{ var w = window.I8_WEEKDATA && I8_WEEKDATA(n); if(!w) return null; var s = w.stat, d = s.done.length, k = s.tk.length; if(s.hasV){ k++; if(s.vSub) d++; } return { d: d, n: k }; }catch(e){ return null; } },
+    prog: function(n){ try{ var t = trk(); if(t) return n <= t.max() ? t.prog(n) : null; var w = window.I8_WEEKDATA && I8_WEEKDATA(n); if(!w) return null; var s = w.stat, d = s.done.length, k = s.tk.length; if(s.hasV){ k++; if(s.vSub) d++; } return { d: d, n: k }; }catch(e){ return null; } },
     today: function(){ var t = today(); return words().filter(function(d){ return String(d.at || '').slice(0, 10) === t || (d.at && new Date(d.at).toDateString() === new Date().toDateString()); }).length; },
     once: function(k){ try{ if(localStorage.getItem('i8-world-' + k)) return false; localStorage.setItem('i8-world-' + k, '1'); }catch(e){} return true; },
-    exit: function(){ put(FLAT, '1'); stop('#week-' + W.week()); },
+    exit: function(){ put(FLAT, '1'); stop(home()); },
     /* 3D hỏng giữa chừng: lần này dùng trang thường, lần sau mở web vẫn thử lại */
-    fail: function(){ esc.hidden = true; stop('#week-' + W.week()); },
+    fail: function(){ esc.hidden = true; stop(home()); W.landed(); },
     page: function(h){ location.hash = '#' + h; }, word: word, free: free,
     review: function(){ var b = $('rvStart'); if(b && !b.disabled){ b.click(); return true; } return false; },
     menu: function(){
       var M = [{ t: owner ? 'Bài mới nộp' : 'Bài Thầy đã chữa', f: function(){ tap('.fb-bell'); } }], sp = $('tabSpk');
       if(owner) M.push({ t: 'Lớp của Thầy', f: function(){ W.page('class'); } }, { t: 'Nhắn cả lớp', f: function(){ tap('.nt-btn'); } });
       if(sp && !sp.hidden) M.push({ t: 'Chấm Speaking', f: function(){ W.page('speakcheck'); } });
-      if(window.I8_G9) M.push({ t: 'Sang khu Lớp 9', f: function(){ stop('#g9'); } }); if(window.I8_GT) M.push({ t: 'Sang Communication', f: function(){ stop('#gt'); } });
+      if(GATE) M.push({ t: 'Đổi khu học', f: W.gate });
       return M.concat([{ t: 'Chế độ nhẹ: ' + (lite() ? 'bật' : 'tắt'), f: function(b){ var v = !lite(); setLite(v); b.lastChild.textContent = 'Chế độ nhẹ: ' + (v ? 'bật' : 'tắt'); } }]);
     }
   };
+  /* qua cổng là vào sảnh 3D: đợi sảnh dựng xong rồi cổng mới mở ra. Trang phẳng thì tới thẳng lộ trình của khu */
+  var land = [];
+  if(GATE){
+    GATE.on(function(){ emit('track'); });
+    GATE.enter = function(id, o){
+      if(window.I8_ZONE) I8_ZONE.set(id); if(off){ location.hash = home(); window.scrollTo(0, 0); return Promise.resolve(); }
+      var i = window.C3D && C3D.inst; if(location.hash !== '#room') location.hash = '#room'; if(o && o.again && o.changed && i && i.go) i.go(5);
+      return Promise.race([new Promise(function(ok){ if(!land) ok(); else land.push(ok); }), new Promise(function(ok){ setTimeout(ok, 12000); })]);
+    };
+  }
   window.addEventListener('i8:words', function(){ W.on.forEach(function(f){ f('words'); }); });
   new MutationObserver(function(){ var on = B.classList.contains('rv-focus'); if(on !== W.busy){ W.busy = on; W.on.forEach(function(f){ f(on ? 'review' : 'reviewed'); }); } }).observe(B, { attributes: true, attributeFilter: ['class'] });
 
@@ -151,5 +179,5 @@
   document.head.appendChild(st);
   if(off) return;
   H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); slow();
-  if(!location.hash || location.hash === '#world') location.hash = '#room'; else route();
+  if(!entry || entry === 'world' || !location.hash) location.hash = '#room'; else route();
 })();

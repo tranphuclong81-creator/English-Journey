@@ -329,6 +329,8 @@
   window.addEventListener('i8:zone', function(){ last = ''; });
   window.addEventListener('pagehide', function(){ if(Object.keys(drPend).length) drPush(); });
   document.addEventListener('visibilitychange', function(){ if(document.hidden && Object.keys(drPend).length) drPush(); });
+  /* cho thế giới 3D (js/world-tracks.js) biết từng chủ đề đã làm tới đâu */
+  window.I8_G9Z = { weeks: Object.keys(W).map(Number).sort(function(a, b){ return a - b; }), topics: function(n){ return W[n] ? W[n].topics.map(function(t){ var k = key(n, t.id), d = DR[k], a = lastAtt(k), c = 0; if(d && d.a) t.qs.forEach(function(q, i){ if(answered(q, d.a[i])) c++; }); return { id: t.id, t: t.t, vi: t.vi, n: t.qs.length, done: a && !(d && d.a) ? t.qs.length : c, ok: !!a && a.ok / a.tot >= .8, best: a ? [a.ok, a.tot] : null }; }) : []; } };
   function redraw(){ var h = (location.hash || '').replace(/^#/, ''); if(/^g9(\/|$)/.test(h) && !/^g9\/week-\d+\/[\w-]+$/.test(h)){ last = ''; route(); } }
 
   window.CLS_AUTH.then(function(a){
