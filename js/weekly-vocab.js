@@ -122,7 +122,7 @@
       var box = li.querySelector('.vx-sg'); if(!box){ box = el('div', 'vx-sg'); li.appendChild(box); }
       box.className = 'vx-sg'; box.textContent = '';
       var hint = ((li.querySelector('.vx-hint') || {}).textContent || '').replace(/[()]/g, '').trim();
-      var keyEl = li.querySelector('.vx-key'), key = keyEl ? keyEl.textContent.replace(/^\s*Gợi ý:\s*/, '') : '';
+      var keyEl = li.querySelector('.vx-key'), key = keyEl ? keyEl.textContent.replace(/^\s*(Gợi ý|Hint)\s*:\s*/, '') : '';
       if(!text){ box.classList.add('bad'); box.appendChild(el('div', 'vx-sgh', '✘ Chưa viết câu này.')); return; }
       var sw = wordsOf(text), rows = [], ok = true;
       var hw = hint.toLowerCase().split(/[\s-]+/).filter(Boolean);
