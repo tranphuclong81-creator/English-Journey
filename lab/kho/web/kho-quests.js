@@ -5,10 +5,13 @@
 (function(){
 'use strict';
 const IX = window.I8_KHO_IX; if(!IX) return;
-const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3] })), BY = {}; EX.forEach(e => BY[e.id] = e);
+const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3] })), BY = {}, GX = (IX.g || []).map(a => ({ id: a[0], y: a[1], on: '', lv: a[3], g: 1 })); EX.concat(GX).forEach(e => BY[e.id] = e);
+/* trò chơi: điện thoại và xếp phòng tính là luyện nghe */
+const sk = i => i[0] === 'R' ? 'R' : 'L', GN = { N: '6 cuộc gọi từ chỗ ồn', D: '6 phim ngắn', B: '6 căn phòng' };
 const ids = f => EX.filter(f).map(e => e.id), SETXP = 30, MINIXP = 60, ROOMXP = 5;
 const SETS = Object.keys(IX.s).map(s => ({ k: s, n: IX.s[s][0], d: (s[0] === 'P' ? 'Bài đọc ' : 'Bài nghe ') + s.slice(1), xp: SETXP, ids: ids(e => e.on === s) }))
-  .concat([['sR', '12 bài Reading nhỏ', 'Mỗi bài một kỹ năng', 'R'], ['sL', '10 bài rèn tai', 'Tên, số, âm khó', 'L']].map(a => ({ k: a[0], n: a[1], d: a[2], xp: MINIXP, ids: ids(e => !e.on && e.id[0] === a[3]) })));
+  .concat([['sR', '12 bài Reading nhỏ', 'Mỗi bài một kỹ năng', 'R'], ['sL', '10 bài rèn tai', 'Tên, số, âm khó', 'L']].map(a => ({ k: a[0], n: a[1], d: a[2], xp: MINIXP, ids: ids(e => !e.on && e.id[0] === a[3]) })))
+  .concat(Object.keys(GN).filter(k => GX.some(e => e.id[0] === k)).map(k => ({ k: 'g' + k, n: IX.gm[k][1], d: GN[k], xp: MINIXP, ids: GX.filter(e => e.id[0] === k).map(e => e.id) })));
 const SKILL = IX.skill.map(a => ({ k: a[0], n: a[1], d: a[2], ys: a[3], xp: a[4], ids: ids(e => a[3].includes(e.y)) }));
 /* việc làm ngay trong phòng 3D: mỗi việc một lần mỗi ngày */
 const ROOM = [['c1', 'Bài trên bảng', 'Trả lời hết các câu của bài trên bảng', 'les'], ['c2', 'Câu đố ở cây thông', 'Trả lời đúng 1 câu đố Giáng sinh', 'san'], ['c3', 'Nấu một món', 'Phòng Food: nấu xong 1 món với bếp trưởng', 'cook'], ['c4', 'Nói một câu', 'Phòng Food: trả lời 1 câu Speaking', 'speak'], ['c5', 'Đi chợ', 'Phòng Food: tìm đủ 5 món bếp trưởng nhờ', 'find']];
@@ -23,10 +26,10 @@ let memo = null, mv = '';
 function st(){
   const L = LED(); if(!L || !L.ready()) return null; const today = L.today(), v = L.ver() + today; if(v === mv && memo) return memo;
   const mon = L.monday(today), codes = new Set(), now = new Set(), first = {}, per = {};
-  L.rows().forEach(r => { const c = String(r.code || ''); if(c[0] !== 'k') return; codes.add(c); if(r.day === today) now.add(c); const m = /^(kx?)_([RL]\d\d)$/.exec(c); if(!m || !BY[m[2]]) return; const o = m[1] === 'k' ? first : per; if(!o[m[2]] || r.day < o[m[2]]) o[m[2]] = r.day; });
-  const all = Object.keys(first), T = all.filter(i => first[i] === today), W = all.filter(i => first[i] >= mon), S = { today, mon, codes, first, all, T, W, n: all.length };
+  L.rows().forEach(r => { const c = String(r.code || ''); if(c[0] !== 'k') return; codes.add(c); if(r.day === today) now.add(c); const m = /^(kx?)_([RLNDB]\d\d)$/.exec(c); if(!m || !BY[m[2]]) return; const o = m[1] === 'k' ? first : per; if(!o[m[2]] || r.day < o[m[2]]) o[m[2]] = r.day; });
+  const all = Object.keys(first), T = all.filter(i => first[i] === today), W = all.filter(i => first[i] >= mon), S = { today, mon, codes, first, all, T, W, n: all.filter(i => !BY[i].g).length };
   const q = (code, id, t, d, cur, max, xp, got) => ({ code, id, t, d, max, xp, got, cur: got ? max : Math.min(max, cur) });
-  const dn = { k1: T.length, k2: (T.some(i => i[0] === 'R') ? 1 : 0) + (T.some(i => i[0] === 'L') ? 1 : 0), k3: T.length, k5: T.length, kf: 0, ks: 0 };
+  const dn = { k1: T.length, k2: (T.some(i => sk(i) === 'R') ? 1 : 0) + (T.some(i => sk(i) === 'L') ? 1 : 0), k3: T.length, k5: T.length, kf: 0, ks: 0 };
   S.day = IX.day.map(a => q('kd_' + a[0], a[0], a[1], a[2], dn[a[0]], a[3], a[4], now.has('kd_' + a[0])));
   S.room = ROOM.map(a => q('kd_' + a[0], a[0], a[1], a[2], 0, 1, ROOMXP, now.has('kd_' + a[0])));
   const wn = { w7: W.length, w15: W.length, w25: W.length, wd: new Set(W.map(i => first[i])).size, wt: new Set(W.map(i => BY[i].y)).size, wp: Object.keys(per).filter(i => per[i] >= mon).length };
@@ -43,6 +46,7 @@ function take(d){
   const L = LED(), S = st(); if(!S){ if(wait.length < 20) wait.push(d); return; } const kx = d.first && d.t === 1 && d.all;
   if(d.pass && !S.codes.has('k_' + d.id)) L.award('k_' + d.id, IX.xp.ex, {}, d.id);
   if(kx && !S.codes.has('kx_' + d.id)) L.award('kx_' + d.id, IX.xp.perfect, {}, 'Trọn điểm');
+  if(d.y === 'phone' && d.pass && d.s === 3 && !S.codes.has('kn_' + d.id)) L.award('kn_' + d.id, IX.xp.perfect, {}, 'Tai thính');
   const D = k => IX.day.find(a => a[0] === k);
   if(d.all && !kx && d.y !== 'shad') L.award('kd_kf', D('kf')[4], {}, D('kf')[1]);
   if(d.pass && (d.y === 'dict' || d.y === 'shad')) L.award('kd_ks', D('ks')[4], {}, D('ks')[1]);
@@ -63,8 +67,8 @@ window.addEventListener('i8:sysact', e => { const d = e.detail || {}; if(d.k ===
 /* ---- chọn bài cho từng nhiệm vụ ---- */
 const free = f => EX.find(e => !KHO().done(e.id) && (!f || f(e)));
 function pick(id){
-  const S = st(), K = KHO(), P = K.progress(), bal = () => { const r = S ? S.all.filter(i => i[0] === 'R').length : 0, l = S ? S.all.length - r : 0; return K.next(r <= l ? 'R' : 'L'); };
-  if(id === 'k2' && S && S.T.length) return K.next(S.T.some(i => i[0] === 'R') ? 'L' : 'R');
+  const S = st(), K = KHO(), P = K.progress(), bal = () => { const r = S ? S.all.filter(i => sk(i) === 'R').length : 0, l = S ? S.all.length - r : 0; return K.next(r <= l ? 'R' : 'L'); };
+  if(id === 'k2' && S && S.T.length) return K.next(S.T.some(i => sk(i) === 'R') ? 'L' : 'R');
   if(id === 'kf'){ const i = Object.keys(P).find(z => BY[z] && P[z].b < P[z].n); return i ? BY[i] : bal(); }
   if(id === 'ks') return free(e => e.y === 'dict' || e.y === 'shad') || EX.find(e => e.y === 'dict');
   if(id === 'wt' && S) return free(e => !S.types.has(e.y)) || bal();
@@ -78,7 +82,7 @@ function next(){ const S = st(); if(!S) return null; return S.day.find(q => !q.g
 /* sau khi xong một bài: thứ gần đạt nhất */
 function hint(){
   const S = st(); if(!S) return ''; const L = [], add = (q, left, x) => { if(!q.got && left > 0) L.push([left, -q.xp, left + ' ' + x + ': +' + q.xp + ' XP']); }, D = {}; S.day.forEach(q => D[q.id] = q);
-  if(S.T.length) add(D.k2, D.k2.max - D.k2.cur, 'more ' + (S.T.some(i => i[0] === 'R') ? 'Listening' : 'Reading') + ' today');
+  if(S.T.length) add(D.k2, D.k2.max - D.k2.cur, 'more ' + (S.T.some(i => sk(i) === 'R') ? 'Listening' : 'Reading') + ' today');
   const d = [D.k1, D.k3, D.k5].find(q => !q.got), w = S.week.slice(0, 3).find(q => !q.got), c = S.camp.find(q => !q.got);
   if(d) add(d, d.max - d.cur, 'more today'); if(w) add(w, w.max - w.cur, 'more this week'); if(c) add(c, c.max - c.cur, 'more to ' + c.t);
   L.sort((a, b) => a[0] - b[0] || a[1] - b[1]); return L.length && L[0][0] <= 5 ? L[0][2] : '';

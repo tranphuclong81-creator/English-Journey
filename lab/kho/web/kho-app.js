@@ -6,7 +6,10 @@
 'use strict';
 const IX = window.I8_KHO_IX; if(!IX) return;
 const BASE = (document.currentScript && document.currentScript.src || 'js/kho-app.js').replace(/js\/kho-app\.js.*$/, '');
-const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3], m: a[4], nm: a[5], n: a[6] })), BY = {}; EX.forEach(e => BY[e.id] = e);
+const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3], m: a[4], nm: a[5], n: a[6] })), BY = {};
+/* 18 màn trò chơi (N điện thoại ồn ào, D lồng tiếng, B xếp phòng): tính XP như bài thường nhưng không nằm trong 100 bài */
+const GX = (IX.g || []).map(a => ({ id: a[0], y: a[1], on: '', lv: a[3], m: a[4], nm: a[5], n: a[6], g: 1 })), GM = IX.gm || {}, GK = Object.keys(GM).filter(k => GX.some(e => e.id[0] === k)); EX.concat(GX).forEach(e => BY[e.id] = e);
+const tabOf = id => BY[id] && BY[id].g ? 'G' : id[0], isL = e => e.id[0] === 'L' || e.y === 'phone', track = e => e.L || (e.on && D.L[e.on]) || null, SK = id => id[0] === 'R' ? 'r' : 'l';
 const SETS = Object.keys(IX.s), LI = { P: 'Reading', A: 'Listening' };
 const PASS = .7;
 const $c = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; };
@@ -21,24 +24,28 @@ const emit = (k, d) => { try{ window.dispatchEvent(new CustomEvent(k, { detail: 
 let db = null, me = '', own = false, P = {}, saveT = 0;                       // P[id] = {b: điểm cao nhất, n: tổng, f: điểm lần đầu, t: số lần, ok: đã đạt, d: ngày}
 const KEY = () => 'i8-kho-' + (me || 'x'), DK = id => 'i8-kho-d-' + (me || 'x') + '-' + id;
 const lsGet = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }, lsSet = (k, v) => { try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
-function mergeP(o){ let ch = false; Object.keys(o || {}).forEach(id => { const a = o[id], b = P[id]; if(!BY[id] || !a || typeof a !== 'object') return; if(!b){ P[id] = { b: +a.b || 0, n: +a.n || BY[id].n, f: +a.f || 0, t: +a.t || 1, ok: a.ok ? 1 : 0, d: String(a.d || ''), o: String(a.o || '') }; ch = true; } else { if((+a.b || 0) > b.b){ b.b = +a.b; ch = true; } if(a.ok && !b.ok){ b.ok = 1; ch = true; } if(a.o && (!b.o || a.o < b.o)){ b.o = String(a.o); ch = true; } if((+a.t || 0) > b.t){ b.t = +a.t; ch = true; } if(a.d && (!b.d || a.d < b.d)) { b.d = a.d; b.f = +a.f || 0; ch = true; } } }); return ch; }
+function mergeP(o){ let ch = false; Object.keys(o || {}).forEach(id => { const a = o[id], b = P[id]; if(!BY[id] || !a || typeof a !== 'object') return; if(!b){ P[id] = { b: +a.b || 0, n: +a.n || BY[id].n, f: +a.f || 0, t: +a.t || 1, ok: a.ok ? 1 : 0, d: String(a.d || ''), o: String(a.o || '') }; if(+a.s) P[id].s = +a.s; ch = true; } else { if((+a.b || 0) > b.b){ b.b = +a.b; ch = true; } if(a.ok && !b.ok){ b.ok = 1; ch = true; } if(a.o && (!b.o || a.o < b.o)){ b.o = String(a.o); ch = true; } if((+a.t || 0) > b.t){ b.t = +a.t; ch = true; } if((+a.s || 0) > (b.s || 0)){ b.s = +a.s; ch = true; } if(a.d && (!b.d || a.d < b.d)) { b.d = a.d; b.f = +a.f || 0; ch = true; } } }); return ch; }
 function save(){ lsSet(KEY(), P); clearTimeout(saveT); saveT = setTimeout(push, 1500); }
 function push(){ if(!db || !me || own) return; try{ Promise.resolve(db.collection('books/' + me + '/act').doc('kho').set({ v: 1, p: P, at: new Date().toISOString() })).catch(() => {}); }catch(e){} }
 const led = c => { try{ return !!(window.I8_KHOQ && I8_KHOQ.has(c)); }catch(e){ return false; } };
 const done = id => !!(P[id] && P[id].ok) || led('k_' + id), perfect = id => !!(P[id] && P[id].b >= P[id].n && P[id].n);
 const count = f => EX.filter(e => done(e.id) && (!f || f(e))).length;
+const gcount = k => GX.filter(e => (!k || e.id[0] === k) && done(e.id)).length, gnext = k => GX.find(e => (!k || e.id[0] === k) && !done(e.id)) || GX.find(e => !done(e.id)) || GX.find(e => !k || e.id[0] === k);
 const next = sk => EX.find(e => (!sk || e.id[0] === sk) && !done(e.id)) || EX.find(e => !done(e.id)) || EX.find(e => !sk || e.id[0] === sk);
 
 /* ---- tải đề ---- */
 let D = null, dataP = null;
 function data(){ return dataP || (dataP = new Promise((ok, no) => { if(window.I8_KHO_DATA) return ok(); const s = document.createElement('script'); s.src = BASE + 'js/kho-data.js'; s.onload = ok; s.onerror = () => { dataP = null; s.remove(); no(new Error('data')); }; document.head.appendChild(s); }).then(() => { D = window.I8_KHO_DATA; D.by = {}; D.e.forEach(e => D.by[e.id] = e); return D; })); }
+const js1 = {}; function script1(f, ok){ return ok() ? Promise.resolve() : js1[f] || (js1[f] = new Promise((y, n) => { const s = document.createElement('script'); s.src = BASE + 'js/' + f; s.onload = y; s.onerror = () => { delete js1[f]; s.remove(); n(new Error(f)); }; document.head.appendChild(s); })); }
+/* dữ liệu trò chơi tải riêng, chỉ khi mở */
+function gdata(){ return Promise.all([data(), script1('play-data.js', () => window.I8_PLAY_DATA), script1('play-phone.js', () => window.I8_PHONE)]).then(() => { I8_PLAY_DATA.forEach(e => D.by[e.id] = e); return D; }); }
 
 /* ---- khung ---- */
 let ov = null, top, main, foot, S = null, tick = 0, lastFocus = null;
 function build(){
   if(ov) return; ov = $c('div', 'kho-ov'); ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Practice'); ov.setAttribute('data-ugc', '1');
   top = $c('header', 'kh-top'); main = $c('main', 'kh-main'); foot = $c('footer', 'kh-foot'); ov.append(top, main, foot); document.body.appendChild(ov);
-  ov.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); if(S && !S.home) home(S.e.id[0]); else close(); } });
+  ov.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); if(S && !S.home) home(tabOf(S.e.id)); else close(); } });
   ['keydown', 'keyup', 'keypress'].forEach(k => ov.addEventListener(k, e => e.stopPropagation()));
 }
 function show(){ build(); if(ov.hidden){ lastFocus = document.activeElement; ov.hidden = false; document.documentElement.classList.add('kho-on'); try{ const b = document.querySelector('.mu-mini .mu-pp'); if(b && b.textContent.indexOf('⏸') >= 0) b.click(); }catch(e){} hushRoom(true); emit('i8:kho-open'); } }
@@ -50,8 +57,8 @@ const stars = n => { const s = $c('span', 'kh-st'); s.setAttribute('aria-label',
 let au = null, auSrc = '', stopAt = null, onTime = null, blobs = {}, clipBtn = null;
 function audio(){ if(au) return au; au = new Audio(); au.preload = 'auto'; au.addEventListener('timeupdate', () => { if(stopAt != null && au.currentTime >= stopAt){ au.pause(); stopAt = null; } onTime && onTime(); }); ['play', 'pause', 'ended', 'loadedmetadata'].forEach(k => au.addEventListener(k, () => { if(k !== 'play' && k !== 'loadedmetadata' && clipBtn){ clipBtn.classList.remove('on'); clipBtn = null; } onTime && onTime(); })); return au; }
 function setSrc(n){ const u = BASE + 'audio/kho/' + n + '.mp3'; if(auSrc === n) return Promise.resolve(); auSrc = n; const a = audio(); if(blobs[n]){ a.src = blobs[n]; return Promise.resolve(); } return fetch(u).then(r => { if(!r.ok) throw 0; return r.blob(); }).then(b => { blobs[n] = URL.createObjectURL(b); if(auSrc === n) a.src = blobs[n]; }).catch(() => { if(auSrc === n) a.src = u; }); }
-function stop(){ if(au){ au.pause(); } stopAt = null; clipBtn = null; onTime = null; }
-function clip(t, b){ const a = audio(); if(clipBtn === b && b && !a.paused){ a.pause(); return; } if(clipBtn) clipBtn.classList.remove('on'); a.pause(); const go = () => { try{ a.currentTime = Math.max(0, t[0] - .08); }catch(e){} stopAt = t[1] + .12; clipBtn = b || null; if(b) b.classList.add('on'); a.play().catch(() => { if(b) b.classList.remove('on'); }); }; a.readyState >= 1 ? go() : a.addEventListener('loadedmetadata', go, { once: true }); }
+function stop(){ if(S && S.pk){ S.pk.kill(); S.pk = null; } if(au){ au.pause(); } stopAt = null; clipBtn = null; onTime = null; }
+function clip(t, b){ if(S && S.pk) return S.pk.clip(t, b); const a = audio(); if(clipBtn === b && b && !a.paused){ a.pause(); return; } if(clipBtn) clipBtn.classList.remove('on'); a.pause(); const go = () => { try{ a.currentTime = Math.max(0, t[0] - .08); }catch(e){} stopAt = t[1] + .12; clipBtn = b || null; if(b) b.classList.add('on'); a.play().catch(() => { if(b) b.classList.remove('on'); }); }; a.readyState >= 1 ? go() : a.addEventListener('loadedmetadata', go, { once: true }); }
 const playBtn = (t, x, c) => { const b = btn('kh-pl ' + (c || ''), null, () => { b.dataset.n = (+b.dataset.n || 0) + 1; clip(t, b); }); b.appendChild(ic('play', 1)); if(x) b.appendChild($c('span', null, x)); else b.setAttribute('aria-label', 'Listen'); return b; };
 function player(L){
   const w = $c('div', 'kh-au'), a = audio(), pp = btn('kh-pb', null, () => { stopAt = null; a.paused ? a.play().catch(() => {}) : a.pause(); }), r = $c('input'), t = $c('span', 'kh-t'), sp = btn('kh-sp', '1×', () => { const v = [1, .85, 1.15], k = (v.indexOf(a.playbackRate) + 1) % 3; a.playbackRate = v[k]; sp.textContent = v[k] + '×'; });
@@ -66,16 +73,24 @@ function lineNow(t, on){ if(!S || !S.tr) return; S.tr.forEach(x => x.el.classLis
 /* ---- màn hình 100 bài ---- */
 const TYPE = y => (IX.t[y] || [y, y])[1];
 function home(sk){
-  show(); stop(); clearInterval(tick); sk = sk || (S && S.e && S.e.id[0]) || 'R'; S = { home: 1, sk: sk }; const all = count();
+  show(); stop(); clearInterval(tick); sk = sk || (S && S.e && tabOf(S.e.id)) || 'R'; if('NDB'.includes(sk)) sk = 'G'; S = { home: 1, sk: sk }; const all = count();
   top.textContent = ''; const x = btn('kh-x', null, close); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Close'); const h = $c('div', 'kh-ti'); h.appendChild($c('strong', null, 'Climb to 100')); h.appendChild($c('span', null, 'Đường lên đỉnh 100 bài')); top.append(x, h); if(window.I8_KHOQ && !own) top.appendChild(btn('kh-ms', 'Missions', () => I8_KHOQ.open()));
   main.className = 'kh-main list'; main.textContent = ''; foot.textContent = ''; foot.hidden = false;
   const w = $c('div', 'kh-w'); main.appendChild(w); w.appendChild(climb(all));
-  const tb = $c('div', 'kh-tabs'); [['R', 'Reading'], ['L', 'Listening']].forEach(([k, n]) => { const b = btn('kh-tab' + (k === sk ? ' on' : ''), null, () => home(k)); b.append(n + ' '); b.appendChild($c('i', null, count(e => e.id[0] === k) + '/50')); b.setAttribute('aria-pressed', k === sk); tb.appendChild(b); }); w.appendChild(tb);
+  const tb = $c('div', 'kh-tabs'); [['R', 'Reading'], ['L', 'Listening']].forEach(([k, n]) => { const b = btn('kh-tab' + (k === sk ? ' on' : ''), null, () => home(k)); b.append(n + ' '); b.appendChild($c('i', null, count(e => e.id[0] === k) + '/50')); b.setAttribute('aria-pressed', k === sk); tb.appendChild(b); }); if(GK.length){ const b = btn('kh-tab' + (sk === 'G' ? ' on' : ''), null, () => home('G')); b.append('Games '); b.appendChild($c('i', null, gcount() + '/' + GX.length)); b.setAttribute('aria-pressed', sk === 'G'); tb.appendChild(b); } w.appendChild(tb);
+  if(sk === 'G') return games(w);
   SETS.filter(s => (s[0] === 'P') === (sk === 'R')).forEach(s => { const I = IX.s[s], L = EX.filter(e => e.on === s), c = L.filter(e => done(e.id)).length, r = $c('section', 'kh-set' + (c === L.length ? ' ok' : '')); const hd = $c('div', 'kh-sh'); hd.appendChild($c('strong', null, I[0])); const sm = $c('span'); sm.append(I[1] + ' '); if(I[3]) sm.prepend('Part ' + I[3] + ' · '); hd.append(sm, stars(I[2])); r.appendChild(hd); const g = $c('div', 'kh-g'); L.forEach(e => g.appendChild(chip(e))); r.appendChild(g); w.appendChild(r); });
   const mi = $c('section', 'kh-set mi'), mh = $c('div', 'kh-sh'), ml = EX.filter(e => !e.on && e.id[0] === sk); mh.appendChild($c('strong', null, sk === 'R' ? 'Small skills' : 'Ear training')); mh.appendChild($c('span', null, ml.length + ' bài ngắn, mỗi bài một kỹ năng')); mi.appendChild(mh); const mg = $c('div', 'kh-g'); ml.forEach(e => mg.appendChild(chip(e))); mi.appendChild(mg); w.appendChild(mi);
   if(own) w.appendChild(teacher());
   const n = next(sk), go = btn('kh-go', null, () => open(n.id)); go.append((all >= 100 ? 'Practise again: ' : 'Next: ') + n.id + ' · ' + TYPE(n.y)); foot.appendChild(go); main.scrollTop = 0;
 }
+/* ba trò chơi: mỗi trò một khung tranh và các màn */
+const pic = k => BASE + 'img/play/' + k + '.webp';
+function games(w){
+  GK.forEach(k => { const L = GX.filter(e => e.id[0] === k), c = gcount(k), r = $c('section', 'kh-set gm' + (c === L.length ? ' ok' : '')), im = $c('img', 'gm-p'), b = $c('div', 'gm-b'), hd = $c('div', 'kh-sh'); im.src = pic(k); im.alt = ''; im.loading = 'lazy'; hd.append($c('strong', null, GM[k][0]), $c('span', null, GM[k][1])); b.append(hd, $c('p', 'gm-d', GM[k][2])); const g = $c('div', 'kh-g'); L.forEach(e => g.appendChild(gchip(e))); b.appendChild(g); r.append(im, b); w.appendChild(r); });
+  if(own) w.appendChild(teacher()); const n = gnext(), go = btn('kh-go', null, () => open(n.id)); go.append((gcount() >= GX.length ? 'Play again: ' : 'Next: ') + n.id + ' · ' + n.nm); foot.appendChild(go); main.scrollTop = 0;
+}
+function gchip(e){ const ok = done(e.id), b = btn('kh-c ' + e.id[0] + (ok ? ' ok' : '') + (perfect(e.id) ? ' pf' : ''), null, () => open(e.id)), p = P[e.id]; b.appendChild($c('b', null, e.id)); if(ok) b.appendChild(ic(perfect(e.id) ? 'flag' : 'ok')); b.appendChild($c('span', null, e.nm)); const i = $c('i', null, p && p.s ? '★'.repeat(p.s) + '☆'.repeat(3 - p.s) : p && p.t ? p.b + '/' + p.n : e.m + ' min'); if(p && p.s) i.className = 'kh-lvs'; b.appendChild(i); b.setAttribute('aria-label', e.id + ' ' + e.nm + (ok ? ', done' : '')); return b; }
 function chip(e){ const ok = done(e.id), b = btn('kh-c ' + e.id[0] + (ok ? ' ok' : '') + (perfect(e.id) ? ' pf' : ''), null, () => open(e.id)); const t = $c('b', null, e.id); b.appendChild(t); if(ok) b.appendChild(ic(perfect(e.id) ? 'flag' : 'ok')); b.appendChild($c('span', null, TYPE(e.y).replace(/^Part [\d, ]+: /, ''))); const p = P[e.id]; b.appendChild($c('i', null, p && p.t ? p.b + '/' + p.n : e.m + ' min')); b.setAttribute('aria-label', e.id + ' ' + e.nm + (ok ? ', done' : '')); return b; }
 const CX = [[0, 0], [5, 9], [10, 22], [25, 40], [50, 60], [75, 80], [100, 100]], cx = n => { let i = 0; while(i < 5 && n > CX[i + 1][0]) i++; const a = CX[i], b = CX[i + 1]; return a[1] + (b[1] - a[1]) * Math.min(1, (n - a[0]) / (b[0] - a[0])); };
 function climb(n){
@@ -103,24 +118,26 @@ function lcs(a, b){ const m = a.length, n = b.length, d = Array.from({ length: m
 /* ---- một bài ---- */
 const CHO = { T: ['T', 'F', 'NG'] };
 function open(id){
-  if(!BY[id]) return; show(); stop(); clearInterval(tick); top.textContent = ''; main.className = 'kh-main'; main.textContent = ''; foot.textContent = ''; main.appendChild($c('p', 'kh-wait', 'Loading…'));
-  data().then(() => { if(!ov.hidden) play(id); }, () => { main.textContent = ''; const p = $c('div', 'kh-wait'); p.appendChild($c('p', null, 'Could not load this exercise. Check your connection.')); p.appendChild(btn('kh-go', 'Try again', () => open(id))); main.appendChild(p); });
+  if(!BY[id]) return; if(/^[DB]/.test(id)) return go3d(id); show(); stop(); clearInterval(tick); top.textContent = ''; main.className = 'kh-main'; main.textContent = ''; foot.textContent = ''; main.appendChild($c('p', 'kh-wait', 'Loading…'));
+  (BY[id].g ? gdata() : data()).then(() => { if(!ov.hidden) play(id); }, () => { main.textContent = ''; const p = $c('div', 'kh-wait'); p.appendChild($c('p', null, 'Could not load this exercise. Check your connection.')); p.appendChild(btn('kh-go', 'Try again', () => open(id))); main.appendChild(p); });
 }
+const actName = e => e.g || e.y === 'phone' ? 'Điện thoại ồn ào' : '100 bài · ' + (e.id[0] === 'R' ? 'Reading' : 'Listening');
 function play(id){
-  const e = D.by[id], L = e.on && D.L[e.on], R = e.on && D.P[e.on], y = e.y, dr = lsGet(DK(id));
+  const e = D.by[id], L = track(e), R = e.on && D.P[e.on], y = e.y, dr = lsGet(DK(id));
   S = { e: e, v: dr && dr.v && dr.v.length === e.i.length ? dr.v : e.i.map(() => null), n: 0, t0: Date.now(), row: [], st: e.i.map(() => 0), tr: null }; emit('i8:kho-ex', { id: id });
-  try{ I8_ACT.practice('kho' + id[0].toLowerCase(), '100 bài · ' + (id[0] === 'R' ? 'Reading' : 'Listening')); }catch(x){}
+  try{ I8_ACT.practice('kho' + SK(id), actName(e)); }catch(x){}
   /* thanh trên */
-  top.textContent = ''; const bk = btn('kh-x', null, () => home(id[0])); bk.appendChild(ic('back')); bk.setAttribute('aria-label', 'All exercises'); const h = $c('div', 'kh-ti'); const s1 = $c('strong'); s1.append(TYPE(y)); h.appendChild(s1); h.appendChild($c('span', null, e.nm)); top.append(bk, $c('b', 'kh-code ' + id[0], id), h);
+  top.textContent = ''; const bk = btn('kh-x', null, () => home(tabOf(id))); bk.appendChild(ic('back')); bk.setAttribute('aria-label', 'All exercises'); const h = $c('div', 'kh-ti'); const s1 = $c('strong'); s1.append(TYPE(y)); h.appendChild(s1); h.appendChild($c('span', null, e.nm)); top.append(bk, $c('b', 'kh-code ' + id[0], id), h);
   if(e.timer){ const tm = $c('span', 'kh-tm', mmss(e.timer)); top.appendChild(tm); tick = setInterval(() => { if(!S || S.e !== e || S.n) { clearInterval(tick); return; } const l = e.timer - (Date.now() - S.t0) / 1000; tm.textContent = l > 0 ? mmss(l) : 'Time is up'; tm.classList.toggle('late', l <= 0); if(l <= 0) clearInterval(tick); }, 500); }
   const x = btn('kh-x', null, close); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Close'); top.appendChild(x);
   /* thân */
   main.textContent = ''; main.className = 'kh-main ' + (R ? 'two' : 'one'); const q = $c('div', 'kh-q'); S.q = q;
   if(R){ const p = passage(R, e.on); S.pass = p; const sg = $c('div', 'kh-seg'); const b1 = btn('', 'Passage', () => side('p')), b2 = btn('on', 'Questions', () => side('q')); sg.append(b1, b2); S.seg = [b1, b2]; main.append(sg, p, q); main.dataset.side = dr && dr.v ? 'q' : 'p'; side(main.dataset.side); }
+  else if(y === 'phone'){ delete main.dataset.side; main.className = 'kh-main ph'; const w = $c('div', 'ph-w'); main.appendChild(w); S.pk = I8_PHONE.mount(w, e, { base: BASE, onStart: () => { if(S && S.e === e && !S.t1) S.t1 = Date.now(); }, onEnd: () => { const c = foot.querySelector('.kh-cnt'); if(c && !S.n) c.textContent = 'The call is over. Check your notes.'; } }); w.appendChild(q); }
   else { main.appendChild(q); delete main.dataset.side; }
   if(id[0] === 'L' && y !== 'predict'){ const src = L ? e.on : id; setSrc(src).then(() => onTime && onTime()); if(L && y !== 'dict' && y !== 'shad' && y !== 'para') q.appendChild(player(L)); }
-  if(L && y !== 'dict' && y !== 'shad'){ q.appendChild(gloss(L, e.on, 'Words to know first')); }
-  const ins = $c('p', 'kh-ins', e.q); q.appendChild(ins); if(y === 'shad') q.appendChild($c('p', 'kh-tip', 'CHỮ IN HOA là âm được nhấn. Vòng cung nối hai từ đọc dính vào nhau. Nghe ít nhất 2 lần, nói cùng lúc với băng, theo kịp thì bấm nút.'));
+  if(L && L.w && y !== 'dict' && y !== 'shad'){ q.appendChild(gloss(L, e.on, 'Words to know first')); }
+  const ins = $c('p', 'kh-ins', e.q); q.appendChild(ins); if(y === 'phone') q.appendChild($c('p', 'kh-tip', 'Em trực điện thoại. Đọc phiếu trước rồi bấm Answer. Như thi thật: khách hay đổi ý, nghe hết câu rồi mới ghi.')); if(y === 'shad') q.appendChild($c('p', 'kh-tip', 'CHỮ IN HOA là âm được nhấn. Vòng cung nối hai từ đọc dính vào nhau. Nghe ít nhất 2 lần, nói cùng lúc với băng, theo kịp thì bấm nút.'));
   body(e, q, L); foot.hidden = false; footer(); main.scrollTop = 0; q.scrollTop = 0; restore();
 }
 function side(k){ main.dataset.side = k; if(S && S.seg){ S.seg[0].classList.toggle('on', k === 'p'); S.seg[1].classList.toggle('on', k === 'q'); } }
@@ -144,7 +161,7 @@ function body(e, q, L){
   else if(y === 'info' || y === 'map'){ if(y === 'map'){ const m = $c('div', 'kh-map'); m.innerHTML = D.farm; A(m); } const v = e.letters.split(''); I.forEach((i, k) => A(row(k, para(i.q), choice(k, v, v, 'in lt')))); }
   else if(e.bank && y !== 'bank'){ const few = e.bank.length <= 4; if(!few) A(bankBox(e.bank)); I.forEach((i, k) => { const c = few ? choice(k, e.bank.map(b => b), e.bank.map(b => b[0])) : select(k, e.bank); const r = row(k, para(i.q), c); if(i.t && y === 'sign') r.querySelector('.kh-t0').appendChild(playBtn(i.t)); A(r); }); }
   else if(y === 'bank' || y === 'summ'){ if(y === 'bank') A(bankBox(e.bank)); const p = $c('p', 'kh-sum'); A(p); const fs = $c('div'); I.forEach((i, k) => { const c = y === 'bank' ? select(k, e.bank, 1) : input(k), w = $c('span', 'kh-gw'); w.append($c('i', null, k + 1), c); gapText(p, i.q, w); p.append(' '); const f = $c('div', 'kh-f sm'); f.hidden = true; fs.appendChild(f); S.row[k] = { r: w, c: c, f: f, no: k + 1 }; }); A(fs); }
-  else if(y === 'flow' || y === 'lflow' || y === 'note' || y === 'lform' || y === 'lnote'){ const bx = $c('div', 'kh-nt ' + (/flow/.test(y) ? 'fl' : '')); if(e.head) bx.appendChild($c('h3', null, e.head)); const gr = {}; (e.groups || []).forEach(g => gr[g[0]] = g[1]); I.forEach((i, k) => { if(gr[k]) bx.appendChild($c('h4', null, gr[k])); const c = input(k); let t = i.q; const d = $c('div'); if(e.table){ const s = t.split('|'); d.appendChild($c('b', 'kh-th', s[0].trim())); t = s[1].trim(); } gapText(d, t, c); bx.appendChild(row(k, d, null, { ctl: c, c: 'nt' })); }); A(bx); }
+  else if(y === 'flow' || y === 'lflow' || y === 'note' || y === 'lform' || y === 'lnote' || y === 'phone'){ const bx = $c('div', 'kh-nt ' + (/flow/.test(y) ? 'fl' : '')); if(e.head) bx.appendChild($c('h3', null, e.head)); const gr = {}; (e.groups || []).forEach(g => gr[g[0]] = g[1]); I.forEach((i, k) => { if(gr[k]) bx.appendChild($c('h4', null, gr[k])); const c = input(k); let t = i.q; const d = $c('div'); if(e.table){ const s = t.split('|'); d.appendChild($c('b', 'kh-th', s[0].trim())); t = s[1].trim(); } gapText(d, t, c); bx.appendChild(row(k, d, null, { ctl: c, c: 'nt' })); }); A(bx); }
   else if(y === 'diag'){ const w = $c('div', 'kh-dg'), g = $c('img'); g.src = BASE + e.pic; g.alt = 'Capybara'; w.appendChild(g); const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('preserveAspectRatio', 'none'); e.pins.forEach(p => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ['x1', 'y1', 'x2', 'y2'].forEach((a, j) => l.setAttribute(a, p[j])); s.appendChild(l); }); w.appendChild(s); e.pins.forEach((p, k) => { const b = $c('b', null, k + 1); b.style.left = p[2] + '%'; b.style.top = p[3] + '%'; w.appendChild(b); }); A(w); I.forEach((i, k) => { const c = input(k); A(row(k, gapText($c('p', 'kh-t0'), i.q, c), null, { ctl: c })); }); }
   else if(y === 'two' || y === 'ltwo') I.forEach((i, k) => { const g = $c('div', 'kh-op'); const B = i.o.map((o, j) => { const b = btn('kh-o', null, () => { if(S.row[k].lock) return; let v = (S.v[k] || []).slice(); v = v.includes(j) ? v.filter(z => z !== j) : v.concat(j).slice(-2); g.set(v); setV(k, v.length ? v : null); }); b.append($c('b', null, 'ABCDE'[j]), $c('span', null, o)); g.appendChild(b); return b; }); g.set = v => B.forEach((b, j) => { const on = (v || []).includes(j); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); g.mark = (v, c) => (Array.isArray(v) ? v : [v]).forEach(j => B[j].classList.add(c)); g.clear = () => B.forEach(b => b.classList.remove('right', 'wrong')); g.dis = d => B.forEach(b => b.disabled = d); A(row(k, para(i.q), g)); });
   else if(y === 'order') I.forEach((i, k) => { const g = $c('div', 'kh-op or'), hint = $c('p', 'kh-tip', 'Tap the sentences in the right order.'); const B = i.a.map(j => { const b = btn('kh-o', null, () => { if(S.row[k].lock) return; let v = (S.v[k] || []).slice(); v = v.includes(j) ? v.filter(z => z !== j) : v.concat(j); g.set(v); setV(k, v.length ? v : null); }); b.append($c('b', null, ''), $c('span', null, i.o[j])); g.appendChild(b); b.j = j; return b; }); g.set = v => B.forEach(b => { const p = (v || []).indexOf(b.j); b.classList.toggle('on', p >= 0); b.firstChild.textContent = p >= 0 ? p + 1 : ''; }); g.mark = (v, c) => B.forEach(b => { const p = (S.v[k] || []).indexOf(b.j); if(c === 'right' && v === 'all') b.classList.add('right'); else if(p !== b.j) b.classList.add('wrong'); }); g.clear = () => B.forEach(b => b.classList.remove('right', 'wrong')); g.dis = d => B.forEach(b => b.disabled = d); const h = $c('p', 'kh-t0'); h.appendChild($c('b', null, i.q)); const w = $c('div'); w.append(hint, g); A(row(k, h, w, { ctl: g })); });
@@ -180,11 +197,11 @@ function check(){
   const e = S.e, blank = e.i.length - answered();
   if(!S.n && blank === e.i.length){ const c = foot.querySelector('.kh-cnt'); if(c){ c.textContent = 'Answer at least one question first'; c.classList.add('warn'); } return; }
   if(!S.n && blank && !S.sure){ S.sure = 1; const c = foot.querySelector('.kh-cnt'); if(c){ c.textContent = e.y === 'shad' ? blank + (blank > 1 ? ' sentences' : ' sentence') + ' left' : blank + (blank > 1 ? ' answers are' : ' answer is') + ' empty'; c.classList.add('warn'); } foot.querySelector('.kh-go').textContent = e.y === 'shad' ? 'Finish anyway' : 'Check anyway'; return; }
-  const first = !S.n; S.n++; S.fixing = false; side('q'); if(e.id[0] !== 'L' || e.y === 'predict'){} else if(au) au.pause();
+  const first = !S.n; S.n++; S.fixing = false; side('q'); if(S.pk) S.pk.stop(); else if(e.id[0] !== 'L' || e.y === 'predict'){} else if(au) au.pause();
   let got = 0, tot = 0; e.i.forEach((i, k) => { const r = judge(e, k); got += r.g; tot += r.n; S.st[k] = r.g === r.n ? 2 : 1; S.last = S.last || []; S.last[k] = r; });
   const all = got === tot, reveal = all || !first || e.y === 'shad'; S.got = got; S.tot = tot; if(first) S.first = got;
   e.i.forEach((i, k) => paint(k, S.st[k] === 2, reveal));
-  if(e.id[0] === 'L' && e.on && reveal && e.y !== 'dict' && e.y !== 'shad') script();
+  if(isL(e) && track(e) && reveal && e.y !== 'dict' && e.y !== 'shad') script();
   finish(first, reveal);
 }
 /* tô một câu: đúng thì hiện lý do, sai thì gợi ý trước, đáp án sau */
@@ -200,39 +217,54 @@ function paint(k, ok, reveal){
   if(ok || reveal){ if(i.c && (y === 'para' || (!e.on && e.id[0] === 'L'))) f.appendChild($c('p', 'kh-cq', '“' + i.c + '”')); if(i.w) f.appendChild($c('p', 'kh-w', i.w)); if(i.x && reveal){ const u = $c('ul', 'kh-tr'); i.x.forEach((z, j) => { if(z){ const l = $c('li'); l.append($c('b', null, 'ABCD'[j]), ' ' + z); u.appendChild(l); } }); f.appendChild(u); } }
   const ac = $c('div', 'kh-ac');
   if(i.ev && S.para){ const pk = Object.keys(S.para).find(z => S.para[z].t.replace(/\s+/g, ' ').indexOf(i.ev) >= 0); if(pk && !(y === 'info' && !ok && !reveal)){ const b = btn('kh-lk', ok || reveal ? 'Show in the passage' : 'Hint: read paragraph ' + pk + ' again', () => seek(pk, ok || reveal ? i.ev : null)); b.prepend(ic('find')); ac.appendChild(b); } }
-  if(i.t && e.id[0] === 'L' && y !== 'para' && y !== 'dict' && e.on){ ac.appendChild(playBtn(i.t, ok || reveal ? 'Hear it' : 'Hint: listen to this part', 'lk')); }
+  if(i.t && isL(e) && y !== 'para' && y !== 'dict' && track(e)){ ac.appendChild(playBtn(i.t, ok || reveal ? 'Hear it' : 'Hint: listen to this part', 'lk')); }
   if(ac.firstChild) f.appendChild(ac);
 }
 function seek(pk, ev){ side('p'); const T = S.para; Object.keys(T).forEach(z => { T[z].p.textContent = T[z].t; T[z].el.classList.remove('hot'); }); const x = T[pk]; if(ev){ const j = x.t.indexOf(ev); x.p.textContent = ''; x.p.append(x.t.slice(0, j)); const m = $c('mark', null, ev); x.p.append(m, x.t.slice(j + ev.length)); } else x.el.classList.add('hot'); const box = S.pass, o = getComputedStyle(box).overflowY; (o === 'auto' || o === 'scroll' ? box : main).scrollTo({ top: Math.max(0, x.el.offsetTop - 70), behavior: 'smooth' }); }
-function script(){ if(S.tr) return; const e = S.e, L = D.L[e.on]; if(!L.T) return; const d = $c('details', 'kh-sc'); d.appendChild($c('summary', null, 'Read the script')); S.tr = []; let li = -2, p = null; const EV = e.i.map(i => i.t).filter(Boolean); L.T.forEach(([w, s, a, b, i]) => { if(i !== li){ li = i; p = $c('p'); if(w) p.appendChild($c('b', null, w + ' ')); d.appendChild(p); } const z = btn('kh-ln' + (EV.some(t => a >= t[0] - .05 && b <= t[1] + .05) ? ' ev' : ''), s + ' ', () => clip([a, b])); p.appendChild(z); S.tr.push({ el: z, t: [a, b] }); }); S.q.appendChild(d); }
+function script(){ if(S.tr) return; const e = S.e, L = track(e); if(!L || !L.T) return; const d = $c('details', 'kh-sc'); d.appendChild($c('summary', null, 'Read the script')); S.tr = []; let li = -2, p = null; const EV = e.i.map(i => i.t).filter(Boolean); L.T.forEach(([w, s, a, b, i]) => { if(i !== li){ li = i; p = $c('p'); if(w) p.appendChild($c('b', null, (e.y === 'phone' ? w === 'c' ? e.who : 'You' : w) + ' ')); d.appendChild(p); } const z = btn('kh-ln' + (EV.some(t => a >= t[0] - .05 && b <= t[1] + .05) ? ' ev' : ''), s + ' ', () => clip([a, b])); p.appendChild(z); S.tr.push({ el: z, t: [a, b] }); }); S.q.appendChild(d); }
 
 /* ---- kết quả ---- */
 let shownAt = 0;
 function finish(first, reveal){
-  const e = S.e, id = e.id, r = S.got / S.tot, ok = r >= PASS, had = done(id), secs = (Date.now() - S.t0) / 1000, slow = secs >= 20 || own, p = P[id] || (P[id] = { b: 0, n: S.tot, f: S.got, t: 0, ok: 0, d: day() }); if(first){ p.t++; if(p.t === 1){ p.f = S.got; p.d = day(); } } p.n = S.tot; if(slow || S.got < S.tot) p.b = Math.max(p.b, S.got); if(ok && slow && !p.ok){ p.ok = 1; p.o = day(); } save(); shownAt = Date.now();
+  const e = S.e, id = e.id, r = S.got / S.tot, ok = r >= PASS, had = done(id), secs = (Date.now() - S.t0) / 1000, slow = secs >= 20 || own, p = P[id] || (P[id] = { b: 0, n: S.tot, f: S.got, t: 0, ok: 0, d: day() }); if(first){ p.t++; if(p.t === 1){ p.f = S.got; p.d = day(); } } p.n = S.tot; if(slow || S.got < S.tot) p.b = Math.max(p.b, S.got); if(ok && slow && !p.ok){ p.ok = 1; p.o = day(); } const st = S.pk && ok && first && S.pk.played() ? S.pk.level() + 1 : 0; if(st && slow) p.s = Math.max(p.s || 0, st); save(); shownAt = Date.now();
   const aw = []; const on = ev => { aw.push(ev.detail); draw(); }; window.addEventListener('i8:award', on); setTimeout(() => window.removeEventListener('i8:award', on), 9000);
-  if(!own){ if(slow){ emit('i8:sysact', { k: 'kho', id: id, y: e.y, on: e.on || '', n: S.tot, ok: S.got, pass: ok, first: first, t: p.t, all: S.got === S.tot }); if(first || ok && !S.sent){ S.sent = ok; emit('i8:sysact', { k: 'practice', t: id[0] === 'R' ? 'r' : 'l', n: Math.max(5, S.tot), ok: S.tot >= 5 ? S.got : ok ? 5 : 0 }); } if(e.y === 'dict' && ok && !had) emit('i8:sysact', { k: 'task', cat: 'dictation' }); } }
-  try{ if(ok) I8_ACT.done('kho' + id[0].toLowerCase(), '100 bài · ' + (id[0] === 'R' ? 'Reading' : 'Listening')); }catch(x){}
+  if(!own){ if(slow){ emit('i8:sysact', { k: 'kho', id: id, y: e.y, on: e.on || '', n: S.tot, ok: S.got, pass: ok, first: first, t: p.t, all: S.got === S.tot, s: st }); if(first || ok && !S.sent){ S.sent = ok; emit('i8:sysact', { k: 'practice', t: SK(id), n: Math.max(5, S.tot), ok: S.tot >= 5 ? S.got : ok ? 5 : 0 }); } if(e.y === 'dict' && ok && !had) emit('i8:sysact', { k: 'task', cat: 'dictation' }); } }
+  try{ if(ok) I8_ACT.done('kho' + SK(id), actName(e)); }catch(x){}
   if(reveal){ lsSet(DK(id), null); }
   function draw(){ if(!S || S.e !== e) return; foot.textContent = ''; foot.className = 'kh-foot res ' + (ok ? 'ok' : 'no'); const L = $c('div', 'kh-rs'); L.appendChild($c('b', null, S.got + '/' + S.tot)); const t = $c('div'); t.appendChild($c('strong', null, e.y === 'shad' ? (ok ? 'Good job! Your ears and mouth are working together.' : 'Keep going: try the other sentences.') : S.got === S.tot ? (first ? 'Perfect on the first try!' : 'All correct now!') : !reveal ? fixText() : ok ? 'Well done!' : 'You need ' + Math.ceil(S.tot * PASS) + ' to pass. Read the answers, then try again.'));
-    const x = aw.filter(a => a.xp > 0), sum = x.reduce((a, b) => a + b.xp, 0); if(sum) t.appendChild($c('span', 'kh-xp', '+' + sum + ' XP: ' + x.map(a => a.label.replace(/^(Nhiệm vụ|Hoàn thành): /, '')).join(', '))); else if(ok && !slow) t.appendChild($c('span', null, 'That was too quick to count. Do it again and take your time to earn the XP.')); else if(ok && had && !own) t.appendChild($c('span', null, 'You already earned the XP for this one.')); else if(own) t.appendChild($c('span', null, 'Thầy xem thử: không cộng XP.')); let hn = ''; try{ hn = !own && ok && slow ? I8_KHOQ.hint() : ''; }catch(x){} if(hn) t.appendChild($c('span', 'kh-hn', hn)); L.appendChild(t); foot.appendChild(L);
+    const x = aw.filter(a => a.xp > 0), sum = x.reduce((a, b) => a + b.xp, 0); if(sum) t.appendChild($c('span', 'kh-xp', '+' + sum + ' XP: ' + x.map(a => a.label.replace(/^(Nhiệm vụ|Hoàn thành): /, '')).join(', '))); else if(ok && !slow) t.appendChild($c('span', null, 'That was too quick to count. Do it again and take your time to earn the XP.')); else if(ok && had && !own) t.appendChild($c('span', null, 'You already earned the XP for this one.')); else if(own) t.appendChild($c('span', null, 'Thầy xem thử: không cộng XP.')); if(st) t.appendChild($c('span', 'kh-lvl', '★'.repeat(st) + ' ' + I8_PHONE.LV[st - 1][0] + (st < 3 ? '. Next time, try ' + '★'.repeat(st + 1) + '.' : ': the hardest one!'))); let hn = ''; try{ hn = !own && ok && slow ? I8_KHOQ.hint() : ''; }catch(x){} if(hn) t.appendChild($c('span', 'kh-hn', hn)); L.appendChild(t); foot.appendChild(L);
     const B = $c('div', 'kh-bt'); const bad = S.st.filter(z => z === 1).length;
-    if(bad && !reveal){ B.appendChild(btn('kh-go', 'Try ' + (bad > 1 ? 'them' : 'it') + ' again', fix)); B.appendChild(btn('kh-2', 'Show answers', () => { S.n++; e.i.forEach((i, k) => paint(k, S.st[k] === 2, true)); if(e.id[0] === 'L' && e.on && e.y !== 'dict') script(); lsSet(DK(id), null); reveal = true; draw(); })); }
+    if(bad && !reveal){ B.appendChild(btn('kh-go', 'Try ' + (bad > 1 ? 'them' : 'it') + ' again', fix)); B.appendChild(btn('kh-2', 'Show answers', () => { S.n++; e.i.forEach((i, k) => paint(k, S.st[k] === 2, true)); if(isL(e) && track(e) && e.y !== 'dict') script(); lsSet(DK(id), null); reveal = true; draw(); })); }
     else { const n = nextAfter(id), again = btn(ok ? 'kh-2' : 'kh-go', 'Do it again', () => { lsSet(DK(id), null); play(id); }), g = n && btn(ok ? 'kh-go' : 'kh-2', 'Next: ' + n.id, () => open(n.id)); B.append(...(ok ? [g, again] : [again, g]).filter(Boolean)); }
     foot.appendChild(B); }
   draw(); if(ok && first){ try{ window.I8_SND && I8_SND.sfx && I8_SND.sfx('coin'); }catch(x){} } emit('i8:kho', { id: id, ok: ok, n: count() });
   const bf = S.row.find((z, k) => S.st[k] === 1); if(bf && !reveal) setTimeout(() => { side('q'); bf.r.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60);
 }
 function fixText(){ const n = S.st.filter(x => x === 1).length, h = S.row.some((r, k) => S.st[k] === 1 && r.f.querySelector('.kh-ac')); return n === 1 ? 'Now fix the one you missed.' + (h ? ' There is a hint under it.' : '') : 'Now fix the ' + n + ' you missed.' + (h ? ' There is a hint under each one.' : ''); }
-function nextAfter(id){ const e = BY[id], set = EX.filter(z => z.on === e.on && z.id[0] === id[0]), i = set.indexOf(e); return set.slice(i + 1).find(z => !done(z.id)) || next(id[0]); }
+function nextAfter(id){ const e = BY[id]; if(e.g){ const L = GX.filter(z => z.id[0] === id[0]), i = L.indexOf(e); return L.slice(i + 1).find(z => !done(z.id)) || L.find(z => !done(z.id) && z !== e) || L[(i + 1) % L.length]; } const set = EX.filter(z => z.on === e.on && z.id[0] === id[0]), i = set.indexOf(e); return set.slice(i + 1).find(z => !done(z.id)) || next(id[0]); }
 function fix(){ S.fixing = true; S.sure = 1; S.st.forEach((s, k) => { if(s !== 1) return; const r = S.row[k]; r.c.clear(); if(S.e.y !== 'dict' && !isTwo(S.e.y) && S.e.y !== 'order' && !/INPUT/.test(r.c.tagName || '')){ S.v[k] = null; r.c.set(null); } }); footer(); const k = S.st.indexOf(1); const r = S.row[k]; if(r){ side('q'); r.r.scrollIntoView({ block: 'center', behavior: 'smooth' }); if(/INPUT|TEXTAREA/.test(r.c.tagName)) setTimeout(() => r.c.focus({ preventScroll: true }), 300); } }
 
+/* ---- hai trò chạy trong phòng 3D: lồng tiếng, xếp phòng ---- */
+function go3d(id){ close(); emit('i8:play3d', { id: id }); }
+/* phòng 3D báo kết quả: ghi tiến độ và cộng XP y như bài thường. Trả về hàm gỡ, f nhận từng phần thưởng */
+function report(id, got, tot, x, f){
+  const e = BY[id]; if(!e) return () => {}; x = x || {}; const ok = got / tot >= PASS, p = P[id] || (P[id] = { b: 0, n: tot, f: got, t: 0, ok: 0, d: day() }), first = x.first !== false; if(first){ p.t++; if(p.t === 1){ p.f = got; p.d = day(); } } p.n = tot; p.b = Math.max(p.b, got); if(ok && !p.ok){ p.ok = 1; p.o = day(); } if(x.s && ok) p.s = Math.max(p.s || 0, x.s); save();
+  const on = ev => f && f(ev.detail); window.addEventListener('i8:award', on); const off = () => window.removeEventListener('i8:award', on); setTimeout(off, 9000);
+  if(!own){ emit('i8:sysact', { k: 'kho', id: id, y: e.y, on: '', n: tot, ok: got, pass: ok, first: first, t: p.t, all: got === tot, s: x.s || 0 }); if(ok) emit('i8:sysact', { k: 'practice', t: 'l', n: Math.max(5, tot), ok: tot >= 5 ? got : 5 }); }
+  try{ if(ok) I8_ACT.done('khol', GM[id[0]][1]); }catch(z){} emit('i8:kho', { id: id, ok: ok, n: count() }); return off;
+}
+
 /* ---- thẻ ở trang Practice ---- */
-let cardEl = null;
+let cardEl = null, gameEl = null;
+/* hàng tranh ba trò chơi: bấm là vào màn kế tiếp */
+function tiles(hide){
+  if(!GK.length || !cardEl) return; if(!gameEl){ gameEl = $c('section', 'kho-games'); gameEl.setAttribute('data-ugc', '1'); cardEl.after(gameEl); } gameEl.hidden = hide; if(hide) return; const key = GK.map(k => gcount(k)).join() + own; if(gameEl.dataset.k === key) return; gameEl.dataset.k = key; gameEl.textContent = '';
+  GK.forEach(k => { const n = gnext(k), L = GX.filter(e => e.id[0] === k), b = btn('kg', null, () => gcount(k) >= L.length ? home('G') : open(n.id)), im = $c('img'), t = $c('span', 'kg-t'); im.src = pic(k); im.alt = ''; im.loading = 'lazy'; t.append($c('b', null, GM[k][0]), $c('span', null, GM[k][1])); const c = $c('i', null, gcount(k) + '/' + L.length); b.append(im, t, c); b.setAttribute('aria-label', GM[k][0] + ', ' + gcount(k) + ' of ' + L.length + ' done'); gameEl.appendChild(b); });
+}
 function card(){
   const host = document.getElementById('practiceHost'); if(!host || !host.parentNode) return; const R = document.getElementById('practiceHostL'), sk = R && !R.hidden ? 'L' : 'R', wr = host.hidden && (!R || R.hidden), playing = !!(host.querySelector('.pr-back') || (R && R.querySelector('.pr-back')));
   if(!cardEl){ cardEl = $c('section', 'kho-card'); cardEl.setAttribute('data-ugc', '1'); host.parentNode.insertBefore(cardEl, host); }
-  cardEl.hidden = wr || playing; if(cardEl.hidden) return; const n = count(), c = count(e => e.id[0] === sk), nx = next(sk), key = [n, c, sk, nx.id, own].join(); if(cardEl.dataset.k === key) return; cardEl.dataset.k = key; cardEl.textContent = '';
+  cardEl.hidden = wr || playing; tiles(cardEl.hidden); if(cardEl.hidden) return; const n = count(), c = count(e => e.id[0] === sk), nx = next(sk), key = [n, c, sk, nx.id, own].join(); if(cardEl.dataset.k === key) return; cardEl.dataset.k = key; cardEl.textContent = '';
   const g = $c('div', 'kc-t'); g.appendChild($c('h3', null, 'Climb to 100')); const camp = IX.camp.find(z => n < z[0]); g.appendChild($c('p', null, (sk === 'R' ? 'Reading ' : 'Listening ') + c + '/50' + (camp ? ' · next camp at ' + camp[0] + ': +' + camp[1] + ' XP' : ' · you reached the top!'))); const b = $c('div', 'kh-bar mini'), f = $c('i'); f.style.width = cx(n) + '%'; b.appendChild(f); IX.camp.forEach(z => { const m = $c('span', n >= z[0] ? 'on' : null); m.style.left = cx(z[0]) + '%'; b.appendChild(m); }); g.appendChild(b); cardEl.appendChild(g);
   const a = $c('div', 'kc-a'), go = btn('kc-go', null, () => open(nx.id)); go.append($c('b', null, (P[nx.id] || n ? 'Next' : 'Start') + ': ' + nx.id), $c('span', null, TYPE(nx.y).replace(/^Part [\d, ]+: /, '') + ' · ' + nx.m + ' min')); const ln = $c('div', 'kc-ln'); ln.appendChild(btn('kc-all', 'See all 100', () => home(sk))); if(window.I8_KHOQ) ln.appendChild(btn('kc-all', own ? 'Class progress' : 'Missions', () => I8_KHOQ.open())); a.append(go, ln); cardEl.appendChild(a);
 }
@@ -241,6 +273,6 @@ function boot(){
   document.addEventListener('i8-prac-tab', () => setTimeout(card, 0)); window.addEventListener('i8:xp', card);
   if(window.CLS_AUTH) window.CLS_AUTH.then(a => { if(!a) return; db = a.db || null; me = a.myId || ''; own = !!a.isOwner; const old = P; P = lsGet(KEY()) || {}; mergeP(old); card(); if(!db || !me || own) return; Promise.resolve(db.collection('books/' + me + '/act').doc('kho').get()).then(s => { const x = s && s.data && s.data(); if(x && x.p) mergeP(x.p); lsSet(KEY(), P); card(); if(Object.keys(P).length && !(x && x.p)) push(); emit('i8:kho', { n: count() }); }, () => {}); });
 }
-window.I8_KHO = { open: open, list: home, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), ex: EX, ix: IX, progress: () => P };
+window.I8_KHO = { open: open, list: home, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), games: GX, gcount: gcount, gnext: gnext, report: report, gm: GM, ex: EX, ix: IX, progress: () => P };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

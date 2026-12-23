@@ -61,7 +61,8 @@ for a in L.values():
 marks=lambda e:sum(2 if isinstance(i['a'] if 'a' in i else 0,list) and tkey(e)=='two' or tkey(e)=='ltwo' else 1 for i in e['items'])
 ix=[[e['id'],tkey(e),e['on'] or '',e['lv'],e['mins'],e['name'],marks(e)] for e in E]
 js=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-idx='/* Đường lên đỉnh 100 bài: danh mục (tạo từ lab/kho/web.py, không sửa tay) */\nwindow.I8_KHO_IX='+js({'e':ix,'t':{k:[v[0],v[1]] for k,v in T.items()} if False else {k:[v[0],v[1]] for k,v in __import__('meta').T.items()},'s':{**{p['id']:[p['title'],p['vi'],p['lv']] for p in P.values()},**{a['id']:[a['title'],a['vi'],a['lv'],a['part']] for a in L.values()}},'xp':XP,'day':DAY,'week':WEEK,'camp':CAMP,'skill':SKILL})+';\n'
+sys.path.insert(0,'/tmp/kho/play'); import export as PX; GIX=PX.build()
+idx='/* Đường lên đỉnh 100 bài: danh mục (tạo từ lab/kho/web.py, không sửa tay) */\nwindow.I8_KHO_IX='+js({'e':ix,'t':{k:[v[0],v[1]] for k,v in T.items()} if False else {**{k:[v[0],v[1]] for k,v in __import__('meta').T.items()},**PX.TY},'g':GIX,'gm':PX.GM,'s':{**{p['id']:[p['title'],p['vi'],p['lv']] for p in P.values()},**{a['id']:[a['title'],a['vi'],a['lv'],a['part']] for a in L.values()}},'xp':XP,'day':DAY,'week':WEEK,'camp':CAMP,'skill':SKILL})+';\n'
 dat='/* Đường lên đỉnh 100 bài: bài đọc, lời thoại, câu hỏi, đáp án (tạo từ lab/kho/web.py, không sửa tay) */\nwindow.I8_KHO_DATA='+js({'e':out,'P':PS,'L':LS,'farm':farm()})+';\n'
 open(f'{R}/js/kho-index.js','w').write(idx); open(f'{R}/js/kho-data.js','w').write(dat)
 print('index',len(idx)//1024,'KB data',len(dat)//1024,'KB','thiếu mốc',len(miss),miss[:6])
