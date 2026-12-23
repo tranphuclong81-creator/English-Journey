@@ -45,3 +45,5 @@
 #more .ph{display:none}@media(max-width:700px){#bHon{display:none!important}#more .ph{display:flex}}#wb .sh{display:block;width:100%;margin:14px 0 4px;min-height:48px;background:var(--teal);color:#fff;font-size:16px;font-weight:800;border-radius:14px}
 @media(max-width:700px){#top .lf{min-width:0;flex:1 1 0}#btns{flex:none!important}#goal{max-width:100%}#goal b{min-width:0;overflow:hidden;text-overflow:ellipsis}#fbar *{white-space:nowrap}}@media(max-width:380px){#goal b{display:none}#goal{padding-right:5px!important}}
 #btns>button span{white-space:nowrap}@media(max-height:480px) and (min-width:701px){#top{gap:6px}#goal b{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#btns>button{padding:4px 7px!important;font-size:11px!important}#fbar *{white-space:nowrap}}
+/* nền để 254/255: Chrome che nhầm cả cảnh 3D phía sau khi khung cuộn có nền đục hoàn toàn */
+#fcd,#pan,#ward,#chat,#talk{background-color:#fffaf0fe!important}

@@ -21,6 +21,7 @@ static float prim(const Prim*q,const float*p){
   float bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2];float l2=bx*bx+by*by+bz*bz;float rr=r1-r2,a2=l2-rr*rr;
   float px=p[0]-a[0],py=p[1]-a[1],pz=p[2]-a[2];float sc=1;
   if(q->R[3]>1.001f){const float*n=q->R;float s=q->R[3],m=px*n[0]+py*n[1]+pz*n[2];px+=n[0]*m*(s-1);py+=n[1]*m*(s-1);pz+=n[2]*m*(s-1);
+    m=(bx*n[0]+by*n[1]+bz*n[2])*(s-1);bx+=n[0]*m;by+=n[1]*m;bz+=n[2]*m;l2=bx*bx+by*by+bz*bz;a2=l2-rr*rr;
     float t=cl((px*bx+py*by+pz*bz)/l2,0,1),qx=px-bx*t,qy=py-by*t,qz=pz-bz*t,l=sqrtf(qx*qx+qy*qy+qz*qz)+1e-7f,c=(qx*n[0]+qy*n[1]+qz*n[2])/l;sc=1.f/sqrtf(1+(s*s-1)*c*c);}
   if(l2<1e-10f||a2<=0){float d1=sqrtf(px*px+py*py+pz*pz)-r1;float qx=px-bx,qy=py-by,qz=pz-bz;float d2=sqrtf(qx*qx+qy*qy+qz*qz)-r2;return mn(d1,d2)*sc;}
   float il=1.f/l2,y=px*bx+py*by+pz*bz,z=y-l2;float cx=px*l2-bx*y,cy=py*l2-by*y,cz=pz*l2-bz*y;float x2=cx*cx+cy*cy+cz*cz,y2=y*y*l2,z2=z*z*l2;

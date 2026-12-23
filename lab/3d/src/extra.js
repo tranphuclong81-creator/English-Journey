@@ -56,7 +56,7 @@ function chatOn(){drawChat();if(!A.db)return;A.db.collection('c3d_chat').orderBy
 /* ================= Bảng điều khiển nổi ================= */
 let panK='';function pan(k,t){panK=k;endTalkSoft();$('pan').hidden=false;$('pt').textContent=t;const b=$('pb');b.replaceChildren();b.scrollTop=0;$('px').focus({preventScroll:true});return b}
 function closePan(){$('pan').hidden=true;panK=''}$('px').onclick=closePan;function endTalkSoft(){if(talking)endTalk()}
-$('bHon').onclick=()=>honorPanel();{const b=btn('',()=>{shut('bMore','more');honorPanel()},'ph');b.append(el('span','','Bảng vinh danh'));$('more').prepend(b)}const shop=(k,id)=>{if(!A.shop)return note('Bản xem thử chưa nối với cửa hàng của lớp.');A.shop(id,k)};$('bShop').onclick=()=>shop();$('bStu').onclick=()=>studyPanel();(A.menu||[]).forEach(m=>{const b=btn('',()=>{shut('bMore','more');m.f(b)});b.append(el('span','',m.t));$('more').insertBefore(b,$('bOut'))});$('bOut').onclick=()=>A.onExit?A.onExit():note('Đây là bản xem thử nên chưa có trang để quay về.');
+$('bHon').onclick=()=>honorPanel();{const b=btn('',()=>{shut('bMore','more');honorPanel()},'ph');b.append(el('span','','Bảng vinh danh'));$('more').prepend(b)}const shop=(k,id)=>{if(!A.shop)return note('Bản xem thử chưa nối với cửa hàng của lớp.');A.shop(id,k)};$('bStu').onclick=()=>studyPanel();(A.menu||[]).forEach(m=>{const b=btn('',()=>{shut('bMore','more');m.f(b)});b.append(el('span','',m.t));$('more').insertBefore(b,$('bOut'))});$('bOut').onclick=()=>A.onExit?A.onExit():note('Đây là bản xem thử nên chưa có trang để quay về.');
 
 /* ================= Bảng vinh danh ================= */
 function week(p,k,n){if(k==='h'){let s=0;const d=wkS(n);for(let i=0;i<7;i++){s+=+(p.dm&&p.dm[dk(d)])||0;d.setDate(d.getDate()+1)}return s}return +(p.xp&&p.xp[dk(wkS(n))])||0}
@@ -130,4 +130,4 @@ wrap.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest('.lf'))sh
 
 /*PETGAME*/
 /* web bên ngoài đổi trang phục, màu áo hoặc thú cưng: cập nhật ngay trong phòng */
-function sync(o){if(!me)return;const c={};for(const k in o)if(o[k]!=null&&o[k]!==look[k])c[k]=o[k];if(!Object.keys(c).length){if(!$('ward').hidden)ward(1);return}Object.assign(look,c);try{localStorage.setItem(LK,JSON.stringify(look))}catch(e){}dress(me);skBtn();push(1);if(!$('ward').hidden)ward(1)}
+function sync(o){if(!me)return;const c={};for(const k in o)if(o[k]!=null&&o[k]!==look[k])c[k]=o[k];if(!Object.keys(c).length){if(!$('ward').hidden)ward(1);return}Object.assign(look,c);try{localStorage.setItem(LK,JSON.stringify(look))}catch(e){}dress(me);skBtn();push(1);if(!$('ward').hidden)ward(1);if(FD&&FD.refresh)FD.refresh()}

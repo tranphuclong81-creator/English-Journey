@@ -1,0 +1,29 @@
+1|60|Chuột nhắt|Bé xíu, nhanh nhẹn, râu run run|~10 cm|mouse|/maʊs/|as quiet as a mouse|im như thóc|She came in as quiet as a mouse.|Bạn ấy đi vào thật khẽ, không một tiếng động.
+2|150|Thỏ trắng|Tai dài, đuôi bông|~40 cm|rabbit|/ˈræbɪt/|hop around|nhảy tung tăng|My rabbit hops around the garden every morning.|Sáng nào thỏ của tôi cũng nhảy tung tăng trong vườn.
+3|300|Mèo|Mèo vằn, đuôi dựng cao|~45 cm|cat|/kæt/|curl up|cuộn tròn|Our cat loves to curl up on the sofa.|Mèo nhà tôi thích cuộn tròn trên ghế sofa.
+4|500|Chó|Trung thành, vẫy đuôi theo em|~60 cm|dog|/dɒɡ/|wag its tail|vẫy đuôi|My dog wags its tail whenever I come home.|Cứ tôi về nhà là chó của tôi vẫy đuôi.
+5|800|Cáo lửa|Lông cam, đuôi xù đầu trắng|~70 cm|fox|/fɒks/|as sly as a fox|ranh như cáo|Be careful. He is as sly as a fox.|Cẩn thận nhé. Anh ta ranh như cáo.
+6|1500|Hổ|Vằn đen, to cỡ cả người|~1 m|tiger|/ˈtaɪɡə/|an endangered species|loài có nguy cơ tuyệt chủng|The tiger is an endangered species, so we must protect it.|Hổ là loài có nguy cơ tuyệt chủng nên chúng ta phải bảo vệ.
+7|2200|Ngựa|Bờm đen, cao hơn cả em|~1,6 m|horse|/hɔːs/|go horse riding|đi cưỡi ngựa|I went horse riding in Da Lat last summer.|Hè năm ngoái tôi đi cưỡi ngựa ở Đà Lạt.
+8|3000|Voi ma mút|Ngà cong, lông nâu dày|~3 m|woolly mammoth|/ˌwʊli ˈmæməθ/|die out|tuyệt chủng|Woolly mammoths died out thousands of years ago.|Voi ma mút tuyệt chủng từ hàng nghìn năm trước.
+9|3500|Khủng long T-rex|Hàm răng khổng lồ, tay bé tí|~4 m|T-rex|/ˌtiː ˈreks/|a prehistoric animal|động vật thời tiền sử|The T-rex was a huge prehistoric animal with tiny arms.|T-rex là loài động vật tiền sử khổng lồ có hai tay bé tí.
+10|4000|Rồng lửa|Cánh lớn, phun lửa, to nhất lớp|~6 m|dragon|/ˈdræɡən/|breathe fire|phun lửa|In fairy tales, dragons breathe fire and guard treasure.|Trong truyện cổ tích, rồng phun lửa và canh giữ kho báu.
+11|80|Vịt con|Lông tơ vàng, đi lạch bạch theo em|~15 cm|duckling|/ˈdʌklɪŋ/|waddle along|đi lạch bạch|The ducklings waddled along behind their mother.|Đàn vịt con lạch bạch đi sau mẹ.
+12|220|Heo con|Mũi hồng, đuôi xoắn|~35 cm|piglet|/ˈpɪɡlət/|roll in the mud|lăn trong bùn|Piglets love to roll in the mud on hot days.|Trời nóng, heo con thích lăn trong bùn.
+13|120|Rùa|Chậm mà chắc, mai hoa văn đẹp|~20 cm|turtle|/ˈtɜːtl/|slow and steady|chậm mà chắc|Don't rush. Slow and steady wins the race.|Đừng vội. Chậm mà chắc thì sẽ thắng.
+14|90|Ếch xanh|Mắt đỏ, chân cam, nhảy tanh tách|~6 cm|tree frog|/ˈtriː frɒɡ/|leap from leaf to leaf|nhảy từ lá này sang lá khác|The little frog leapt from leaf to leaf.|Chú ếch nhỏ nhảy từ lá này sang lá khác.
+15|180|Nhím|Lưng đầy gai, mũi đen bóng|~20 cm|hedgehog|/ˈhedʒhɒɡ/|curl into a ball|cuộn mình thành quả bóng|A hedgehog curls into a ball when it is scared.|Khi sợ, nhím cuộn mình thành quả bóng.
+16|350|Chim cánh cụt|Cổ vàng, đi lắc lư|~90 cm|penguin|/ˈpeŋɡwɪn/|huddle together|túm tụm lại với nhau|Penguins huddle together to keep warm.|Chim cánh cụt túm tụm lại với nhau cho ấm.
+17|450|Cú mèo|Mắt cam to tròn, bay cạnh em|~55 cm|owl|/aʊl/|a night owl|cú đêm, người hay thức khuya|I'm a night owl, so I study best after ten p.m.|Tôi là cú đêm nên học vào nhất là sau mười giờ tối.
+18|550|Vẹt đỏ|Lông đỏ vàng xanh, bay cạnh em|~85 cm|macaw|/məˈkɔː/|learn things parrot-fashion|học vẹt|Don't learn answers parrot-fashion. Use your own ideas.|Đừng học vẹt câu trả lời. Hãy dùng ý của chính em.
+19|900|Gấu trúc|Quầng mắt đen, mê ăn tre|~80 cm|panda|/ˈpændə/|feed on bamboo|ăn tre|Giant pandas feed on bamboo almost all day.|Gấu trúc lớn ăn tre gần như cả ngày.
+20|600|Koala|Tai bông, mũi đen to, hay ngủ|~70 cm|koala|/kəʊˈɑːlə/|sleep like a log|ngủ say như chết|I was so tired that I slept like a log.|Tôi mệt đến mức ngủ say như chết.
+21|700|Capybara|Bình tĩnh nhất lớp, đội quả cam|~60 cm|capybara|/ˌkæpɪˈbɑːrə/|get on well with|hoà thuận với|Capybaras get on well with almost every animal.|Capybara hoà thuận với gần như mọi loài vật.
+22|400|Khỉ|Tinh nghịch, đuôi dài cuộn tròn|~50 cm|monkey|/ˈmʌŋki/|swing from branch to branch|đu từ cành này sang cành khác|The monkeys were swinging from branch to branch.|Bầy khỉ đang đu từ cành này sang cành khác.
+23|1100|Trâu|Bạn của nhà nông Việt Nam, sừng cong|~1,3 m|water buffalo|/ˈwɔːtə ˌbʌfələʊ/|plough the rice fields|cày ruộng|My grandfather used a buffalo to plough the rice fields.|Ông tôi dùng trâu để cày ruộng.
+24|1000|Hươu sao|Đốm trắng như sao, gạc nhỏ|~90 cm|deer|/dɪə/|graze in the forest|gặm cỏ trong rừng|We saw some deer grazing in the forest.|Chúng tôi thấy mấy con hươu đang gặm cỏ trong rừng.
+25|1800|Sư tử|Bờm lớn, chúa tể đồng cỏ|~1,2 m|lion|/ˈlaɪən/|the king of the jungle|chúa tể rừng xanh|The lion is often called the king of the jungle.|Sư tử thường được gọi là chúa tể rừng xanh.
+26|2600|Hươu cao cổ|Cao nhất lớp, mi dài cong vút|~5 m|giraffe|/dʒəˈrɑːf/|stand out from the crowd|nổi bật giữa đám đông|With its long neck, a giraffe stands out from the crowd.|Nhờ cái cổ dài, hươu cao cổ nổi bật giữa đám đông.
+27|5000|Kỳ lân|Bờm cầu vồng, sừng vàng|~1,6 m|unicorn|/ˈjuːnɪkɔːn/|a mythical creature|sinh vật thần thoại|The unicorn is a mythical creature with a magic horn.|Kỳ lân là sinh vật thần thoại có chiếc sừng phép.
+28|1600|Sao la|Rất hiếm, sống ở dãy Trường Sơn|~85 cm|saola|/ˈsaʊlə/|on the brink of extinction|bên bờ tuyệt chủng|The saola of Vietnam is on the brink of extinction.|Sao la của Việt Nam đang bên bờ tuyệt chủng.
+29|1300|Voọc chà vá chân nâu|Loài quý ở bán đảo Sơn Trà|~65 cm|red-shanked douc|/ˌred ʃæŋkt ˈduːk/|a rare primate|loài linh trưởng quý hiếm|The douc is a rare primate living on Son Tra Peninsula.|Voọc chà vá là loài linh trưởng quý hiếm sống ở bán đảo Sơn Trà.

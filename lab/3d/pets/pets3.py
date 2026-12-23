@@ -16,14 +16,14 @@ def mammoth(a):
     h=Head(a,(0,.92,.45),.2); h.ell((0,.42,-.1),(.6,.62,.62),col=B,k=.35).ell((0,-.05,.12),(.72,.72,.66),col=B,k=.35).ell((.42,-.5,.42),(.24,.4,.3),mir=1,col=B,k=.2)
     tr=[(0,-.05,.6),(0,-.6,1.0),(0,-1.35,1.16),(0,-2.1,1.12),(0,-2.75,1.22),(0,-3.0,1.55),(0,-2.85,1.85)]; b.tube(h.P(tr),np.array((.42,.34,.27,.21,.17,.145,.12))*h.H,n=18,k=.07,part=t1,col='#80563a',kw=.12)
     for q in b.L[-11:]: q.part=t2
-    h.ell((.82,.05,-.1),(.1,.42,.3),rot=(0,.45,-.15),mir=1,col='#80563a',k=.08); h.eye((.52,.1,.52),.115,(1,.0,.75),w=1.05,hh=.86,iris='#6a3c1c',pr=.55,ir=1.2,rim='#2a1a12',rimw=.4)
+    h.ell((.82,.05,-.1),(.1,.42,.3),rot=(0,.45,-.15),mir=1,col='#80563a',k=.08); h.eye((.52,.12,.52),.145,(1,.0,.75),w=1.05,hh=.86,iris='#6a3c1c',pr=.55,ir=1.2,rim='#2a1a12',rimw=.4)
     iv=a.tile(48,96,lambda u,v:np.array([.98,.93,.80])*(1-.22*(1-sm(0,.25,v)))[...,None]*(1-.05*np.sin(v*60))[...,None]*(1-.1*sm(.6,1,np.abs(u-.5)*2))[...,None])
     a.sweep(h.P([(.36,-.55,.62),(.6,-1.25,.98),(.86,-1.75,1.55),(.95,-1.75,2.2),(.72,-1.35,2.72),(.4,-.95,2.85)]),np.array((.15,.14,.125,.1,.07,.012))*h.H,hd,iv,g=1,seg=10,n=22,mir=True)
     H=Field(); rs=np.random.RandomState(2)
     for sx in (1,-1):
         for i in range(17):
             z=.32-.045*i; x=.185-.05*abs(i-8)/8; y=.6; H.tube([(sx*x,y,z),(sx*(x+.045),y-.14,z-.01),(sx*(x+.035),.27+rs.rand()*.06,z-.02)],(.04,.042,.008),n=6,k=.02,col=B)
-    a.sdfbit(H,.009,2000,0,0,paint=hairpaint((D,'#8f5f36'),f=60,L=.12,amp=.6),comp=.2); tp=Field()
+    a.sdfbit(H,.009,2000,0,0,paint=hairpaint(('#5a371f','#7f5230'),f=60,L=.08,amp=.35),comp=.2); tp=Field()
     for i in range(13): t=i/13*2*np.pi; r=.26 if i else 0; tp.tube([h(np.sin(t)*r,.92,-.1+np.cos(t)*r),h(np.sin(t)*r*1.9,1.12,-.05+np.cos(t)*r*1.8),h(np.sin(t)*r*2.6,.72+rs.rand()*.12,.02+np.cos(t)*r*2.6)],(.026,.026,.005),n=6,k=.014,col=B)
     a.sdfbit(tp,.007,700,hd,0,paint=hairpaint((D,'#9a6a3e'),f=60,L=.1,amp=.6)); a.flow=lambda a,p,n,w:np.array([0,-1,-.15],np.float32)*np.ones_like(p); a.headscale=(h(0,-.1,.5),1.5,.25); mo=h.snap([(.3,-.7,.75),(.2,-.95,.62),(0,-1.02,.55)])
     def paint(a,p,n,c,w,T_):

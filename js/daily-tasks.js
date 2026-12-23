@@ -85,7 +85,7 @@
   // trang phục do XP quyết định: em không tự chọn, tích đủ XP là bộ mới tự được mặc
   var HOOD_C = ['#4a90d9', '#e5634d', '#4fa876', '#f2a93b', '#7F77DD', '#d4537E', '#44606b', '#2f2f36'];
   function hoodSaved(){ try{ return Math.max(0, Math.min(7, +localStorage.getItem('i8-hood-' + me) | 0)); }catch(e){ return 0; } }
-  window.I8_OUTFIT = { owned: function(id){ if(ownerMode) return true; if(!loaded) return id === cachedOutfit(); return id <= 6 ? id >= 0 && id <= unlockedMax() : id !== 7 && spUnlocked(id); }, ready: function(){ return ownerMode || !!loaded; }, hood: function(){ return hoodSaved(); }, ownWorn: function(){ try{ var v = localStorage.getItem('i8-own-outfit'); v = v == null ? 7 : (+v | 0); return v < 0 || v > 44 ? 7 : v; }catch(e){ return 7; } },
+  window.I8_OUTFIT = { sale: function(){ return spOrder().filter(function(r){ return r[3] !== 40; }).map(function(r){ return { id: r[3], n: r[1], price: r[0], own: ownerMode || spUnlocked(r[3]) }; }); }, owned: function(id){ if(ownerMode) return true; if(!loaded) return id === cachedOutfit(); return id <= 6 ? id >= 0 && id <= unlockedMax() : id !== 7 && spUnlocked(id); }, ready: function(){ return ownerMode || !!loaded; }, hood: function(){ return hoodSaved(); }, ownWorn: function(){ try{ var v = localStorage.getItem('i8-own-outfit'); v = v == null ? 7 : (+v | 0); return v < 0 || v > 44 ? 7 : v; }catch(e){ return 7; } },
     setOwn: function(i){ if(!ownerMode || i < 0 || i > 44) return; try{ localStorage.setItem('i8-own-outfit', String(i | 0)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} renderOwn(); },
     setHood: function(i){ if((!ownerMode && (!loaded || unlockedMax() < 2)) || i < 0 || i > 7) return; try{ localStorage.setItem('i8-hood-' + me, String(i | 0)); }catch(e){} thumbs = {}; wardKey = ''; ownKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} if(ownerMode) renderOwn(); else render(); }, worn: function(){ if(!loaded) return cachedOutfit(); var m = unlockedMax(), sp = specSaved(); if(sp && spUnlocked(sp)) m = sp; try{ localStorage.setItem('i8-outfit-' + me, String(m)); }catch(e){} return m; },
     setSpec: function(id){ if(!loaded || (id && !spUnlocked(id))) return; try{ localStorage.setItem('i8-spec-' + me, String(id | 0)); }catch(e){} wardKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render(); } };
@@ -423,8 +423,37 @@
   function ciClaim(){ var st = ciState(); if(!st || st.done) return false; var pos = (st.streak % 5) + 1, gift = pos === 5; award('ci', gift ? CI_GIFT : CI_XP, { streak: st.streak + 1 }, gift ? 'Điểm danh ngày ' + (st.streak + 1) + ' · nhận quà!' : 'Điểm danh ngày ' + (st.streak + 1)); try{ window.I8_ISO && I8_ISO.ready() && I8_ISO.celebrate(); }catch(e){} return true; }
   window.I8_CHECKIN = { state: ciState, claim: ciClaim };
   /* ---- thú cưng: mở khoá bằng XP, đi theo em trong phòng học, bạn khác cũng thấy ---- */
-  var PT = [[60, 'Chuột nhắt', 'Bé xíu, nhanh nhẹn, râu run run', 1, '~10 cm'], [150, 'Thỏ trắng', 'Tai dài, đuôi bông', 2, '~40 cm'], [300, 'Mèo', 'Mèo vằn, đuôi dựng cao', 3, '~45 cm'], [500, 'Chó', 'Trung thành, vẫy đuôi theo em', 4, '~60 cm'], [800, 'Cáo lửa', 'Lông cam, đuôi xù đầu trắng', 5, '~70 cm'],
-    [1500, 'Hổ', 'Vằn đen, to cỡ cả người', 6, '~1 m'], [2200, 'Ngựa', 'Bờm đen, cao hơn cả em', 7, '~1,6 m'], [3000, 'Voi ma mút', 'Ngà cong, lông nâu dày', 8, '~3 m'], [3500, 'Khủng long T-rex', 'Hàm răng khổng lồ, tay bé tí', 9, '~4 m'], [4000, 'Rồng lửa', 'Cánh lớn, phun lửa, to nhất lớp', 10, '~6 m']];
+  /* [giá XP, tên, mô tả, số thứ tự, cao, tên tiếng Anh, phiên âm, cụm từ, nghĩa của cụm] — số thứ tự không được đổi vì nằm trong sổ XP của các em */
+  var PT = [
+    [60, 'Chuột nhắt', 'Bé xíu, nhanh nhẹn, râu run run', 1, '~10 cm', 'mouse', '/maʊs/', 'as quiet as a mouse', 'im như thóc'],
+    [80, 'Vịt con', 'Lông tơ vàng, đi lạch bạch theo em', 11, '~15 cm', 'duckling', '/ˈdʌklɪŋ/', 'waddle along', 'đi lạch bạch'],
+    [90, 'Ếch xanh', 'Mắt đỏ, chân cam, nhảy tanh tách', 14, '~6 cm', 'tree frog', '/ˈtriː frɒɡ/', 'leap from leaf to leaf', 'nhảy từ lá này sang lá khác'],
+    [120, 'Rùa', 'Chậm mà chắc, mai hoa văn đẹp', 13, '~20 cm', 'turtle', '/ˈtɜːtl/', 'slow and steady', 'chậm mà chắc'],
+    [150, 'Thỏ trắng', 'Tai dài, đuôi bông', 2, '~40 cm', 'rabbit', '/ˈræbɪt/', 'hop around', 'nhảy tung tăng'],
+    [180, 'Nhím', 'Lưng đầy gai, mũi đen bóng', 15, '~20 cm', 'hedgehog', '/ˈhedʒhɒɡ/', 'curl into a ball', 'cuộn mình thành quả bóng'],
+    [220, 'Heo con', 'Mũi hồng, đuôi xoắn', 12, '~35 cm', 'piglet', '/ˈpɪɡlət/', 'roll in the mud', 'lăn trong bùn'],
+    [300, 'Mèo', 'Mèo vằn, đuôi dựng cao', 3, '~45 cm', 'cat', '/kæt/', 'curl up', 'cuộn tròn'],
+    [350, 'Chim cánh cụt', 'Cổ vàng, đi lắc lư', 16, '~90 cm', 'penguin', '/ˈpeŋɡwɪn/', 'huddle together', 'túm tụm lại với nhau'],
+    [400, 'Khỉ', 'Tinh nghịch, đuôi dài cuộn tròn', 22, '~50 cm', 'monkey', '/ˈmʌŋki/', 'swing from branch to branch', 'đu từ cành này sang cành khác'],
+    [450, 'Cú mèo', 'Mắt cam to tròn, bay cạnh em', 17, '~55 cm', 'owl', '/aʊl/', 'a night owl', 'cú đêm, người hay thức khuya'],
+    [500, 'Chó', 'Trung thành, vẫy đuôi theo em', 4, '~60 cm', 'dog', '/dɒɡ/', 'wag its tail', 'vẫy đuôi'],
+    [550, 'Vẹt đỏ', 'Lông đỏ vàng xanh, bay cạnh em', 18, '~85 cm', 'macaw', '/məˈkɔː/', 'learn things parrot-fashion', 'học vẹt'],
+    [600, 'Koala', 'Tai bông, mũi đen to, hay ngủ', 20, '~70 cm', 'koala', '/kəʊˈɑːlə/', 'sleep like a log', 'ngủ say như chết'],
+    [700, 'Capybara', 'Bình tĩnh nhất lớp, đội quả cam', 21, '~60 cm', 'capybara', '/ˌkæpɪˈbɑːrə/', 'get on well with', 'hoà thuận với'],
+    [800, 'Cáo lửa', 'Lông cam, đuôi xù đầu trắng', 5, '~70 cm', 'fox', '/fɒks/', 'as sly as a fox', 'ranh như cáo'],
+    [900, 'Gấu trúc', 'Quầng mắt đen, mê ăn tre', 19, '~80 cm', 'panda', '/ˈpændə/', 'feed on bamboo', 'ăn tre'],
+    [1000, 'Hươu sao', 'Đốm trắng như sao, gạc nhỏ', 24, '~90 cm', 'deer', '/dɪə/', 'graze in the forest', 'gặm cỏ trong rừng'],
+    [1100, 'Trâu', 'Bạn của nhà nông Việt Nam, sừng cong', 23, '~1,3 m', 'water buffalo', '/ˈwɔːtə ˌbʌfələʊ/', 'plough the rice fields', 'cày ruộng'],
+    [1300, 'Voọc chà vá chân nâu', 'Loài quý ở bán đảo Sơn Trà', 29, '~65 cm', 'red-shanked douc', '/ˌred ʃæŋkt ˈduːk/', 'a rare primate', 'loài linh trưởng quý hiếm'],
+    [1500, 'Hổ', 'Vằn đen, to cỡ cả người', 6, '~1 m', 'tiger', '/ˈtaɪɡə/', 'an endangered species', 'loài có nguy cơ tuyệt chủng'],
+    [1600, 'Sao la', 'Rất hiếm, sống ở dãy Trường Sơn', 28, '~85 cm', 'saola', '/ˈsaʊlə/', 'on the brink of extinction', 'bên bờ tuyệt chủng'],
+    [1800, 'Sư tử', 'Bờm lớn, chúa tể đồng cỏ', 25, '~1,2 m', 'lion', '/ˈlaɪən/', 'the king of the jungle', 'chúa tể rừng xanh'],
+    [2200, 'Ngựa', 'Bờm đen, cao hơn cả em', 7, '~1,6 m', 'horse', '/hɔːs/', 'go horse riding', 'đi cưỡi ngựa'],
+    [2600, 'Hươu cao cổ', 'Cao nhất lớp, mi dài cong vút', 26, '~5 m', 'giraffe', '/dʒəˈrɑːf/', 'stand out from the crowd', 'nổi bật giữa đám đông'],
+    [3000, 'Voi ma mút', 'Ngà cong, lông nâu dày', 8, '~3 m', 'woolly mammoth', '/ˌwʊli ˈmæməθ/', 'die out', 'tuyệt chủng'],
+    [3500, 'Khủng long T-rex', 'Hàm răng khổng lồ, tay bé tí', 9, '~4 m', 'T-rex', '/ˌtiː ˈreks/', 'a prehistoric animal', 'động vật thời tiền sử'],
+    [4000, 'Rồng lửa', 'Cánh lớn, phun lửa, to nhất lớp', 10, '~6 m', 'dragon', '/ˈdræɡən/', 'breathe fire', 'phun lửa'],
+    [5000, 'Kỳ lân', 'Bờm cầu vồng, sừng vàng', 27, '~1,6 m', 'unicorn', '/ˈjuːnɪkɔːn/', 'a mythical creature', 'sinh vật thần thoại']];
   /* bảng giá: mặc định + thầy chỉnh được (lưu ở notice/shop_prices để cả lớp thấy) */
   var DEFP = {}, pdb = null, pdbId = '';
   SP.forEach(function(r){ DEFP['s' + r[3]] = r[0]; }); PT.forEach(function(r){ DEFP['p' + r[3]] = r[0]; });
@@ -448,9 +477,13 @@
   }
   var sgPet = 0;
   function petUnlocked(id){ if(ownerMode) return true; return owned('p' + id); }
-  function petSaved(){ try{ return Math.max(0, Math.min(10, +localStorage.getItem('i8-pet-' + me) | 0)); }catch(e){ return 0; } }
+  function petRow(id){ for(var i = 0; i < PT.length; i++) if(PT[i][3] === id) return PT[i]; return null; }
+  function petSaved(){ try{ var v = +localStorage.getItem('i8-pet-' + me) | 0; return petRow(v) ? v : 0; }catch(e){ return 0; } }
   window.I8_PET = { cur: function(){ var v = petSaved(); if(!v) return 0; if(!ownerMode && loaded && !petUnlocked(v)) return 0; return v; },
-    set: function(id){ id = id | 0; if(id < 0 || id > 10) return; if(id && !petUnlocked(id)) return; try{ localStorage.setItem('i8-pet-' + me, String(id)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} } };
+    own: function(id){ return petUnlocked(id | 0); }, price: function(id){ var r = petRow(id | 0); return r ? r[0] : 0; }, bal: bal, isOwner: function(){ return ownerMode; }, ready: function(){ return ownerMode || !!loaded; },
+    /* mua từ cửa hàng 3D: cùng một sổ XP với cửa hàng trên web */
+    buy: function(id){ var r = petRow(id | 0); return new Promise(function(ok){ if(!r || ownerMode || !loaded || petUnlocked(r[3]) || bal() < r[0]){ ok(false); return; } var t = setTimeout(function(){ ok(owned('p' + r[3])); }, 12000); buy('p' + r[3], r[0], r[1], function(){ clearTimeout(t); window.I8_PET.set(r[3]); ok(true); }); }); },
+    set: function(id){ id = id | 0; if(id && (!petRow(id) || !petUnlocked(id))) return; try{ localStorage.setItem('i8-pet-' + me, String(id)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} } };
   function sgList(){
     var x = xpAll(), um = unlockedMax(), L = [];
     if(ownerMode){ OUT.forEach(function(o, i){ L.push({ id: i, n: o[1], d: o[2], ok: true }); }); L.push({ id: 7, n: 'Cầu vồng vương miện', d: 'Bộ riêng của thầy: cánh và hào quang bảy sắc', ok: true }); spOrder().forEach(function(o){ L.push({ id: o[3], n: o[1], d: o[2], ok: true, grp: o[4] }); }); return L; }
@@ -508,6 +541,7 @@
     var top = el('div', 'fs-top'), pv = el('div', 'fs-pv'), info = el('div', 'fs-info'), ok = petUnlocked(row[3]);
     if(ready){ try{ pv.appendChild(I8_ISO.petThumb(row[3], 2)); }catch(e){} }
     info.appendChild(el('h4', null, row[1])); info.appendChild(el('p', null, row[2] + ' · cao ' + row[4]));
+    if(row[5]){ var en = el('p', 'fs-en'); en.setAttribute('translate', 'no'); en.style.cssText = 'color:#ffe9bd'; var bw = el('b', null, row[5]); en.appendChild(bw); en.appendChild(document.createTextNode(' ' + row[6])); en.appendChild(document.createElement('br')); en.appendChild(document.createTextNode(row[7] + ' = ' + row[8])); info.appendChild(en); }
     info.appendChild(el('span', 'fs-chip' + (ok ? ' ok' : ''), row[3] === cur ? 'Đang đi theo em' : (ok ? 'Đã sở hữu' : '🔒 Giá ' + row[0] + ' XP')));
     if(ok && row[3] !== cur){ var b1 = el('button', 'fs-btn', 'Cho đi theo em'); b1.type = 'button'; b1.addEventListener('click', function(){ window.I8_PET.set(row[3]); sgRender(); }); info.appendChild(b1); }
     if(cur && row[3] === cur){ var b2 = el('button', 'fs-btn', 'Cất thú cưng'); b2.type = 'button'; b2.addEventListener('click', function(){ window.I8_PET.set(0); sgRender(); }); info.appendChild(b2); }

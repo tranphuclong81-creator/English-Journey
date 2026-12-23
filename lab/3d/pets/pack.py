@@ -8,3 +8,9 @@ for f in glob.glob('/tmp/pet/out/*.bin'):
 for f in os.listdir(D):
     if f not in keep and f!='thumbs.webp': os.remove(f'{D}/{f}'); print('bỏ',f)
 print(len(keep)//2,'con',sum(os.path.getsize(f'{D}/{k}') for k in keep)//1024,'KB')
+
+import struct,json,numpy as np
+Z={}
+for f in glob.glob('/tmp/pet/out/*.bin'):
+    b=open(f,'rb').read(); n=struct.unpack('<I',b[:4])[0]; h=json.loads(b[4:4+n]); P=np.frombuffer(b,np.uint16,h['nv']*3,4+n).reshape(-1,3)*h['sc']+np.array(h['lo']); s=np.r_[P.max(0)-P.min(0),P.min(0)[2]]; Z[int(h['id'])]=[round(float(x),2) for x in s]
+json.dump(dict(sorted(Z.items())),open('/tmp/p3d/petsize.json','w'),separators=(',',':'))

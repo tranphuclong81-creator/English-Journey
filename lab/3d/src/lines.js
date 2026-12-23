@@ -14,4 +14,6 @@ const LES=ev('const LES=','}];'),SQ=ev('const SQ=',"pretty paper.']];");const me
 T('Hello! How are you today?');[["I'm great, thank you. And you?","I'm good, thanks! Please take a seat."],["A bit tired, but I'm OK.","I see. Let's have some fun then. Please take a seat."],["I'm so excited for class!",'Wonderful! Please take a seat.']].forEach(([a,b])=>{me(a);T(b)});T('Good morning! Are you ready?');T('Great job today! See you at the cinema.');T('Merry Christmas! Come in, please.');
 LES.forEach(l=>{T(l.en);T(l.ok);l.o.filter(o=>o[1]).forEach(o=>me(o[0]))});SQ.forEach(s=>{add('s','Ho ho ho! '+s[0],'k','line');add('s',s[4],'k','line');me(s[2][s[3]])});
 const re=/pal\(\d,'([^']+)',\{[^}]*hair:(\d)[^}]*\},(\[.*\])\);/g;let m;while((m=re.exec(js))){const A=new Function('return '+m[3])(),r=+m[2]>0?'g':'b';add(r,A[0],'k','line');A[2].forEach(([a,b])=>{me(a);add(r,b,'k','line')})}
+/* cửa hàng thú cưng: tên, cụm từ, câu mẫu */
+fs.readFileSync('/tmp/p3d/petdata.txt','utf8').trim().split('\n').map(l=>l.split('|')).forEach((r,j)=>{add('n',r[5],'z','word');add('n',r[7],'z','word');add(R3[j%3],r[9],'z','line')});
 fs.writeFileSync('/tmp/vx/lines.json',JSON.stringify(L,null,0));const by={};L.forEach(l=>{by[l[2]]=by[l[2]]||[0,0];by[l[2]][0]++;by[l[2]][1]+=l[1].length});console.log(L.length,by,L.reduce((a,l)=>a+l[1].length,0));

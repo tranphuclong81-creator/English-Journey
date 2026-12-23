@@ -38,12 +38,13 @@ R1("S.add(a.c.root);fxOn(a)}\nfunction kill","S.add(a.c.root);fxOn(a);if(a.me)sn
 E1("b.append(el('span','',m.t));$('more').insertBefore(b,$('bOut'))","b.append(el('span','',m.t));if(m.x)b.classList.add('am');$('more').insertBefore(b,$('bOut'))")
 # ---------- hai phòng ----------
 R1("{x:-1.6,n:'Quán cà phê',v:'Café',c:'#ffc94f'}","{x:-1.6,n:'Phòng Food',v:'Food',c:'#ffc94f',go:1}")
+R1("{x:1.4,n:'Sân bay',v:'Airport',c:'#7cc6f2'}","{x:1.4,n:'Cửa hàng',v:'Pets & outfits',c:'#7cc6f2',go:2}")
 js=js.replace("c.fillText('Sắp mở',w/2,300)","c.fillText(d.go?'Vào chơi':'Sắp mở',w/2,300)")
-R1("()=>say(me,d.v+' is coming soon!')","()=>d.go?goRoom(1):say(me,d.v+' is coming soon!')")
+R1("()=>say(me,d.v+' is coming soon!')","()=>d.go?goRoom(d.go):say(me,d.v+' is coming soon!')")
 R1("  if(!seat){t(-.9,ZF+1.9,","  if(rm){if(FD){for(const p of peers.values())if(p.rm===rm)t(p.x,p.z,1.3,'Tương tác với '+p.name,()=>meet(p));if(!FD.focus)FD.near(t);else best=null}}else if(!seat){t(-.9,ZF+1.9,")
 R1("for(const p of peers.values())t(p.x,p.z,1.6,","for(const p of peers.values())if(!p.rm)t(p.x,p.z,1.6,")
 R1("for(const[x0,x1,z0,z1]of solid)","for(const[x0,x1,z0,z1]of rm&&FD?FD.solid:solid)")
-R1("for(const p of[tea,santa,...pals]){if(p.sit||p.off)continue;","for(const p of rm?actors.filter(a=>a.rm===1&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;")
+R1("for(const p of[tea,santa,...pals]){if(p.sit||p.off)continue;","for(const p of rm?actors.filter(a=>a.rm===rm&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;")
 R1("const g=me.z<ZF+2.6&&Math.abs(me.x)<6.05?.2:0;me.g","const g=!rm&&me.z<ZF+2.6&&Math.abs(me.x)<6.05?.2:0;me.g")
 R1("if(l>.12&&seat&&!talking)stand();","if(FD&&FD.focus){if(l>.3&&performance.now()-foT>500&&!joy.x&&!joy.y)FD.shut();else l=0}if(l>.12&&seat&&!talking)stand();")
 R1("  if(seat&&seat.k==='desk'&&!FC.state().running){gp.set(","  if(rm&&FD&&FD.view(gp,gt,port)){}else if(seat&&seat.k==='desk'&&!FC.state().running){gp.set(")
@@ -58,7 +59,7 @@ R1("{const p=new Map();let pd=0;cv.addEventListener('pointerdown',e=>{","{const 
 R1("function quest(k){if(k)qd[k]=1;","function quest(k){if(k)qd[k]=1;if(rm&&FD){FD.quests();return}")
 R1("const actors=[],tags=","let awayT=0,rm=0,FD=null,RM0=[],foT=0;const gone=a=>a.off||(a.rm|0)!==rm;const actors=[],tags=")
 E1("s:seat?seat.i:-1,g:0,l:","s:seat?seat.i:-1,g:0,r:rm,l:")
-E1("if(!bg)a.seat=num(s.s,","const nr=num(s.r,0,1)|0;if(nr!==(a.rm|0)){a.rm=nr;a.x=tx;a.z=tz}if(!bg)a.seat=num(s.s,")
+E1("if(!bg)a.seat=num(s.s,","const nr=num(s.r,0,2)|0;if(nr!==(a.rm|0)){a.rm=nr;a.x=tx;a.z=tz}if(!bg)a.seat=num(s.s,")
 E1("if(okAct[e.k])react(","if(okAct[e.k]&&(!gone(a)||e.k==='invite'))react(")
 E1("if(ready&&!s.g)say(a,'Hello everyone!',1)","if(ready&&!s.g&&!gone(a))say(a,'Hello everyone!',1)")
 R1("if(a.y>.02&&!a.sit&&a.vy){lz=1.1;rz=-1.1}","const wr=a.sit&&a.peer&&(a.bg||a.fend>Date.now()/1000);if(wr){rx=-.98+Math.sin(t*7+a.x)*.05;rz=-.3+Math.sin(t*2.3+a.z)*.1}if(a.y>.02&&!a.sit&&a.vy){lz=1.1;rz=-1.1}")
@@ -78,19 +79,20 @@ E1("R.render(S,cam);\n","if(!moving)R.render(S,cam);\n")
 E1("  acc+=raw;fr++;","  if(!moving)acc+=raw,fr++;")
 E1("hide(){shown=false;" if False else "addEventListener('pagehide',()=>{if(shown)leave(1)});","addEventListener('pagehide',()=>{if(shown)leave(1)});document.addEventListener('visibilitychange',()=>{clearTimeout(awayT);if(document.hidden){hush();awayT=setTimeout(()=>{if(document.hidden&&shown)leave(1)},90000)}else if(shown){sent='';push(1)}});")
 extra+='''
-/* ================= Đi qua phòng Food ================= */
-const roomSrc=C3D_BASE+'class3d-food.js';let moving=false,warm=false,met=false;
+/* ================= Đi qua các phòng khác: 1 Food, 2 Cửa hàng ================= */
+const ROOM={1:{f:'class3d-food.js',g:'C3D_FOOD',n:'Phòng Food',t:'Đang bày chợ và bếp…',bg:'#f2d8a8',sun:'#fff1d8',q:'food',hi:"I'm hungry!",v:['w','v'],at:[.2,5.6]},2:{f:'class3d-shop.js',g:'C3D_SHOP',n:'Cửa hàng',t:'Đang mở cửa hàng…',bg:'#cfe9e4',sun:'#fff6e6',q:'shop',v:['z'],at:[-.3,5]}},RMOD={};let moving=false;
 function cover(t){let c=$('cov');if(!c){c=el('div');c.id='cov';c.append(el('b'),el('i'));wrap.append(c)}if(t===null){c.classList.remove('on');return c}c.firstChild.textContent=t;c.lastChild.style.setProperty('--p','0%');c.classList.add('on');return c}
-async function goRoom(n){if(moving||n===rm)return;moving=true;$('note').hidden=true;if(seat)stand();endTalk();closePan();if(FD)FD.hide();const c=cover(n?'Đang bày chợ và bếp…':'Về phòng học…');await new Promise(r=>setTimeout(r,320));
-  try{if(n&&!FD){if(!window.C3D_FOOD)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=roomSrc;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('food'))};document.head.append(s)});
-      const f=window.C3D_FOOD({T,S,Build,Cut,MT,M0:M,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,note,say,talk,endTalk,tip,voice:(t,o)=>voice(t,{r:'n',...o}),hush,vprep,halt(){for(const k in key)key[k]=0;joy.x=joy.y=0;foT=performance.now()},burst,puff,G_,GOLD,RB,actor,wrap,pan,closePan:()=>{if(!$('pan').hidden)closePan()},A,PI,TAU,CO,SI,clamp,goRoom,event,talking:()=>talking,snd:()=>snd,get me(){return me},cam(y,p,d){yaw=y;pitch=p;dist=d},goals(Q,now){const n=Q.filter(q=>q[2]).length,g=Q.find(q=>!q[2]);$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=now||(g?g[1]:'Tự khám phá');$('ql').replaceChildren(...Q.map(q=>{const l=el('li',q[2]?'ok':'',q[1]);return l}));goalK=now?'x':g?g[0]:''}});
-      await f.build(p=>c.lastChild.style.setProperty('--p',p*100+'%'));FD=f;for(const[t,fn]of f.menu.slice().reverse()){const b=btn('',()=>{shut('bMore','more');fn()});b.append(el('span','',t));b.className='fm';$('bGo').after(b)}}
-    if(n)vprep(['w','v']);rm=n;me.rm=n;if(n)qd.food=1;RM0.forEach(o=>o.visible=!n);if(FD)FD.group.visible=!!n;$('more').querySelectorAll('.fm').forEach(b=>b.hidden=!n);$('more').querySelectorAll('.am').forEach(b=>b.hidden=!!n);S.background.set(n?'#f2d8a8':'#24345c');sun.color.set(n?'#fff1d8':'#ffdca8');me.x=n?rnd(-.6,1):-1.6+rnd(-.4,.4);me.z=n?5.6:6.6;me.ry=PI;me.y=0;yaw=0;pitch=.26;dist=5;snap=true;if(me.pt){me.pt.x=me.x-.8;me.pt.z=me.z}quest();push(1);
-    if(n&&!warm){warm=true;const L=[];FD.group.traverse(o=>{if(o.isMesh&&o.frustumCulled){o.frustumCulled=false;L.push(o)}});camera(.016);cam.updateMatrixWorld();R.render(S,cam);L.forEach(o=>o.frustumCulled=true)}
-    if(n)say(me,'I\\'m hungry!',1);if(n&&!met){met=true;setTimeout(()=>{if(rm&&FD&&!FD.focus&&$('pan').hidden&&!talking)FD.greet()},1300)}}
-  catch(e){console.error(e);note('Chưa mở được phòng Food. Em kiểm tra mạng rồi thử lại nhé.')}
+const roomKit=()=>({T,S,Build,Cut,MT,M0:M,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,note,say,talk,endTalk,tip,voice:(t,o)=>voice(t,{r:'n',...o}),hush,vprep,halt(){for(const k in key)key[k]=0;joy.x=joy.y=0;foT=performance.now()},burst,puff,G_,GOLD,RB,actor,wrap,pan,closePan:()=>{if(!$('pan').hidden)closePan()},A,PI,TAU,CO,SI,clamp,goRoom,event,mob,chibi,SK,base:C3D_BASE,PETS,PETF,petLoad,petHi,petMake,petAnim,shop,setLook,get look(){return look},cam3:cam,talking:()=>talking,snd:()=>snd,get me(){return me},cam(y,p,d){yaw=y;pitch=p;dist=d},goals(Q,now){const n=Q.filter(q=>q[2]).length,g=Q.find(q=>!q[2]);$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=now||(g?g[1]:'Tự khám phá');$('ql').replaceChildren(...Q.map(q=>{const l=el('li',q[2]?'ok':'',q[1]);return l}));goalK=now?'x':g?g[0]:''}});
+async function goRoom(n){if(moving||n===rm)return;moving=true;const o=ROOM[n];$('note').hidden=true;if(seat)stand();endTalk();closePan();if(FD)FD.hide();const c=cover(o?o.t:'Về phòng học…');await new Promise(r=>setTimeout(r,320));
+  try{let f=RMOD[n];if(o&&!f){if(!window[o.g])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=C3D_BASE+o.f;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(o.f))};document.head.append(s)});
+      f=window[o.g](roomKit());await f.build(p=>c.lastChild.style.setProperty('--p',p*100+'%'));RMOD[n]=f;for(const[t,fn]of f.menu.slice().reverse()){const b=btn('',()=>{shut('bMore','more');fn()});b.append(el('span','',t));b.className='fm fm'+n;const g=$('more').querySelectorAll('.go');g[g.length-1].after(b)}}
+    if(o)vprep(o.v);const from=rm;rm=n;me.rm=n;FD=f||null;if(o)qd[o.q]=1;RM0.forEach(q=>q.visible=!n);for(const k in RMOD)RMOD[k].group.visible=+k===n;$('more').querySelectorAll('.fm').forEach(b=>b.hidden=!b.classList.contains('fm'+n));$('more').querySelectorAll('.am').forEach(b=>b.hidden=!!n);S.background.set(o?o.bg:'#24345c');sun.color.set(o?o.sun:'#ffdca8');const dr=DOORS.find(d=>d.go===from);me.x=(o?o.at[0]:dr?dr.x:0)+rnd(-.4,.4);me.z=o?o.at[1]:6.6;me.ry=PI;me.y=0;yaw=0;pitch=.26;dist=5;snap=true;if(me.pt){me.pt.x=me.x-.8;me.pt.z=me.z}quest();push(1);
+    if(f&&!f.warm){f.warm=true;const L=[];FD.group.traverse(q=>{if(q.isMesh&&q.frustumCulled){q.frustumCulled=false;L.push(q)}});camera(.016);cam.updateMatrixWorld();R.render(S,cam);L.forEach(q=>q.frustumCulled=true)}
+    if(o&&o.hi)say(me,o.hi,1);if(f&&!f.met){f.met=true;setTimeout(()=>{if(FD===f&&!f.focus&&$('pan').hidden&&!talking)f.greet()},1300)}}
+  catch(e){console.error(e);note('Chưa mở được '+(o?o.n.toLowerCase():'phòng học')+'. Em kiểm tra mạng rồi thử lại nhé.')}
   await new Promise(r=>setTimeout(r,200));cover(null);moving=false}
-{const b=btn('',()=>{shut('bMore','more');goRoom(rm?0:1)});b.id='bGo';b.append(el('span','','Phòng Food'));$('more').prepend(b);const o=$('bMore').onclick;$('bMore').onclick=()=>{b.firstChild.textContent=rm?'Về phòng học':'Phòng Food';o()}}
+{const G=[0,2,1].map(n=>{const b=btn('',()=>{shut('bMore','more');goRoom(n)},'go');b.append(el('span','',n?ROOM[n].n:'Về phòng học'));$('more').prepend(b);return[n,b]}),o=$('bMore').onclick;$('bMore').onclick=()=>{G.forEach(([n,b])=>b.hidden=n===rm);o()}}
+$('bShop').onclick=()=>rm===2?shop():goRoom(2);
 '''
 html=html.replace('<div id="talk" hidden','<section id="fcd" hidden aria-label="Thẻ từ"></section>\n<div id="talk" hidden')
 css+='''
@@ -114,5 +116,12 @@ css+='''
 @media(orientation:portrait){#wrap.f #note{top:14px;bottom:auto}#fcd{right:0;left:0;top:auto;bottom:0;transform:none;width:auto;max-height:56vh;border-radius:24px 24px 0 0;padding:12px 16px 16px}}
 @media(max-width:700px){.fh b{font-size:28px}.fs{font-size:17px}.two{grid-template-columns:1fr}#cov b{font-size:24px}.fg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 '''
+css+='''
+.zg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.zg button{display:grid;justify-items:center;gap:2px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:8px 4px;border-radius:14px}.zg i{width:76px;aspect-ratio:276/304}.zg b{font-size:14px;line-height:1.15}.zg span{font-size:13px;color:#8a4a12;font-weight:700}.zg .ok{color:#14695f}
+.pb{display:flex;align-items:center;gap:10px;margin:12px 0 8px;font-size:15px;color:#5d5673}.pb b{white-space:nowrap;font-size:22px;color:#8a4a12;background:#ffe9bd;border-radius:12px;padding:3px 12px}.pb.ok b{color:#14695f;background:#dff3ec}#fcd .big[disabled]{background:#d9d4e2;color:#5d5673;box-shadow:none}#fcd .big{width:100%}
+'''
 fd="/* ---------- Phòng Food của phòng học 3D: chợ, bếp, góc Speaking (tệp dựng tự động) ---------- */\nwindow.C3D_FOOD=K=>{const{T,S,Build,Cut,MT,M0,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,A,PI,TAU,CO,SI,clamp,wrap}=K;const M=(k,f)=>M0('F:'+k,f),lath=(k,p,n=32)=>M('la'+k,()=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),n));\n"+''.join(open('/tmp/p3d/'+f,encoding='utf8').read()+'\n' for f in ['foodm.js','foodm2.js','fooddata.js','foodverb.js','foodroom.js'])
 open('/home/claude/english-journey/js/class3d-food.js','w',encoding='utf8').write(fd)
+
+sd="/* ---------- Cửa hàng của phòng học 3D: thú cưng và trang phục (tệp dựng tự động) ---------- */\nwindow.C3D_SHOP=K=>{const{T,S,Build,Cut,MT,M0,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,A,PI,TAU,CO,SI,clamp,wrap}=K;const M=(k,f)=>M0('Z:'+k,f),lath=(k,p,n=32)=>M('la'+k,()=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),n));\n"+open('/tmp/p3d/shoproom.js',encoding='utf8').read().replace('/*PETDATA*/',open('/tmp/p3d/petdata.txt',encoding='utf8').read().strip()).replace('/*PETSIZE*/{}',open('/tmp/p3d/petsize.json').read())+"\n};\n"
+open('/home/claude/english-journey/js/class3d-shop.js','w',encoding='utf8').write(sd)

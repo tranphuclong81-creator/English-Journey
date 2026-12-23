@@ -131,7 +131,7 @@ html=open('/tmp/p3d/ui.html',encoding='utf8').read()
 # ---------- giao diện gọn ----------
 import re as _re
 i0=js.index("const Q=[['hi'"); j0=js.index("let me,tea,step=-1",i0)
-js=js[:i0]+"""const Q0=[['les','Học bài trên bảng'],['san','Câu đố Giáng sinh'],['food','Ghé phòng Food'],['pal','Chào một bạn']],qd={};let goalK='les';
+js=js[:i0]+"""const Q0=[['les','Học bài trên bảng'],['san','Câu đố Giáng sinh'],['food','Ghé phòng Food'],['shop','Ghé cửa hàng'],['pal','Chào một bạn']],qd={};let goalK='les';
 function quest(k){if(k)qd[k]=1;const Q=Q0.filter(q=>q[0]!=='pal'||qd.pal||[...peers.values()].some(p=>!p.rm)),n=Q.filter(q=>qd[q[0]]).length,g=Q.find(q=>!qd[q[0]]);goalK=g?g[0]:'';$('gn').textContent=n+'/'+Q.length;$('gn').style.setProperty('--p',n/Q.length*100+'%');$('gt').textContent=g?g[1]:'Tự học thôi';$('ql').replaceChildren(...Q.map(([i,t])=>{const l=document.createElement('li');l.textContent=t;if(qd[i])l.className='ok';return l}))}
 """+js[j0:]
 js=js.replace("$('bSnd').textContent='Giọng đọc: '","$('bSnd').lastChild.textContent='Giọng đọc: '")
