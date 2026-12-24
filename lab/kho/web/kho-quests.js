@@ -13,7 +13,7 @@ const SETS = Object.keys(IX.s).map(s => ({ k: s, n: IX.s[s][0], d: (s[0] === 'P'
   .concat([['sR', '12 bài Reading nhỏ', 'Mỗi bài một kỹ năng', 'R'], ['sL', '10 bài rèn tai', 'Tên, số, âm khó', 'L']].map(a => ({ k: a[0], n: a[1], d: a[2], xp: MINIXP, ids: ids(e => !e.on && e.id[0] === a[3]) })))
   .concat(Object.keys(GN).filter(k => GX.some(e => e.id[0] === k)).map(k => ({ k: 'g' + k, n: IX.gm[k][1], d: GN[k], xp: MINIXP, ids: GX.filter(e => e.id[0] === k && !(k === 'D' && +e.id.slice(1) > 12)).map(e => e.id) })))
   /* 8 phim 2 phút là một bộ riêng: bộ 12 phim giữ nguyên đích cũ cho em đang làm dở */
-  .concat([{ k: 'gD2', n: 'Phim 2 phút', d: '8 phim lồng tiếng dài 2 phút', xp: MINIXP, ids: GX.filter(e => e.id[0] === 'D' && +e.id.slice(1) > 12).map(e => e.id) }]);
+  .concat([{ k: 'gD2', n: 'Phim 2 phút', d: '8 phim lồng tiếng dài 2 phút', xp: MINIXP, ids: GX.filter(e => e.id[0] === 'D' && +e.id.slice(1) > 12).map(e => e.id) }]).filter(a => a.ids.length);
 const SKILL = IX.skill.map(a => ({ k: a[0], n: a[1], d: a[2], ys: a[3], xp: a[4], ids: ids(e => a[3].includes(e.y)) }));
 /* việc làm ngay trong phòng 3D: mỗi việc một lần mỗi ngày */
 const ROOM = [['c1', 'Bài trên bảng', 'Trả lời hết các câu của bài trên bảng', 'les'], ['c2', 'Câu đố ở cây thông', 'Trả lời đúng 1 câu đố Giáng sinh', 'san'], ['c3', 'Nấu một món', 'Phòng Food: nấu xong 1 món với bếp trưởng', 'cook'], ['c4', 'Nói một câu', 'Phòng Food: trả lời 1 câu Speaking', 'speak'], ['c5', 'Đi chợ', 'Phòng Food: tìm đủ 5 món bếp trưởng nhờ', 'find']];
