@@ -1,0 +1,171 @@
+# Câu thu riêng cho các trò ngữ điệu chơi mãi. Z: cùng câu, nhấn chữ khác thì ý khác (số thứ tự chữ:ý). Y: chữ nhấn nằm trong *…*. T: r câu hỏi có/không, f câu hỏi Wh
+Z|1|I bought two red apples.|0:My sister didn't buy them.;2:I didn't buy three.;3:They aren't green.
+Z|1|Tom is late again.|0:It isn't Anna who is late.;2:He isn't early.;3:He was late yesterday, too.
+Z|1|This is my new phone.|2:It isn't yours.;3:It isn't my old one.;0:The other phone isn't mine.
+Z|1|She walks to school.|0:Her brother goes by bus.;1:She doesn't take the bus.;3:She doesn't walk to work.
+Z|1|We can meet on Friday.|0:Nobody else can meet.;1:You're wrong, it is possible.;4:We can't meet on Monday.
+Z|1|My dad cooked the fish.|1:My mum didn't cook it.;2:He didn't buy it ready to eat.;4:He didn't cook the rice.
+Z|1|The small cat is hungry.|1:The big one isn't.;2:The small dog isn't.;4:It isn't tired.
+Z|1|I left my bag upstairs.|0:Nobody took it there but me.;2:I didn't take your bag.;4:It isn't downstairs.
+Z|2|The meeting starts at nine.|1:The party starts later.;2:It doesn't end at nine.;4:It doesn't start at ten.
+Z|2|I thought you liked coffee.|0:Everyone else knew you didn't.;1:I was wrong about that.;4:I know you like tea.
+Z|2|He didn't break the window.|0:Someone else broke it.;2:He only opened it.;4:He broke the door.
+Z|2|Our flight leaves this evening.|0:Your flight is a different one.;1:The train leaves tomorrow.;4:It doesn't leave this morning.
+Z|2|She offered to pay for lunch.|0:Nobody else offered.;1:In the end, she didn't pay.;5:She won't pay for dinner.
+Z|2|You can borrow my car tomorrow.|1:You can't keep it.;3:You can't take my bike.;4:You can't have it today.
+Z|2|The hotel was cheap in winter.|1:The restaurant wasn't.;2:You're wrong, it wasn't expensive.;5:It was expensive in summer.
+Z|2|I asked for a table outside.|0:My friend didn't ask.;4:I didn't ask for a room.;5:This table is inside.
+Z|3|The report was mostly accurate.|1:The interview wasn't.;3:A few parts were wrong.;4:It wasn't interesting, though.
+Z|3|She seldom complains about work.|0:Her colleagues complain a lot.;1:It has happened, but not often.;4:She complains about traffic.
+Z|3|We could reduce the cost slightly.|1:We haven't decided to do it.;2:We can't remove it completely.;5:We can't reduce it by much.
+Z|3|He claimed the data was reliable.|0:The other researchers didn't say so.;1:I'm not sure I believe him.;5:He admitted it wasn't complete.
+Z|3|The council approved the original plan.|1:The residents didn't approve it.;2:They could have rejected it.;4:They didn't approve the revised one.
+Z|3|I expected a detailed answer.|0:Perhaps you didn't.;1:I didn't actually get one.;3:That answer was far too short.
+Z|3|Some experts support the theory.|0:Many of them don't.;1:The public isn't so sure.;2:Others strongly oppose it.
+Z|3|The factory promised to recycle waste.|1:The government didn't.;2:We haven't seen it happen yet.;4:They won't simply burn it.
+Z|4|The minister apparently resigned yesterday.|1:The mayor is still in office.;2:Nobody has confirmed it.;4:I thought it was last week.
+Z|4|Her argument was superficially convincing.|1:Her evidence was weak.;3:It falls apart when you examine it.;4:It wasn't boring, at least.
+Z|4|They grudgingly accepted our proposal.|0:We never accepted theirs.;1:They were far from happy about it.;4:They refused our invitation.
+Z|4|The evidence merely suggests a link.|1:The witnesses claim more than that.;2:It doesn't prove one.;5:It says nothing about a cause.
+Z|4|I would hesitate to call it progress.|0:Others call it that quite happily.;2:I haven't refused, but I'm doubtful.;6:It's change, certainly.
+Z|4|She tactfully declined the invitation.|1:She could have been rude about it.;2:She didn't accept it.;4:She did take the job.
+Z|4|The policy inadvertently harmed farmers.|1:The drought did even more damage.;2:Nobody intended it to.;4:Traders did rather well.
+Z|4|His memoir is remarkably candid.|1:His interviews never were.;3:I hadn't expected so much honesty.;4:It isn't well written, though.
+Y|1|I'm *hungry*.|1
+Y|1|Where is my *bag*?|1
+Y|1|She has a *red* bike.|1
+Y|1|It's *raining* again.|1
+Y|1|Can I have some *water*?|1
+Y|1|He's my *brother*.|1
+Y|1|I *love* this song.|1
+Y|1|The shop is *closed*.|1
+Y|1|We need *four* tickets.|1
+Y|1|Look at that *dog*!|1
+Y|1|I can't find my *keys*.|1
+Y|1|That's a *terrible* idea.|1
+Y|1|My mum is a *nurse*.|1
+Y|1|Please close the *door*.|1
+Y|1|I'll call you *tomorrow*.|1
+Y|1|There's a *spider* in my shoe.|1
+Y|1|This soup is too *salty*.|1
+Y|1|He lives near the *river*.|1
+Y|2|I've never been so *embarrassed*.|1
+Y|2|We should *share* the bill.|1
+Y|2|The *second* half was much better.|1
+Y|2|You've *already* told me that.|1
+Y|2|I'm looking for something *cheaper*.|1
+Y|2|It's *much* colder than yesterday.|1
+Y|2|The train was *cancelled*.|1
+Y|2|She speaks *three* languages.|1
+Y|2|I'd rather *walk*, thanks.|1
+Y|2|The *kitchen* is fine, but the *bathroom* is tiny.|2
+Y|2|I ordered *chicken*, not *fish*.|2
+Y|2|He's not *lazy*, he's *tired*.|2
+Y|2|Turn *left*, not *right*.|2
+Y|2|It's not *cheap*, but it's *worth* it.|2
+Y|2|I *wanted* to come, but I was *ill*.|2
+Y|2|*Mornings* are quiet, *evenings* are not.|2
+Y|3|The results were *entirely* unexpected.|1
+Y|3|It's a question of *priorities*.|1
+Y|3|We *underestimated* the cost.|1
+Y|3|Nobody *consulted* the residents.|1
+Y|3|That's *precisely* my point.|1
+Y|3|The river has *shrunk* considerably.|1
+Y|3|She was *reluctant* to comment.|1
+Y|3|There's no *evidence* for that.|1
+Y|3|The *north* is wealthy, the *south* is not.|2
+Y|3|They need *funding*, not *advice*.|2
+Y|3|It was *legal*, but was it *fair*?|2
+Y|3|*Prices* rose while *wages* fell.|2
+Y|3|He *designed* it, but she *built* it.|2
+Y|3|The *method* is sound, the *data* isn't.|2
+Y|3|It's *possible*, but hardly *likely*.|2
+Y|3|*Children* adapt faster than *adults*.|2
+Y|4|The consequences were *devastating*.|1
+Y|4|I find his logic rather *dubious*.|1
+Y|4|It's an *inherently* risky business.|1
+Y|4|Her silence was *conspicuous*.|1
+Y|4|They *flatly* denied it.|1
+Y|4|That remains to be *seen*.|1
+Y|4|The rules are deliberately *vague*.|1
+Y|4|It's *plausible*, but far from *proven*.|2
+Y|4|He was *eloquent*, yet utterly *wrong*.|2
+Y|4|*Critics* adored it, *audiences* did not.|2
+Y|4|They sought *justice*, not *revenge*.|2
+Y|4|The *intention* was noble, the *outcome* was not.|2
+Y|4|It's less a *solution* than a *truce*.|2
+Y|4|She was *frugal*, never *mean*.|2
+Y|4|It *alleviates* the pain, it doesn't *cure* it.|2
+Y|4|The *wealthy* hesitated, the *poor* gave.|2
+T|1|Are you hungry?|r
+T|1|Is this your umbrella?|r
+T|1|Do you like spicy food?|r
+T|1|Can I borrow your pen?|r
+T|1|Is the library open?|r
+T|1|Did you forget your key?|r
+T|1|Are you tired?|r
+T|1|Is it far from here?|r
+T|1|Do you want some water?|r
+T|1|Is your cousin at home?|r
+T|1|Can you repeat that?|r
+T|1|Is the platform crowded?|r
+T|1|Where is the kitchen?|f
+T|1|What time does it close?|f
+T|1|Who is your teacher?|f
+T|1|Why are you late?|f
+T|1|How much is this?|f
+T|1|When is your birthday?|f
+T|2|Is the course available online?|r
+T|2|Have you made an appointment?|r
+T|2|Did they replace the equipment?|r
+T|2|Is the area safe at night?|r
+T|2|Would you recommend this place?|r
+T|2|Can you afford the rent?|r
+T|2|Are the facilities free?|r
+T|2|Do you commute every day?|r
+T|2|Has the population increased?|r
+T|2|Is it worth the effort?|r
+T|2|Did you recognise him?|r
+T|2|Are you good at organising?|r
+T|2|What causes the traffic?|f
+T|2|Why did you change jobs?|f
+T|2|How do you avoid stress?|f
+T|2|Who organised the event?|f
+T|2|Where do volunteers meet?|f
+T|2|What are the benefits?|f
+T|3|Is the evidence sufficient?|r
+T|3|Did the policy have adverse effects?|r
+T|3|Are the consequences inevitable?|r
+T|3|Would you tolerate that?|r
+T|3|Is the species vulnerable?|r
+T|3|Has the initiative been profitable?|r
+T|3|Are the results consistent?|r
+T|3|Did the council allocate any funds?|r
+T|3|Is attendance compulsory?|r
+T|3|Could they postpone the launch?|r
+T|3|Were the instructions ambiguous?|r
+T|3|Is the infrastructure adequate?|r
+T|3|What triggered the decline?|f
+T|3|Why is the subject controversial?|f
+T|3|Who funded the research?|f
+T|3|How did they overcome it?|f
+T|3|Where did the assumption come from?|f
+T|3|What are the drawbacks?|f
+T|4|Is the theory plausible?|r
+T|4|Were the side effects negligible?|r
+T|4|Is the discrepancy significant?|r
+T|4|Did the scandal undermine his authority?|r
+T|4|Are the penalties too stringent?|r
+T|4|Is that conclusion warranted?|r
+T|4|Would subsidies alleviate the problem?|r
+T|4|Has the practice become obsolete?|r
+T|4|Was the committee impartial?|r
+T|4|Is their optimism justified?|r
+T|4|Did the drought exacerbate the shortage?|r
+T|4|Are the two accounts reconcilable?|r
+T|4|What precipitated the crisis?|f
+T|4|Why was the warning disregarded?|f
+T|4|Who stands to benefit?|f
+T|4|How prevalent is the disorder?|f
+T|4|What are the ramifications?|f
+T|4|Where does the burden fall?|f
