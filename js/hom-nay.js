@@ -117,11 +117,11 @@ function panel(P){
 function cheer(){ try{ window.I8_SND && I8_SND.sfx && I8_SND.sfx('unlock'); }catch(e){} try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){} var c = el('canvas'), x = c.getContext('2d'), W = c.width = innerWidth, Hh = c.height = innerHeight, C = ['#ffc53d', '#ff7a5c', '#35b39a', '#8a6fe0', '#4a90d9'], P = [], t0 = performance.now(); c.style.cssText = 'position:fixed;inset:0;z-index:2147483600;pointer-events:none'; for(var i = 0; i < 130; i++) P.push([Math.random() * W, -Math.random() * Hh * .6, (Math.random() - .5) * 90, 190 + Math.random() * 240, Math.random() * 7, C[i % 5], 6 + Math.random() * 7]); B.appendChild(c); (function f(t){ var s = (t - t0) / 1000; x.clearRect(0, 0, W, Hh); P.forEach(function(p){ x.save(); x.translate(p[0] + p[2] * s, p[1] + p[3] * s); x.rotate(p[4] + s * 4); x.fillStyle = p[5]; x.fillRect(-p[6] / 2, -p[6] / 3, p[6], p[6] * .66); x.restore(); }); if(s < 4.200) requestAnimationFrame(f); else c.remove(); })(t0); }
 
 /* ================= Đặt ở góc nào ================= */
-/* sảnh 3D và Trường học: góc trên bên trái, thay ô việc cũ. Trang phẳng: góc dưới bên phải. Trong các phòng chơi thì ẩn cho khỏi vướng */
+/* sảnh 3D và Trường học: góc trên bên trái, thay ô việc cũ. Trang bài tập và bản nhẹ: góc dưới bên phải. Trong các phòng chơi thì ẩn cho khỏi vướng */
 function rm(){ try{ return C3D.inst.dbg.rm; }catch(e){ return null; } }
 function busy(){ return B.classList.contains('rv-focus') || H.classList.contains('kho-on') || document.querySelector('.gate,.wu-ov:not([hidden]),.exam-on,.w3-ov') || (window.I8_GATE && I8_GATE.isOpen && I8_GATE.isOpen()); }
 function place(){
-  var in3 = H.classList.contains('w3') && !H.classList.contains('w3-scr'), r = rm(), hub = in3 && (r === 5 || r === 16), show = !busy() && (in3 ? hub && !!document.getElementById('c3dHost') : !H.classList.contains('w3') || H.classList.contains('w3-scr')); pill.hidden = !show; pill.classList.toggle('hub', in3); pill.classList.toggle('flat', !in3);
+  var lt = H.classList.contains('w3-hubon'), in3 = !lt && H.classList.contains('w3') && !H.classList.contains('w3-scr'), r = rm(), hub = in3 && (r === 5 || r === 16), show = !busy() && (in3 ? hub && !!document.getElementById('c3dHost') : true); pill.hidden = !show; pill.classList.toggle('hub', in3); pill.classList.toggle('flat', !in3);
   var h = document.getElementById('c3dHost'), g = h && h.shadowRoot && h.shadowRoot.getElementById('goal'); if(g){ var v = hub ? 'none' : ''; if(g.style.display !== v) g.style.display = v; }
 }
 /* lần đầu mở web trong ngày: tự mở bảng cho học sinh thấy ngay */

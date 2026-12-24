@@ -100,7 +100,7 @@
   function go3d(){ var w = want; if(!w || !inst || !inst.play) return; want = null; inst.play(w.id, w.back); }
   window.addEventListener('i8:play3d', function(e){ play3d(e.detail.id); });
   function open(){
-    document.body.classList.remove('dsb-open');
+    document.body.classList.remove('dsb-open'); if(window.I8_WORLD && I8_WORLD.no3()){ if(location.hash !== '#room') location.hash = '#room'; return; } /* bản nhẹ: js/world-boot.js lo màn hình chính */
     if(location.hash !== '#room'){ location.hash = '#room'; return; }
     if(inst){ document.documentElement.classList.add('c3d-on'); inst.show(); go3d(); return; }
     if(busy) return; busy = true; wait0.hidden = false;
@@ -113,12 +113,12 @@
       inst = window.C3D.open({ demo: !!window.I8_XEMTHU, /* chỉ ở bản xem thử: hai máy cùng tài khoản thấy nhau */ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
-        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), talk: talkKit(), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
+        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), talk: talkKit(), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
       go3d();
-    }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); var w = window.I8_WORLD; if(w) w.fail(); alertBox(w ? 'Máy chưa mở được thế giới 3D nên dùng trang web kiểu cũ nhé. Muốn thử lại thì bấm "3D world".' : 'Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
+    }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); var w = window.I8_WORLD; if(w) w.fail(); alertBox(w ? 'Máy chưa mở được thế giới 3D nên vào bản nhẹ nhé. Muốn thử lại thì bấm "Thử lại 3D".' : 'Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
   }
   /* gửi ảnh chân dung nhỏ của em (khoảng 5 KB) để bảng xếp hạng hiện đúng mặt; chỉ gửi khi em đổi đồ hoặc đổi mặt */
   function portrait(au, c, s){

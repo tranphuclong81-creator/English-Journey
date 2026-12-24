@@ -1,18 +1,15 @@
 /* ---------- Thế giới 3D: cả trang web là một thế giới, mỗi mục là một nơi để tới ----------
    Mở web là qua cổng chọn khu (js/gate.js) rồi vào thẳng đây; ba khu chung một sảnh, bài của Communication và Lớp 9 lấy ở js/world-tracks.js.
-   Ngoại lệ, trang chạy như cũ: máy không có WebGL; địa chỉ có ?web.
-   Em bấm "Trang web kiểu cũ" thì máy nhớ lựa chọn đó, muốn quay lại thì bấm tab "3D world" (tên tab đặt ở js/focus-ui.js).
+   Trang web kiểu cũ (thanh bên, hàng tab) đã thôi dùng từ 25/12/2026: không còn lối nào vào. Mã của nó vẫn nằm trong kho, vì các trang bài tập mở từ thế giới 3D dùng chung.
+   Máy không có WebGL, 3D hỏng giữa chừng hoặc mạng quá chậm thì dùng bản nhẹ: một màn hình bốn tòa nhà (hub), bấm là mở đúng trang bài đó.
    Tệp này nối thế giới với dữ liệu thật của trang: sổ từ, tuần học, và các trang có sẵn (mở ra thành màn hình phẳng ngay trước cảnh 3D). */
 (function(){
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function put(k, v){ try{ if(v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
   function gl(){ try{ var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), x = g && g.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); return !!g; }catch(e){ return false; } }
-  var force = /[?&]world\b/.test(location.search), FLAT = 'i8-flat';
-  var GATE = window.I8_GATE, TRK = window.I8_TRACKS || {}, entry = window.I8_ENTRY !== undefined ? window.I8_ENTRY : (location.hash || '').slice(1);
-  /* đang ở trang phẳng mà bấm công tắc khu thì cổng cũng nhớ khu đó */
-  if(GATE && window.I8_ZONE) window.addEventListener('i8:zone', function(){ if(!window.I8_WORLD || off) GATE.set(I8_ZONE.get()); });
-  if(/[?&]web\b/.test(location.search) || !gl()) return;
-  var H = document.documentElement, B = document.body, KEY = 'i8-world-lite', off = !force && get(FLAT) === '1';
+    var GATE = window.I8_GATE, TRK = window.I8_TRACKS || {}, entry = window.I8_ENTRY !== undefined ? window.I8_ENTRY : (location.hash || '').slice(1);
+  /* no3: máy này đang dùng bản nhẹ. ?nhe để thử bản nhẹ trên máy có 3D. Lựa chọn "trang kiểu cũ" từng lưu trên máy thì bỏ đi */
+  var H = document.documentElement, B = document.body, KEY = 'i8-world-lite', GL = gl(), no3 = !GL || /[?&]nhe\b/.test(location.search); put('i8-flat', null);
   function $(i){ return document.getElementById(i); }
   function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
   function pad(n){ return String(n).padStart(2, '0'); }
@@ -41,21 +38,39 @@
   function name(h){ var m = /^g[t9]\/week-(\d+)/.exec(h), t = TRK[h.slice(0, 2)]; if(t) return m ? t.name + ', tuần ' + m[1] : /class/.test(h) ? 'Bài của học sinh' : t.name; m = /^week-(\d+)/.exec(h); return m ? 'Tuần ' + m[1] : NAME[h.split('/')[0]] || 'Lộ trình'; }
   var was = false, w0 = document.querySelector('.c3d-wait'); function emit(k, x){ W.on.forEach(function(f){ f(k, x); }); }
   function route(){
-    if(off){ if(location.hash !== '#room') return; off = false; put(FLAT, null); H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); if(w0 && !up()) w0.hidden = false; slow(); }
     var h = (location.hash || '').slice(1), flat = h !== 'room'; if(was && !flat) setTimeout(emit, 60, 'back'); was = flat; H.classList.toggle('w3-scr', flat); clockAt(); if(flat) ttl.textContent = name(h); B.classList.remove('dsb-open');
     /* về lại sảnh thì trang trở về đúng khu em chọn ở cổng, dù vừa ghé trang của khu khác */
     if(!flat && GATE && window.I8_ZONE) I8_ZONE.set(GATE.id());
-    var host = $('c3dHost'); if(!host) return; host.style.zIndex = flat ? '-1' : '2147482000'; if(flat) host.style.display = ''; var wr = host.shadowRoot.getElementById('wrap'); if(wr) wr.classList.toggle('bk', flat);
+    if(no3) hub(!flat); var host = $('c3dHost'); if(!host) return; host.style.zIndex = flat ? '-1' : '2147482000'; if(flat) host.style.display = ''; var wr = host.shadowRoot.getElementById('wrap'); if(wr) wr.classList.toggle('bk', flat);
   }
   window.addEventListener('hashchange', route);
-  /* rời thế giới 3D, về trang thường ngay tại chỗ (không tải lại trang) */
-  function clockAt(){ var c = window.I8_CLOCKEL, p = off ? B : bar; if(c && c.parentNode !== p){ if(off) B.appendChild(c); else bar.insertBefore(c, ttl); } }
-  function stop(h){ off = true; was = false; clockAt(); if(ov) ov.shut(); H.classList.remove('w3', 'w3-scr', 'w3-lite', 'c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; location.hash = h; window.scrollTo(0, 0); }
+  function clockAt(){ var c = window.I8_CLOCKEL; if(c && c.parentNode !== bar) bar.insertBefore(c, ttl); }
+  /* chuyển sang bản nhẹ ngay tại chỗ (không tải lại trang) */
+  function light(){ no3 = true; if(ov) ov.shut(); clearInterval(slowT); esc.hidden = true; H.classList.remove('c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; back.lastChild.textContent = 'Về trang chính'; if(location.hash === '#room') route(); else location.hash = '#room'; window.scrollTo(0, 0); }
+  function again(){ no3 = false; hub(false); back.lastChild.textContent = 'Về thế giới 3D'; if(w0 && !up()) w0.hidden = false; slow(); route(); try{ window.dispatchEvent(new Event('hashchange')); }catch(e){} }
   function tap(c){ setTimeout(function(){ var b = document.querySelector(c); if(b) b.click(); }, 30); }
-  /* mạng chậm hoặc máy yếu: chờ 12 giây chưa vào được thì đưa sẵn lối về trang thường */
-  var esc = el('button', 'w3-esc', 'Lâu quá? Mở trang web kiểu cũ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', function(){ esc.hidden = true; stop(home()); });
+  /* mạng chậm hoặc máy yếu: chờ 12 giây chưa vào được thì đưa sẵn lối sang bản nhẹ */
+  var esc = el('button', 'w3-esc', 'Lâu quá? Vào bản nhẹ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', light);
   function up(){ var h = $('c3dHost'); return !!(window.C3D && C3D.inst && h && !h.shadowRoot.getElementById('load')); }
-  function slow(){ clearInterval(slowT); var n = 0; slowT = setInterval(function(){ if(off || up()){ clearInterval(slowT); esc.hidden = true; return; } if(location.hash === '#room' && ++n >= 12) esc.hidden = false; }, 1000); }
+  function slow(){ clearInterval(slowT); var n = 0; slowT = setInterval(function(){ if(no3 || up()){ clearInterval(slowT); esc.hidden = true; return; } if(location.hash === '#room' && ++n >= 12) esc.hidden = false; }, 1000); }
+
+  /* ---- bản nhẹ: bốn tòa nhà trên một màn hình, cùng danh sách với đảo 3D (nav) ---- */
+  var hb = null, HG = {
+    week: function(){ location.hash = home(); }, voc: function(){ W.page('words'); }, prac: function(){ if(window.I8_KHO) I8_KHO.list('R'); }, lib: function(){ W.page('docs'); },
+    letter: function(){ if(window.I8_THU) I8_THU.open(); }, fix: function(){ tap('.fb-bell'); }, score: function(){ W.page(owner ? 'class' : 'achievements'); }, badge: function(){ W.page('achievements'); }, fame: function(){ if(window.I8_HALL) I8_HALL.open('wall'); }, his: function(){ W.page('speakcheck'); }
+  };
+  function svg(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  function hub(on){
+    H.classList.toggle('w3-hubon', on); if(!on){ if(hb) hb.hidden = true; return; }
+    if(!hb){ hb = el('div', 'w3-hub'); hb.setAttribute('role', 'main'); hb.setAttribute('data-ugc', '1'); B.appendChild(hb); } hb.hidden = false; hb.textContent = ''; var N = nav(), gone = [], g = el('div', 'hb-g');
+    var h = el('div', 'hb-h'); h.appendChild(el('h1', '', window.I8_MYNAME && !owner ? 'Chào ' + I8_MYNAME + ', em học gì?' : 'Em muốn đi đâu?')); if(GATE){ var z = el('button', 'hb-z', 'Đổi khu: ' + GATE.name()); z.type = 'button'; z.addEventListener('click', W.gate); h.appendChild(z); } hb.appendChild(h);
+    N.places.forEach(function(p){
+      var L = (p.l || p.t1.l.concat(p.t2.l)).filter(function(q){ if(HG[q.k]) return true; gone.push(q.n); return false; }); if(!L.length) return;
+      var c = el('section', 'hb-c'), t = el('h2'); c.style.setProperty('--c', p.c); t.innerHTML = svg(p.ic); t.appendChild(document.createTextNode(p.n)); c.appendChild(t);
+      L.forEach(function(q){ var b = el('button', 'hb-b'), x = el('span'); b.type = 'button'; b.innerHTML = svg(q.ic); x.appendChild(el('b', '', q.n)); if(q.s) x.appendChild(el('small', '', q.s)); b.appendChild(x); if(q.due) b.appendChild(el('em', '', q.due)); b.addEventListener('click', HG[q.k]); c.appendChild(b); }); g.appendChild(c);
+    }); hb.appendChild(g);
+    var f = el('p', 'hb-f', 'Đây là bản nhẹ cho máy chưa mở được thế giới 3D. Cần 3D mới vào được: ' + gone.join(', ') + '.'); if(GL){ var r = el('button', 'hb-r', 'Thử lại 3D'); r.type = 'button'; r.addEventListener('click', again); f.appendChild(r); } hb.appendChild(f);
+  }
 
   /* ---- 4 trò ôn tự do: mang khung trò chơi có sẵn ra trước cảnh 3D ---- */
   var ov = null;
@@ -113,13 +128,13 @@
 
   /* em đang làm gì, để bạn cùng lớp nhìn thấy (mã, xem DO trong class3d.js) */
   function doing(){
-    if(off) return ''; if(B.classList.contains('rv-focus')) return 'voc'; if(ov) return 'game'; var p = panel(); if(p && !p.hidden) return 'word'; if(window.I8_KHO && I8_KHO.isOpen && I8_KHO.isOpen()) return 'kho';
+    if(B.classList.contains('rv-focus')) return 'voc'; if(ov) return 'game'; var p = panel(); if(p && !p.hidden) return 'word'; if(window.I8_KHO && I8_KHO.isOpen && I8_KHO.isOpen()) return 'kho';
     var h = (location.hash || '').slice(1).split('/')[0]; if(!h || h === 'room') return ''; if(/^week-|^g[t9]$/.test(h)) return 'wk';
     if(h === 'practice'){ var t = document.querySelector('.pr-skill .on[data-sk]'); return { r: 'rd', l: 'ls', w: 'wr', s: 'sp' }[t && t.dataset.sk] || 'web'; }
     return { docs: 'doc', achievements: 'mine', words: 'voc' }[h] || 'web';
   }
   /* mở một trang thì em vẫn đứng nguyên chỗ cũ trong thế giới, bạn khác thấy em đang làm bài */
-  function here(){ var i = window.C3D && C3D.inst, s = !off && i && i.here && i.here(); return s || null; }
+  function here(){ var i = window.C3D && C3D.inst, s = !no3 && i && i.here && i.here(); return s || null; }
 
   /* ================= Bốn nơi lớn trên đảo, mỗi nơi đúng một việc =================
      Trường học (tầng 1 học, tầng 2 chơi mà học), Hải đăng (nói với Thầy), Cửa hàng (mua sắm), Phòng của em (xem mình tới đâu).
@@ -171,9 +186,8 @@
     prog: function(n){ try{ var t = trk(); if(t) return n <= t.max() ? t.prog(n) : null; var w = window.I8_WEEKDATA && I8_WEEKDATA(n); if(!w) return null; var s = w.stat, d = s.done.length, k = s.tk.length; if(s.hasV){ k++; if(s.vSub) d++; } return { d: d, n: k }; }catch(e){ return null; } },
     today: function(){ var t = today(); return words().filter(function(d){ return String(d.at || '').slice(0, 10) === t || (d.at && new Date(d.at).toDateString() === new Date().toDateString()); }).length; },
     once: function(k){ try{ if(localStorage.getItem('i8-world-' + k)) return false; localStorage.setItem('i8-world-' + k, '1'); }catch(e){} return true; },
-    exit: function(){ put(FLAT, '1'); stop(home()); },
-    /* 3D hỏng giữa chừng: lần này dùng trang thường, lần sau mở web vẫn thử lại */
-    fail: function(){ esc.hidden = true; stop(home()); W.landed(); },
+    /* 3D hỏng giữa chừng: lần này dùng bản nhẹ, lần sau mở web vẫn thử lại */
+    no3: function(){ return no3; }, fail: function(){ light(); W.landed(); },
     page: function(h){ location.hash = '#' + h; }, word: word, free: free, fixed: function(){ tap('.fb-bell'); },
     review: function(){ var b = $('rvStart'); if(b && !b.disabled){ b.click(); return true; } return false; },
     menu: function(){
@@ -190,7 +204,7 @@
   if(GATE){
     GATE.on(function(){ emit('track'); });
     GATE.enter = function(id, o){
-      if(window.I8_ZONE) I8_ZONE.set(id); if(off){ location.hash = home(); window.scrollTo(0, 0); return Promise.resolve(); }
+      if(window.I8_ZONE) I8_ZONE.set(id); if(no3){ if(location.hash === '#room') route(); else location.hash = '#room'; window.scrollTo(0, 0); return Promise.resolve(); }
       var i = window.C3D && C3D.inst; if(location.hash !== '#room') location.hash = '#room'; if(o && o.again && o.changed && i && i.go) setTimeout(function(){ i.go(5); }, 0);
       return Promise.race([new Promise(function(ok){ if(!land) ok(); else land.push(ok); }), new Promise(function(ok){ setTimeout(ok, 12000); })]);
     };
@@ -212,11 +226,16 @@
   + '.w3-bar>*{pointer-events:auto}.w3-bar button{display:flex;align-items:center;gap:7px;min-height:48px;border:0;border-radius:18px;padding:6px 18px 6px 12px;font:inherit;font-weight:800;color:#2b2440;background:#fffaf0;box-shadow:0 4px 0 #2b244030;cursor:pointer}.w3-bar button:active{transform:translateY(2px);box-shadow:0 2px 0 #2b244030}.w3-bar button:focus-visible{outline:3px solid #2b2440;outline-offset:2px}'
   + '.w3-bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.w3-bar .w3-add{background:#ffc53d;margin-left:auto}.w3-ttl{background:#fffaf0;border-radius:18px;padding:12px 18px;box-shadow:0 4px 0 #2b244030}'
   + 'html.c3d-on body>.vs-panel,html.c3d-on body>#rv{z-index:2147483200!important}.w3-ov{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;padding:14px;background:#16263c66}html.w3-scr .vs-panel{top:72px;z-index:95}'
+  + 'html.w3-hubon,html.w3-hubon body{overflow:hidden!important}.w3-hub{position:fixed;inset:0;z-index:2147481000;overflow:auto;padding:clamp(18px,4vh,44px) clamp(14px,4vw,56px) 96px;background:linear-gradient(#8fd6f2,#c9ecf5 42%,#e8f6df);color:#2b2440;font:600 17px/1.35 "Baloo 2",system-ui,sans-serif}.w3-hub[hidden]{display:none}'
+  + '.hb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;max-width:1180px;margin:0 auto 18px}.hb-h h1{margin:0;font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.01em}.hb-z,.hb-r{min-height:48px;border:0;border-radius:18px;padding:6px 20px;font:inherit;font-weight:800;color:#2b2440;background:#ffc53d;box-shadow:0 4px 0 #2b244030;cursor:pointer}'
+  + '.hb-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr));gap:16px;max-width:1180px;margin:0 auto;align-items:start}.hb-c{display:grid;gap:8px;padding:14px;border-radius:26px;background:#fffaf0;border-top:10px solid var(--c);box-shadow:0 8px 0 #1b244026}.hb-c h2{display:flex;align-items:center;gap:10px;margin:2px 4px 4px;font-size:24px;font-weight:800;line-height:1.1;color:#2b2440}'
+  + '.w3-hub svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}.hb-b{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;border:0;border-radius:18px;padding:8px 14px;font:inherit;text-align:left;color:#2b2440;background:color-mix(in srgb,var(--c) 16%,#fffaf0);cursor:pointer}.hb-b span{min-width:0;flex:1}.hb-b b{display:block;font-size:19px;font-weight:800;line-height:1.15}.hb-b small{display:block;font-size:15px;font-weight:600;color:#574f6e}.hb-b em{font-style:normal;font-weight:800;min-width:30px;border-radius:12px;padding:3px 8px;text-align:center;background:#c8322a;color:#fff}'
+  + '.hb-b:active,.hb-z:active,.hb-r:active{transform:translateY(2px)}@media(hover:hover){.hb-b:hover{background:color-mix(in srgb,var(--c) 30%,#fffaf0)}}.w3-hub button:focus-visible{outline:3px solid #2b2440;outline-offset:2px}.hb-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;max-width:1180px;margin:18px auto 0;font-size:16px;color:#3f3a58}'
+  + 'html.w3-hubon .fb-toast,html.w3-hubon .fb-panel{z-index:2147483200!important}html.w3-hubon .fb-bell,html.w3-hubon .nt-btn{z-index:0!important}'
   + '.w3-card{width:min(760px,100%);max-height:calc(100vh - 28px);overflow-y:auto;border-radius:26px;background:var(--surface,#fff);box-shadow:0 10px 0 #1b244040}.w3-card .gm-box{margin:0!important;border-radius:26px!important}'
   + 'html.c3d-on body.rv-focus #rv{inset:0!important;margin:auto!important;width:min(780px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 28px);padding:20px clamp(16px,4vw,40px) 26px!important;border-radius:26px!important;box-shadow:0 10px 0 #1b244040,0 0 0 200vmax #16263c66}'
   + '@media(max-width:640px){.w3-bar .w3-ttl{display:none}html.w3-scr body>.wrap,html.w3-scr body.dash>.wrap{margin:70px 0 0!important;border-radius:24px 24px 0 0;padding-inline:12px!important}}';
   document.head.appendChild(st);
-  clockAt(); if(off) return;
-  H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); slow();
+  clockAt(); H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); if(no3){ back.lastChild.textContent = 'Về trang chính'; if(w0) w0.hidden = true; } else slow();
   if(!entry || entry === 'world' || !location.hash) location.hash = '#room'; else route();
 })();
