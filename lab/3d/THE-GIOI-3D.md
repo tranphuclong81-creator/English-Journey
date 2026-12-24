@@ -14,6 +14,8 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 | 11 | Hải đăng (gửi thư, tâm sự cho thầy) | `js/class3d-beacon.js`, `js/letters.js` |
 | 12 | Phố nói chuyện (khu Communication) | `js/class3d-street.js`, `js/talk-data.js` |
 | 13 | Góc Lớp 9 | `js/class3d-nine.js` |
+| 14 | Nhà hàng (chỉ ở thế giới Communication) | `js/class3d-cafe.js`, `js/cafe-data.js` |
+| 15 | Phòng Food mức A2 (chỉ ở thế giới Communication) | `js/class3d-food-a2.js` |
 
 - `js/world-boot.js` nối thế giới với dữ liệu thật của trang. Các trang có sẵn mở ra thành màn hình phẳng trước cảnh 3D.
 - Trang chạy như cũ khi: đang ở khu Lớp 9 hoặc Communication, máy không có WebGL, địa chỉ có `?web`, hoặc em đã chọn "Trang web kiểu cũ" (nhớ ở `localStorage` `i8-flat`). Quay lại bằng tab "3D world".
@@ -35,7 +37,7 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
 - **Đăng từng phần**: trong `index.html`, `gate.js` + `world-tracks.js` là cổng chọn khu (kèm phòng 12, 13), `letters.js` là Hải đăng, `pk-invite.js` là lời mời PK. Bỏ dòng nào thì sảnh tự ẩn phần đó.
 - **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 457) và 256 MiB (đang 254). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB) và nhạc nền (72 MB).
-- **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, rồi `writing_patch`, `world_patch`, `pals_patch`, `tracks_patch`, rồi eslint.
+- **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, các bản vá `*_patch.py`, dựng Phố nói chuyện, rồi **`lab/cafe/khu_patch.py`** (phần Communication là thế giới riêng, nằm trong `class3d.js`, `class3d-food.js`, `class3d-film.js`), cuối cùng là eslint. Đừng sửa tay ba tệp này trong `js/`: lần dựng sau sẽ mất. Sửa thêm phần Communication thì thêm vào `khu_patch.py`.
 - **Bản xem thử**: `python3 lab/xem-thu/build.py <thư mục>` chép web, thêm `js/xem-thu.js` (thẻ "Xem thử" ở mép trái, chuyển qua lại giữa mắt học sinh và mắt thầy).
 - **Cảnh tuyết** ở `js/class3d-world.js`, tự tắt sau 10/1.
 
@@ -57,8 +59,9 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - `avatar5_patch.py` vá phần sống của nhân vật: dáng, điệu bộ, cảm xúc theo việc đang làm, tủ nhân vật, bảng biểu cảm (`#fmo`).
 - **Skin 45 đến 49**: `lab/3d/src/skin5.js` (đồ, hạt, kiểu nổ, chiêu), giá 3.000 XP ở `js/daily-tasks.js`, nhóm `dn`. Ảnh nhỏ `img/c3d-thumbs.webp`: 10 cột, 5 hàng.
 - Ảnh chân dung học sinh lưu ở `avt` có `v: 5`; ảnh cũ (mặt cũ) bị bỏ qua, máy của em tự chụp lại khi vào lớp.
-- Áp phích phim `img/play/D*.webp`, `img/gate/*`, `img/c3d-door.webp` vẫn vẽ nhân vật cũ.
-- Trên web lớp, `js/class3d-film.js` khác kho ba chỗ vì 8 phim 2 phút chưa đăng: `F2=[]`, chỗ treo áp phích, danh mục phim. Đăng lại tệp này thì phải giữ ba chỗ đó.
+- Ảnh có nhân vật đã vẽ lại hết bằng mặt mới: áp phích `img/play/D*.webp`, người gọi điện `img/play/N*.webp`, cổng `img/gate/who-*.webp`, cửa phòng `img/c3d-door.webp`, ảnh nhỏ `img/c3d-thumbs.webp`. Bộ vẽ nằm ở `lab/skin5/ve-anh` (đổi mặt hay tóc thì chạy lại). `N*f.webp` là dải mắt miệng, vị trí của nó nằm ở `fx` trong `js/play-data.js`.
+- Tóc: `fil5` là lớp lót dưới mái, `comb5` là lớp chải ngược của tóc cột, `cov()` ép tóc dưới mũ nhưng luôn nằm ngoài da đầu. `lab/skin5/ve-anh/hole.py` đếm lỗ nhìn xuyên qua tóc ở 96 góc.
+- Trên web lớp, `js/class3d-film.js` khác kho ba chỗ vì 8 phim 2 phút chưa đăng. Trước khi đăng, tạo bản đó bằng `python3 lab/3d/src/live_film.py js/class3d-film.js <tệp ra>`.
 
 ## Xem trận PK (24/12/2026)
 
