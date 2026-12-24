@@ -15,7 +15,7 @@ function sendAsk(a,s,m){if(!LNK||MCH&&MCH.st!=='play'||MCH&&!(D&&D.st==='end'))r
 const cap1=t=>t[0].toUpperCase()+t.slice(1);
 function drop(why){const m=MCH;MCH=null;nshut();if(m)tell(m.st==='ask'?null:{k:'no',id:m.id,to:m.peer,w:why||'no'});if(why&&m)K.note(why)}
 /* ---- nhận lời thách: hộp mời nằm ở js/pk-invite.js để hiện được ở mọi trang của web, bấm OK thì gọi vào đây ---- */
-function accept(o){if(D&&D.st!=='end'){tell(null);return false}const a=K.peers.get(o.peer);if(!a){K.note('Bạn vừa mời em đã rời lớp.');tell(null);return false}if(D)quitDuel(1);MCH={id:o.id,host:false,peer:a.peer,uid:a.uid,name:a.name,look:{...a.look},s:clamp(o.s|0,0,50),m:o.m,st:'yes',t:Date.now()};tell({k:'yes',id:o.id,to:a.peer,s:MCH.s});nbox('Đang vào trận với '+a.name,'');if(a.q)hear(a);return true}
+function accept(o){if(D&&D.see)quitDuel(1);WT=null;if(D&&D.st!=='end'){tell(null);return false}const a=K.peers.get(o.peer);if(!a){K.note('Bạn vừa mời em đã rời lớp.');tell(null);return false}if(D)quitDuel(1);MCH={id:o.id,host:false,peer:a.peer,uid:a.uid,name:a.name,look:{...a.look},s:clamp(o.s|0,0,50),m:o.m,st:'yes',t:Date.now()};tell({k:'yes',id:o.id,to:a.peer,s:MCH.s});nbox('Đang vào trận với '+a.name,'');if(a.q)hear(a);return true}
 /* hai bạn cùng lúc mời nhau: coi như đồng ý luôn, bạn có mã nhỏ hơn làm chủ trận */
 function asked(a){const q=a.q;if(!MCH||MCH.st!=='ask'||MCH.peer!==a.peer||q.id===MCH.id)return;const s=Math.min(MCH.s,q.s|0);if(String(LNK.my)<String(a.peer)){MCH.s=s;begin()}else{MCH={...MCH,id:q.id,host:false,s,m:q.m,st:'yes',t:Date.now()};tell({k:'yes',id:q.id,to:a.peer,s});nbox('Hai bạn cùng mời nhau','Đang vào trận…')}}
 /* ---- mỗi khi trạng thái của một bạn đổi ---- */
@@ -32,10 +32,12 @@ async function begin(){MCH.st='go';try{await prepare(()=>{})}catch(e){drop('Chư
 async function setup(){if(D)quitDuel(1);const m=MCH,me=()=>MCH===m,say=(r)=>m.host?{k:'go',id:m.id,to:m.peer,s:m.s,m:m.m,Q:m.Q,r}:{k:'in',id:m.id,to:m.peer,r};m.st='prep';m.t=Date.now();const d=nbox('Đang dựng võ đài','Đấu với '+m.name+', '+stakeTx(m.s)+'.',[['Hủy',()=>me()&&drop('Em đã hủy trận.')]]),p=el('p','pkvt','0%');d.insertBefore(p,d.lastChild);tell(say(0));
   try{await prepare(v=>p.textContent=Math.round(v*100)+'%');if(!me())return;{const B=PKD().q,L=m.Q.map(id=>B.find(q=>q.id===id)).filter(Boolean);if(L.length!==m.Q.length)throw new Error('pk-q');preImg(L);await Promise.all(needA(L).map(aload));if(!me())return}if(!(await K.toClass()))throw new Error('room');if(!me())return;m.st='hold';if(m.s&&pkA().hold)await pkA().hold(m.id,m.s,{u:m.uid,n:m.name});if(!me()){giveBack(m);return}m.held=true}catch(e){console.error(e);if(me())drop('Chưa vào trận được. Em kiểm tra mạng rồi thử lại nhé.');if(m.s)giveBack(m);return}
   m.st='ready';m.t=Date.now();p.textContent='Chờ '+m.name+'…';tell(say(1));goIf()}
-function goIf(){const m=MCH;if(!m||m.st!=='ready'||!m.opR)return;m.st='play';m.t=Date.now();m.mine=[];m.g=0;m.seen=Date.now();nshut();K.closePan();tell({k:'play',id:m.id,to:m.peer,r:1,g:0,A:[]});startDuel({me:{look:{...K.look},name:K.me.name},op:{look:m.look,name:m.name},stake:m.s,mode:m.m,fix:m.Q,net:m,from:calm?T3:0})}
+function goIf(){const m=MCH;if(!m||m.st!=='ready'||!m.opR)return;m.st='play';m.t=Date.now();m.mine=[];m.g=0;m.seen=Date.now();nshut();K.closePan();tell({k:'play',id:m.id,to:m.peer,r:1,g:0,A:[],...forSee(m)});startDuel({me:{look:{...K.look},name:K.me.name},op:{look:m.look,name:m.name},stake:m.s,mode:m.m,fix:m.Q,net:m,from:calm?T3:0})}
 function giveBack(m){if(m.s&&!m.paid&&pkA().done){m.paid=1;pkA().done(m.id,'d')}}
 /* ---- trong trận ---- */
-const netSend=()=>{const m=D&&D.o.net;if(m)tell({k:'play',id:m.id,to:m.peer,r:1,g:m.g?1:0,A:m.mine})};
+/* gửi kèm mức cược, bộ câu hỏi và ai là chủ trận: đủ để bạn khác trong lớp mở lên xem (watch.js) */
+const forSee=m=>({h:m.host?1:0,s:m.s,m:m.m,Q:m.Q});
+const netSend=()=>{const m=D&&D.o.net;if(m)tell({k:'play',id:m.id,to:m.peer,r:1,g:m.g?1:0,A:m.mine,...forSee(m)})};
 /* chờ quá lâu mà bạn chưa vào võ đài: bỏ trận, trả XP cho cả hai */
 function netVoid(mine){const m=D.o.net,n=m.name;m.told=1;if(mine)tell({k:'end',id:m.id,to:m.peer,A:[],e:0,w:'void'});giveBack(m);quitDuel();K.note((mine?n+' chưa vào được trận.':'Trận với '+n+' đã hủy vì chờ quá lâu.')+(m.s?' XP cược đã trả lại cho em.':''))}
 function netMine(p,t){const m=D.o.net;if(m.mine.length>=D.n)return;m.mine.push([p,Math.round(t*100)/100]);netSend()}
@@ -56,4 +58,4 @@ setInterval(()=>{const n=Date.now();if(!MCH)return;const m=MCH,gone=!K.peers.has
 function netLeave(){const m=D&&D.o.net;if(!m)return;if(D.st!=='end'&&!m.told){m.told=1;tell({k:'quit',id:m.id,to:m.peer,A:m.mine});if(m.s&&!m.paid&&pkA().done){m.paid=1;pkA().done(m.id,'l',{quit:1})}}if(MCH===m)MCH=null;const id=m.id;setTimeout(()=>{if(!MCH&&LNK.q&&LNK.q.id===id)tell(null)},60000)}
 /* bạn cùng lớp đang online, kèm lý do chưa mời được */
 const JOB={wk:1,rd:1,ls:1,wr:1,sp:1,kho:1};
-const online=()=>LNK?[...K.peers.values()].map(p=>({p,id:'u:'+(p.uid||p.peer),no:p.q&&/^(go|in|play|yes)$/.test(p.q.k)?'đang đấu':'',at:JOB[p.do]||/^[RL]/.test(p.kx||'')?'đang làm bài':p.bg?'đang ở trang khác':p.rm===5?'đang ở sảnh':''})):[];
+const online=()=>LNK?[...K.peers.values()].map(p=>({p,id:'u:'+(p.uid||p.peer),no:p.q&&/^(go|in|play|yes)$/.test(p.q.k)?'đang đấu':'',at:JOB[p.do]||/^[RL]/.test(p.kx||'')?'đang làm bài':p.bg?'đang ở trang khác':p.q&&p.q.k==='see'?'đang xem PK':p.rm===5?'đang ở sảnh':''})):[];

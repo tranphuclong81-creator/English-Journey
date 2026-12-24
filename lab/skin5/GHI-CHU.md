@@ -1,4 +1,6 @@
-# Nhân vật mới và 5 skin mới (bản xem thử, chưa lên web lớp)
+# Nhân vật mới và 5 skin mới (bản xem thử)
+
+**Đã lên web lớp trưa 24/12/2026.** Mã chạy thật nằm ở `lab/3d/src/avatar5.js`, `avatar5_patch.py`, `skin5.js` (xem `lab/3d/THE-GIOI-3D.md`, mục "Nhân vật mới"). Thư mục này chỉ còn là bản xem thử đầu tiên, giữ để đối chiếu.
 
 Thầy Long yêu cầu sáng 24/12/2026: 5 skin mới không trùng skin, hiệu ứng, chiêu nào; và một khuôn mặt mới có hồn, có cảm xúc, không dựa vào mặt cũ.
 Trang xem thử riêng của thầy: https://claude.ai/artifact/HxWX5FYj5DJL7R5YNUKTt8
