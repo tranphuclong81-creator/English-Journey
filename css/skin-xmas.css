@@ -55,14 +55,14 @@ html[data-skin="xmas"] body.dash .dsb-brand::after{content:""; position:absolute
 html[data-skin="xmas"] body.dash .dsb-nav .tab{position:relative}
 html[data-skin="xmas"] body.dash .dsb-nav .tab svg.ti{display:none}
 html[data-skin="xmas"] body.dash .dsb-nav .tab::before{content:"🎄"; flex:none; width:22px; text-align:center; font-size:17px; line-height:1}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(2)::before{content:"🎁"}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(3)::before{content:"🧦"}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(4)::before{content:"⭐"}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(5)::before{content:"☃️"}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(6)::before{content:"🍪"}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(7)::before{content:"🔔"}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(8)::before{content:"🎅"}
-html[data-skin="xmas"] body.dash .dsb-nav .tab:nth-child(9)::before{content:"🦌"}
+html[data-skin="xmas"] body.dash .dsb-nav #tabPractice::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(2)::before{content:"🎁"}
+html[data-skin="xmas"] body.dash .dsb-nav #tabWords::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(3)::before{content:"🧦"}
+html[data-skin="xmas"] body.dash .dsb-nav #tabGrammar::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(4)::before{content:"⭐"}
+html[data-skin="xmas"] body.dash .dsb-nav #tabRoom::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(5)::before{content:"☃️"}
+html[data-skin="xmas"] body.dash .dsb-nav #tabDocs::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(6)::before{content:"🍪"}
+html[data-skin="xmas"] body.dash .dsb-nav #tabAch::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(7)::before{content:"🔔"}
+html[data-skin="xmas"] body.dash .dsb-nav #tabClass::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(8)::before{content:"🎅"}
+html[data-skin="xmas"] body.dash .dsb-nav .dsb-act:nth-of-type(1)::before{content:"✉️"}html[data-skin="xmas"] body.dash .dsb-nav .dsb-act:nth-of-type(2)::before{content:"🕯️"}html[data-skin="xmas"] body.dash .dsb-nav .dsb-act:nth-of-type(3)::before{content:"🧣"}html[data-skin="xmas"] body.dash .dsb-nav #tabSpk::before,html[data-skin="xmas"] body.dash .dsb-nav nav:not(:has(#tabRoad)) .tab:nth-child(9)::before{content:"🦌"}
 html[data-skin="xmas"] body.dash .dsb-nav .tab.on, html[data-skin="xmas"] body.dash .dsb-nav .tab[aria-current=page], html[data-skin="xmas"] body.dash .dsb-nav .tab.active{background:repeating-linear-gradient(135deg,#C8283B 0 12px,#A81F31 12px 24px); box-shadow:0 4px 14px rgba(200,40,59,.45), inset 0 0 0 1.5px rgba(255,255,255,.55)}
 html[data-skin="xmas"] body.dash .dsb-foot{border-top:1px solid rgba(255,255,255,.14); background:rgba(10,44,25,.55)}
 @media (prefers-reduced-motion:reduce){html[data-skin="xmas"] body.dash .dsb-brand::before{animation:none}}

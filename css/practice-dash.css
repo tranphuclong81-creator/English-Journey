@@ -50,6 +50,11 @@ body.dash .dsb-nav .tab svg.ti{width:20px; height:20px; flex:none; stroke:curren
 body.dash .dsb-nav .cnt{margin-left:auto; flex:none; font:700 12px/1 var(--d-font); padding:4px 8px; border-radius:999px; background:rgba(255,255,255,.16); color:#fff}
 body.dash .dsb-nav .cnt.due{background:var(--d-coral)}
 body.dash .dsb-nav .cnt.live{background:#2e8b57}
+.dsb-h{margin:12px 14px 2px; font:800 12px/1 var(--d-font); letter-spacing:.6px; color:#ffffffa8}
+body.dash.dsb-min .dsb-h{height:1px; margin:8px 12px; background:#ffffff33; overflow:hidden; color:transparent}
+.dsb-act{cursor:pointer}
+/* thứ tự nhóm do js/practice-dash.js xếp, bỏ các luật đảo chỗ cũ */
+body.dash .dsb-nav nav.tabs>*{order:0!important}
 .dsb-foot{padding:12px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-direction:column; gap:8px}
 .dsb-streak{display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:rgba(255,255,255,.1); color:#fff; font:700 14px/1 var(--d-font)}
 .dsb-streak svg{width:20px; height:20px; stroke:#ffb25a; fill:#ffb25a33; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none}

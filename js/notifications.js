@@ -136,6 +136,8 @@
     }, 700);
     render();
   }
+  /* Hải đăng trong thế giới 3D liệt kê bài Thầy đã chữa bằng đúng danh sách này */
+  window.I8_FBX = { all: all, isNew: isNew, go: go };
   window.addEventListener('i8:fbitems', function(ev){ var d = ev.detail || {}; if(d.kind) take(d.kind, d.items); });
   Object.keys(window.I8_FB || {}).forEach(function(k){ take(k, window.I8_FB[k]); });
 

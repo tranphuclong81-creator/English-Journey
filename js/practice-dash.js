@@ -15,6 +15,8 @@
   var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/practice-dash.css'; document.head.appendChild(css);
 
   var P = {
+    mail: '<rect width="18" height="14" x="3" y="5" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    shirt: '<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.600 3.500a2 2 0 0 0-1.300 2.200l.6 3.500a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.100a1 1 0 0 0 1-.8l.6-3.500a2 2 0 0 0-1.300-2.200z"/>',
     headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
     cal: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
     book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
@@ -55,6 +57,17 @@
       if(a.querySelector('svg.ti')) return;
       var s = el('span', null, ic(TABICON[a.id] || 'book', 'ti')); a.insertBefore(s.firstChild, a.firstChild);
     });
+    /* bốn nhóm, cùng tên cùng thứ tự với bốn tòa nhà trong thế giới 3D: chỗ nào làm việc đó, không để lẫn */
+    var main = document.getElementById('tabRoad') && document.getElementById('tabRoad').parentNode;
+    if(main){
+      var act = function(icon, t, f){ var b = el('button', 'tab dsb-act', ic(icon, 'ti') + '<span></span>'); b.type = 'button'; b.lastChild.textContent = t; b.addEventListener('click', f); return b; };
+      var grp = function(t, L){ L = L.filter(Boolean); if(!L.length) return; var h = el('div', 'dsb-h'); h.textContent = t; main.appendChild(h); L.forEach(function(x){ main.appendChild(x); }); };
+      if($('tabRoom')) main.appendChild($('tabRoom'));
+      grp('School', [$('tabRoad'), $('tabPractice'), $('tabWords'), $('tabGrammar'), $('tabDocs')]);
+      grp('Lighthouse', [act('mail', 'Write to Teacher', function(){ if(window.I8_THU) I8_THU.open(); }), act('check', 'Marked work', function(e){ e.stopPropagation(); var b = document.querySelector('.fb-bell'); if(b) b.click(); })]);
+      grp('Shop', [act('shirt', 'Outfits and pets', function(){ window.dispatchEvent(new CustomEvent('i8:stage', { detail: { zone: 'skin' } })); })]);
+      grp('My room', [$('tabAch'), $('tabClass'), $('tabSpk')]);
+    }
     var burger = el('button', 'dsb-burger', ic('menu')); burger.type = 'button'; burger.setAttribute('aria-label', 'Mở menu'); document.body.appendChild(burger);
     var scrim = el('div', 'dsb-scrim'); document.body.appendChild(scrim);
     burger.addEventListener('click', function(){ document.body.classList.toggle('dsb-open'); });
