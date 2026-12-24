@@ -16,6 +16,7 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 | 13 | Góc Lớp 9 | `js/class3d-nine.js` |
 | 14 | Nhà hàng (chỉ ở thế giới Communication) | `js/class3d-cafe.js` (phục vụ), `js/class3d-cook.js` (đầu bếp), `js/class3d-guest.js` (khách), `js/cafe-data.js`, `js/*-talk.js` |
 | 15 | Phòng Food mức A2 (chỉ ở thế giới Communication) | `js/class3d-food-a2.js` |
+| 18 | Phòng khám (chỉ ở thế giới Communication) | `js/class3d-clinic.js`, `js/clinic-talk.js`, `audio/clinic/` |
 
 - `js/world-boot.js` nối thế giới với dữ liệu thật của trang. Các trang có sẵn mở ra thành màn hình phẳng trước cảnh 3D.
 - Trang chạy như cũ khi: đang ở khu Lớp 9 hoặc Communication, máy không có WebGL, địa chỉ có `?web`, hoặc em đã chọn "Trang web kiểu cũ" (nhớ ở `localStorage` `i8-flat`). Quay lại bằng tab "3D world".
@@ -33,6 +34,8 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 
 - **Khung nói dùng chung: `js/speak.js` (`window.I8_SPEAK`)**. Web lớp không được khai báo quyền micro (học sinh là khách ngoài tổ chức), nên học sinh nói bằng micro của bàn phím, chữ hiện ra trong ô, im một chút thì câu tự gửi. `judge` hiểu ý câu nói theo mẫu, `bar` là ô nói, `turn` chạy trọn một lượt hỏi đáp, `face` là khung lời nhân vật, `report` là bảng câu đã nói, `free` là nói tự do cho câu hỏi mở. Bài mới thì dùng lại các hàm này, đừng làm nút chọn câu có sẵn.
 - **Nhà hàng**: nguồn ở `lab/cafe`. Lời: `talk.py` (8 khách), `cook.py` (6 món), `khach.py` (3 chuyện). Thứ tự: `gen.py` (thu tiếng; thêm `cook` hoặc `khach` để thu riêng) → `build.py` → `khu_cafe.py` (dựng `js/class3d-cafe.js` từ `cafe.js`). Thử cách nói: `node lab/cafe/thu.js`, `node lab/cafe/thu_khach.js`.
+- **Phòng khám** (25/12/2026): nguồn ở `lab/clinic`. Em làm bác sĩ cho bốn bệnh nhân, tự hỏi bệnh (hỏi câu nào trước cũng được), bảo bệnh nhân há miệng, nằm xuống, nhảy lên và họ làm thật, rồi em nói tên bệnh và dặn dò; hoặc em cầm thẻ bệnh và kể cho cô Bell. Lời và mẫu ý: `talk.py`. Phòng: `shell.js`. Cách chơi: `clinic.js`. Thứ tự: `gen.py thu` → `gen.py goi` → `build.py marks.json` → `khu_patch.py`. Sáu tệp giọng ở `audio/clinic` phải do tài khoản chủ tải lên web lớp; thiếu tệp thì phòng im lặng, vẫn chơi được hết.
+- **Thêm nơi nhập vai mới**: một phòng 3D mới, thêm một dòng vào `ROLE` trong `js/world-boot.js`. Sảnh trường có cửa "Nhập vai" mở bảng chọn nơi, Bản đồ tự hiện thêm ô, không phải thêm cửa.
 - **Phố nói chuyện**: lời ở `lab/street/talk.py`, mẫu ý ở `lab/street/noi.py`, thử bằng `node lab/street/thu_pho.js`.
 - **Phòng Food của Communication**: câu hỏi mở dùng `I8_SPEAK.free` (vá trong `lab/cafe/khu_patch.py`).
 - **Thầy xem lại**: làm xong một bài thì gọi `I8_PHIM.speech(mã, {t, s, mic, L})`; câu nói nằm ở `phim/{mã em}.V`, hiện trong trang Chấm Speaking, Thầy nhắn lại một câu thì học sinh có chuông.

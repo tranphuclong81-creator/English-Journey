@@ -6,7 +6,7 @@ window.C3D_SCHOOL=K=>{const{T,S,Build,rb,box,cyl,sph,tor,cone,matS,matG,canvasTe
 const TK=W.track?W.track():'ielts',X=10.6,ZN=-7,ZS=10.5,H1=4.8,HH=10.6,AC={ielts:['#2f8f7f','#247366'],gt:['#e0668c','#b94a70'],g9:['#2f9a5a','#237a46']}[TK]||['#2f8f7f','#247366'],NOEL=(d=>d.getMonth()===11||d.getMonth()===0&&d.getDate()<11)(new Date());
 const solid=[],block=(x,z,w,d)=>solid.push([x-w/2,x+w/2,z-d/2,z+d/2]),slab=(b,w,h,d,c,x,y,z,...q)=>b.add(rb(w,h,d,Math.min(w,h,d)*.22,3),c,x,y,z,...q),F=(x,s,w=800)=>x.font=w+' '+s+'px "Baloo 2",sans-serif',fit=(x,t,s,w,k)=>{F(x,s,k);while(x.measureText(t).width>w&&s>14)F(x,--s,k);return s};
 const hits=[],hit=(w,h,d,x,y,z,f)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d));m.position.set(x,y,z);m.updateMatrixWorld(true);m.f=f;hits.push(m);return m};
-const sch=()=>W.nav().places[0],cntOf=n=>{let c=0;for(const p of K.peers.values())if(!p.bg&&(p.rm|0)===n)c++;return c},say1=q=>{const c=q.k==='cls'?cntOf(0):0;return c?c+' bạn đang học':q.s||''},enter=q=>q.f?q.f():K.to(q.rm);
+const sch=()=>W.nav().places[0],cntOf=n=>{let c=0;for(const p of K.peers.values())if(!p.bg&&(p.rm|0)===n)c++;return c},say1=q=>{const c=q.k==='cls'?cntOf(0):0;return c?c+' bạn đang học':q.s||''},enter=q=>q.sub?K.pan('t2','Em muốn nhập vai ở đâu?').append(tiles(q.sub)):q.f?q.f():K.to(q.rm);
 const lump=(r,k)=>M0('scl'+[r,k],()=>{const g=new T.IcosahedronGeometry(r,1),p=g.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=1+.13*SI(v.x*7.1/r+k)*CO(v.z*5.3/r-k)+.08*SI(v.y*9/r+k*2);p.setXYZ(i,v.x*n,v.y*n*.9,v.z*n)}g.computeVertexNormals();return g});
 /* ================= Vỏ nhà hai tầng ================= */
 function shell(b,l){const X2=X*2,ZL=ZS-ZN,ZC=(ZS+ZN)/2,wall='#fff3dc',up='#ffe9c8';
