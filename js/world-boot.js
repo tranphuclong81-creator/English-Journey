@@ -154,7 +154,7 @@
     GATE.on(function(){ emit('track'); });
     GATE.enter = function(id, o){
       if(window.I8_ZONE) I8_ZONE.set(id); if(off){ location.hash = home(); window.scrollTo(0, 0); return Promise.resolve(); }
-      var i = window.C3D && C3D.inst; if(location.hash !== '#room') location.hash = '#room'; if(o && o.again && o.changed && i && i.go) i.go(5);
+      var i = window.C3D && C3D.inst; if(location.hash !== '#room') location.hash = '#room'; if(o && o.again && o.changed && i && i.go) setTimeout(function(){ i.go(5); }, 0);
       return Promise.race([new Promise(function(ok){ if(!land) ok(); else land.push(ok); }), new Promise(function(ok){ setTimeout(ok, 12000); })]);
     };
   }
