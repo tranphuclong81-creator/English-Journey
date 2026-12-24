@@ -14,7 +14,7 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 | 11 | Hải đăng (gửi thư, tâm sự cho thầy) | `js/class3d-beacon.js`, `js/letters.js` |
 | 12 | Phố nói chuyện (khu Communication) | `js/class3d-street.js`, `js/talk-data.js` |
 | 13 | Góc Lớp 9 | `js/class3d-nine.js` |
-| 14 | Nhà hàng (chỉ ở thế giới Communication) | `js/class3d-cafe.js`, `js/cafe-data.js` |
+| 14 | Nhà hàng (chỉ ở thế giới Communication) | `js/class3d-cafe.js` (phục vụ), `js/class3d-cook.js` (đầu bếp), `js/class3d-guest.js` (khách), `js/cafe-data.js`, `js/*-talk.js` |
 | 15 | Phòng Food mức A2 (chỉ ở thế giới Communication) | `js/class3d-food-a2.js` |
 
 - `js/world-boot.js` nối thế giới với dữ liệu thật của trang. Các trang có sẵn mở ra thành màn hình phẳng trước cảnh 3D.
@@ -26,6 +26,17 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - Mỗi em gửi kèm mã việc đang làm (`d`, xem `DO` trong `js/class3d.js`), nên bạn khác vẫn thấy em đứng đó khi em mở một trang bài tập.
 - Vá lõi theo thứ tự: `world_patch.py`, rồi `python3 lab/3d/src/pals_patch.py js/class3d.js`.
 - Xem thử trên máy có số liệu mẫu: `lab/the-gioi.html`.
+
+## Communication là chỗ luyện NÓI (thầy chốt 24/12/2026)
+
+Mọi bài trong khu Communication, bài đang có và bài làm sau này, đều phải bắt học sinh nói. Trò chơi chỉ là cái cớ; đích là nói được và nhớ từ.
+
+- **Khung nói dùng chung: `js/speak.js` (`window.I8_SPEAK`)**. Web lớp không được khai báo quyền micro (học sinh là khách ngoài tổ chức), nên học sinh nói bằng micro của bàn phím, chữ hiện ra trong ô, im một chút thì câu tự gửi. `judge` hiểu ý câu nói theo mẫu, `bar` là ô nói, `turn` chạy trọn một lượt hỏi đáp, `face` là khung lời nhân vật, `report` là bảng câu đã nói, `free` là nói tự do cho câu hỏi mở. Bài mới thì dùng lại các hàm này, đừng làm nút chọn câu có sẵn.
+- **Nhà hàng**: nguồn ở `lab/cafe`. Lời: `talk.py` (8 khách), `cook.py` (6 món), `khach.py` (3 chuyện). Thứ tự: `gen.py` (thu tiếng; thêm `cook` hoặc `khach` để thu riêng) → `build.py` → `khu_cafe.py` (dựng `js/class3d-cafe.js` từ `cafe.js`). Thử cách nói: `node lab/cafe/thu.js`, `node lab/cafe/thu_khach.js`.
+- **Phố nói chuyện**: lời ở `lab/street/talk.py`, mẫu ý ở `lab/street/noi.py`, thử bằng `node lab/street/thu_pho.js`.
+- **Phòng Food của Communication**: câu hỏi mở dùng `I8_SPEAK.free` (vá trong `lab/cafe/khu_patch.py`).
+- **Thầy xem lại**: làm xong một bài thì gọi `I8_PHIM.speech(mã, {t, s, mic, L})`; câu nói nằm ở `phim/{mã em}.V`, hiện trong trang Chấm Speaking, Thầy nhắn lại một câu thì học sinh có chuông.
+- **Giọng**: hai bộ nghe máy cùng kiểm (`lab/cafe/nghe2.py`, `sua_tieng.py`); câu nào nghe lệch thì đọc lại.
 
 ## Phần làm đêm 24/12 (thầy duyệt sáng 24/12)
 
