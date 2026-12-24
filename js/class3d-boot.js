@@ -94,6 +94,8 @@
       hold: function(id, st, op){ return X.hold(id, st, op).then(function(){ live[id] = { m: id, u: X.me(), op: op && op.u || '', on: op && op.n || '', s: st, at: new Date().toISOString(), r: '?' }; log(id, X.me(), live[id]); }); },
       done: function(id, r, x){ var b = X.done(id, r, x); if(live[id]) log(id, X.me(), Object.assign(live[id], { r: r }, x || {})); return b; } };
   }
+  /* Đấu trường Chuông Vàng (js/class3d-bell.js): phần thưởng ghi vào sổ XP qua I8_BELLX (js/daily-tasks.js) */
+  function bellKit(){ var X = window.I8_BELLX; return { prize: { 1: 'chọn 1 skin', 2: '+1000 XP', 3: '+500 XP', 4: '+500 XP', 5: '+500 XP' }, skins: function(){ return X && !own ? X.skins() : []; }, left: function(){ return X && !own ? X.left() : 0; }, win: function(r, id){ return X && !own ? X.win(r, id) : 0; }, pick: function(id){ return X && !own ? X.pick(id) : Promise.resolve(false); } }; }
   /* mở thẳng một màn từ trang Luyện tập: chơi xong thì về lại chỗ cũ */
   var want = null;
   function play3d(id){ var from = in3d() ? null : location.hash || '#practice'; want = { id: id, back: from === null || from === '#room' ? null : function(){ close(); location.hash = from; } }; if(in3d()) go3d(); else open(); }
@@ -113,7 +115,7 @@
       inst = window.C3D.open({ demo: !!window.I8_XEMTHU, /* chỉ ở bản xem thử: hai máy cùng tài khoản thấy nhau */ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
-        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), talk: talkKit(), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
+        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), talk: talkKit(), bell: bellKit(), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });

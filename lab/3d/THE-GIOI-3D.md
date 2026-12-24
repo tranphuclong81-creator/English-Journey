@@ -80,3 +80,14 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - Hai bạn đang đấu gửi thêm bộ câu hỏi, mức cược và ai là chủ trận trong trạng thái có mặt (`forSee` ở `lab/pk/src/net.js`). Máy người xem dựng lại đúng trận từ dữ liệu đó (`lab/pk/src/watch.js`), không gửi gì cho hai bạn, không đụng tới XP.
 - `lab/3d/src/watch_patch.py`: `pkLive()` tìm các trận trong lớp, `pkTick()` hiện số trận trên nút PK và báo một lần cho mỗi trận, `pkWatch(id)` mở xem từ bất cứ phòng nào.
 - Đấu tập với máy thì không ai xem được.
+
+## Đấu trường Chuông Vàng và nút Đấm bạn (25/12/2026)
+
+- **Phòng 17**, `js/class3d-bell.js`, dựng từ `lab/chuong/src` bằng `lab/chuong/build.py`. Vào bằng cổng nhỏ cạnh bến tàu trên đảo hoặc trong bảng "Em muốn đi đâu?". Communication không có phòng này.
+- **Chỉ Thầy (tài khoản chủ web) mở được trận**, có thưởng hay không cũng vậy (thầy chốt 25/12). Học sinh chỉ xếp hàng chờ; máy khác không nhận trận do học sinh mở. Thầy thoát giữa chừng thì trận vẫn chạy tới hết.
+- **Thưởng** chỉ có khi Thầy bật công tắc "Trận có thưởng" và có từ 3 em: hạng nhất chọn 1 skin, hạng nhì 1000 XP, hạng ba 500 XP; từ 6 em thì thêm vé may mắn 500 và bứt phá 500. Ghi vào sổ XP qua `I8_BELLX` trong `js/daily-tasks.js`, mỗi trận một dòng `bell_<mã trận>`.
+- **Câu hỏi**: `js/pk-data.js` và `js/bell-data.js` (dựng bằng `lab/chuong/cauhoi.py`). Lời hướng dẫn làm bài viết tiếng Việt cho kịp giờ (bảng `VI` trong `man.js`), đoạn đọc và đáp án giữ tiếng Anh.
+- **Lật kèo** (`luat.js`): hộp bí ẩn mạnh dần theo hạng thấp, đấm lấy điểm, câu cuối chọn chắc ăn hay liều. Kết quả hộp và cú đấm tính từ mã trận nên máy nào cũng ra giống nhau, không gửi thêm gì.
+- **Đấm bạn**: `lab/dam/dam.js`, vá vào `js/class3d.js` bằng `lab/dam/patch.py`. Đầu méo dần theo số cú đấm rồi tự tròn lại. Không có nút khi bạn đang làm bài, và không có trong Food, nhà hàng, Phố nói chuyện (`DMQ`).
+- Dựng lại lõi thì `go.sh` đã gọi `lab/chuong/khu_patch.py`, `lab/dam/patch.py`, `lab/chuong/build.py` ở cuối.
+- **Khung nói** (`js/speak.js`): ô nói chỉ đúng phím micro của từng máy. Trên Mac, lần đầu nhấn F5 máy hỏi bật Dictation và lấy mất con trỏ; khung nói báo bấm Enable rồi nhấn lại. Nút micro chỉ xanh khi chữ thật sự đang vào.
