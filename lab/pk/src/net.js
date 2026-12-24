@@ -25,17 +25,19 @@ function hear(a){const q=a.q;if(!q||q.v!==1||typeof q.id!=='string'||q.to!==LNK.
   if(q.k==='no'){const m=MCH;MCH=null;tell(null);nshut();if(m.st==='hold'||m.st==='ready')giveBack(m);const W={busy:a.name+' đang bận, em mời lại sau nhé.',exam:a.name+' đang làm bài thi, em mời lại sau nhé.',time:a.name+' chưa trả lời trong 10 giây.',no:a.name+' không nhận lời lần này.',err:'Máy của '+a.name+' chưa mở được võ đài.'};K.note(W[q.w]||'Trận đấu chưa mở được, em thử lại nhé.');return}
   if(q.k==='yes'&&MCH.host&&MCH.st==='ask'){MCH.s=clamp(Math.min(MCH.s,q.s|0),0,50);begin();return}
   if(q.k==='go'&&!MCH.host&&MCH.st==='yes'){MCH.s=clamp(q.s|0,0,MCH.s);MCH.m=PAT[q.m]?q.m:'mix';MCH.Q=(Array.isArray(q.Q)?q.Q:[]).slice(0,13).map(String);setup();return}
-  if(q.r)MCH.opR=1;if(Array.isArray(q.A))MCH.A=q.A;if(q.k==='end')MCH.end=q;if(q.k==='quit')MCH.quit=1}
+  if(q.r)MCH.opR=1;if(Array.isArray(q.A))MCH.A=q.A;/* g: bạn đã đứng trong võ đài. Máy còn chạy bản cũ không gửi g thì coi như đã vào, để khỏi chờ mãi */if(q.k==='play'&&(q.g===undefined||q.g||q.A&&q.A.length))MCH.opG=1;if(q.k==='end')MCH.end=q;if(q.k==='quit')MCH.quit=1}
 /* chủ trận chọn sẵn 10 câu chính và 3 câu phụ cho cả hai máy */
 async function begin(){MCH.st='go';try{await prepare(()=>{})}catch(e){drop('Chưa dựng được võ đài, em thử lại nhé.');return}if(!MCH)return;const rnd=mulR(Math.random()*1e9|0),L=pickQs(MCH.m,10,rnd),X=[];for(let i=0;i<30&&X.length<3;i++){const q=pickQs(MCH.m,1,rnd)[0];if(!L.includes(q)&&!X.includes(q))X.push(q)}MCH.Q=L.concat(X).map(q=>q.id);tell({k:'go',id:MCH.id,to:MCH.peer,s:MCH.s,m:MCH.m,Q:MCH.Q,r:0});setup()}
 /* dựng võ đài, giữ XP cược, đợi bạn sẵn sàng rồi cùng bước vào */
 async function setup(){if(D)quitDuel(1);const m=MCH,me=()=>MCH===m,say=(r)=>m.host?{k:'go',id:m.id,to:m.peer,s:m.s,m:m.m,Q:m.Q,r}:{k:'in',id:m.id,to:m.peer,r};m.st='prep';m.t=Date.now();const d=nbox('Đang dựng võ đài','Đấu với '+m.name+', '+stakeTx(m.s)+'.',[['Hủy',()=>me()&&drop('Em đã hủy trận.')]]),p=el('p','pkvt','0%');d.insertBefore(p,d.lastChild);tell(say(0));
   try{await prepare(v=>p.textContent=Math.round(v*100)+'%');if(!me())return;{const B=PKD().q,L=m.Q.map(id=>B.find(q=>q.id===id)).filter(Boolean);if(L.length!==m.Q.length)throw new Error('pk-q');preImg(L);await Promise.all(needA(L).map(aload));if(!me())return}if(!(await K.toClass()))throw new Error('room');if(!me())return;m.st='hold';if(m.s&&pkA().hold)await pkA().hold(m.id,m.s,{u:m.uid,n:m.name});if(!me()){giveBack(m);return}m.held=true}catch(e){console.error(e);if(me())drop('Chưa vào trận được. Em kiểm tra mạng rồi thử lại nhé.');if(m.s)giveBack(m);return}
   m.st='ready';m.t=Date.now();p.textContent='Chờ '+m.name+'…';tell(say(1));goIf()}
-function goIf(){const m=MCH;if(!m||m.st!=='ready'||!m.opR)return;m.st='play';m.t=Date.now();m.mine=[];m.seen=Date.now();nshut();K.closePan();tell({k:'play',id:m.id,to:m.peer,r:1,A:[]});startDuel({me:{look:{...K.look},name:K.me.name},op:{look:m.look,name:m.name},stake:m.s,mode:m.m,fix:m.Q,net:m,from:calm?T3:0})}
+function goIf(){const m=MCH;if(!m||m.st!=='ready'||!m.opR)return;m.st='play';m.t=Date.now();m.mine=[];m.g=0;m.seen=Date.now();nshut();K.closePan();tell({k:'play',id:m.id,to:m.peer,r:1,g:0,A:[]});startDuel({me:{look:{...K.look},name:K.me.name},op:{look:m.look,name:m.name},stake:m.s,mode:m.m,fix:m.Q,net:m,from:calm?T3:0})}
 function giveBack(m){if(m.s&&!m.paid&&pkA().done){m.paid=1;pkA().done(m.id,'d')}}
 /* ---- trong trận ---- */
-const netSend=()=>{const m=D&&D.o.net;if(m)tell({k:'play',id:m.id,to:m.peer,r:1,A:m.mine})};
+const netSend=()=>{const m=D&&D.o.net;if(m)tell({k:'play',id:m.id,to:m.peer,r:1,g:m.g?1:0,A:m.mine})};
+/* chờ quá lâu mà bạn chưa vào võ đài: bỏ trận, trả XP cho cả hai */
+function netVoid(mine){const m=D.o.net,n=m.name;m.told=1;if(mine)tell({k:'end',id:m.id,to:m.peer,A:[],e:0,w:'void'});giveBack(m);quitDuel();K.note((mine?n+' chưa vào được trận.':'Trận với '+n+' đã hủy vì chờ quá lâu.')+(m.s?' XP cược đã trả lại cho em.':''))}
 function netMine(p,t){const m=D.o.net;if(m.mine.length>=D.n)return;m.mine.push([p,Math.round(t*100)/100]);netSend()}
 /* câu trả lời của bạn cho câu đang hỏi: [ô đã chọn, số giây] */
 const netOp=()=>{const x=(D.o.net.A||[])[D.n-1];return Array.isArray(x)&&typeof x[0]==='number'&&typeof x[1]==='number'?x:null};

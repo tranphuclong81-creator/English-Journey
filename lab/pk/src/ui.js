@@ -4,6 +4,7 @@ const ui=el('div','pk');ui.id='pk';ui.hidden=true;{const st=document.createEleme
 .pk{position:fixed;inset:0;z-index:7;overflow:hidden;color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-size:17px;line-height:1.25;user-select:none;-webkit-user-select:none;touch-action:manipulation}.pk[hidden],.pk [hidden]{display:none!important}
 .pk,.pk *{transition:none!important}.pk button{font:inherit;color:inherit;border:0;cursor:pointer;box-shadow:none;text-shadow:none;min-height:0}.pk button:focus-visible{outline:3px solid #ffd34a;outline-offset:3px}
 .pkf{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.pkb{position:absolute;left:0;right:0;height:9vh;background:#05040f}.pkb.t{top:0}.pkb.b{bottom:0}
+.pkt.pkwt{bottom:auto;top:80%;font-size:19px;padding:10px 22px;max-width:86vw}
 .pks{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));padding:9px 20px;border-radius:14px;background:#ffffff2e;font-weight:700;font-size:17px;z-index:3}
 .pkx{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 86px);display:flex;align-items:center;gap:7px;min-height:44px!important;padding:4px 16px 4px 12px;border-radius:14px;background:#c8322ae6;font-weight:800;font-size:16px;z-index:3}.pkx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
 /* bảng tên lúc giới thiệu */
