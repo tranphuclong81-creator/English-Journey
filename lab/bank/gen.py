@@ -9,19 +9,21 @@ PL={1:CLEAR,2:MID,3:ALL,4:ALL}
 def go():
     B=load(); M={'S':{},'W':{}}; t0=time.time(); bad=[]
     for lv in (4,3,2,1):
-        L=[b for b in B if b['lv']==lv]; P=PL[lv]; n=0
-        for q in range(0,len(L),20):
-            src=f'b{lv}{chr(97+q//20)}'; X=[gap(.12)]; t=.12
-            for i,b in enumerate(L[q:q+20]):
+        L=[b for b in B if b['lv']==lv]; P=PL[lv]; n=0; C=60 if lv>2 else 200 # mỗi băng bao nhiêu câu
+        for q in range(0,len(L),C):
+            src=f'b{lv}{chr(97+q//C)}'; X=[gap(.12)]; t=.12
+            for i,b in enumerate(L[q:q+C]):
                 v=P[n%len(P)]; n+=1; a,m=say(v,b['s'])
                 if m['e']>.0: bad.append((b['w'],v,b['s'],m['h'],m['e']))
                 M['S'][b['w']]=[src,round(t,3),round(t+len(a)/SR,3),v]; X+=[a,gap(.3)]; t+=len(a)/SR+.3
             mp3(X,f'{OUT}/{src}.mp3'); print(src,round(t),'giây, máy',round(time.time()-t0),flush=True)
-        X=[gap(.1)]; t=.1
+        # đọc từng từ: mức 1 và 2 chung băng w1, mức 3 và 4 chung băng w3
+        if lv in(4,2): X=[gap(.1)]; t=.1
         for i,b in enumerate(L):
             v='uk1' if i%2 else 'uk5'; a,m=say(v,b['w'][0].upper()+b['w'][1:]+'.',tries=2)
             if m['e']>0: bad.append(('từ',b['w'],m['h']))
             M['W'][b['w']]=[round(t,3),round(t+len(a)/SR,3)]; X+=[a,gap(.22)]; t+=len(a)/SR+.22
-        mp3(X,f'{OUT}/w{lv}.mp3'); print('từ mức',lv,round(t),'giây',flush=True); json.dump(M,open(MK,'w'))
+        if lv in(3,1): mp3(X,f'{OUT}/w{lv}.mp3'); print('từ mức',lv,round(t),'giây',flush=True)
+        json.dump(M,open(MK,'w'))
     print('nghe lệch',len(bad)); [print('  ',b,flush=True) for b in bad]
 go()

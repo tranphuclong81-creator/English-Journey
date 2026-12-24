@@ -24,9 +24,9 @@ def go():
     O=build(); M={}; t0=time.time(); bad=[]
     for lv in O:
         n=0; M[lv]=[]
-        for q in range(0,len(O[lv]),30):
-            src=f'so{lv}{chr(97+q//30)}'; X=[gap(.12)]; t=.12
-            for x in O[lv][q:q+30]:
+        for q in range(0,len(O[lv]),200):
+            src=f'so{lv}'; X=[gap(.12)]; t=.12
+            for x in O[lv][q:q+200]:
                 for z in range(5):
                     v=PL[lv][(n+z*7)%len(PL[lv])]; a,m=say(v,x['s'])
                     if ok(x,m['h'],m): break

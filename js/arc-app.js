@@ -48,7 +48,7 @@ function mount(host, foot, e, O){
   const def = G[e.y], R = { e: e, O: O, dead: false, tm: [], onkill: [] };
   let tape1 = {}, keyf = null; const ov = host.closest('.kho-ov') || document;
   R.later = (f, ms) => { const t = setTimeout(() => { if(!R.dead) f(); }, ms); R.tm.push(t); return t; };
-  R.tape = src => tape1[src] || (tape1[src] = tape(O.base + 'audio/' + (/^[NDBZ]\d/.test(src) ? 'play/' : /^[bw]\d/.test(src) ? 'bank/' : /^(so|dy|dp|da|bd|gd|ph)/.test(src) ? 'nghe/' : 'kho/') + src + '.mp3'));
+  R.tape = src => tape1[src] || (tape1[src] = tape(O.base + 'audio/' + (/^[NDBZ]\d/.test(src) ? 'play/' : /^[bw]\d/.test(src) ? 'bank/' : /^(so|dy|bd|gd|ph|nh)/.test(src) ? 'nghe/' : 'kho/') + src + '.mp3'));
   R.keys = f => { keyf = f; }; const onKey = ev => { if(keyf && !ev.metaKey && !ev.ctrlKey && !ev.altKey) keyf(ev); }; ov.addEventListener('keydown', onKey);
   const cls = 'kh-main arc g-' + e.y;
   /* chân trang: lời nhắc bên trái, nút bên phải */

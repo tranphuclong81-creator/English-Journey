@@ -5,7 +5,7 @@ for a,b in (('/tmp/lis/so.json','moc-so.json'),('/tmp/lis/nghe.json','moc-nghe.j
     if os.path.exists(a): shutil.copy(a,f'{H}/{b}')
 SO=json.load(open(H+'/moc-so.json')); NG=json.load(open(H+'/moc-nghe.json')) if os.path.exists(H+'/moc-nghe.json') else {}
 rd=lambda t:[round(x,2) for x in t]
-O=dict(so={},dap={},doiy={},dai={},bd={})
+O=dict(so={},dap={},doiy={},dai={},bd={},src={k:v for k,v in NG.get('src',{}).items() if '-' in k})
 BO=('three five three seven, V.',)
 for lv,L in SO.items(): O['so'][lv]=[dict(q=x['q'],a=x['a'],w=x['w'],f=x['f'],src=x['src'],t=rd(x['t']),v=x['v']) for x in L if not any(b in x['f'] for b in BO)]
 def rows(f): return [l.rstrip('\n').split('|') for l in open(H+'/'+f,encoding='utf8') if l.strip() and l[0]!='#']
@@ -34,5 +34,8 @@ if 'goi' in NG:
 if 'phong' in NG:
     from phong import R,IT,VI,FILL
     O['ph']={r:dict(items=q['items'],spots={s:list(x) for s,x in q['spots'].items()},t={c:rd(t) for c,t in NG['phong'][r].items()}) for r,q in R.items()}; O['it']={k:[a,b,VI[k]] for k,(a,b) in IT.items()}; O['fill']=FILL
+# câu nhấn, câu hỏi, đường lên xuống giọng (nhan_web.py)
+if os.path.exists(H+'/moc-nhan.json'):
+    J=json.load(open(H+'/moc-nhan.json')); O['nh']={k:{l:[dict(x,**({'t':rd(x['t'])} if 't' in x else {}),**({'V':[[h,rd(t),p,m] for h,t,p,m in x['V']]} if 'V' in x else {})) for x in v] for l,v in d.items()} for k,d in J.items()}
 s='/* Đề của các trò nghe mới (tạo từ lab/nghe/web.py, không sửa tay) */\nwindow.I8_NGHE='+json.dumps(O,ensure_ascii=False,separators=(',',':'))+';\n'
 open(ROOT+'/js/nghe-data.js','w',encoding='utf8').write(s); print({k:len(v) for k,v in O.items()},len(s)//1024,'KB')

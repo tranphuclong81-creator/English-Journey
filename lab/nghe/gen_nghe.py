@@ -13,11 +13,19 @@ def read(v,t,alt=(),strict=1):
         if best is None or m['e']<best[1]['e']: best=(a,m,q)
     if strict: BAD.append((best[2],t,best[1]['h'],best[1]['e']))
     return best
-class Pack:
+# gom băng: web lớp chỉ chứa được 512 tệp, nên nhiều bài nằm chung một băng. Tên cũ → tên băng thật
+GROUP={**{f'{k}{l}{h}':f'dy{l}' for k in('dy','dp','da') for l in '1234' for h in('','a','b')},'bd-park':'bd1','bd-zoo':'bd1','bd-campus':'bd2','bd-town':'bd2',**{f'gd-G{i}':f'gd{(i+1)//2}' for i in range(1,9)},**{f'ph-B0{i}':f'ph{(i+1)//2}' for i in range(1,7)}}
+PACKS={}
+def Pack(src):
+    g=GROUP.get(src,src)
+    if g not in PACKS: PACKS[g]=PackC(g)
+    return PACKS[g]
+class PackC:
     def __init__(s,src): s.src=src; s.X=[gap(.12)]; s.t=.12
     def put(s,a,g=.28):
         r=[round(s.t,3),round(s.t+len(a)/SR,3)]; s.X+=[a,gap(g)]; s.t+=len(a)/SR+g; return r
-    def save(s): mp3(s.X,f'{OUT}/{s.src}.mp3'); print(s.src,round(s.t),'giây, máy',round(time.time()-t0),flush=True)
+    def save(s): s.X.append(gap(.35)); s.t+=.35
+    def flush(s): mp3(s.X,f'{OUT}/{s.src}.mp3'); print(s.src,round(s.t),'giây, máy',round(time.time()-t0),flush=True)
 def rows(f): return [l.rstrip('\n').split('|') for l in open('/home/claude/english-journey/lab/nghe/'+f,encoding='utf8') if l.strip() and l[0]!='#']
 # cặp giọng khác nhau rõ cho hội thoại (nữ, nam)
 F1={1:['uk1','us1','uk3','e1','uk2','nz1','uk4','ie3','us2','co1','e3','am7'],2:['za2','uk3','ie2','us2','nz1','uk1','sc3','e4','uk4','no2','e5','co1'],3:['sc2','in1','ie3','za2','uk2','nz1','us1','wa1','ie2','e2','no2','uk4'],4:['in1','sc3','za2','uk1','ie2','wa1','nz1','us2','sc2','uk3','e4','co1']}
@@ -89,4 +97,6 @@ def phong():
 if __name__=='__main__':
     for n in sys.argv[1:] or ['doiy','dap','dai','bando','goi','phong']:
         print('==',n,flush=True); M[n]=globals()[n](); json.dump(M,open(MK,'w'),ensure_ascii=False)
+    for q in PACKS.values(): q.flush()
+    M['src']=GROUP; json.dump(M,open(MK,'w'),ensure_ascii=False)
     print('nghe lệch',len(BAD)); [print('  ',b,flush=True) for b in BAD]

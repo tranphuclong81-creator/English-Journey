@@ -8,7 +8,7 @@ const IX = window.I8_KHO_IX; if(!IX) return;
 /* ---- chơi mãi: bốn mức khó, mã màn S3-12 = trò S, mức 3, màn 12 (js/vo-tan.js dựng đề). VTK: những trò có chơi mãi ---- */
 Object.assign(IX.gm, { v: ['Word Sprint', 'Chạy bền từ vựng', 'Học 8 từ mới một màn: nghe, đọc, điền, gõ lại'], n: ['Number Rush', 'Nghe số, tên, ngày giờ', 'Nghe một lần, gõ lại cho đúng'], k: ['Changed My Mind', 'Đổi ý phút chót', 'Hai người nói chuyện rồi đổi ý: cuối cùng họ chọn gì?'], r: ['Radio Dial', 'Dò đài', 'Vặn núm tìm đúng đài rồi trả lời'], m: ['Map Guide', 'Theo chân hướng dẫn viên', 'Nghe chỉ đường, bấm đúng chỗ trên bản đồ'] });
 IX.gs.forEach(g => { if(g[2] === 'l' && !g[3].includes('n')) g[3] = 'NBWOnkrm'; if(g[2] === 'r' && !g[3].includes('v')) g[3] = 'vPQFX'; });
-const TI = [null, ['Easy', 'Dễ', '4 đến 5'], ['Medium', 'Vừa', '5 đến 6'], ['Hard', 'Khó', '6 đến 7'], ['Expert', 'Siêu khó', '8']], VTK = 'vSWHCPQXOFGJnkrmNBUKdacpEIA';
+const TI = [null, ['Easy', 'Dễ', '4 đến 5'], ['Medium', 'Vừa', '5 đến 6'], ['Hard', 'Khó', '6 đến 7'], ['Expert', 'Siêu khó', '8']], VTK = 'vSWHCPQXOFGJnkrmNBUKdacpEIATYZMV';
 const BASE = (document.currentScript && document.currentScript.src || 'js/kho-app.js').replace(/js\/kho-app\.js.*$/, '');
 const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3], m: a[4], nm: a[5], n: a[6], tr: a[7] || 0 })), BY = {};
 /* 18 màn trò chơi (N điện thoại ồn ào, D lồng tiếng, B xếp phòng): tính XP như bài thường nhưng không nằm trong 100 bài */
