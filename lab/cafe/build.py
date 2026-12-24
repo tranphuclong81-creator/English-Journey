@@ -40,3 +40,24 @@ for q in CK:
 if os.path.exists('/tmp/cafe/out/ckw.mp3'): shutil.copy('/tmp/cafe/out/ckw.mp3',R+'audio/cafe/')
 open(R+'js/cook-talk.js','w',encoding='utf8').write('/* Lời thoại trong bếp (dựng từ lab/cafe/cook.py bằng build.py, không sửa tay). do: việc tay làm sau khi nói xong. */\nwindow.C3D_COOKT='+json.dumps({'C':Z,'W':CW,'END':{k:list(v) for k,v in CE.items()},'m':m.get('ckw',{})},ensure_ascii=False,separators=(',',':'))+';\n')
 print('món',len(Z),'có tiếng',[q['id'] for q in CK if 'ck_'+q['id'] in m],os.path.getsize(R+'js/cook-talk.js')//1024,'KB')
+# ---- khách ----
+from khach import V,TOT,MENU
+Z=[]
+for q in V:
+    B=[]
+    for x in q['beats']:
+        o={k:x[k] for k in ('k','at','go','need','key')}; o['say']=[list(z) for z in x['say']]
+        if x['ok']: o['ok']=[L(l) for l in x['ok']]
+        if x['ask']: o['ask']=L(x['ask'])
+        if x['soft']: o['soft']=x['soft']
+        if x['half']: o['half']=[{'p':a,'l':L(l)} for a,l in x['half']]
+        if x['no']: o['no']=[{'p':n[0],'l':L(n[1]),'tip':n[2] if len(n)>2 else ''} for n in x['no']]
+        if x.get('br'): o['br']=[[a,[L(l) for l in z]] for a,z in x['br']]
+        if x.get('per'): o['per']={k:list(t) for k,t in x['per'].items()}
+        for k in ('act','info','pre','take','total'):
+            if x.get(k): o[k]=x[k]
+        B.append(o)
+    Z.append({'id':q['id'],'name':q['name'],'vi':q['vi'],'intro':q['intro'],'beats':B,'words':q['words'],'m':m.get(q['id'],{})})
+    if os.path.exists(f"/tmp/cafe/out/{q['id']}.mp3") and q['id'] in m: shutil.copy(f"/tmp/cafe/out/{q['id']}.mp3",R+'audio/cafe/')
+open(R+'js/guest-talk.js','w',encoding='utf8').write('/* Lời thoại vai khách ở Nhà hàng (dựng từ lab/cafe/khach.py bằng build.py, không sửa tay). */\nwindow.C3D_GUESTT='+json.dumps({'V':Z,'TOT':{k:list(v) for k,v in TOT.items()},'MENU':MENU},ensure_ascii=False,separators=(',',':'))+';\n')
+print('lần làm khách',len(Z),'có tiếng',[q['id'] for q in V if q['id'] in m],os.path.getsize(R+'js/guest-talk.js')//1024,'KB')

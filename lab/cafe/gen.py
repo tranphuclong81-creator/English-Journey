@@ -39,8 +39,26 @@ def clines(q):
         for i,n in enumerate(x['no']): put(f'n_{k}_{i}',n[1])
         L.append(('s_'+k,SAY,x['say'][0][0],'vui vẻ'))
     return L
+def vlines(q):
+    vo={'m':SAY,'p':'M1'}; L=[]
+    for x in q['beats']:
+        k=x['k']; put=lambda i,l:L.append((i,vo[l[0]],l[1],l[3]))
+        if x['ask']: put('a_'+k,x['ask'])
+        for i,l in enumerate(x['ok']): put(f'o_{k}_{i}',l)
+        for i,(_,l) in enumerate(x['half']): put(f'h_{k}_{i}',l)
+        for i,n in enumerate(x['no']): put(f'n_{k}_{i}',n[1])
+        for i,(_,z) in enumerate(x.get('br',[])):
+            for j,l in enumerate(z): put(f'r_{k}_{i}_{j}',l)
+        for d,t in x.get('per',{}).items(): L.append((f'p_{k}_{d}',SAY,t[0],'vui vẻ'))
+        L.append(('s_'+k,'F1',x['say'][0][0],'vui vẻ'))
+    return L
 if __name__=='__main__':
     want=sys.argv[1:]
+    if want[:1]==['khach']:
+        from khach import V,TOT,MENU
+        for q in V:
+            if len(want)==1 or q['id'] in want: pack(q['id'],vlines(q)+([(f't{n}',SAY,t[0],t[2]) for n,t in TOT.items()]+[('d_'+a,SAY,t,'vui vẻ') for a,t in MENU] if q['id']=='kh_1' else []))
+        sys.exit()
     if want[:1]==['cook']:
         from cook import C,W,END
         if len(want)==1 or 'words' in want: pack('ckw',[('w_'+k,SAY,t[0]+('.' if t[0][-1].isalpha() else ''),'vui vẻ') for k,t in W.items()]+[(k,BAO,t[0],t[2]) for k,t in END.items()])
