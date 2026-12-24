@@ -3,7 +3,7 @@ import re,json,os,shutil,sys
 R='/home/claude/english-journey/'; sys.path.insert(0,R+'lab/street'); from talk import T
 a=open(R+'lab/3d/src/film/actkit.js',encoding='utf8').read().split('\n'); pick=lambda k:next(l for l in a if l.startswith(k))
 i=next(n for n,l in enumerate(a) if l.startswith('/* đặt nhân vật theo trạng thái s')); j=next(n for n,l in enumerate(a) if l.startswith('/* ---- rãnh khung hình'))
-act='\n'.join([pick('const MOOD='),pick('function faceOf('),pick('const G1='),'const hold=()=>{};']+a[i+1:j])
+act='\n'.join([pick('const G1='),'const hold=()=>{};']+a[i+1:j])
 s=open(R+'lab/street/street.js',encoding='utf8').read(); assert s.count('@@ACT@@')==1; open(R+'js/class3d-street.js','w',encoding='utf8').write(s.replace('@@ACT@@',act))
 m=json.load(open('/tmp/talk/marks.json')) if os.path.exists('/tmp/talk/marks.json') else {}; out=[]; os.makedirs(R+'audio/talk',exist_ok=True)
 for c in T:

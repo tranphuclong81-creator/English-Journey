@@ -1,13 +1,13 @@
 /* ---------- Phòng học 3D thay cho phòng pixel ----------
    Giữ nguyên các "cửa" mà phần còn lại của web đang gọi (ảnh trang phục, thú cưng, bảng xếp hạng),
-   nhưng ảnh lấy từ bộ nhân vật 3D (img/c3d-thumbs.webp: 45 trang phục; img/pets/thumbs.webp: thú cưng, mỗi hàng 8 con, con số 1 ở ô đầu). */
+   nhưng ảnh lấy từ bộ nhân vật 3D (img/c3d-thumbs.webp: 50 trang phục; img/pets/thumbs.webp: thú cưng, mỗi hàng 8 con, con số 1 ở ô đầu). */
 (function(){
   var W = 138, H = 152, im = new Image(), ok = false;
   im.onload = function(){ ok = true; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} }; im.src = 'img/c3d-thumbs.webp';
   var pim = new Image(), pok = false; pim.onload = function(){ pok = true; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} }; pim.src = 'img/pets/thumbs.webp';
   function petCut(id){ var c = document.createElement('canvas'), x = c.getContext('2d'), i = (id | 0) - 1; c.width = 276; c.height = 304; if(pok && i >= 0) x.drawImage(pim, i % 8 * 276, (i / 8 | 0) * 304, 276, 304, 0, 0, 276, 304); return c; }
   function cut(i, k, w, h){ if(!ok) return null; var c = document.createElement('canvas'), x = c.getContext('2d'); k = Math.max(2, k || 2); c.width = w * k; c.height = h * k; x.imageSmoothingQuality = 'high'; var s = Math.min(c.width / W, c.height / H); x.drawImage(im, i % 10 * W, (i / 10 | 0) * H, W, H, (c.width - W * s) / 2, c.height - H * s, W * s, H * s); return c; }
-  function skin(id, k){ id = id | 0; return cut(id < 0 || id > 44 ? 0 : id, k, 46, 50); }
+  function skin(id, k){ id = id | 0; return cut(id < 0 || id > 49 ? 0 : id, k, 46, 50); }
   function vnDay(){ try{ return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Saigon' }); }catch(e){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } }
   function shift(t, n){ var a = t.split('-'), d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function wk(t){ var a = t.split('-'), d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); return shift(t, -((d.getUTCDay() + 6) % 7)); }
@@ -23,7 +23,7 @@
     window.addEventListener('i8:avt', function on(e){ if(e.detail !== id) return; window.removeEventListener('i8:avt', on); if(fit()) put(c, fit()); });
     if(asked) return; asked = true;
     Promise.resolve(window.CLS_AUTH).then(function(au){ return au && au.db && au.db.collection('avt').get(); }).then(function(s){
-      (s && s.docs || []).forEach(function(d){ var x = d.data() || {}, u = String(x.i || ''); if(!/^data:image\/(webp|png);base64,/.test(u) || u.length > 60000) return; var a = AVT[d.id] = { o: x.o | 0, h: x.h | 0, im: new Image(), ok: false }; a.im.onload = function(){ a.ok = true; window.dispatchEvent(new CustomEvent('i8:avt', { detail: d.id })); }; a.im.src = u; });
+      (s && s.docs || []).forEach(function(d){ var x = d.data() || {}, u = String(x.i || ''); if((x.v | 0) < 5) return; /* ảnh chụp nhân vật kiểu cũ thì bỏ qua, dùng ảnh trang phục chung tới khi em vào lại phòng 3D */ if(!/^data:image\/(webp|png);base64,/.test(u) || u.length > 60000) return; var a = AVT[d.id] = { o: x.o | 0, h: x.h | 0, im: new Image(), ok: false }; a.im.onload = function(){ a.ok = true; window.dispatchEvent(new CustomEvent('i8:avt', { detail: d.id })); }; a.im.src = u; });
     }).catch(function(){ asked = false; });
   }
   window.I8_ISO = {

@@ -122,7 +122,7 @@
   }
   /* gửi ảnh chân dung nhỏ của em (khoảng 5 KB) để bảng xếp hạng hiện đúng mặt; chỉ gửi khi em đổi đồ hoặc đổi mặt */
   function portrait(au, c, s){
-    if(!au.db || !au.myId) return; var x = { o: O.worn() | 0, h: O.hood() | 0, i: '' }, k = s + '|' + x.o + '|' + x.h; try{ if(localStorage.getItem('c3d-avs') === k) return; }catch(e){}
+    if(!au.db || !au.myId) return; var x = { o: O.worn() | 0, h: O.hood() | 0, i: '', v: 5 }, k = 'v5|' + s + '|' + x.o + '|' + x.h; /* v 5: nhân vật mới từ 24/12/2026 */ try{ if(localStorage.getItem('c3d-avs') === k) return; }catch(e){}
     var t = document.createElement('canvas'); t.width = 104; t.height = 114; var g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 104, 114); x.i = t.toDataURL('image/webp', .82); if(!/^data:image\/(webp|png)/.test(x.i)) return;
     Promise.resolve(au.db.collection('avt').doc(au.myId).set(x)).then(function(){ try{ localStorage.setItem('c3d-avs', k); }catch(e){} if(window.I8_ISO && I8_ISO.setPortrait) I8_ISO.setPortrait(au.myId, x); }).catch(function(){});
   }
