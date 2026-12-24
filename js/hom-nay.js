@@ -16,7 +16,7 @@ var K = { r: ['Reading', '#1f7a5c', 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 
 K.t = ['Bài Thầy giao', '#b3262e', 'M5 21V4M5 4h13l-3 4.500L18 13H5']; var FIVE = 'rlswv';
 var ORD = { ielts: 'rlswv', gt: 'slvrw', g9: 'wvrls' };
 /* trò nào luyện kỹ năng nào (mã trò trong js/kho-app.js) */
-var GR = { r: 'FPQXC', l: 'kNWnOrmB', s: 'KUJTDYVMZ', w: 'SHGCE', v: 'vPQ' }, SKG = { f: 's', p: 'w', c: 'w', d: 's', a: 's', E: 'w', I: 'w', A: 'w', J: 's', C: 'w' };
+var GR = { r: 'FPQXC', l: 'kNWnOrmB', s: 'KUJdaTDYVMZ', w: 'SHGCEIAp', v: 'vPQ' }, SKG = { f: 's', p: 'w', c: 'w', d: 's', a: 's', E: 'w', I: 'w', A: 'w', J: 's', C: 'w' };
 function track(){ var w = window.I8_WORLD, g = window.I8_GATE; return w && w.track ? w.track() : window.I8_ZONE && I8_ZONE.get ? ({ gt: 'gt', g9: 'g9', communication: 'gt' }[I8_ZONE.get()] || 'ielts') : g ? g.id() : 'ielts'; }
 function kho(){ return window.I8_KHO && I8_KHO.vnext ? I8_KHO : null; } function led(){ var L = window.I8_LED; return L && L.ready() ? L : null; }
 
@@ -34,7 +34,8 @@ function sync(){ var s = state(), L = led(); if(L){ var t = L.today(), have = {}
 window.addEventListener('i8:sysact', function(e){ var d = e.detail || {}, g = d.id ? String(d.id)[0] : ''; if(d.k === 'kho'){ if(!d.pass) return later(); var q = kho(), en = q && q.ent && q.ent(d.id), k = en && !en.g ? (g === 'R' ? 'r' : 'l') : SKG[g] || Object.keys(GR).filter(function(z){ return z !== 'v' && GR[z].indexOf(g) >= 0; })[0] || (g === 'v' ? 'v' : ''); if(g === 'v') k = 'v'; mark(k); } else if(d.k === 'task') mark({ reading: 'r', listening: 'l', dictation: 'l', speaking: 's', writing: 'w', vocab: 'v' }[d.cat]); else if(d.k === 'wself') mark('w'); else if(d.k === 'vocabex' || d.k === 'review' && ++rvn >= 5) mark('v'); else if(d.k === 'practice' && (d.n | 0) >= 5 && /^[rl]$/.test(d.t || '')) mark(d.t); });
 var rvn = 0; ['i8:xp', 'i8:award', 'i8:kho', 'i8:words', 'i8:kho-close', 'i8:zone'].forEach(function(k){ window.addEventListener(k, later); });
 /* lồng tiếng xong, nói xong ở Nhà hàng hay Phố nói chuyện */
-window.addEventListener('i8:his', function(){ mark('s'); });
+/* bài Communication (GT:tuần:phần) và Lớp 9 (G9:tuần:tên) báo tên phần: tính vào đúng kỹ năng của phần đó */
+window.addEventListener('i8:his', function(e){ var z = String(e.detail && e.detail.id || '').split(':'); if(z[0] === 'GT') mark({ sp: 's', ak: 's', rp: 's', dl: 's', ls: 'l', lg: 'l', rd: 'r', w: 'w', tr: 'w' }[z[2]] || 'v'); else if(z[0] === 'G9') mark(/listen|nghe/i.test(z[2]) ? 'l' : /read|đọc/i.test(z[2]) ? 'r' : /speak|nói|phát âm|pronun/i.test(z[2]) ? 's' : /vocab|từ vựng/i.test(z[2]) ? 'v' : 'w'); });
 
 /* ================= Em còn yếu chỗ nào ================= */
 function weak(){ var q = kho(), P = q ? q.progress() : {}, by = {}; if(!q) return []; q.ex.forEach(function(e){ var p = P[e.id]; if(!p || !p.t || !p.n) return; var o = by[e.y] = by[e.y] || { y: e.y, k: e.id[0] === 'R' ? 'r' : 'l', f: 0, n: 0 }; o.f += p.f; o.n += p.n; }); return Object.keys(by).map(function(y){ return by[y]; }).filter(function(o){ return o.n >= 5 && o.f / o.n < PASS; }).sort(function(a, b){ return a.f / a.n - b.f / b.n; }); }
@@ -57,16 +58,18 @@ function lvl(){ var q = kho(); return q ? q.lvOf('*') : 2; }
 function exTask(e, why){ var q = kho(); return { ty: 'ex', id: e.id, t: tyName(e.y), s: e.id + ' · ' + e.nm + ' · ' + e.m + ' phút', why: why, lv: q.tier(e.id) }; }
 /* trò chơi: lấy trò ít chơi nhất ở mức đang chọn, mỗi ngày khởi đầu ở một trò khác */
 function gameTask(k, skip){
-  var q = kho(); if(!q) return null; var t = lvl(), d = dk(), L = GR[k].split('').filter(function(g){ return q.gm[g] && (!skip || skip.indexOf(g) < 0); }).map(function(g, i){ var v = q.vtk.indexOf(g) >= 0, n = v ? q.vdone(g, t) : q.gcount(g) + 1.5; return { g: g, v: v, n: n * 10 + hash(d + g) % 9 }; }).sort(function(a, b){ return a.n - b.n; }), o = L[0]; if(!o) return null; var m = q.gm[o.g];
+  var q = kho(); if(!q) return null; var t = lvl(), d = dk(), L = GR[k].split('').filter(function(g){ return q.gm[g] && (g !== 'G' || track() === 'ielts') && (!skip || skip.indexOf(g) < 0); }).map(function(g, i){ var v = q.vtk.indexOf(g) >= 0, n = v ? q.vdone(g, t) : q.gcount(g) + 1.5; return { g: g, v: v, n: n * 10 + hash(d + g) % 9 }; }).sort(function(a, b){ return a.n - b.n; }), o = L[0]; if(!o) return null; var m = q.gm[o.g];
   if(o.v){ var n = q.vnext(o.g, t); return { ty: 'vt', g: o.g, t: m[0], s: m[1] + ' · màn ' + n, why: n > 1 ? 'Em đã qua ' + (n - 1) + ' màn mức này' : 'Trò mới, em thử xem', lv: t }; } var e = q.gnext(o.g); return e ? { ty: 'ex', id: e.id, t: m[0], s: m[1] + ' · ' + e.nm, why: q.gcount(o.g) ? 'Màn tiếp theo của em' : 'Trò mới, em thử xem', lv: q.tier(e.id) } : null;
 }
 function due(){ var t = dk(), now = Date.now(); return (window.I8_WORDS || []).filter(function(d){ return d.stage < 5 && d.due && d.due <= t && !(d.due === t && d.retryAt && new Date(d.retryAt).getTime() > now); }).length; }
+/* bài gần mức em đang chọn nhất. low: dạng em hay sai thì không lấy bài khó hơn mức đang chọn, trừ khi hết */
+function near(L, low){ var q = kho(), t = lvl(), b = null, bd = 99; L.forEach(function(x){ var d = q.tier(x.id) - t, g = d > 0 ? d + (low ? 4 : .5) : -d; if(g < bd){ bd = g; b = x; } }); return b; }
 /* n = 0: việc chính của hôm nay. n > 0: làm thêm */
 function choose(k, n, seen){
   var q = kho(), a = null; if(k === 'w' && !n){ a = docTask(); if(a) return a; }
   /* từ vựng: ngày ôn sổ từ, ngày học từ mới, xen kẽ */
   if(k === 'v'){ var d = due(), od = Math.floor((Date.now() + 252e5) / 864e5) % 2; if(d >= 5 && (n + od) % 2 === 0) return { ty: 'words', t: 'Ôn ' + Math.min(d, 20) + ' từ trong sổ', s: d + ' từ tới hạn ôn', why: 'Ôn đúng ngày thì nhớ lâu' }; if(q && (n + od) % 2) return gameTask('v', 'PQ'); }
-  if(q && (k === 'r' || k === 'l') && track() !== 'gt'){ var W = weak().filter(function(o){ return o.k === k; }); for(var i = 0; i < W.length; i++){ var e = q.ex.filter(function(x){ return x.y === W[i].y && !q.done(x.id) && seen.indexOf(x.id) < 0; })[0]; if(e) return exTask(e, 'Dạng em hay sai: đúng ' + Math.round(W[i].f / W[i].n * 100) + '%'); } if((n + hash(dk() + k)) % 2 === 0){ var x = q.ex.filter(function(z){ return z.id[0] === (k === 'r' ? 'R' : 'L') && !q.done(z.id) && seen.indexOf(z.id) < 0; })[0]; if(x) return exTask(x, 'Bài mới trong 100 bài'); } }
+  if(q && (k === 'r' || k === 'l') && track() !== 'gt'){ var W = weak().filter(function(o){ return o.k === k; }); for(var i = 0; i < W.length; i++){ var e = near(q.ex.filter(function(x){ return x.y === W[i].y && !q.done(x.id) && seen.indexOf(x.id) < 0; }), true); if(e) return exTask(e, 'Dạng em hay sai: đúng ' + Math.round(W[i].f / W[i].n * 100) + '%'); } if((n + hash(dk() + k)) % 2 === 0){ var x = near(q.ex.filter(function(z){ return z.id[0] === (k === 'r' ? 'R' : 'L') && !q.done(z.id) && seen.indexOf(z.id) < 0; })); if(x) return exTask(x, 'Bài mới, đúng mức em chọn'); } }
   return gameTask(k, seen);
 }
 var KEY = function(a){ return a ? a.id || a.g || a.ty + (a.w || '') : ''; };
