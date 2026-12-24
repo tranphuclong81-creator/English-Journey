@@ -7,7 +7,7 @@ tm = json.load(open(os.path.join(build, 'times.json')))
 S = [[tp, t[0], t[1], en, vi] for (tp, _v, en, vi), t in zip(LINES, tm['times'])]
 # Ảnh và audio là file riêng (artifact chỉ nhận JPEG/PNG/GIF/WebP và MP3/WAV, không nhận dữ liệu nhúng trong JS)
 img = 'lmap/park-map.png'
-aud = 'lmap/park.wav'
+aud = 'lmap/park.mp3'
 qs = [{'q': q, 'a': a, 's': s} for q, a, s in QS]
 js = open(os.path.join(here, 'lesson.tpl.js'), encoding='utf-8').read()
 for k, v in [('__IMG__', json.dumps(img)), ('__AUD__', json.dumps(aud)), ('__TOPICS__', json.dumps(TOPICS, ensure_ascii=False)),
