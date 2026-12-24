@@ -1,0 +1,133 @@
+# Hứng từ, chơi mãi. Dòng "=loại" mở một loại rổ. Mỗi dòng: mức|rổ|thẻ > nghĩa hoặc vì sao ; thẻ > …
+=gt
+1|at|good ___ maths>giỏi toán;bad ___ singing>hát dở;arrive ___ the airport>arrive at + nơi nhỏ;laugh ___ a joke>cười vì câu đùa;stay ___ home>ở nhà;surprised ___ the price>ngạc nhiên vì;smile ___ a baby>cười với em bé;___ seven o'clock>at + giờ
+1|for|wait ___ the bus>đợi xe buýt;famous ___ its beaches>nổi tiếng về;thank you ___ your help>cảm ơn vì;ask ___ help>nhờ giúp;pay ___ the meal>trả tiền bữa ăn;wait ___ two hours>đợi suốt hai tiếng;ready ___ the test>sẵn sàng cho;search ___ my keys>search for: tìm
+1|of|afraid ___ dogs>sợ chó;full ___ people>đầy người;a cup ___ tea>một tách trà;proud ___ you>tự hào về;tired ___ waiting>chán chờ đợi;in front ___ the bank>trước ngân hàng;a lot ___ noise>nhiều tiếng ồn;the end ___ the road>cuối đường
+1|to|listen ___ music>nghe nhạc;kind ___ animals>tử tế với;next ___ the park>cạnh công viên;go ___ bed>đi ngủ;similar ___ mine>giống của mình;belong ___ me>thuộc về mình;married ___ a doctor>kết hôn với: to;polite ___ guests>lịch sự với
+1|in|interested ___ history>thích lịch sử;live ___ Hue>sống ở Huế;___ the morning>vào buổi sáng;___ July>in + tháng;arrive ___ London>arrive in + thành phố;believe ___ yourself>tin vào;dressed ___ red>mặc đồ đỏ;___ 2020>in + năm
+1|on|___ Monday>on + thứ;put ___ your coat>mặc áo khoác;___ the second floor>on + tầng;depend ___ the weather>tuỳ thời tiết;turn ___ the light>bật đèn;___ 5 May>on + ngày cụ thể;___ foot>đi bộ;sit ___ the sofa>ngồi trên ghế sô pha
+2|about|worried ___ the exam>lo về;complain ___ the noise>than phiền về;curious ___ space>tò mò về;excited ___ the trip>háo hức về;nervous ___ flying>lo khi đi máy bay;think twice ___ it>nghĩ kỹ về
+2|from|escape ___ prison>trốn khỏi;suffer ___ headaches>bị đau đầu;protect you ___ the sun>bảo vệ khỏi;recover ___ flu>khỏi cúm;borrow it ___ a friend>mượn của;benefit ___ the change>hưởng lợi từ;absent ___ class>vắng mặt
+2|with|agree ___ you>đồng ý với người;in contact ___ a friend>giữ liên lạc với;deal ___ a problem>xử lý;satisfied ___ the result>hài lòng với;share it ___ others>chia sẻ với;familiar ___ the area>quen thuộc với;crowded ___ tourists>đông khách
+2|on|spend money ___ clothes>chi tiền cho;concentrate ___ your work>tập trung vào;rely ___ your team>dựa vào;insist ___ paying>khăng khăng;an effect ___ health>tác động lên;keen ___ sport>mê thể thao;congratulate her ___ winning>chúc mừng vì
+2|in|an increase ___ prices>tăng về giá;succeed ___ business>thành công trong;take part ___ a race>tham gia;invest ___ schools>đầu tư vào;a rise ___ rent>tăng về;experienced ___ teaching>có kinh nghiệm;lack confidence ___ himself>thiếu tự tin vào
+2|to|addicted ___ games>nghiện;a solution ___ the problem>cách giải quyết;used ___ the cold>quen với;respond ___ an email>trả lời;an alternative ___ driving>lựa chọn thay cho;pay attention ___ me>chú ý;a visit ___ the museum>chuyến thăm
+3|of|capable ___ winning>có khả năng;aware ___ the risk>biết về;a shortage ___ nurses>thiếu y tá;in favour ___ the plan>ủng hộ;consist ___ three parts>gồm có;typical ___ the region>đặc trưng của;deprived ___ sleep>thiếu ngủ;a range ___ options>nhiều lựa chọn
+3|to|prone ___ flooding>dễ bị ngập;vulnerable ___ disease>dễ mắc bệnh;contribute ___ growth>góp phần vào;adapt ___ change>thích nghi với;prior ___ the event>trước sự kiện;reluctant ___ speak>ngại nói;adjacent ___ the river>sát sông;devoted ___ her work>tận tuỵ với
+3|for|responsible ___ the damage>chịu trách nhiệm;account ___ half the total>chiếm;compensate ___ the loss>bù cho;eligible ___ a grant>đủ điều kiện nhận;a demand ___ housing>nhu cầu về;opt ___ the train>chọn;blame the driver ___ the crash>đổ lỗi vì;substitute honey ___ sugar>thay bằng
+3|from|derive ___ Latin>bắt nguồn từ;refrain ___ smoking>kiềm chế không;prohibit people ___ parking>cấm;range ___ 5 to 90>dao động từ;differ ___ the original>khác với;exempt ___ tax>được miễn;isolated ___ the village>cách biệt khỏi;stem ___ poverty>bắt nguồn từ
+3|in|a drop ___ temperature>giảm về;engage ___ sport>tham gia;rich ___ vitamins>giàu;a decline ___ sales>giảm về;invested ___ research>đầu tư vào;specialise ___ law>chuyên về;abundant ___ the wild>dồi dào ở;involved ___ the project>tham gia vào
+3|on|impose a ban ___ plastic>áp lệnh cấm;an impact ___ wildlife>tác động lên;based ___ evidence>dựa trên;elaborate ___ the idea>nói rõ thêm;a tax ___ sugar>thuế đánh vào;focus ___ one goal>tập trung vào;base a film ___ a book>dựa trên;reflect ___ the past>ngẫm về
+4|to|susceptible ___ infection>dễ nhiễm;detrimental ___ growth>có hại cho;conducive ___ learning>có lợi cho việc;attribute it ___ luck>cho là nhờ;indigenous ___ the island>bản địa ở;akin ___ magic>gần như, giống như;tantamount ___ theft>chẳng khác gì;impervious ___ criticism>trơ với lời chê;averse ___ risk>ngại;succumb ___ pressure>chịu thua
+4|with|fraught ___ danger>đầy nguy hiểm;inundated ___ requests>ngập trong yêu cầu;synonymous ___ quality>đồng nghĩa với;commensurate ___ experience>tương xứng với;grapple ___ a dilemma>vật lộn với;imbued ___ hope>thấm đẫm;reconcile work ___ family>dung hoà;tamper ___ evidence>táy máy, làm giả;preoccupied ___ status>bận tâm vì
+4|of|devoid ___ emotion>không có chút;bereft ___ ideas>hết sạch ý;indicative ___ a trend>cho thấy;wary ___ strangers>cảnh giác với;a dearth ___ evidence>thiếu;reminiscent ___ the 1960s>gợi nhớ;the brunt ___ the storm>phần nặng nhất;symptomatic ___ stress>là dấu hiệu của;a proliferation ___ apps>sự bùng nổ
+4|from|deviate ___ the plan>chệch khỏi;emanate ___ the kitchen>toát ra từ;abstain ___ voting>bỏ phiếu trắng;detract ___ the beauty>làm giảm;dissuade him ___ leaving>can ngăn;extricate yourself ___ debt>thoát khỏi;shy away ___ conflict>né tránh;divert funds ___ schools>chuyển khỏi;reap rewards ___ patience>gặt hái từ
+4|on|encroach ___ farmland>lấn vào;embark ___ a career>bắt đầu;capitalise ___ the trend>tận dụng;hinge ___ one vote>phụ thuộc hoàn toàn vào;infringe ___ rights>xâm phạm;dwell ___ failure>nghĩ mãi về;contingent ___ approval>tuỳ thuộc vào;verge ___ panic>gần như;a clampdown ___ crime>siết chặt
+4|in|take refuge ___ a cave>trú ẩn trong;steeped ___ tradition>thấm đẫm;instil confidence ___ children>gieo vào;partake ___ a ritual>tham dự vào;engrossed ___ a novel>mải mê;rooted ___ fear>bắt nguồn từ;well versed ___ poetry>rất am hiểu;persist ___ asking>cứ khăng khăng
+=dv
+1|make|___ a mistake>mắc lỗi;___ a cake for Mum>làm bánh tặng mẹ;___ friends with the new boy>kết bạn với;___ a noise>gây ồn;___ up your mind>quyết định;___ the bed>dọn giường;___ a promise>hứa
+1|do|___ your homework>làm bài tập;___ the shopping>đi mua sắm;___ your best>cố hết sức;___ a crossword>giải ô chữ;___ the washing-up>rửa chén;___ yoga>tập yoga;___ housework>làm việc nhà
+1|take|___ a photo>chụp hình;___ medicine>uống thuốc;___ your time>cứ từ từ;___ turns>thay phiên;___ the lift to floor nine>đi thang máy;___ off your shoes>cởi giày
+1|have|___ lunch at a café>ăn trưa ở quán;___ a cold>bị cảm;___ fun at the beach>vui chơi;___ a party>mở tiệc;___ a headache>đau đầu;___ two sisters>có hai chị em
+1|go|___ shopping>đi mua sắm;___ swimming>đi bơi;___ to bed>đi ngủ;___ home>về nhà;___ for a walk>đi dạo;___ abroad>ra nước ngoài
+1|play|___ the piano>chơi đàn;___ football>đá bóng;___ cards>chơi bài;___ chess>chơi cờ;___ a trick on me>chơi khăm;___ computer games>chơi game
+2|pay|___ attention>chú ý;___ a visit>ghé thăm;___ a compliment>khen;___ the bill>trả hoá đơn;___ in cash>trả tiền mặt;___ a fine>nộp phạt
+2|keep|___ a secret>giữ bí mật;___ a diary>viết nhật ký;___ in touch>giữ liên lạc;___ fit>giữ dáng;___ calm>giữ bình tĩnh;___ an eye on the soup>để mắt tới
+2|break|___ the law>phạm luật;___ a record>phá kỷ lục;___ the ice>phá tan im lặng;___ a bad habit>bỏ thói xấu;___ your leg>gãy chân;___ the news>báo tin
+2|catch|___ a cold>bị cảm;___ fire>bắt lửa;___ the last bus>kịp chuyến xe cuối;___ a thief>bắt trộm;___ someone's eye>thu hút ánh nhìn;___ up with friends>gặp lại hỏi thăm
+2|lose|___ weight>giảm cân;___ the match 2–0>thua trận;___ interest>mất hứng;___ a lot of blood>mất nhiều máu;___ your way>lạc đường;___ patience with him>mất kiên nhẫn
+2|save|___ energy>tiết kiệm năng lượng;___ money on food>tiết kiệm tiền;___ someone's life>cứu mạng;___ the file>lưu tệp;___ up for a bike>để dành tiền
+3|raise|___ awareness>nâng cao nhận thức;___ funds>gây quỹ;___ a question>đặt vấn đề;___ concerns>gây lo ngại;___ taxes>tăng thuế;___ children>nuôi con;___ your voice>nói lớn tiếng
+3|meet|only just ___ the deadline>vừa kịp hạn;___ the demand>đáp ứng nhu cầu;___ the requirements>đáp ứng yêu cầu;___ your needs>đáp ứng nhu cầu của bạn;___ the cost of repairs>trang trải chi phí;___ halfway>nhường nhau một nửa
+3|gain|___ access>được tiếp cận;___ popularity>ngày càng được thích;___ experience>có thêm kinh nghiệm;___ weight>tăng cân;___ confidence>thêm tự tin;___ momentum>lấy đà
+3|set|___ a goal>đặt mục tiêu;___ an example>làm gương;___ the table>dọn bàn;___ your alarm for six>đặt báo thức;___ a trend>tạo xu hướng;___ fire to the barn>đốt
+3|conduct|___ a survey>khảo sát;___ research>nghiên cứu;___ an experiment>làm thí nghiệm;___ an orchestra>chỉ huy dàn nhạc;___ electricity>dẫn điện
+3|hold|___ an election>tổ chức bầu cử;___ your breath>nín thở;___ a grudge>ghi hận;___ a meeting>tổ chức họp;___ someone responsible>bắt chịu trách nhiệm;___ your tongue>giữ mồm giữ miệng
+3|draw|___ attention to>thu hút sự chú ý tới;___ a comparison>so sánh;___ a distinction>phân biệt;___ inspiration from nature>lấy cảm hứng;___ a large crowd>hút đông người;___ the curtains>kéo rèm
+4|pose|___ a threat>gây đe doạ;___ a risk>gây rủi ro;___ a dilemma>đặt ra thế khó;___ for a portrait>đứng làm mẫu;___ as a doctor>giả làm;___ a challenge>đặt ra thách thức
+4|bear|___ the brunt>hứng phần nặng nhất;___ the scars of war>mang vết sẹo;___ a resemblance>có nét giống;___ in mind>ghi nhớ;___ witness>làm chứng;___ a grudge>ôm hận
+4|strike|___ a balance>cân bằng;___ a deal>đạt thoả thuận;___ a chord>chạm tới lòng người;___ a pose>tạo dáng;___ up a conversation>bắt chuyện;___ a match>quẹt diêm
+4|incur|___ debts>mắc nợ;___ a penalty>bị phạt;___ heavy losses>chịu lỗ nặng;___ her wrath>làm cô nổi giận;___ the anger of fans>làm người hâm mộ giận
+4|shed|___ light on>làm sáng tỏ;___ tears>rơi lệ;___ its skin>lột da;___ jobs>cắt giảm việc;___ a few pounds>giảm vài cân;___ its leaves>rụng lá
+4|lodge|___ a complaint>nộp khiếu nại;___ an appeal>nộp kháng cáo;___ an objection>nộp phản đối;___ with a family>ở trọ;___ a claim>nộp yêu cầu
+4|yield|___ results>cho kết quả;___ a profit>sinh lời;___ to pressure>nhượng bộ;___ a good harvest>cho mùa bội thu;___ fresh insights>cho hiểu biết mới
+=dn
+1|good|wonderful;lovely;excellent;fantastic;brilliant;nice
+1|bad|awful;terrible;horrible;poor;nasty;dreadful
+1|big|large;huge;giant;enormous;massive
+1|small|tiny;little;mini;miniature
+1|happy|glad;cheerful;pleased;delighted;joyful
+1|sad|unhappy;upset;miserable;down;tearful
+1|quick|fast;speedy;rapid;swift
+1|tired|sleepy;exhausted;worn out;weary
+1|rich|wealthy;well-off;loaded
+1|clean|spotless;tidy;neat;hygienic
+2|go up|rise;grow;climb;increase;soar;jump
+2|go down|fall;drop;decrease;dip;sink;decline
+2|important|essential;key;necessary;main;major;vital
+2|difficult|hard;tough;tricky;challenging;demanding
+2|cheap|affordable;low-cost;reasonable;budget
+2|dangerous|risky;unsafe;hazardous;harmful
+2|help|assist;support;aid;back up;lend a hand
+2|old|ancient;elderly;aged;antique
+2|start|begin;launch;kick off;set up
+2|stop|quit;finish;end;give up;halt
+3|plentiful|abundant;ample;copious;bountiful;considerable
+3|not enough|scarce;insufficient;inadequate;lacking;deficient
+3|harmful|adverse;damaging;hazardous;destructive;toxic
+3|helpful|beneficial;advantageous;favourable;worthwhile;constructive
+3|modern|contemporary;current;up-to-date;cutting-edge;innovative
+3|old-fashioned|outdated;traditional;dated;conventional;bygone
+3|show|demonstrate;illustrate;reveal;indicate;highlight
+3|think|assume;believe;consider;reckon;suppose
+3|make better|improve;enhance;refine;upgrade;boost
+3|get rid of|eliminate;abolish;remove;discard;scrap
+4|short-lived|ephemeral;transient;fleeting;momentary;temporary
+4|hard-working|diligent;industrious;assiduous;conscientious;tireless
+4|very clear|unequivocal;explicit;unambiguous;categorical;manifest
+4|worsen|exacerbate;aggravate;compound;inflame;deteriorate
+4|reduce harm|mitigate;alleviate;ease;relieve;soften
+4|block|hinder;impede;hamper;obstruct;thwart
+4|encourage|foster;nurture;spur;bolster;promote
+4|very poor|destitute;impoverished;penniless;deprived;needy
+4|stubborn|tenacious;obstinate;dogged;unyielding;headstrong
+4|careful with money|frugal;thrifty;prudent;economical;sparing
+4|talkative|garrulous;loquacious;chatty;verbose;long-winded
+4|unclear|ambiguous;vague;obscure;nebulous;equivocal
+=dd
+1|-ness|kind>kindness;happy>happiness;ill>illness;dark>darkness;sad>sadness;weak>weakness;lazy>laziness
+1|-ment|agree>agreement;pay>payment;enjoy>enjoyment;move>movement;treat>treatment;develop>development
+1|-tion / -ion|invite>invitation;inform>information;educate>education;invent>invention;act>action;collect>collection
+1|-er / -or|teach>teacher;visit>visitor;drive>driver;act out a role>actor;paint>painter;translate>translator
+2|-ity|able>ability;active>activity;popular>popularity;possible>possibility;creative>creativity;similar>similarity
+2|-ness|aware>awareness;lonely>loneliness;useful>usefulness;fit>fitness;tired>tiredness;willing>willingness
+2|-ment|argue>argument;manage>management;encourage>encouragement;improve>improvement;require>requirement;replace>replacement
+2|-ance / -ence|important>importance;different>difference;appear>appearance;patient>patience;perform>performance;exist>existence
+3|-ity|diverse>diversity;scarce>scarcity;secure>security;flexible>flexibility;complex>complexity;mobile>mobility
+3|-ion|expand>expansion;assume>assumption;reduce>reduction;extinct>extinction;exclude>exclusion;consume>consumption
+3|-ship|leader>leadership;friend>friendship;member>membership;citizen>citizenship;relation>relationship;owner>ownership
+3|-ment|invest>investment;commit>commitment;enrol>enrolment;assess>assessment;govern>government;involve>involvement
+4|-cy|accurate>accuracy;efficient>efficiency;literate>literacy;urgent>urgency;private>privacy;redundant>redundancy
+4|-ity|hostile>hostility;volatile>volatility;feasible>feasibility;futile>futility;susceptible>susceptibility;versatile>versatility
+4|-al|deny>denial;withdraw>withdrawal;dismiss>dismissal;refuse>refusal;survive>survival;approve>approval
+4|-tion|exacerbate>exacerbation;eradicate>eradication;implement>implementation;allocate>allocation;deprive>deprivation;prolong>prolongation
+=pd
+1|un-|happy>unhappy;lucky>unlucky;kind>unkind;tidy>untidy;fair>unfair;usual>unusual;safe>unsafe
+1|im-|possible>impossible;polite>impolite;patient>impatient;perfect>imperfect
+1|dis-|like>dislike;agree>disagree;appear>disappear;honest>dishonest
+1|in-|correct>incorrect;active>inactive;visible>invisible;complete>incomplete
+2|un-|healthy>unhealthy;employed>unemployed;necessary>unnecessary;reliable>unreliable;expected>unexpected
+2|in-|dependent>independent;direct>indirect;experienced>inexperienced;convenient>inconvenient;formal>informal
+2|ir-|regular>irregular;responsible>irresponsible;relevant>irrelevant;resistible>irresistible
+2|il-|legal>illegal;logical>illogical;literate>illiterate;legible>illegible
+2|dis-|advantage>disadvantage;connect>disconnect;approve>disapprove;obey>disobey
+3|im-|mature>immature;balance>imbalance;probable>improbable;moral>immoral;mobile>immobile
+3|in-|adequate>inadequate;sufficient>insufficient;accurate>inaccurate;tolerant>intolerant;flexible>inflexible;expensive>inexpensive
+3|un-|sustainable>unsustainable;biased>unbiased;willing>unwilling;affordable>unaffordable;realistic>unrealistic
+3|dis-|qualify>disqualify;courage>discourage;integrate>disintegrate;similar>dissimilar;obedient>disobedient
+3|mis-|understand>misunderstand;lead>mislead;behave>misbehave;judge>misjudge;spell>misspell
+4|im-|plausible>implausible;partial>impartial;practicable>impracticable;penetrable>impenetrable;perceptible>imperceptible
+4|in-|tangible>intangible;escapable>inescapable;conspicuous>inconspicuous;equitable>inequitable;coherent>incoherent
+4|un-|precedented>unprecedented;equivocal>unequivocal;scrupulous>unscrupulous;relenting>unrelenting;warranted>unwarranted
+4|dis-|proportionate>disproportionate;incentive>disincentive;enfranchise>disenfranchise;allow>disallow
+4|ir-|reversible>irreversible;refutable>irrefutable;replaceable>irreplaceable;reconcilable>irreconcilable

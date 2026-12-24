@@ -29,7 +29,7 @@ function st(){
   const L = LED(); if(!L || !L.ready()) return null; const today = L.today(), v = L.ver() + today; if(v === mv && memo) return memo;
   const mon = L.monday(today), codes = new Set(), now = new Set(), first = {}, per = {};
   L.rows().forEach(r => { const c = String(r.code || ''); if(c[0] !== 'k') return; codes.add(c); if(r.day === today) now.add(c); const m = /^(kx?)_([A-Za-z]\d\d)$/.exec(c); if(!m || !BY[m[2]]) return; const o = m[1] === 'k' ? first : per; if(!o[m[2]] || r.day < o[m[2]]) o[m[2]] = r.day; });
-  const all = Object.keys(first), T = all.filter(i => first[i] === today), W = all.filter(i => first[i] >= mon), S = { today, mon, codes, first, all, T, W, n: all.filter(i => !BY[i].g).length };
+  const all = Object.keys(first), T = all.filter(i => first[i] === today), W = all.filter(i => first[i] >= mon), S = { today, mon, codes, first, all, T, W, n: all.filter(i => !BY[i].g).length, vt: [...now].filter(c => /^kd_v\d+$/.test(c)).length };
   const q = (code, id, t, d, cur, max, xp, got) => ({ code, id, t, d, max, xp, got, cur: got ? max : Math.min(max, cur) });
   const dn = { k1: T.length, k2: (T.some(i => sk(i) === 'R') ? 1 : 0) + (T.some(i => sk(i) === 'L') ? 1 : 0), k3: T.length, k5: T.length, kf: 0, ks: 0 };
   S.day = IX.day.map(a => q('kd_' + a[0], a[0], a[1], a[2], dn[a[0]], a[3], a[4], now.has('kd_' + a[0])));
@@ -44,8 +44,10 @@ function st(){
 
 /* ---- trao thưởng ---- */
 let wait = [];
+/* màn chơi mãi: 10 màn mới đầu tiên trong ngày có XP, càng khó càng nhiều. Sau đó vẫn chơi, vẫn có sao */
+const VMAX = 10, VXP = [0, 4, 6, 8, 10];
 function take(d){
-  const L = LED(), S = st(); if(!S){ if(wait.length < 20) wait.push(d); return; } const kx = d.first && d.t === 1 && d.all;
+  const L = LED(), S = st(); if(!S){ if(wait.length < 20) wait.push(d); return; } if(d.v){ if(d.pass && !d.had && S.vt < VMAX) L.award('kd_v' + (S.vt + 1), VXP[d.t] || 4, {}, 'Màn ' + (KHO().TI[d.t] || ['', 'mới'])[1]); return; } const kx = d.first && d.t === 1 && d.all;
   if(d.pass && !S.codes.has('k_' + d.id)) L.award('k_' + d.id, IX.xp.ex, {}, d.id);
   if(kx && !S.codes.has('kx_' + d.id)) L.award('kx_' + d.id, IX.xp.perfect, {}, 'Trọn điểm');
   if(d.y === 'phone' && d.pass && d.s === 3 && !S.codes.has('kn_' + d.id)) L.award('kn_' + d.id, IX.xp.perfect, {}, 'Tai thính');
@@ -63,7 +65,7 @@ function check(){
 /* việc trong phòng 3D báo về */
 function did(k){ const a = ROOM.find(r => r[3] === k), L = LED(); if(a && L && L.ready()) L.award('kd_' + a[0], ROOMXP, {}, a[1]); }
 let pt = 0; function pulse(){ clearTimeout(pt); pt = setTimeout(() => { check(); draw(); try{ window.dispatchEvent(new Event('i8:khoq')); }catch(e){} }, 90); }
-window.addEventListener('i8:sysact', e => { const d = e.detail || {}; if(d.k === 'kho' && BY[d.id]) take(d); });
+window.addEventListener('i8:sysact', e => { const d = e.detail || {}; if(d.k === 'kho' && (BY[d.id] || d.v)) take(d); });
 ['i8:xp', 'i8:award', 'i8:kho', 'i8:quests', 'i8:roomdata'].forEach(k => window.addEventListener(k, pulse));
 
 /* ---- chọn bài cho từng nhiệm vụ ---- */

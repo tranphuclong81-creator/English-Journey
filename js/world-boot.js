@@ -147,6 +147,8 @@
   function mark(k){ put('i8-did-' + k, today()); emit('did', k); }
   function did(k, re){ if(get('i8-did-' + k) === today()) return true; var L = window.I8_LED; if(!re || !L || !L.ready()) return false; var t = L.today(); return L.rows().some(function(r){ return r.day === t && re.test(String(r.code || '')); }); }
   function plan(){
+    /* cùng danh sách với góc "Việc hôm nay" (js/hom-nay.js): ba việc nên làm trước, bấm là vào thẳng bài */
+    var T = window.I8_TODAY, A = []; try{ A = T ? T.plan() : []; }catch(e){} if(A.length) return A.filter(function(p){ return !p.ok; }).concat(A.filter(function(p){ return p.ok; })).slice(0, 3).map(function(p){ return { k: p.k, rm: 8, t: T.names[p.k][0] + ': ' + p.a.t, s: p.a.s, ok: p.ok, f: function(){ T.go(p); } }; });
     var gt = GATE && GATE.id() === 'gt', w = W.week(), L = W.skills(w).filter(function(q){ return !q.x; }), nx = L.filter(function(q){ return !q.ok; })[0], D = due().length, day = Math.floor((Date.now() + 252e5) / 864e5), P = [];
     P.push({ k: 'week', rm: 7, t: 'Bài tuần ' + w + (nx ? ': ' + nx.n : ''), s: L.length ? 'Xong ' + L.filter(function(q){ return q.ok; }).length + '/' + L.length + ' phần' : 'Thầy chưa giao bài', ok: L.length > 0 && !nx, f: nx ? function(){ W.open(w, nx.el); } : null });
     P.push(gt ? { k: 'cafe', rm: 14, t: 'Phục vụ khách ở Nhà hàng', s: 'Nói tiếng Anh với khách', ok: did('cafe') } : { k: 'voc', rm: 6, t: D ? 'Ôn từ vựng' : 'Thêm 1 từ mới', s: D ? D + ' từ đến hạn' : 'Sổ có ' + words().length + ' từ', ok: did('voc') || !D && W.today() > 0 });

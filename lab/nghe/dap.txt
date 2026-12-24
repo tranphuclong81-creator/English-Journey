@@ -1,0 +1,57 @@
+# Đáp lại cho hợp (Quick Reply): mức|câu nghe được|đáp đúng|sai|sai|vì sao
+1|Would you like some more rice?|Just a little, please.|Yes, I like rice cookers.|No, I don't like.|Would you like là mời, đáp Yes please hoặc Just a little.
+1|How long have you lived here?|For about six years.|It's six metres.|I live in a flat.|How long hỏi khoảng thời gian: for + thời gian.
+1|Excuse me, is this seat taken?|No, go ahead.|Yes, I took a photo.|It's a comfortable chair.|Is this seat taken: có ai ngồi chưa.
+1|I'm sorry I'm late.|Don't worry. We've just started.|You're welcome.|Yes, it's ten o'clock.|Người ta xin lỗi thì trấn an, không nói You're welcome.
+1|What do you do?|I'm a nurse.|I'm drinking tea.|I'm fine, thanks.|What do you do hỏi nghề nghiệp.
+1|Can you give me a hand with these bags?|Sure, let me take one.|Here is my hand.|I have two bags at home.|Give someone a hand là giúp một tay.
+1|How was your weekend?|Lovely, thanks. We went to the lake.|It was Saturday and Sunday.|I will go next week.|How was hỏi thế nào, kể một chút.
+1|Shall we eat out tonight?|Good idea. How about noodles?|Yes, the garden is outside.|I ate it yesterday night.|Shall we là rủ; eat out là đi ăn ngoài.
+1|Have you got the time?|Yes, it's ten to five.|No, I'm not busy.|I've got a new watch.|Have you got the time là hỏi mấy giờ.
+1|Would you mind closing the door?|Not at all.|Yes, please do.|The door is brown.|Would you mind: Not at all nghĩa là không phiền, tôi làm ngay.
+1|I've passed my driving test!|Congratulations!|Good luck!|What a pity!|Tin vui thì chúc mừng; Good luck là trước khi thi.
+1|How far is the station?|About ten minutes on foot.|At half past nine.|It's very old.|How far hỏi khoảng cách.
+1|What's the weather like?|Cold and windy.|I like sunny days.|Yes, I do.|What's … like hỏi như thế nào, không phải hỏi thích.
+1|Which one do you prefer?|The smaller one, I think.|Yes, I prefer.|One hundred.|Which one: chọn một cái.
+2|I can't make it on Friday, I'm afraid.|No problem. Is Monday any better?|Who made it, then?|Don't be afraid of Friday.|Can't make it là không đến được; I'm afraid là rất tiếc.
+2|Do you fancy a walk after dinner?|I'd love one, if the rain stops.|Yes, it's a fancy dinner.|I walk with two legs.|Do you fancy là có muốn không.
+2|Could I have a word with you?|Of course. What's up?|Which word is it?|I have no dictionary.|Have a word là nói chuyện một chút.
+2|How come you didn't call?|My battery died.|I came by train.|You can call me Sam.|How come nghĩa là vì sao.
+2|It slipped my mind. Sorry!|Never mind. We can do it tomorrow.|Did you hurt yourself?|Be careful on the ice.|Slipped my mind là quên mất, không phải trượt ngã.
+2|Is there anything I can do to help?|You could lay the table.|Yes, there are many things.|Help! Help!|Câu mời giúp thì đưa một việc cụ thể.
+2|Are you getting on well with your new boss?|Yes, she's really supportive.|I got on at the last stop.|He is getting old.|Get on with somebody là hòa hợp.
+2|I could do with a cup of coffee.|I'll put the kettle on.|What did you do with it?|Yes, you could do it.|I could do with là đang cần, đang thèm.
+2|What if it's fully booked?|Then we'll try the place next door.|I've read that book.|It's full of people I know.|Fully booked là hết chỗ.
+2|You look exhausted.|I was up all night with the baby.|Thank you, it's new.|I looked everywhere.|Exhausted là kiệt sức.
+2|Do you mind if I open the window?|Not at all. It's stuffy in here.|Yes, please open it now.|I mind my own window.|Do you mind if: Not at all là cứ tự nhiên.
+2|That's a bargain!|I know, it was half price.|Yes, it's too expensive.|I don't like to argue.|Bargain là món hời.
+2|It's up to you.|Then let's take the later train.|No, it's down there.|I'm not very tall.|It's up to you là tùy bạn quyết.
+2|I haven't seen you for ages!|I know. I've been working abroad.|I'm twenty-four.|You saw me yesterday, so yes.|For ages là lâu lắm rồi.
+3|I'd rather you didn't mention this to anyone.|My lips are sealed.|I'd rather mention it too.|Yes, I mentioned everyone.|I'd rather you didn't: mong bạn đừng. My lips are sealed: tôi kín miệng.
+3|To what extent do you agree with the proposal?|Largely, though I have reservations about the cost.|I agree at six o'clock.|I've reserved a table.|To what extent hỏi đồng ý tới mức nào; reservations ở đây là điều còn băn khoăn.
+3|We're cutting it fine, aren't we?|Yes, the gate closes in ten minutes.|Yes, the scissors are sharp.|It's a fine cut of meat.|Cut it fine là sát giờ.
+3|You'd be better off taking the coast road.|Really? Isn't it longer?|I took off my coat.|I'm better now, thank you.|You'd be better off là lời khuyên: nên.
+3|Would it be feasible to finish by March?|Only if we hire two more people.|It finished last March.|March is my favourite month.|Feasible là khả thi: nêu điều kiện.
+3|I'm in two minds about accepting the offer.|What's holding you back?|Two offers? Lucky you!|Mind your head.|In two minds là phân vân.
+3|The meeting's been put off until Thursday.|That gives us time to prepare.|Who put it on the shelf?|Turn it off, please.|Put off là hoãn.
+3|How did you come across that photograph?|It was inside an old library book.|I crossed at the lights.|I came with my sister.|Come across là tình cờ thấy.
+3|I take it you've already spoken to the landlord.|Actually, I've been avoiding him.|Yes, take it, it's free.|He speaks three languages.|I take it (that) là tôi đoán là.
+3|His excuse didn't exactly hold water.|No, nobody believed a word of it.|The bottle must be broken.|He should drink more.|Hold water là nghe hợp lý.
+3|Is there any scope for negotiation on the price?|I could come down by five percent.|The telescope is upstairs.|The price is in pounds.|Scope for là còn chỗ để.
+3|She has a tendency to exaggerate.|So how many people were really there?|Yes, she has ten dogs.|I'll write her exact address.|Exaggerate là phóng đại, nên hỏi lại con số thật.
+3|I can't put my finger on what's wrong with it.|Maybe it's the colour?|Did you cut your finger?|Then use your thumb.|Put my finger on là chỉ ra chính xác.
+3|Funding is the main stumbling block.|Couldn't we approach a sponsor?|Watch out, don't fall over!|Move the block to the left.|Stumbling block là trở ngại.
+4|I wouldn't put it past him to resign without notice.|Neither would I. He's always been impulsive.|He passed me this morning.|Put the notice on the wall.|I wouldn't put it past him: chuyện đó thì anh ta dám làm lắm.
+4|Your assessment strikes me as rather charitable.|You think I should have been harsher?|Yes, all the money goes to charity.|Nobody struck you, surely.|Charitable ở đây là nương tay.
+4|Let's not get ahead of ourselves.|You're right. We haven't even got approval yet.|Then you walk in front.|My head is fine, thanks.|Get ahead of ourselves là vội mừng, vội tính.
+4|The findings are inconclusive at best.|So we'll need a larger sample.|Best of luck to them.|Great, let's conclude and celebrate.|Inconclusive là chưa kết luận được.
+4|I'd take his account with a pinch of salt.|Why? Has he misled people before?|I prefer it with pepper.|Which bank is his account with?|With a pinch of salt là đừng tin hẳn; account là lời kể.
+4|Is she liable to change her mind?|I doubt it. She's remarkably resolute.|Yes, she paid the bill.|Her mind is on the table.|Liable to là có khả năng sẽ.
+4|That argument rests on a rather shaky premise.|Which part do you find unconvincing?|Then let it rest for an hour.|Is it an earthquake?|Premise là tiền đề; shaky là không vững.
+4|We could do worse than hire him.|Agreed. He's competent, if a little dull.|Yes, he is the worst.|Then don't make it worse.|We could do worse than: thuê anh ta cũng được đấy.
+4|It's a foregone conclusion, isn't it?|Not necessarily. Upsets do happen.|Yes, it's gone already.|I'll write the conclusion.|Foregone conclusion là kết quả đã rõ từ đầu.
+4|I'm at a loss to explain the discrepancy.|Shall I check the original figures?|How much money did you lose?|Then explain it more loudly.|At a loss là chịu, không hiểu nổi.
+4|Don't let me detain you.|Not at all. I'm in no hurry.|I haven't been arrested.|I'll let you in.|Detain ở đây là giữ chân.
+4|The committee was lukewarm about the idea.|Did they give a reason for their lack of enthusiasm?|They should turn on the heating.|Then it's safe to drink.|Lukewarm là không mặn mà.
+4|Given the circumstances, she acquitted herself admirably.|She did. I'd have panicked.|Was she found guilty, then?|Who gave her the circumstances?|Acquit oneself well là xoay xở tốt.
+4|It remains to be seen whether the policy will work.|Quite. We should revisit it in a year.|I can see it from here.|There's nothing left to see.|It remains to be seen là còn phải chờ xem.

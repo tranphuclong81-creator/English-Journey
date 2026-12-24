@@ -17,8 +17,8 @@ function mount(host, e, O){
   let low = lv, V = null, Z = null, vg = null, ng = null, vs = null, ns = null, t0 = 0, at = 0, mode = 'ring', until = null, after = null, used = [0, 0, 0], tick = 0, soft = 0, dead = false, played = false, clipB = null, ph = 0, bl = 0, bt = 0;
   /* từng lượt lời: ai nói, từ đâu tới đâu */
   const G = []; T.forEach(([w, s, a, b, i]) => { const g = G[G.length - 1]; if(g && g.i === i) g.b = b; else G.push({ i: i, w: w, a: a, b: b }); });
-  const w = $c('section', 'pf'), sc = $c('div', 'pf-s fx-' + e.noise), pic = $c('img', 'pf-p'), face = $c('div', 'pf-f'); w.setAttribute('aria-label', 'Phone call'); pic.src = O.base + 'img/play/' + e.id + '.webp'; pic.alt = e.who + ', ' + e.at;
-  face.style.cssText = 'left:' + e.fx[0] + '%;top:' + e.fx[1] + '%;width:' + e.fx[2] + '%;height:' + e.fx[3] + '%;background-image:url(' + O.base + 'img/play/' + e.id + 'f.webp)'; const art = $c('div', 'pf-a'); art.append(pic, face); sc.appendChild(art);
+  const w = $c('section', 'pf'), sc = $c('div', 'pf-s fx-' + e.noise), pic = $c('img', 'pf-p'), face = $c('div', 'pf-f'); w.setAttribute('aria-label', 'Phone call'); const im = e.pic || e.id; pic.src = O.base + 'img/play/' + im + '.webp'; pic.alt = e.who + ', ' + e.at;
+  face.style.cssText = 'left:' + e.fx[0] + '%;top:' + e.fx[1] + '%;width:' + e.fx[2] + '%;height:' + e.fx[3] + '%;background-image:url(' + O.base + 'img/play/' + im + 'f.webp)'; const art = $c('div', 'pf-a'); art.append(pic, face); sc.appendChild(art);
   const cap = $c('div', 'pf-c'), nm = $c('div', 'pf-n'); nm.append($c('b', null, e.who), $c('span', null, e.at)); const tm = $c('span', 'pf-t', 'Incoming call'); cap.append(nm, tm); sc.appendChild(cap);
   const say = $c('div', 'pf-w'); say.setAttribute('aria-hidden', 'true'); for(let i = 0; i < 5; i++) say.appendChild($c('i')); sc.appendChild(say);
   const ct = $c('div', 'pf-b'), ans = btn('pf-go', null, () => answer()); ans.innerHTML = svg(TEL) + '<span>Answer</span>'; ct.appendChild(ans); sc.appendChild(ct); w.appendChild(sc);
@@ -41,7 +41,7 @@ function mount(host, e, O){
   /* miệng mấp máy khi khách nói, thỉnh thoảng chớp mắt */
   function mouth(on){ const n = Date.now(); let f = -1; if(n > bl){ bl = n + 2200 + Math.random() * 2600; bt = n + 130; } if(on){ if(n - ph > 105){ ph = n; mouth.k = [1, 2, 3, 1, 4, 2, 1, 3, 2, 4][Math.random() * 10 | 0]; } f = mouth.k; } else if(n < bt) f = 0; face.style.visibility = f < 0 ? 'hidden' : 'visible'; if(f >= 0) face.style.backgroundPosition = f * 25 + '% 0'; }
   function rest(){ clearInterval(tick); hush(); w.dataset.say = ''; face.style.visibility = 'hidden'; ui(); }
-  function ready(){ return Promise.all([load(O.base + 'audio/play/' + e.id + '.mp3'), load(O.base + 'audio/play/' + e.noise + '.mp3')]).then(r => { V = r[0]; Z = r[1]; if(!vg){ const c = ctx(); vg = c.createGain(); ng = c.createGain(); vg.connect(c.destination); ng.connect(c.destination); } }); }
+  function ready(){ return Promise.all([e.mix ? V || load(O.base + 'audio/nghe/' + e.mix.src + '.mp3').then(b => window.I8_VT.mix(ctx(), b, e.mix)) : load(O.base + 'audio/play/' + e.id + '.mp3'), load(O.base + 'audio/play/' + e.noise + '.mp3')]).then(r => { V = r[0]; Z = r[1]; if(!vg){ const c = ctx(); vg = c.createGain(); ng = c.createGain(); vg.connect(c.destination); ng.connect(c.destination); } }); }
   function answer(){
     if(mode === 'load') return; const c = ctx(); if(c.state !== 'running') c.resume(); const m0 = mode; mode = 'load'; ui();
     ready().then(() => { if(dead || !w.isConnected) return; if(m0 === 'ring' || m0 === 'end'){ low = lv; used = [0, 0, 0]; at = 0; } mode = 'talk'; played = true; if(O.onStart) O.onStart(); run(at, N, over); ui(); }, () => { if(dead) return; mode = m0; ui(); tm.textContent = 'No connection. Try again.'; });
