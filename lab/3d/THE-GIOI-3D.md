@@ -48,7 +48,7 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - **Hải đăng**: thư khoá ngay trên máy học sinh (RSA-OAEP + AES-GCM). Khoá công khai ở `thuK/pub`, khoá riêng của thầy ở `thuR/priv`, thư ở `thu`, trả lời ở `thuTL`. Thầy phải mở web một lần sau khi lên để máy thầy tạo khoá.
 - **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), `phim` (đọc, ghi owner) cùng `phim/{self}` (đọc, ghi interact), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
 - **Đăng từng phần**: trong `index.html`, `gate.js` + `world-tracks.js` là cổng chọn khu (kèm phòng 12, 13), `letters.js` là Hải đăng, `pk-invite.js` là lời mời PK. Bỏ dòng nào thì sảnh tự ẩn phần đó.
-- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 478) và 256 MiB (đang 193, tối 24/12). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB). Nhạc nền đã bỏ hết (24/12).
+- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 492) và 256 MiB (đang 198, tối 24/12). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB). Nhạc nền đã bỏ hết (24/12).
 - **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, các bản vá `*_patch.py`, dựng Phố nói chuyện, rồi **`lab/cafe/khu_patch.py`** (phần Communication là thế giới riêng, nằm trong `class3d.js`, `class3d-food.js`, `class3d-film.js`), cuối cùng là eslint. Đừng sửa tay ba tệp này trong `js/`: lần dựng sau sẽ mất. Sửa thêm phần Communication thì thêm vào `khu_patch.py`.
 - **Bản xem thử**: `python3 lab/xem-thu/build.py <thư mục>` chép web, thêm `js/xem-thu.js` (thẻ "Xem thử" ở mép trái, chuyển qua lại giữa mắt học sinh và mắt thầy).
 - **Cảnh tuyết** ở `js/class3d-world.js`, tự tắt sau 10/1.
@@ -73,7 +73,7 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - Ảnh chân dung học sinh lưu ở `avt` có `v: 5`; ảnh cũ (mặt cũ) bị bỏ qua, máy của em tự chụp lại khi vào lớp.
 - Ảnh có nhân vật đã vẽ lại hết bằng mặt mới: áp phích `img/play/D*.webp`, người gọi điện `img/play/N*.webp`, cổng `img/gate/who-*.webp`, cửa phòng `img/c3d-door.webp`, ảnh nhỏ `img/c3d-thumbs.webp`. Bộ vẽ nằm ở `lab/skin5/ve-anh` (đổi mặt hay tóc thì chạy lại). `N*f.webp` là dải mắt miệng, vị trí của nó nằm ở `fx` trong `js/play-data.js`.
 - Tóc: `fil5` là lớp lót dưới mái, `comb5` là lớp chải ngược của tóc cột, `cov()` ép tóc dưới mũ nhưng luôn nằm ngoài da đầu. `lab/skin5/ve-anh/hole.py` đếm lỗ nhìn xuyên qua tóc ở 96 góc.
-- Trên web lớp, `js/class3d-film.js` khác kho ba chỗ vì 8 phim 2 phút chưa đăng. Trước khi đăng, tạo bản đó bằng `python3 lab/3d/src/live_film.py js/class3d-film.js <tệp ra>`.
+- 8 phim 2 phút (D13 đến D20) và 42 màn luyện ngữ điệu đã lên web lớp (22:19 ngày 24/12). Từ đó `js/class3d-film.js` và `js/kho-index.js` trên web lớp giống hệt trong kho, không cần `live_film.py` nữa.
 
 ## Xem trận PK (24/12/2026)
 
