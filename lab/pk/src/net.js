@@ -3,7 +3,7 @@
    ask lời thách · yes/no trả lời · go chủ trận gửi câu hỏi · in khách đang dựng võ đài · play các câu đã trả lời · end kết quả · quit rời trận.
    Mỗi máy tự tính trận đấu từ cùng một bộ câu trả lời, nên kết quả hai bên giống nhau. */
 const LNK=K.net||null;let MCH=null,NBOX=null,LATE=null;/* người được mời có 10 giây; người mời chờ thêm chút cho đường truyền */const WAIT=13;
-const pkA=()=>A.pk||{},capX=()=>{const p=pkA();if(p.owner||!p.ready||!p.ready())return 0;return p.left()>0?Math.min(p.bal(),p.max||50):0};
+const pkA=()=>A.pk||{},capX=()=>{const p=pkA();if(p.owner||!p.ready||!p.ready())return 0;return Math.min(p.bal(),p.max||50)};
 const tell=q=>{if(LNK)LNK.set(q?{v:1,...q}:null)},nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const canon=q=>q.fix?['True','False','Not given']:q.o;
 /* hộp nhỏ giữa màn hình: chờ trả lời, lời thách, đang dựng võ đài */
@@ -54,4 +54,4 @@ setInterval(()=>{const n=Date.now();if(!MCH)return;const m=MCH,gone=!K.peers.has
 function netLeave(){const m=D&&D.o.net;if(!m)return;if(D.st!=='end'&&!m.told){m.told=1;tell({k:'quit',id:m.id,to:m.peer,A:m.mine});if(m.s&&!m.paid&&pkA().done){m.paid=1;pkA().done(m.id,'l',{quit:1})}}if(MCH===m)MCH=null;const id=m.id;setTimeout(()=>{if(!MCH&&LNK.q&&LNK.q.id===id)tell(null)},60000)}
 /* bạn cùng lớp đang online, kèm lý do chưa mời được */
 const JOB={wk:1,rd:1,ls:1,wr:1,sp:1,kho:1};
-const online=()=>LNK?[...K.peers.values()].map(p=>({p,id:'u:'+(p.uid||p.peer),no:p.q&&/^(go|in|play|yes)$/.test(p.q.k)?'đang đấu':'',at:JOB[p.do]||/^[RL]/.test(p.kx||'')?'đang làm bài':p.bg?'đang ở trang khác':''})):[];
+const online=()=>LNK?[...K.peers.values()].map(p=>({p,id:'u:'+(p.uid||p.peer),no:p.q&&/^(go|in|play|yes)$/.test(p.q.k)?'đang đấu':'',at:JOB[p.do]||/^[RL]/.test(p.kx||'')?'đang làm bài':p.bg?'đang ở trang khác':p.rm===5?'đang ở sảnh':''})):[];

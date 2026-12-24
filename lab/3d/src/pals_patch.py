@@ -37,7 +37,7 @@ R("function event(k,to){ev={n:ev.n+1,k,to:to||''};push(1)}", "function event(k,t
 R("react(a,e.k,e.to===myPeer&&myPeer)", "react(a,e.k,e.to===myPeer&&myPeer),PAL&&!gone(a)&&PAL.heard(e.k,a,e.to)")
 R("if(okAct[e.k]&&(!gone(a)||e.k==='invite'))react(a,e.k,e.to===myPeer&&myPeer),PAL&&!gone(a)&&PAL.heard(e.k,a,e.to)", "if(okAct[e.k]&&(!gone(a)||e.k==='invite')){react(a,e.k,e.to===myPeer&&myPeer);if(PAL&&!gone(a))PAL.heard(e.k,a,e.to)}")
 R("for(const p of peers.values())peerStep(p,dt);for(const a of actors){const h=gone(a);", "for(const p of peers.values())peerStep(p,dt);if(PAL)PAL.step(dt);for(const a of actors){const h=gone(a);")
-R("if(p.rm===rm)t(p.x,p.z,1.3,'Tương tác với '+p.name,()=>meet(p));", "if(p.rm===rm)t(p.x,p.z,1.3,'Tương tác với '+p.name,()=>meet(p));if(PAL&&!FD.focus)PAL.near(t);")
+R("if(p.rm===rm)t(p.x,p.z,1.9,'Tương tác với '+p.name,()=>meet(p));", "if(p.rm===rm)t(p.x,p.z,1.9,'Tương tác với '+p.name,()=>meet(p));if(PAL&&!FD.focus)PAL.near(t);")
 R("if(!p.rm)t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));", "if(!p.rm)t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));if(PAL)PAL.near(t);")
 R("const from=rm;rm=n;me.rm=n;", "const from=rm;if(PAL)PAL.clear();rm=n;me.rm=n;")
 R("$('on').textContent=A.room?(n+' người trong phòng'):'Chưa nối được phòng chung'", "$('on').textContent=!A.room?'Chưa nối được phòng chung':PAL?([...peers.values()].filter(p=>(p.rm|0)===rm).length+1+PAL.size)+' bạn ở đây':n+' người trong phòng'")

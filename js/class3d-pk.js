@@ -519,7 +519,7 @@ function tyShow(ok){const k=U0.a.querySelector('.tyk,.tyh');if(k)k.remove();cons
    ask lời thách · yes/no trả lời · go chủ trận gửi câu hỏi · in khách đang dựng võ đài · play các câu đã trả lời · end kết quả · quit rời trận.
    Mỗi máy tự tính trận đấu từ cùng một bộ câu trả lời, nên kết quả hai bên giống nhau. */
 const LNK=K.net||null;let MCH=null,NBOX=null,LATE=null;/* người được mời có 10 giây; người mời chờ thêm chút cho đường truyền */const WAIT=13;
-const pkA=()=>A.pk||{},capX=()=>{const p=pkA();if(p.owner||!p.ready||!p.ready())return 0;return p.left()>0?Math.min(p.bal(),p.max||50):0};
+const pkA=()=>A.pk||{},capX=()=>{const p=pkA();if(p.owner||!p.ready||!p.ready())return 0;return Math.min(p.bal(),p.max||50)};
 const tell=q=>{if(LNK)LNK.set(q?{v:1,...q}:null)},nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const canon=q=>q.fix?['True','False','Not given']:q.o;
 /* hộp nhỏ giữa màn hình: chờ trả lời, lời thách, đang dựng võ đài */
@@ -570,7 +570,7 @@ setInterval(()=>{const n=Date.now();if(!MCH)return;const m=MCH,gone=!K.peers.has
 function netLeave(){const m=D&&D.o.net;if(!m)return;if(D.st!=='end'&&!m.told){m.told=1;tell({k:'quit',id:m.id,to:m.peer,A:m.mine});if(m.s&&!m.paid&&pkA().done){m.paid=1;pkA().done(m.id,'l',{quit:1})}}if(MCH===m)MCH=null;const id=m.id;setTimeout(()=>{if(!MCH&&LNK.q&&LNK.q.id===id)tell(null)},60000)}
 /* bạn cùng lớp đang online, kèm lý do chưa mời được */
 const JOB={wk:1,rd:1,ls:1,wr:1,sp:1,kho:1};
-const online=()=>LNK?[...K.peers.values()].map(p=>({p,id:'u:'+(p.uid||p.peer),no:p.q&&/^(go|in|play|yes)$/.test(p.q.k)?'đang đấu':'',at:JOB[p.do]||/^[RL]/.test(p.kx||'')?'đang làm bài':p.bg?'đang ở trang khác':''})):[];
+const online=()=>LNK?[...K.peers.values()].map(p=>({p,id:'u:'+(p.uid||p.peer),no:p.q&&/^(go|in|play|yes)$/.test(p.q.k)?'đang đấu':'',at:JOB[p.do]||/^[RL]/.test(p.kx||'')?'đang làm bài':p.bg?'đang ở trang khác':p.rm===5?'đang ở sảnh':''})):[];
 
 /* ================= Trận đấu ================= */
 let D=null;const LIM={mean:11,word:12,gap:14,syn:11,col:12,read:25,listen:12,write:17,speak:16,ant:10,syn2:11,spell:12,form:15,odd:13,err:18,prep:12,col2:11,phr:16,resp:15,para:20,link:15,stress:13,pic:9,use:12,qty:11,taste:10,where:12,chart:17,map:16,clock:13,hear:10,syx:15,cox:15,gpx:17,erx:21,fox:17,pax:25,tfx:34,hdx:30,wrx:21,idx:15,lsx:16,chx:27,tyg:27,tyw:24,tyl:22,tyf:26},PLQ={cox:'Từ vựng',gpx:'Ngữ pháp',erx:'Ngữ pháp',fox:'Ngữ pháp',pax:'Reading',tfx:'Reading',hdx:'Reading',wrx:'Writing',chx:'Writing',lsx:'Listening',tyg:'Tự gõ',tyw:'Tự gõ',tyl:'Tự gõ',tyf:'Tự gõ',read:'Reading',listen:'Listening',hear:'Listening',write:'Writing',speak:'Speaking',resp:'Speaking',stress:'Speaking',chart:'Writing',map:'Listening',form:'Ngữ pháp',err:'Ngữ pháp',prep:'Ngữ pháp',link:'Writing',para:'Reading'},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LET=['A','B','C','D'];
@@ -666,7 +666,7 @@ const xpOf=p=>{const x=p.xp||{};let m=0;for(const k in x)m=Math.max(m,+x[k]||0);
 /* ba đối thủ máy để đấu tập, mỗi bạn một mức */
 const BOTS=[{id:'b1',name:'Thầy Long',lv:'Dễ',ou:20,hair:2,hcol:2,face:7,eye:1,ai:{acc:.5,a:4.5,b:10.5}},{id:'b2',name:'Thầy Long',lv:'Vừa',ou:30,hair:0,hcol:1,face:4,eye:5,tone:1,ai:{acc:.68,a:2.6,b:7.8}},{id:'b3',name:'Thầy Long',lv:'Khó',ou:8,hair:0,hcol:0,face:10,eye:4,ai:{acc:.87,a:1.8,b:5.2}}];
 let sigO='';const sigOf=()=>online().map(o=>o.id+o.no+o.p.name).join()+capX();
-function challenge(){mode=mode||zoneQ();const b=K.pan('pk','Thách đấu PK'),On=online();sigO=sigOf();b.replaceChildren();b.classList.add('pkp');
+function challenge(id){if(typeof id==='string'&&id)sel=id;mode=mode||zoneQ();const b=K.pan('pk','Thách đấu PK'),On=online();sigO=sigOf();b.replaceChildren();b.classList.add('pkp');
   const pick=(g,L,on)=>L.forEach(o=>{const e=el('button',o.id===sel?'on':'');e.type='button';e.dataset.id=o.id;e.setAttribute('aria-pressed',o.id===sel);const c=el('canvas');e.append(c,el('b','',o.n));if(o.t)e.append(el('i','',o.t));if(o.no)e.disabled=true;e.onclick=()=>{sel=o.id;b.querySelectorAll('.pko button').forEach(q=>{q.classList.toggle('on',q===e);q.setAttribute('aria-pressed',q===e)});opts()};g.append(e);on(o,c)});
   const draw=[],Lo=On.map(o=>({id:o.id,n:o.p.name,t:o.no||o.at||(o.p.owner?'Thầy':'đang online'),no:o.no,o})),Lb=BOTS.map(o=>({id:o.id,n:o.name,t:o.lv,o})),free=Lo.filter(o=>!o.no);
   if(!sel||![...free,...Lb].some(o=>o.id===sel))sel=free.length?free[0].id:'b2';
@@ -677,10 +677,10 @@ function challenge(){mode=mode||zoneQ();const b=K.pan('pk','Thách đấu PK'),O
   const lab=()=>{const f=sel[0]==='u';go.disabled=!bad&&!f&&rd<1;go.textContent=bad?'Chưa mở được. Bấm để thử lại':f?'Mời PK':rd<1?'Đang dựng võ đài '+Math.round(rd*100)+'%':'Vào võ đài'};
   function opts(){const f=sel[0]==='u',pk=pkA(),cx=capX();bx.replaceChildren();
     if(f){if(stk>cx)stk=[50,30,20,10,0].find(n=>n<=cx);bx.append(el('h3','','Mỗi bên cược'),seg([[0,'Đấu vui'],...[10,20,30,50].map(n=>[n,n+' XP',n>cx])],stk,v=>stk=v));
-      const T0=pk.owner?'Thầy đấu với học sinh thì không tính XP.':!pk.ready||!pk.ready()?'Đang tải số XP, em chờ vài giây rồi mở lại bảng này nhé.':pk.left()<=0?'Hôm nay em đã đấu đủ '+(pk.lim||3)+' trận cược. Mai đấu tiếp, còn đấu vui thì thoải mái.':'Em có '+pk.bal()+' XP để tiêu'+(pk.demo?' (số thử)':'')+', còn '+pk.left()+' trận cược hôm nay. Ai thắng thì lấy phần của người kia. Cấp độ và bảng xếp hạng không đổi.';bx.append(el('p','pki',T0))}
+      const T0=pk.owner?'Thầy đấu với học sinh thì không tính XP.':!pk.ready||!pk.ready()?'Đang tải số XP, em chờ vài giây rồi mở lại bảng này nhé.':'Em có '+pk.bal()+' XP để tiêu'+(pk.demo?' (số thử)':'')+'. Mỗi trận cược tối đa '+(pk.max||50)+' XP, đấu bao nhiêu trận cũng được. Ai thắng thì lấy phần của người kia. Cấp độ và bảng xếp hạng không đổi.';bx.append(el('p','pki',T0))}
     bx.append(el('h3','','Câu hỏi'),seg([['mix','IELTS'],['voc','Từ vựng IELTS'],['com','Communication (A2)'],['g9','Lớp 9']],mode,v=>mode=v),el('p','pki','10 câu. Đúng thì ra đòn, càng nhanh đòn càng mạnh. Đúng 3 câu liền thì tung chiêu riêng của bộ đang mặc. Hết máu trước là thua.'));if(!f)bx.append(el('p','pki','Đấu tập với máy, không tính XP.'));lab()}
   opts();b.append(gw);
-  go.onclick=()=>{const c=actx();if(c.state!=='running')c.resume();if(bad){challenge();return}if(sel[0]==='u'){const o=online().find(o=>o.id===sel);if(!o||o.no){challenge();return}K.closePan();sendAsk(o.p,Math.min(stk,capX()),mode);return}const p=BOTS.find(q=>q.id===sel);K.closePan();startDuel({me:{look:{...K.look},name:K.me.name},op:{look:lookOf(p),name:p.name,ai:p.ai},stake:0,mode,from:calm?T3:0})};
+  go.onclick=()=>{const c=actx();if(c.state!=='running')c.resume();if(bad){challenge();return}if(sel[0]==='u'){const o=online().find(o=>o.id===sel);if(!o||o.no){challenge();return}K.closePan();sendAsk(o.p,Math.min(stk,capX()),mode);return}const p=BOTS.find(q=>q.id===sel);K.closePan();/* bảng mở ở sảnh: về phòng học rồi cổng mới mở */(async()=>{if(K.rm&&!(await K.toClass()))return;startDuel({me:{look:{...K.look},name:K.me.name},op:{look:lookOf(p),name:p.name,ai:p.ai},stake:0,mode,from:calm?T3:0})})()};
   (async()=>{for(const[l,c]of draw){try{headShot(l,c)}catch(e){console.error(e)}await tickP()}try{await prepare(v=>{rd=v;lab()});rd=1;lab()}catch(e){console.error(e);bad=1;lab()}})()}
 /* bảng đang mở mà có bạn vào hoặc ra thì vẽ lại danh sách */
 setInterval(()=>{const p=$('pan');if(p.hidden||!p.querySelector('.pkp')||D)return;const s=sigOf();if(s!==sigO&&ready){challenge()}},2500);

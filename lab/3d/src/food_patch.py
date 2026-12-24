@@ -46,7 +46,7 @@ R1("{x:1.4,n:'Sân bay',v:'Airport',c:'#7cc6f2'}","{x:1.4,n:'Cửa hàng',v:'Pet
 R1("{x:-4.6,n:'Rạp phim',v:'Movies',c:'#ff8a72'}","{x:-4.6,n:'Rạp phim',v:'Dub it!',c:'#ff8a72',go:3}")
 js=js.replace("c.fillText('Sắp mở',w/2,300)","c.fillText(d.go?'Vào chơi':'Sắp mở',w/2,300)")
 R1("()=>say(me,d.v+' is coming soon!')","()=>d.go?goRoom(d.go):say(me,d.v+' is coming soon!')")
-R1("  if(!seat){t(-.9,ZF+1.9,","  if(rm){if(FD){for(const p of peers.values())if(p.rm===rm)t(p.x,p.z,1.3,'Tương tác với '+p.name,()=>meet(p));if(!FD.focus)FD.near(t);else best=null}}else if(!seat){t(-.9,ZF+1.9,")
+R1("  if(!seat){t(-.9,ZF+1.9,","  if(rm){if(FD){for(const p of peers.values())if(p.rm===rm)t(p.x,p.z,1.9,'Tương tác với '+p.name,()=>meet(p));if(!FD.focus)FD.near(t);else best=null}}else if(!seat){t(-.9,ZF+1.9,")
 R1("for(const p of peers.values())t(p.x,p.z,1.6,","for(const p of peers.values())if(!p.rm)t(p.x,p.z,1.6,")
 R1("for(const[x0,x1,z0,z1]of solid)","for(const[x0,x1,z0,z1]of rm&&FD?FD.solid:solid)")
 R1("for(const p of[tea,santa,...pals]){if(p.sit||p.off)continue;","for(const p of rm?actors.filter(a=>a.rm===rm&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;")
@@ -129,7 +129,8 @@ extra+='''
 let PKI=null,pkL=null;
 /* về phòng học chung, đứng dậy: cổng PK mở ở đó */
 async function toClass(){for(let i=0;i<80&&moving;i++)await new Promise(r=>setTimeout(r,100));if(rm)await goRoom(0);if(seat)stand();endTalk();return!rm}
-async function pkOpen(){if(OV||moving)return;if(!(await toClass()))return;if(await pkLoad())PKI.open()}
+/* ở sảnh thì bảng thách đấu mở ngay tại chỗ; p là bạn em vừa gặp, chọn sẵn bạn đó. Vào trận mới về phòng học, vì cổng PK mở ở đó */
+async function pkOpen(p){if(OV||moving)return;if(rm!==5&&!(await toClass()))return;endTalk();if(await pkLoad())PKI.open(p&&p.peer?'u:'+(p.uid||p.peer):'')}
 /* bạn cùng lớp đổi trạng thái PK (mời, trả lời, câu đã chọn). Hộp mời do js/pk-invite.js hiện, bấm OK thì gọi pkAccept */
 function pkHear(a){if(PKI&&a.q)PKI.hear(a)}
 async function pkAccept(m){PQ={v:1,k:'yes',id:m.id,to:m.peer,s:m.s};for(let i=0;i<300&&!(ready&&shown&&peers.has(m.peer));i++)await new Promise(r=>setTimeout(r,100));if(!(await pkLoad()))throw new Error('pk');return PKI.accept(m)}

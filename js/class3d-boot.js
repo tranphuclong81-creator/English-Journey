@@ -72,18 +72,24 @@
       data: function(){ return window.I8_PLAY_DATA ? Promise.resolve(window.I8_PLAY_DATA) : load(base + 'play-data.js').then(function(){ return window.I8_PLAY_DATA; }); } };
   }
   /* võ đài PK trong phòng 3D (js/class3d-pk.js). Sổ cược nằm ở js/daily-tasks.js (I8_PKX); mỗi bên còn ghi một dòng vào bộ sưu tập pk để đối chiếu */
-  var PKLIM = 3;
   /* nhận lời PK từ bất cứ trang nào: mở thế giới 3D rồi mới vào trận */
   function pk3d(){ if(!in3d()){ if(location.hash === '#room') open(); else location.hash = '#room'; } return new Promise(function(ok, no){ var t = Date.now(); (function w(){ if(inst && in3d() && inst.dbg && inst.dbg.me) return ok(inst); if(Date.now() - t > 60000) return no(new Error('3d')); setTimeout(w, 200); })(); }); }
+  /* Phố nói chuyện (js/class3d-street.js): nói chuyện xong với ai lần đầu thì được 10 XP. Sổ XP nhớ giúp nên đổi máy vẫn còn dấu đã nói chuyện */
+  var TALKXP = 10;
+  function talkKit(){
+    function led(){ var L = window.I8_LED; return !own && L && L.ready() ? L : null; }
+    function got(){ var L = led(), m = {}; if(L) L.rows().forEach(function(e){ var c = String(e.code || ''); if(c.indexOf('talk_') === 0) m[c.slice(5)] = +e.ok || 1; }); return m; }
+    return { xp: own ? 0 : TALKXP, got: got, pay: function(id, who, ok){ var L = led(); if(!L || got()[id]) return 0; L.award('talk_' + id, TALKXP, { ok: ok || 1 }, 'Nói chuyện với ' + who); return TALKXP; } };
+  }
   function pkKit(au, room){
-    var X = window.I8_PKX, LIM = PKLIM, live = {};
+    var X = window.I8_PKX, live = {};
     function log(id, u, d){ if(au.db && u) Promise.resolve(au.db.collection('pk').doc(id + '-' + u).set(d)).catch(function(){}); }
     /* trận bỏ dở lần trước (tắt máy, mất mạng): bạn kia đã ghi thắng thì mình thua, còn không thì trả lại XP cược */
     function sweep(){ if(!X || !X.ready() || !au.db) return; X.stuck().forEach(function(e){ var id = String(e.code).slice(3); Promise.resolve(au.db.collection('pk').doc(id + '-' + e.op).get()).then(function(s){ var x = s && s.exists && s.data() || {}; X.done(id, x.r === 'w' ? 'l' : x.r === 'l' ? 'w' : 'd'); }).catch(function(){}); }); }
     /* dòng đối chiếu chỉ cần trong vài ngày: em nào dọn dòng cũ của em đó, để kho dữ liệu của lớp (tối đa 25.000 mục) không đầy dần */
     function tidy(){ if(own || !au.db || !X || !X.me()) return; var lim = new Date(Date.now() - 3 * 864e5).toISOString(); try{ Promise.resolve(au.db.collection('pk').where('u', '==', X.me()).limit(60).get()).then(function(s){ s.docs.forEach(function(d){ var x = d.data() || {}; if(String(x.at || '') < lim) Promise.resolve(au.db.collection('pk').doc(d.id).delete()).catch(function(){}); }); }).catch(function(){}); }catch(e){} }
     wait(function(){ return X && X.ready(); }, 60000).then(function(){ sweep(); setTimeout(tidy, 15000); });
-    return { net: !!room, owner: own, max: 50, lim: LIM, ready: function(){ return !own && !!X && X.ready(); }, bal: function(){ return X ? X.bal() : 0; }, left: function(){ return X ? Math.max(0, LIM - X.today()) : 0; },
+    return { net: !!room, owner: own, max: 50, ready: function(){ return !own && !!X && X.ready(); }, bal: function(){ return X ? X.bal() : 0; },
       hold: function(id, st, op){ return X.hold(id, st, op).then(function(){ live[id] = { m: id, u: X.me(), op: op && op.u || '', on: op && op.n || '', s: st, at: new Date().toISOString(), r: '?' }; log(id, X.me(), live[id]); }); },
       done: function(id, r, x){ var b = X.done(id, r, x); if(live[id]) log(id, X.me(), Object.assign(live[id], { r: r }, x || {})); return b; } };
   }
@@ -106,7 +112,7 @@
       inst = window.C3D.open({ demo: !!window.I8_XEMTHU, /* chỉ ở bản xem thử: hai máy cùng tài khoản thấy nhau */ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
         onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
-        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
+        addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: window.I8_WORLD ? I8_WORLD.exit : close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), talk: talkKit(), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
@@ -170,15 +176,15 @@
       O = O || window.I8_OUTFIT || null; RM = r[0]; if(!RM) return;
       if(window.I8_PKINV) I8_PKINV({ room: RM, open: pk3d, ding: function(){ try{ I8_SND.sfx('coin'); }catch(e){} },
         busy: function(){ if(document.querySelector('.xm')) return 'exam'; var k = inst && inst.pkBusy ? inst.pkBusy() : 0; return k === 2 ? 'pk' : k ? 'busy' : ''; },
-        cap: function(){ var X = window.I8_PKX; return !own && X && X.ready() && X.today() < PKLIM ? Math.min(50, X.bal()) : 0; },
-        why: function(){ var X = window.I8_PKX; return own ? 'Thầy đấu thì không tính XP.' : !X || !X.ready() ? '' : X.today() >= PKLIM ? 'Hôm nay em đã đấu đủ ' + PKLIM + ' trận cược, giờ chỉ đấu vui được.' : 'Em còn ' + X.bal() + ' XP nên chưa cược được mức này.'; } });
+        cap: function(){ var X = window.I8_PKX; return !own && X && X.ready() ? Math.min(50, X.bal()) : 0; },
+        why: function(){ var X = window.I8_PKX; return own ? 'Thầy đấu thì không tính XP.' : !X || !X.ready() ? '' : 'Em còn ' + X.bal() + ' XP nên chưa cược được mức này.'; } });
       if(RM.onPeers) RM.onPeers(peersIn); if(RM.onConnection) RM.onConnection(function(c){ if(c) beat(true); });
       beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close', 'hashchange'].forEach(function(k){ window.addEventListener(k, soon); }); if(window.I8_GATE) I8_GATE.on(soon);
       document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', gone); window.addEventListener('pageshow', function(){ if(off && !document.hidden){ off = false; beat(true); } });
     });
   }).catch(function(){});
   function alertBox(t){ var b = document.createElement('div'); b.setAttribute('role', 'alert'); b.textContent = t; b.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#8f1d2c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:14px;z-index:99999;max-width:90vw'; document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 5000); }
-  var st = document.createElement('style'); st.textContent = 'html.c3d-on{overflow:hidden}html.c3d-on body>*:not(#c3dHost):not(.gate):not(.thu-ov):not(.fs-ov):not(.tv-ov):not(.kho-ov):not(.kq-ov):not(.qs-toast):not(.pk-inv):not(.w3-ov):not(.dv-ov):not(.vs-panel):not(.ach-modal):not(.nt-ov):not(.nt-panel):not(.fb-toast):not(.fb-panel):not(.w3-esc):not(#rv){visibility:hidden!important}html.c3d-on .fs-ov,html.c3d-on .tv-ov,html.c3d-on .qs-toast{z-index:2147483100!important}'
+  var st = document.createElement('style'); st.textContent = 'html.c3d-on{overflow:hidden}html.c3d-on body>*:not(#c3dHost):not(.gate):not(.thu-ov):not(.fs-ov):not(.tv-ov):not(.kho-ov):not(.kq-ov):not(.qs-toast):not(.pk-inv):not(.w3-ov):not(.dv-ov):not(.vs-panel):not(.ach-modal):not(.nt-ov):not(.nt-panel):not(.fb-toast):not(.fb-panel):not(.w3-esc):not(#rv){visibility:hidden!important}html.c3d-on .fs-ov,html.c3d-on .tv-ov,html.c3d-on .qs-toast{z-index:2147483100!important}html.c3d-on .qs-toast{bottom:auto;top:84px}@media(orientation:portrait){html.c3d-on .qs-toast{top:142px;width:max-content;max-width:calc(100vw - 32px)}}'
     + '.c3d-door{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#b3202c;min-height:260px}.c3d-door img{display:block;width:100%;height:clamp(260px,44vw,520px);object-fit:cover}.c3d-door span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:50px 20px 18px;background:linear-gradient(#0000,#1a0a10d9);color:#fff;text-align:left}.c3d-door b{font-size:26px;line-height:1.15}.c3d-door b{flex:none}.c3d-who{flex:1;min-width:0;font-style:normal;font-weight:700;font-size:15px;line-height:1.3;color:#ffe3a6;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}@media(max-width:560px){.c3d-door span{flex-wrap:wrap}.c3d-who{order:3;flex-basis:100%}}.c3d-door i{font-style:normal;font-weight:800;font-size:18px;background:#ffc53d;color:#2b2440;border-radius:14px;padding:12px 22px;white-space:nowrap}.c3d-door:focus-visible{outline:4px solid #ffc53d;outline-offset:3px}'
     + '#viewRoom .rm-window,#viewRoom .rm-plant{display:none!important}.c3d-wait{position:fixed;inset:0;z-index:99000;display:grid;place-content:center;text-align:center;background:#b3202c;color:#fff;font:700 18px system-ui,sans-serif}.c3d-wait[hidden]{display:none}.c3d-wait b{font-size:40px;line-height:1.1}'
     + '.fs-pv canvas,.fs-th canvas,.hl-av,.dp-av canvas,.wd-c canvas,#qWard canvas{image-rendering:auto!important}'; document.head.appendChild(st);

@@ -244,7 +244,9 @@
   function xpWeeks(){ var o = {}; Object.keys(ledger).forEach(function(k){ var e = ledger[k]; if(e.day && (+e.xp || 0) > 0) o[vnWeekStart(e.day)] = 1; }); return Object.keys(o).length; }
   function xpStat(){ var t = vnToday(), x = xpAll(), um = unlockedMax(x), nx = OUT[um + 1], ws = vnWeekStart(t), pw = vnShift(ws, -7); return { d: t, a: x, l: Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + ((e.day >= pw && e.day < ws && (+e.xp || 0) > 0) ? +e.xp : 0); }, 0), nw: xpWeeks(), w: xpSince(vnWeekStart(t)), m: xpSince(t.slice(0, 8) + '01'), lv: um, name: OUT[um][1], base: OUT[um][0], next: nx ? nx[0] : 0, loaded: loaded }; }
   window.I8_XPSTAT = { get: xpStat, levels: function(){ return OUT.map(function(o){ return [o[0], o[1]]; }); } };
-  function spent(){ return Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + (/^(buy|pk)_/.test(String(e.code || '')) ? (+e.cost || 0) : 0); }, 0); }
+  function spent(){ return Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + (/^(buy|pk)_/.test(String(e.code || '')) && !pkIn(e) ? (+e.cost || 0) : 0); }, 0); }
+  /* trận PK đã nằm trong dòng gộp của ngày đó (pkFold bên dưới) thì không tính lần nữa */
+  function pkIn(e){ var c = String(e.code || ''), t; if(c.indexOf('pk_') !== 0 || c === 'pk_sum') return false; t = ledger[e.day + '_pk_sum']; return !!(t && t.ids && t.ids.indexOf(c.slice(3)) >= 0); }
   function bal(){ return Math.max(0, xpAll() - spent()); }
   function owned(k){ if(ownerMode) return true; return Object.keys(ledger).some(function(x){ return ledger[x].code === 'buy_' + k; }); }
   function buy(k, cost, label, done){
@@ -298,11 +300,23 @@
   function pkSave(id, doc){ var lid = doc.day + '_pk_' + id; ledger[lid] = doc; pkMine[id] = doc; ledV++; render(); return Promise.resolve(db.collection('books/' + me + '/xp').doc(lid).set(doc)); }
   window.I8_PKX = {
     ready: function(){ return !!(loaded && ledFull && db && me && !ownerMode); }, bal: bal, me: function(){ return me || ''; },
-    today: function(){ var d = dkey(); return pkRows().filter(function(e){ return e.day === d && +e.st > 0 && e.r !== 'd'; }).length; },
     hold: function(id, st, op){ if(!this.ready() || !(st > 0) || bal() < st) return Promise.reject(new Error('xp')); var doc = { day: dkey(), code: 'pk_' + id, xp: 0, cost: st, st: st, r: '?', op: String(op && op.u || ''), on: String(op && op.n || '').slice(0, 40), at: new Date().toISOString() }; return pkSave(id, doc).catch(function(e){ delete ledger[doc.day + '_pk_' + id]; ledV++; throw e; }); },
     done: function(id, r, x){ var e = pkMine[id] || pkRows().filter(function(q){ return q.code === 'pk_' + id; })[0]; if(!e) return bal(); var doc = Object.assign({}, e, { r: r, cost: r === 'w' ? -e.st : r === 'l' ? e.st : 0 }, x || {}); pkSave(id, doc).catch(function(){ setTimeout(function(){ pkSave(id, doc).catch(function(){}); }, 4000); }); return bal(); },
     stuck: function(){ return pkRows().filter(function(e){ return e.r === '?' && !pkMine[String(e.code).slice(3)] && Date.now() - new Date(e.at).getTime() > 12 * 60000; }); }
   };
+  /* cược bao nhiêu trận cũng được, nên sổ của những ngày đã qua gộp lại còn một dòng pk_sum mỗi ngày, để kho dữ liệu của lớp (tối đa 25.000 mục) không đầy dần.
+     Dòng gộp ghi mã từng trận: lỡ tắt máy lúc đang dọn thì lần sau dọn tiếp, số XP không bị tính hai lần */
+  function pkFold(){
+    if(!I8_PKX.ready()) return Promise.resolve(0); var old = vnShift(dkey(), -1), by = {}, col = db.collection('books/' + me + '/xp');
+    pkRows().forEach(function(e){ if(e.day < old && e.code !== 'pk_sum' && e.r !== '?') (by[e.day] = by[e.day] || []).push(e); });
+    var days = Object.keys(by).filter(function(d){ return by[d].length > 1 || ledger[d + '_pk_sum']; }).sort().slice(0, 3);
+    return days.reduce(function(p, d){ return p.then(function(n){
+      var k = d + '_pk_sum', o = ledger[k] || {}, t = { day: d, code: 'pk_sum', xp: 0, cost: +o.cost || 0, w: +o.w || 0, l: +o.l || 0, d: +o.d || 0, ids: (o.ids || []).slice(), at: new Date().toISOString() };
+      by[d].forEach(function(e){ var id = e.code.slice(3); if(t.ids.indexOf(id) >= 0) return; t.ids.push(id); t.cost += +e.cost || 0; if(t[e.r] >= 0) t[e.r]++; });
+      return Promise.resolve(col.doc(k).set(t)).then(function(){ ledger[k] = t; ledV++; return Promise.all(by[d].map(function(e){ var id = d + '_' + e.code; return Promise.resolve(col.doc(id).delete()).then(function(){ delete ledger[id]; }); })); }).then(function(){ ledV++; return n + by[d].length; });
+    }); }, Promise.resolve(0)).catch(function(){ return -1; });
+  }
+  I8_PKX.fold = pkFold; (function(){ var once = 0; window.addEventListener('i8:xp', function(){ if(once || !ledFull) return; once = 1; setTimeout(pkFold, 25000); }); })();
   function popCard(){ if(!anim) return; root.classList.remove('qs-pop'); void root.offsetWidth; root.classList.add('qs-pop'); }
 
   /* ---- Focus: chỉ thưởng khi đồng hồ đã đếm đủ giờ thật ---- */

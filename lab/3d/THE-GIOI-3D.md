@@ -24,12 +24,12 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - Vá lõi theo thứ tự: `world_patch.py`, rồi `python3 lab/3d/src/pals_patch.py js/class3d.js`.
 - Xem thử trên máy có số liệu mẫu: `lab/the-gioi.html`.
 
-## Phần làm đêm 24/12 (nhánh `xem-truoc`, chưa lên web lớp)
+## Phần làm đêm 24/12 (thầy duyệt sáng 24/12)
 
 - **Cổng chọn khu**: `js/gate.js` (IELTS, Communication, Lớp 9), lựa chọn nhớ ở `localStorage` `i8-track`. `js/world-tracks.js` đổi biển, việc làm và phòng theo khu; sảnh dùng chung.
-- **PK**: `js/class3d-pk.js` (nguồn `lab/pk`), câu hỏi ở `js/pk-data.js`, lời mời hiện ở mọi trang nhờ `js/pk-invite.js`. Ảnh câu hỏi nằm trong 5 tấm `img/pk/{f,r,p,w1,w2}.webp`, dựng lại bằng `lab/pk/pack_img.py` từ `lab/pk/img`.
-- **Lồng tiếng**: `lab/3d/src/film`. `tape.js` cắt một tệp ghi âm dài thành từng câu theo kịch bản. Thu trực tiếp cần quyền micro (`microphone` trong khai báo); web lớp chưa khai báo vì artifact có quyền này không mở được cho người ngoài tổ chức.
-- **Phố nói chuyện**: `python3 lab/street/build.py` tạo `js/class3d-street.js` và `js/talk-data.js`.
+- **PK**: `js/class3d-pk.js` (nguồn `lab/pk`), câu hỏi ở `js/pk-data.js`, lời mời hiện ở mọi trang nhờ `js/pk-invite.js`. Cược tối đa 50 XP một trận, không giới hạn số trận (thầy chốt 24/12); sổ của ngày cũ được `pkFold` trong `js/daily-tasks.js` gộp còn một dòng `pk_sum` mỗi ngày. Gặp bạn ở sảnh thì bấm Tương tác rồi Thách đấu PK. Ảnh câu hỏi nằm trong 5 tấm `img/pk/{f,r,p,w1,w2}.webp`, dựng lại bằng `lab/pk/pack_img.py` từ `lab/pk/img`.
+- **Lồng tiếng**: `lab/3d/src/film`. `tape.js` cắt một tệp ghi âm dài thành từng câu theo kịch bản. Thu trực tiếp cần quyền micro (`microphone` trong khai báo); web lớp không khai báo vì artifact có quyền này chỉ dùng trong nội bộ tổ chức, học sinh được mời từ ngoài có thể không vào được. Thầy chốt: học sinh ghi bằng điện thoại rồi chọn tệp.
+- **Phố nói chuyện**: `python3 lab/street/build.py` tạo `js/class3d-street.js` và `js/talk-data.js`. Nói chuyện xong với ai lần đầu thì được 10 XP (`talkKit` trong `js/class3d-boot.js`, dòng sổ `talk_<mã>`).
 - **Hải đăng**: thư khoá ngay trên máy học sinh (RSA-OAEP + AES-GCM). Khoá công khai ở `thuK/pub`, khoá riêng của thầy ở `thuR/priv`, thư ở `thu`, trả lời ở `thuTL`. Thầy phải mở web một lần sau khi lên để máy thầy tạo khoá.
 - **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
 - **Đăng từng phần**: trong `index.html`, `gate.js` + `world-tracks.js` là cổng chọn khu (kèm phòng 12, 13), `letters.js` là Hải đăng, `pk-invite.js` là lời mời PK. Bỏ dòng nào thì sảnh tự ẩn phần đó.
