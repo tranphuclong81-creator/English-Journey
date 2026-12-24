@@ -91,12 +91,12 @@
       var list = q(box, '.sb-list');
       list.textContent = '';
       var mine = latest.filter(function(d){ return d.section === box.dataset.section && d.week === (+box.dataset.week || 1); });
-      if(!mine.length){ list.appendChild(el('p', 'sb-empty', 'Em chưa nộp lần nào.')); return; }
+      if(!mine.length){ list.appendChild(el('p', 'sb-empty', 'Em chưa làm bài này.')); return; }
       var sid = box.closest('section') ? box.closest('section').id : '';
       if(redo(box.dataset.section) || (window.I8_TIMER && window.I8_TIMER.active(box.dataset.section))){
         // em đang làm lại: giấu hết đáp án như lúc ban đầu
         if(window.I8_EVIDENCE && sid) window.I8_EVIDENCE(sid, []);
-        list.appendChild(el('p', 'sb-empty redo-note', 'Em đang làm lại bài này. Đáp án và kết quả các lần trước được giấu đi, nộp xong sẽ hiện lại. Cố gắng lên!'));
+        list.appendChild(el('p', 'sb-empty redo-note', 'Em đang làm lại bài này. Đáp án và kết quả lần trước được giấu đi, làm xong sẽ hiện lại. Cố gắng lên!'));
         return;
       }
       // Listening: nộp xong phải nghe lại tự sửa (chấm lần 2) rồi mới được xem đáp án + transcript
@@ -114,7 +114,8 @@
         (Array.isArray(mine[0].items) ? mine[0].items : []).forEach(function(x){ if(x && !x.ok && !ok2[x.q]){ var m = /(\d+(?:[–-]\d+)?)/.exec(String(x.q || '')); if(m && keys.indexOf(m[1]) < 0) keys.push(m[1]); } });
         window.I8_EVIDENCE(sid, keys);
       }
-      mine.forEach(function(d, idx){
+      /* học sinh chỉ thấy lần làm gần nhất; mọi lần làm nằm ở trang Lịch sử học sinh của Thầy */
+      (isOwner ? mine : mine.slice(0, 1)).forEach(function(d, idx){
         var det = el('details', 'att'), sum = el('summary');
         if(openAtt[d._id] === true || (openAtt[d._id] === undefined && idx === 0)) det.open = true;
         det.addEventListener('toggle', function(){ openAtt[d._id] = det.open; });
@@ -292,7 +293,7 @@
     var right = items.filter(function(x){ return x.ok; }).length;
     var btn = q(box, '.submit-btn');
     btn.disabled = true;
-    setStatus(box, 'Đang nộp…');
+    setStatus(box, 'Đang chấm…');
     var secs = window.I8_TIMER ? window.I8_TIMER.elapsed(box.dataset.section) : null;
     var doc = { week: +box.dataset.week || 1, section: box.dataset.section, at: new Date().toISOString(), score: right, total: items.length, items: items };
     if(typeof secs === 'number') doc.secs = secs;
@@ -303,8 +304,8 @@
       try{ window.dispatchEvent(new CustomEvent('i8:submitted', { detail: { section: box.dataset.section } })); }catch(e){}
       btn.disabled = false;
       setStatus(box, box.dataset.fix === '1' && right < items.length
-        ? 'Đã nộp! Lần 1 em được ' + right + '/' + items.length + '. Giờ bấm Tự sửa ở bên dưới để nghe lại và sửa các câu tô đỏ nhé!'
-        : 'Đã nộp! Em được ' + right + '/' + items.length + '. Đáp án đúng/sai ở ngay bên dưới, câu nào sai thì em tự giải thích vì sao nhé!', 'good');
+        ? 'Xong! Lần 1 em được ' + right + '/' + items.length + '. Giờ bấm Tự sửa ở bên dưới để nghe lại và sửa các câu tô đỏ nhé!'
+        : 'Xong! Em được ' + right + '/' + items.length + '. Đáp án đúng/sai ở ngay bên dưới, câu nào sai thì em tự giải thích vì sao nhé!', 'good');
     }, function(err){
       btn.disabled = false;
       var code = err && err.code;
@@ -314,7 +315,7 @@
       } else if(code === 'quota_exceeded'){
         setStatus(box, 'Kho lưu bài đã đầy, em nhắn thầy nha.', 'warn');
       } else {
-        setStatus(box, 'Chưa nộp được do mạng. Em bấm nộp lại sau ít phút nha.', 'warn');
+        setStatus(box, 'Mạng đang chập chờn nên chưa lưu được. Em bấm lại sau ít phút nha.', 'warn');
       }
     });
   }
@@ -336,7 +337,7 @@
       q(box, '.submit-btn').hidden = true;
       enableCopy(box, note || 'Trang này chưa nộp bài trực tiếp được (em cần mở bằng tài khoản Claude thầy đã mời). Em bấm "Sao chép bài làm" rồi gửi thầy qua Zalo nha.');
       var list = q(box, '.sb-list'); list.textContent = '';
-      list.appendChild(el('p', 'sb-empty', 'Lịch sử nộp bài chỉ hiện khi em mở trang bằng tài khoản được mời.'));
+      list.appendChild(el('p', 'sb-empty', 'Kết quả chỉ hiện khi em mở trang bằng tài khoản được mời.'));
     });
   }
 
@@ -378,7 +379,7 @@
       clearTimeout(timer);
       boxes.forEach(function(box){
         var list = q(box, '.sb-list'); list.textContent = '';
-        list.appendChild(el('p', 'sb-empty', 'Không tải được lịch sử nộp bài lúc này.'));
+        list.appendChild(el('p', 'sb-empty', 'Chưa tải được kết quả lúc này.'));
       });
     });
   });

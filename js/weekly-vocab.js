@@ -103,7 +103,7 @@
     db.collection('books/' + myId + '/vocabex').add({ week: b.wk, at: new Date().toISOString(), self: true, gap: { score: right, total: answers.length, ans: answers },
       items: en.map(function(t, k){ return { n: String(k + 1), en: t }; }) }).then(function(){
       b.btn.disabled = false; b.btn.textContent = 'Tự chấm lại';
-      b.st.textContent = msg + ' Kết quả đã được lưu cho em xem lại (thầy không cần chấm).';
+      b.st.textContent = msg + ' Đã lưu kết quả.';
       try{ window.dispatchEvent(new CustomEvent('i8:submitted', { detail: { section: 'vocab' + b.wk } })); }catch(e){}
     }, function(){ b.btn.disabled = false; b.st.textContent = msg + ' (Chưa lưu được bài, em thử lại sau.)'; });
   }
@@ -196,7 +196,8 @@
         if(b.ins.every(function(i, k){ return i.value.trim() === (last.ans[k] || ''); })) grade(b, last.ans);
       }
       var tr = (window.I8_VEX || {})[b.wk] || { gap: [], tr: [] };
-      mine.forEach(function(d, i){
+      /* chỉ để lại lần chấm gần nhất, và những bài Thầy đã nhận xét từ trước */
+      mine.filter(function(d, i){ return !i || d.score || d.comment; }).forEach(function(d, i){
         var graded = !!(d.score || d.comment);
         var det = el('details', 'att'); det.dataset.fbk = 'vocab/' + d.id;
         if(keep.hasOwnProperty(det.dataset.fbk) ? keep[det.dataset.fbk] : (i === 0 && graded)) det.open = true;

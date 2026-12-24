@@ -58,8 +58,8 @@
       out.push({ w: w, kind: 'read', key: EX.listening[0], label: 'Listening' });
       [[EX.listening[1],'P1'],[EX.listening[4],'P2'],[EX.listening[2],'P3'],[EX.listening[3],'P4']].forEach(function(p){ if(p[0]) out.push({ w: w, kind: 'read', key: p[0], label: 'Chép chính tả ' + p[1] }); });
     }
-    RD.forEach(function(p){ out.push({ w: w, kind: 'trans', key: p[0], label: 'Dịch ' + p[1] }); });
-    (EX.essays || []).forEach(function(t){ out.push({ w: w, kind: 'essay', key: t, label: 'Writing Task ' + t }); });
+    /* Writing của tuần là một việc: viết trên Google Docs rồi bấm "Em viết xong rồi" (js/writing-submit.js). Bài nộp trên web trước đây vẫn tính là đã làm */
+    if((EX.essays || []).length) out.push({ w: w, kind: 'essay', key: 0, label: 'Writing' });
     return out;
   }
   function go(t){
@@ -67,8 +67,7 @@
     if(location.hash !== h) location.hash = h;
     if(t.kind === 'words') return;
     var sel = t.kind === 'read' ? '.submit-box[data-week="' + t.w + '"][data-section="' + t.key + '"]'
-            : t.kind === 'trans' ? '.tr-box[data-section="' + t.key + '"]'
-            : t.kind === 'essay' ? '#essayW' + t.w + 'T' + t.key
+            : t.kind === 'essay' ? '.gd[data-week="' + t.w + '"]'
             : 'section.vx[data-week="' + t.w + '"]';
     var n = 0;
     (function look(){

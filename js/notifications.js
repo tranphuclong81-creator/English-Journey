@@ -11,10 +11,10 @@
 
   // chuông trên đầu trang
   var bell = el('button', 'fb-bell'); bell.type = 'button'; bell.hidden = true;
-  bell.setAttribute('aria-label', 'Bài thầy đã chữa');
+  bell.setAttribute('aria-label', 'Lời Thầy nhắn');
   bell.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>';
   var badge = el('span', 'fb-badge'); badge.hidden = true; bell.appendChild(badge);
-  var panel = el('div', 'fb-panel'); panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Bài thầy đã chữa');
+  var panel = el('div', 'fb-panel'); panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Lời Thầy nhắn');
   document.body.appendChild(bell); document.body.appendChild(panel);
 
   // thông báo nổi ở góc
@@ -61,7 +61,7 @@
 
   function renderPanel(){
     panel.textContent = '';
-    var hd = el('div', 'fb-ph'); hd.appendChild(el('b', null, isOwner ? 'Bài mới nộp' : 'Bài thầy đã chữa'));
+    var hd = el('div', 'fb-ph'); hd.appendChild(el('b', null, isOwner ? 'Thông báo' : 'Lời Thầy nhắn'));
     var nu = unseen();
     if(nu.length){
       var allb = el('button', 'fb-all', 'Đánh dấu đã xem hết'); allb.type = 'button';
@@ -70,7 +70,7 @@
     }
     panel.appendChild(hd);
     var items = all().slice(0, 12);
-    if(!items.length){ panel.appendChild(el('p', 'fb-empty', isOwner ? 'Không có bài nào đang chờ thầy.' : 'Chưa có bài nào được chữa. Nộp bài xong, thầy chữa là em thấy ở đây.')); return; }
+    if(!items.length){ panel.appendChild(el('p', 'fb-empty', isOwner ? 'Chưa có thông báo nào.' : 'Chưa có lời nhắn nào. Thầy nhắn là em thấy ở đây.')); return; }
     items.forEach(function(it){
       var b = el('button', 'fb-item' + (isNew(it) ? ' new' : '')); b.type = 'button';
       b.appendChild(el('span', 'fb-dot'));
@@ -109,7 +109,7 @@
   function render(){
     var n = unseen().length;
     bell.hidden = !all().length && !n;
-    bell.setAttribute('aria-label', isOwner ? 'Bài mới nộp' : 'Bài thầy đã chữa');
+    bell.setAttribute('aria-label', isOwner ? 'Thông báo' : 'Lời Thầy nhắn');
     badge.hidden = !n; badge.textContent = n > 9 ? '9+' : String(n);
     bell.classList.toggle('fb-on', n > 0);
     if(window.I8_TITLE) window.I8_TITLE('notif', n ? '(' + n + ')' : ''); else document.title = (n ? '(' + n + ') ' : '') + baseTitle;

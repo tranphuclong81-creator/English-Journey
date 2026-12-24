@@ -64,9 +64,12 @@
       var grp = function(t, L){ L = L.filter(Boolean); if(!L.length) return; var h = el('div', 'dsb-h'); h.textContent = t; main.appendChild(h); L.forEach(function(x){ main.appendChild(x); }); };
       if($('tabRoom')) main.appendChild($('tabRoom'));
       grp('School', [$('tabRoad'), $('tabPractice'), $('tabWords'), $('tabGrammar'), $('tabDocs')]);
-      grp('Lighthouse', [act('mail', 'Write to Teacher', function(){ if(window.I8_THU) I8_THU.open(); }), act('check', 'Marked work', function(e){ e.stopPropagation(); var b = document.querySelector('.fb-bell'); if(b) b.click(); })]);
+      var mail = act('mail', 'Write to Teacher', function(){ if(window.I8_THU) I8_THU.open(); }), msg = act('check', 'Teacher’s messages', function(e){ e.stopPropagation(); var b = document.querySelector('.fb-bell'); if(b) b.click(); });
+      grp('Lighthouse', [mail, msg, $('tabSpk')]);
+      /* Thầy: hộp thư và lịch sử học sinh; mục lời nhắn chỉ dành cho học sinh */
+      if(window.CLS_AUTH) CLS_AUTH.then(function(a){ if(!a || !a.isOwner) return; mail.lastChild.textContent = 'Student letters'; msg.hidden = true; });
       grp('Shop', [act('shirt', 'Outfits and pets', function(){ window.dispatchEvent(new CustomEvent('i8:stage', { detail: { zone: 'skin' } })); })]);
-      grp('My room', [$('tabAch'), $('tabClass'), $('tabSpk')]);
+      grp('My room', [$('tabAch'), $('tabClass')]);
     }
     var burger = el('button', 'dsb-burger', ic('menu')); burger.type = 'button'; burger.setAttribute('aria-label', 'Mở menu'); document.body.appendChild(burger);
     var scrim = el('div', 'dsb-scrim'); document.body.appendChild(scrim);

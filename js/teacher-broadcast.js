@@ -55,7 +55,7 @@
     var ph = el('div', 'nt-ph'); ph.appendChild(el('b', null, '📣 Nhắn cả lớp'));
     var x = el('button', 'nt-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Đóng'); ph.appendChild(x); panel.appendChild(ph);
     panel.appendChild(el('p', 'nt-hint', 'Em nào đang mở trang sẽ thấy ngay một khung tin nhắn giữa màn hình, có tiếng báo. Em vào trang trễ trong 48 giờ vẫn thấy.'));
-    var ta = el('textarea', 'nt-ta'); ta.rows = 4; ta.maxLength = 500; ta.placeholder = 'Ví dụ: Cả lớp nhớ nộp Writing Task 1 trước 9 giờ tối nay nhé!';
+    var ta = el('textarea', 'nt-ta'); ta.rows = 4; ta.maxLength = 500; ta.placeholder = 'Ví dụ: Cả lớp nhớ viết Writing Task 1 vào Google Docs trước 9 giờ tối nay nhé!';
     panel.appendChild(ta);
     var kr = el('div', 'nt-row'); var ksel = el('select', 'nt-kind'); ksel.setAttribute('aria-label', 'Loại tin');
     [['', 'Tin thường'], ['daily', '🌅 Động viên hôm nay'], ['challenge', '🏁 Thử thách tuần'], ['praise', '🏅 Khen thưởng'], ['cheer', '💛 Lời động viên']].forEach(function(o){ var op = el('option', null, o[1]); op.value = o[0]; ksel.appendChild(op); });

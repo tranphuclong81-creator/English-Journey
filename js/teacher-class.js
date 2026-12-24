@@ -68,17 +68,9 @@
         if(!b || a.score > b.score) st.best[k] = { score: a.score, total: a.total };
       }
     });
-    st.essays = s.essays.length; st.waiting = 0; st.wr = {};
-    st.waitT = (s.trans || []).filter(function(x){ return !(x.score || x.comment); }).length;
-    st.waitS = 0;
-    (s.spsub || []).forEach(function(x){ if(spState(s, x.week).waiting) st.waitS++; });
-    s.essays.forEach(function(e){
-      seen(dayFromIso(e.at));
-      var k = 'T' + e.week + ' Task ' + e.task;
-      var done = !!(e.comment || e.band || e.link);
-      if(!done) st.waiting++;
-      if(!(k in st.wr) || st.wr[k] === 'đã chữa') st.wr[k] = done ? 'đã chữa' : 'chờ chữa';
-    });
+    st.essays = s.essays.length; st.wr = {};
+    s.essays.forEach(function(e){ seen(dayFromIso(e.at)); st.wr['T' + e.week + (e.self ? ' Google Docs' : ' Task ' + e.task)] = e.comment || e.band || e.link ? 'đã chữa' : 'đã viết'; });
+    (s.spsub || []).forEach(function(x){ seen(dayFromIso(x.at)); });
     if(!st.lastDay) seen(dayFromIso(s.joined));
     st.started = s.words.length > 0 || s.attempts.length > 0 || s.essays.length > 0;
     st.idle = st.lastDay ? Math.max(0, diffDays(st.lastDay, t)) : 99;
@@ -303,20 +295,8 @@
     else if(st.due){ c2.appendChild(el('b', null, 'Chưa ôn ' + st.due + ' từ')); c2.appendChild(el('span', null, st.late ? 'trễ ' + st.late + ' ngày so với ngày cần ôn' : 'đến hạn ôn hôm nay')); }
     else { c2.appendChild(el('b', null, '✓ Đã ôn')); c2.appendChild(el('span', null, 'không còn từ nào tới hạn')); }
     vb.appendChild(c2); mid.appendChild(vb);
-    var bk = Object.keys(st.best).sort();
-    var rd = bk.length ? bk.map(function(k){ return k + ' ' + st.best[k].score + '/' + st.best[k].total; }).join(' · ') : 'chưa nộp';
-    var sk = window.I8_STREAK ? window.I8_STREAK(s.days) : { cur: 0, best: 0 };
-    var wk = Object.keys(st.wr).sort();
-    var more = [ 'Thuộc ' + st.mastered + ' từ · ' + st.week + ' từ ghi trong 7 ngày qua', 'Đọc: ' + rd, 'Chuỗi ngày học: ' + sk.cur + ' (dài nhất ' + sk.best + ') · Thành tựu: ' + s.ach + '/' + (window.I8_BADGE_COUNT || 0),
-                 'Viết: ' + (wk.length ? wk.map(function(k){ return k + ' ' + st.wr[k]; }).join(' · ') : 'chưa nộp'),
-                 'Luyện viết (Practice): ' + ((s.wlog || []).length ? (s.wlog.length + ' lần chấm · hay sai: ' + (wlTop(s.wlog).slice(0, 3).map(function(x){ return wlTag(x.t); }).join(', ') || 'chưa có lỗi')) : 'chưa làm'),
-                 'Listening · Question Type (Map): ' + plLine(s.plog), vlLine(s) ];
     sum.appendChild(mid);
-    var pill = (st.waiting || st.waitT) ? el('button', 'pill accent pill-btn', (st.waiting + st.waitT) + ' bài chờ chấm →')
-             : !st.started ? el('span', 'pill warn', 'Chưa bắt đầu')
-             : st.idle >= IDLE ? el('span', 'pill warn', st.idle + ' ngày chưa làm')
-             : el('span', 'pill good', 'Đang đều');
-    if(pill.tagName === 'BUTTON'){ pill.type = 'button'; pill.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); var t = document.querySelector('#clsQueue [data-q-uid="' + s.uid + '"]'); window.I8_CLS_OPEN('clsQueueBox'); (t || document.getElementById('clsQueueBox')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
+    var pill = !st.started ? el('span', 'pill warn', 'Chưa bắt đầu') : st.idle >= IDLE ? el('span', 'pill warn', st.idle + ' ngày chưa làm') : el('span', 'pill good', 'Đang đều');
     sum.appendChild(pill);
     d.appendChild(sum);
 
@@ -358,7 +338,7 @@
       }, function(){ gb.disabled = false; gs.textContent = 'Chưa tặng được (có thể chưa có quyền ghi sổ XP của em này).'; gs.className = 'sb-status warn'; });
     });
     body.appendChild(gf);
-    // ---- bài đã nộp / bài chưa nộp ----
+    // ---- bài đã làm / bài chưa làm ----
     var TASKS = [];
     var lastWeek = Math.min(window.CLS_CUR_WEEK || 1, READY_WEEKS[READY_WEEKS.length - 1]);
     READY_WEEKS.filter(function(w){ return w <= lastWeek; }).forEach(function(w){
@@ -368,45 +348,42 @@
         TASKS.push({ w: w, kind: 'read', key: EX.listening[0], label: 'Listening' });
         [[EX.listening[1],'P1'],[EX.listening[4],'P2'],[EX.listening[2],'P3'],[EX.listening[3],'P4']].forEach(function(p){ if(p[0]) TASKS.push({ w: w, kind: 'read', key: p[0], label: 'Chép chính tả ' + p[1] }); });
       }
-      RD.forEach(function(p){ TASKS.push({ w: w, kind: 'trans', key: p[0], label: 'Dịch ' + p[1] }); });
-      (EX.essays || []).forEach(function(t){ TASKS.push({ w: w, kind: 'essay', key: t, label: 'Writing Task ' + t }); });
+      if((EX.essays || []).length) TASKS.push({ w: w, kind: 'essay', key: 0, label: 'Writing' });
     });
     var doneRows = [], todo = [];
     TASKS.forEach(function(t){
       var hits = t.kind === 'read' ? s.attempts.filter(function(a){ return (+a.week || 1) === t.w && a.section === t.key; })
-               : t.kind === 'trans' ? (s.trans || []).filter(function(a){ return a.week === t.w && a.section === t.key; })
-               : s.essays.filter(function(a){ return a.week === t.w && a.task === t.key; });
+               : s.essays.filter(function(a){ return a.week === t.w; });
       if(!hits.length){ todo.push(t); return; }
       var last = hits.reduce(function(m, a){ return String(a.at || '') > String(m.at || '') ? a : m; }, hits[0]), state;
       if(t.kind === 'read'){
         var bestA = hits.reduce(function(m, a){ return (typeof a.score === 'number' && (!m || a.score > m.score)) ? a : m; }, null);
         state = bestA ? bestA.score + '/' + bestA.total : '—';
-      } else if(t.kind === 'trans') state = (last.score || last.comment) ? 'Đã chấm' + (last.score ? ' · ' + last.score : '') : 'Chờ chấm';
-      else state = (last.band || last.comment || last.link) ? 'Đã chữa' + (last.band ? ' · Band ' + last.band : '') : 'Chờ chấm';
+      } else state = last.self ? 'Google Docs' : (last.band || last.comment || last.link) ? 'Đã chữa' + (last.band ? ' · Band ' + last.band : '') : 'Đã viết';
       doneRows.push({ t: t, when: last.at, n: hits.length, state: state });
     });
     doneRows.sort(function(a, b){ var x = new Date(a.when).getTime() || 0, y = new Date(b.when).getTime() || 0; return y - x; }); // mới nhất lên đầu
     var two = el('div', 'stu-two');
-    var c1 = el('div', 'stu-col done'); c1.appendChild(el('h4', null, 'Bài đã nộp (' + doneRows.length + ')'));
-    if(!doneRows.length) c1.appendChild(el('div', 'stu-empty', 'Em chưa nộp bài nào.'));
+    var c1 = el('div', 'stu-col done'); c1.appendChild(el('h4', null, 'Bài đã làm (' + doneRows.length + ')'));
+    if(!doneRows.length) c1.appendChild(el('div', 'stu-empty', 'Em chưa làm bài nào.'));
     else {
-      var tb = el('table', 'mini-t'); var hr = el('tr'); ['Bài', 'Nộp gần nhất', 'Tình trạng'].forEach(function(h){ hr.appendChild(el('th', null, h)); }); tb.appendChild(hr);
+      var tb = el('table', 'mini-t'); var hr = el('tr'); ['Bài', 'Làm gần nhất', 'Kết quả'].forEach(function(h){ hr.appendChild(el('th', null, h)); }); tb.appendChild(hr);
       doneRows.forEach(function(r){
         var tr = el('tr');
         tr.appendChild(el('td', null, (READY_WEEKS.length > 1 ? 'T' + r.t.w + ' ' : '') + r.t.label + (r.n > 1 ? ' (' + r.n + ' lần)' : '')));
         tr.appendChild(el('td', null, fmtWhen(r.when)));
-        tr.appendChild(el('td', /Chờ/.test(r.state) ? 'st-wait' : 'st-ok', r.state));
+        tr.appendChild(el('td', 'st-ok', r.state));
         tb.appendChild(tr);
       });
       c1.appendChild(tb);
     }
-    var c2 = el('div', 'stu-col todo'); c2.appendChild(el('h4', null, 'Bài chưa nộp (' + todo.length + ')'));
-    if(!todo.length) c2.appendChild(el('div', 'stu-empty', 'Em đã nộp đủ hết. Giỏi quá!'));
+    var c2 = el('div', 'stu-col todo'); c2.appendChild(el('h4', null, 'Bài chưa làm (' + todo.length + ')'));
+    if(!todo.length) c2.appendChild(el('div', 'stu-empty', 'Em đã làm đủ hết. Giỏi quá!'));
     else {
       var ul = el('ul', 'todo-l');
       todo.forEach(function(t){ ul.appendChild(el('li', null, (READY_WEEKS.length > 1 ? 'Tuần ' + t.w + ' · ' : '') + t.label)); });
       c2.appendChild(ul);
-      var msg = nameOf(s.uid).replace(/^Học sinh chưa ghi tên.*$/, 'Em') + ' ơi, em còn thiếu: ' + todo.map(function(t){ return t.label; }).join(', ') + '. Nhớ làm và bấm nộp trên trang nhé. Cố gắng lên!';
+      var msg = nameOf(s.uid).replace(/^Học sinh chưa ghi tên.*$/, 'Em') + ' ơi, em còn thiếu: ' + todo.map(function(t){ return t.label; }).join(', ') + '. Nhớ làm cho kịp tuần nhé. Cố gắng lên!';
       var cp = el('button', 'nm-edit', 'Sao chép lời nhắc'); cp.type = 'button';
       var ta = el('textarea', 'sb-copytext'); ta.readOnly = true; ta.hidden = true; ta.value = msg;
       cp.addEventListener('click', function(){
@@ -448,7 +425,7 @@
         facts.textContent = '';
         [['Giờ học', WM.hm(info.secs) + (info.secs >= WM.GOAL ? ' ✓' : ' (cần 6 giờ)')],
          ['Bài tập', info.tasks ? info.done + '/' + info.tasks + ' bài' : 'tuần này chưa có bài'],
-         ['Từ vựng', !info.vocab ? 'tuần này chưa có bài' : info.vocabDone ? 'đã làm xong' : info.vSub ? 'còn ' + st.due + ' từ cần ôn' : 'chưa nộp bài tập từ vựng']].forEach(function(r){
+         ['Từ vựng', !info.vocab ? 'tuần này chưa có bài' : info.vocabDone ? 'đã làm xong' : info.vSub ? 'còn ' + st.due + ' từ cần ôn' : 'chưa làm bài tập từ vựng']].forEach(function(r){
           var c = el('span', 'wm-chip'); c.appendChild(el('small', null, r[0])); c.appendChild(el('b', null, r[1])); facts.appendChild(c);
         });
         ta.value = s.pulled ? WM.compose(info) : 'Đang tải bài của em…';
@@ -463,15 +440,14 @@
       dd.appendChild(facts); dd.appendChild(ta); dd.appendChild(cp);
       fill();
     });
-    fold('Xem chi tiết bài đã nộp', 'det', function(dd){
+    fold('Bài cũ trên web và kết quả chi tiết', 'det', function(dd){
       dd.appendChild(el('h4', null, 'Writing'));
-      if(!s.essays.length) dd.appendChild(el('div', 'stu-empty', 'Chưa có.')); else s.essays.forEach(function(e){ dd.appendChild(essayEl(s, e)); });
-      dd.appendChild(el('h4', null, 'Dịch'));
-      if(!(s.trans || []).length) dd.appendChild(el('div', 'stu-empty', 'Chưa có.')); else s.trans.forEach(function(x){ dd.appendChild(transEl(s, x)); });
+      if(!s.essays.length) dd.appendChild(el('div', 'stu-empty', 'Chưa có.')); else s.essays.forEach(function(e){ if(!e.self) return dd.appendChild(essayEl(s, e)); var r = el('div', 'vx-srow'); r.appendChild(el('b', null, 'Tuần ' + e.week)); r.appendChild(el('span', null, 'Báo viết xong trên Google Docs · ' + fmtWhen(e.at))); dd.appendChild(r); });
+      if((s.trans || []).length){ dd.appendChild(el('h4', null, 'Dịch (phần này đã bỏ)')); s.trans.forEach(function(x){ dd.appendChild(transEl(s, x)); }); }
       dd.appendChild(el('h4', null, 'Bài tập từ vựng'));
       if(!(s.vocabex || []).length) dd.appendChild(el('div', 'stu-empty', 'Chưa có.')); else s.vocabex.forEach(function(x){
         var r = el('div', 'vx-srow'); r.appendChild(el('b', null, 'Tuần ' + x.week));
-        r.appendChild(el('span', null, 'Phần 1: ' + x.score1 + '/' + x.total1 + ' · Phần dịch: ' + (x.score || (x.comment ? 'đã nhận xét' : 'chờ chấm')) + ' · ' + fmtWhen(x.at)));
+        r.appendChild(el('span', null, 'Phần 1: ' + x.score1 + '/' + x.total1 + (x.score ? ' · Phần dịch: ' + x.score : '') + ' · ' + fmtWhen(x.at)));
         dd.appendChild(r);
       });
       dd.appendChild(el('h4', null, 'Reading'));
@@ -562,7 +538,7 @@
       function flip(){ setOpen(p, p.classList.contains('shut'), true); }
       b.addEventListener('click', flip);
       h.addEventListener('click', flip); h.classList.add('cls-htog');
-      setOpen(p, st[p.dataset.pk] === undefined ? p.id === 'clsActBox' : st[p.dataset.pk] === true, false);
+      setOpen(p, st[p.dataset.pk] === undefined ? p.id === 'clsGdBox' || p.id === 'clsActBox' : st[p.dataset.pk] === true, false);
     });
     window.I8_CLS_OPEN = function(x){
       var n = typeof x === 'string' ? document.getElementById(x) : x;
@@ -576,21 +552,19 @@
     var a = document.activeElement;
     return !!(a && root.contains(a) && a.id !== 'clsWeekSel' && a.id !== 'clsSort' && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
   }
-  var stale = false, lastRender = 0, liteT = null;
+  var stale = false, lastRender = 0;
   function viewOn(){ var v = document.getElementById('viewClass'); return !!(v && !v.hidden && !document.hidden); }
-  function pushLite(){ if(liteT) return; liteT = setTimeout(function(){ liteT = null; try{ pushTeacher(Object.keys(students).map(function(k){ return { s: students[k] }; })); }catch(e){} }, 5000); }
   function render(force){
     timer = null;
-    if(force !== true && !viewOn()){ stale = true; pushLite(); return; }
+    if(force !== true && !viewOn()){ stale = true; return; }
     if(force !== true && Date.now() - lastRender < 4000){ timer = setTimeout(render, 4000 - (Date.now() - lastRender)); return; }
     if(force !== true && busy()){ timer = setTimeout(render, 1500); return; }
     lastRender = Date.now(); stale = false;
     var arr = Object.keys(students).map(function(k){ return students[k]; })
       .filter(function(s){ return selfChk.checked || s.uid !== myId; });
     var rows = arr.map(function(s){ return { s: s, st: stats(s) }; });
-    var totalW = 0, weekW = 0, attn = 0, maxTotal = 0, waiting = 0;
-    rows.forEach(function(r){ totalW += r.st.total; weekW += r.st.week; waiting += r.st.waiting + r.st.waitT + r.st.waitS; if(r.st.attn) attn++; if(r.st.total > maxTotal) maxTotal = r.st.total; });
-    document.getElementById('clsWait').textContent = waiting;
+    var attn = 0, maxTotal = 0;
+    rows.forEach(function(r){ if(r.st.attn) attn++; if(r.st.total > maxTotal) maxTotal = r.st.total; });
     document.getElementById('clsStudents').textContent = rows.length;
     document.getElementById('clsAttn').textContent = attn;
     document.getElementById('clsDue').textContent = rows.reduce(function(n, r){ return n + r.st.due; }, 0);
@@ -601,91 +575,24 @@
       if(mode === 'recent') return a.st.idle - b.st.idle;
       if(mode === 'idle') return b.st.idle - a.st.idle;
       if(mode === 'due') return b.st.due - a.st.due || b.st.total - a.st.total;
-      if(mode === 'wait') return (b.st.waiting + b.st.waitT + b.st.waitS) - (a.st.waiting + a.st.waitT + a.st.waitS);
       if(mode === 'name') return nameOf(a.s.uid).localeCompare(nameOf(b.s.uid), 'vi');
       return b.st.total - a.st.total;
     });
     list.textContent = '';
     if(!rows.length){ list.appendChild(el('div', 'nb-empty', 'Chưa có em nào vào trang. Khi em mở trang bằng tài khoản được mời, tên em sẽ hiện ở đây.')); return; }
     rows.forEach(function(r, i){ list.appendChild(studentEl(r.s, r.st, maxTotal, i)); });
-    renderAct(rows); renderVid(rows); renderTable(rows); renderQueue(rows); renderWhy(rows); renderSpeak(rows);
-    pushTeacher(rows);
+    renderAct(rows); renderVid(rows); renderTable(rows); renderWhy(rows);
   }
-  function pushTeacher(rows){
-    if(!window.I8_FBPUSH) return;
-    var items = [];
-    rows.forEach(function(r){
-      var s = r.s, nm = nameOf(s.uid);
-      (s.spsub || []).forEach(function(x){
-        if(!spState(s, x.week).waiting) return;
-        items.push({ key: 'tsp/' + s.uid + '/' + x.week, stamp: x.at, when: x.at, week: x.week, hash: '#class', label: nm + ' · Speaking Tuần ' + x.week,
-          sub: 'Đã nộp bài nói lên Drive · ' + fmtWhen(x.at),
-          prep: function(){ if(spWeek && +spWeek.value !== x.week){ spWeek.value = String(x.week); try{ localStorage.setItem('i8-cls-spw', spWeek.value); }catch(e){} render(true); } } });
-      });
-      s.essays.forEach(function(e){ if(e.comment || e.band || e.link) return;
-        items.push({ key: 'tq/e/' + s.uid + '/' + e.id, stamp: e.at, when: e.at, week: e.week, hash: '#class', label: nm + ' · Writing Task ' + e.task, sub: 'Nộp bài viết · ' + fmtWhen(e.at) }); });
-      (s.trans || []).forEach(function(x){ if(x.score || x.comment) return;
-        items.push({ key: 'tq/t/' + s.uid + '/' + x.id, stamp: x.at, when: x.at, week: x.week, hash: '#class', label: nm + ' · Bài dịch ' + (SNQ[x.section] || x.section), sub: 'Nộp bài dịch · ' + fmtWhen(x.at) }); });
-      (s.vocabex || []).forEach(function(x){ if(true) return;
-        items.push({ key: 'tq/v/' + s.uid + '/' + x.id, stamp: x.at, when: x.at, week: x.week, hash: '#class', label: nm + ' · Bài tập từ vựng Tuần ' + x.week, sub: 'Phần 1 đúng ' + x.score1 + '/' + x.total1 + ' · ' + fmtWhen(x.at) }); });
-    });
-    window.I8_FBPUSH('teacher', items);
-  }
-
-  /* --- Speaking: thầy ghi band / nhận xét / link cho từng em theo tuần --- */
-  var spWeek = document.getElementById('clsSpWeek');
-  if(spWeek){
-    var spw0 = 1; try{ spw0 = +localStorage.getItem('i8-cls-spw') || (window.CLS_CUR_WEEK || 1); }catch(e){}
-    for(var wi = 1; wi <= TOTAL_WEEKS; wi++){ var ow = el('option', null, 'Tuần ' + wi); ow.value = String(wi); if(wi === spw0) ow.selected = true; spWeek.appendChild(ow); }
-    spWeek.addEventListener('change', function(){ try{ localStorage.setItem('i8-cls-spw', spWeek.value); }catch(e){} render(true); });
-  }
-  function spRow(s, wk){
-    var ss = spState(s, wk), fb = ss.fb;
-    var key = 'sp/' + s.uid + '/' + wk;
-    var box = el('details', 'sp-fb-row' + (ss.waiting ? ' wait' : '')); if(openSet[key]) box.open = true;
-    box.dataset.fbk = 'tsp/' + s.uid + '/' + wk;
-    box.addEventListener('toggle', function(){ if(box.open) openSet[key] = true; else delete openSet[key]; });
-    var sum = el('summary');
-    var nm = el('span', 'sp-fb-nm'); nm.appendChild(el('b', null, nameOf(s.uid)));
-    nm.appendChild(el('span', 'sp-fb-sub' + (ss.sub ? ' on' : ''), ss.sub ? '🎙 Đã nộp ' + fmtWhen(ss.sub.at) : 'Chưa báo nộp'));
-    sum.appendChild(nm);
-    sum.appendChild(ss.waiting ? el('span', 'pill accent', fb ? 'Nộp lại · chờ nhận xét' : 'Chờ nhận xét') : fb ? el('span', 'pill good', 'Đã gửi' + (fb.band ? ' · Band ' + fb.band : '') + ' · ' + fmtWhen(fb.at)) : el('span', 'pill', 'Chưa nhận xét'));
-    box.appendChild(sum);
-    var f = el('form', 'fb-form'); f.noValidate = true;
-    var lb = el('label', null, 'Band (không bắt buộc)'); var band = el('input'); band.maxLength = 6; band.placeholder = 'vd: 6.0'; band.autocomplete = 'off'; band.value = fb ? fb.band : ''; lb.appendChild(band);
-    var ll = el('label', null, 'Link (không bắt buộc)'); var li = el('input'); li.type = 'url'; li.maxLength = 800; li.placeholder = 'https://drive.google.com/…'; li.autocomplete = 'off'; li.value = fb ? fb.link : ''; ll.appendChild(li);
-    var lc = el('label', 'full', 'Nhận xét gửi em'); var cm = el('textarea'); cm.rows = 4; cm.maxLength = 6000; cm.placeholder = 'Fluency, từ vựng, ngữ pháp, phát âm… và 1-2 điều cần sửa tuần sau'; cm.value = fb ? fb.comment : ''; lc.appendChild(cm);
-    var row = el('div', 'sb-row'); var btn = el('button', 'submit-btn', fb ? 'Cập nhật' : 'Gửi nhận xét cho em'); btn.type = 'submit';
-    var st = el('span', 'sb-status'); showFlash(key, st);
-    row.appendChild(btn); row.appendChild(st);
-    [lb, ll, lc, row].forEach(function(x){ f.appendChild(x); });
-    f.addEventListener('input', function(){ dirty(f); });
-    f.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var b = band.value.trim(), u = li.value.trim(), t = cm.value.trim();
-      if(!b && !u && !t){ st.textContent = 'Thầy ghi band, nhận xét hoặc dán link trước nhé.'; st.className = 'sb-status warn'; return; }
-      if(u && !/^https:\/\/\S+$/.test(u)){ st.textContent = 'Link phải bắt đầu bằng https:// nhé.'; st.className = 'sb-status warn'; return; }
-      btn.disabled = true; st.textContent = 'Đang gửi…'; st.className = 'sb-status';
-      var now = new Date().toISOString();
-      db.collection('books/' + s.uid + '/spfb').doc('w' + wk).set({ week: wk, band: b, comment: t, link: u, at: now, fbAt: now }).then(function(){
-        clean(f); setFlash(key, st, 'Đã gửi. Em mở trang là có thông báo.', 'good'); enqueue(s);
-      }, function(){ btn.disabled = false; st.textContent = 'Chưa gửi được, thầy thử lại.'; st.className = 'sb-status warn'; });
-    });
-    box.appendChild(f);
-    return box;
-  }
-  function renderSpeak(rows){
-    var host = document.getElementById('clsSp'); if(!host || !spWeek) return;
-    var wk = +spWeek.value || 1;
-    var dl = document.getElementById('clsSpDrive'); if(dl){ var u = (window.I8_SPDRIVE || {})[wk]; dl.textContent = 'thư mục Drive bài nói Tuần ' + wk; if(u){ dl.href = u; dl.removeAttribute('aria-disabled'); } else { dl.removeAttribute('href'); dl.setAttribute('aria-disabled', 'true'); } }
-    host.textContent = '';
-    if(!rows.length){ host.appendChild(el('div', 'stu-empty', 'Chưa có em nào.')); return; }
-    rows.slice().sort(function(a, b){
-      var wa = spState(a.s, wk).waiting ? 0 : 1, wb = spState(b.s, wk).waiting ? 0 : 1;
-      return wa - wb || nameOf(a.s.uid).localeCompare(nameOf(b.s.uid), 'vi');
-    })
-      .forEach(function(r){ host.appendChild(spRow(r.s, wk)); });
-  }
+  /* --- Writing: mỗi tuần một link Google Docs, học sinh viết và Thầy sửa trong đó (js/writing-submit.js giữ link) --- */
+  (function(){
+    var host = document.getElementById('clsGd'), G = window.I8_GDOCS, all = false; if(!host || !G) return;
+    function draw(){
+      if(host.querySelector('[data-dirty]')) return; host.textContent = ''; var cur = window.CLS_CUR_WEEK || 1;
+      for(var w = 1; w <= TOTAL_WEEKS; w++){ if(!all && !G.url(w) && Math.abs(w - cur) > 1) continue; var r = G.row(w, 'Tuần ' + w + (w === cur ? ' (tuần này)' : '')); if(w === cur) r.firstChild.classList.add('cur'); host.appendChild(r); }
+      var b = el('button', 'nm-edit', all ? 'Thu gọn' : 'Hiện đủ ' + TOTAL_WEEKS + ' tuần'); b.type = 'button'; b.addEventListener('click', function(){ all = !all; draw(); }); host.append(G.hint(), b);
+    }
+    G.on(draw); draw();
+  })();
 
   /* --- bảng điểm quá trình --- */
   var weekSel = document.getElementById('clsWeekSel');
@@ -695,16 +602,15 @@
   function scCell(v){
     var td = el('td');
     if(!v){ td.appendChild(el('span', 'sc-none', '–')); return td; }
-    td.appendChild(el('b', /chờ/.test(v.main) ? 'sc-wait' : null, v.main));
+    td.appendChild(el('b', null, v.main));
     if(v.sub) td.appendChild(el('small', null, v.sub));
     return td;
   }
 
-  /* --- Hoạt động học tập: nghe nhạc / game giới thiệu bài / luyện tập --- */
-  var ACT = { m: { t: 'Nghe nhạc', unit: 'bài', empty: 'Chưa em nào bấm nghe nhạc.', top: 'Bài được nghe nhiều nhất' },
-              g: { t: 'Game giới thiệu bài', unit: 'game', empty: 'Chưa em nào chơi game giới thiệu bài.', top: 'Game được chơi nhiều nhất' },
+  /* --- Hoạt động học tập: game giới thiệu bài / luyện tập --- */
+  var ACT = { g: { t: 'Game giới thiệu bài', unit: 'game', empty: 'Chưa em nào chơi game giới thiệu bài.', top: 'Game được chơi nhiều nhất' },
               p: { t: 'Luyện tập', unit: 'dạng bài', empty: 'Chưa em nào vào phần luyện tập.', top: 'Dạng bài được làm nhiều nhất' } };
-  var actKind = 'm', actRange = document.getElementById('clsActRange');
+  var actKind = 'g', actRange = document.getElementById('clsActRange');
   function fmtMin(sec){
     sec = Math.round(sec || 0); if(sec <= 0) return '0 phút';
     if(sec < 60) return '< 1 phút';
@@ -856,9 +762,7 @@
     });
     tb.appendChild(body);
     var wrap = el('div', 'sc-wrap'); wrap.appendChild(tb); host.appendChild(wrap);
-    host.appendChild(el('p', 'act-note', kind === 'm'
-      ? 'Phút nghe = thời gian nhạc thật sự đang phát trên máy em (bấm dừng thì không tính). Em để nhạc chạy và đi làm việc khác thì vẫn tính.'
-      : 'Phút = thời gian em thật sự đang ' + (kind === 'g' ? 'chơi game' : 'làm luyện tập') + ' trên trang. Đóng tab, chuyển sang app khác, hoặc 2 phút không chạm gì thì ngừng đếm.'));
+    host.appendChild(el('p', 'act-note', 'Phút = thời gian em thật sự đang chơi game trên trang. Đóng tab, chuyển sang app khác, hoặc 2 phút không chạm gì thì ngừng đếm.'));
   }
   Array.prototype.forEach.call(document.querySelectorAll('.act-seg button'), function(b){
     b.addEventListener('click', function(){ actKind = b.dataset.k; Array.prototype.forEach.call(document.querySelectorAll('.act-seg button'), function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); }); schedule(); render(true); });
@@ -870,143 +774,23 @@
     host.textContent = '';
     if(!rows.length){ host.appendChild(el('div', 'stu-empty', 'Chưa có em nào.')); return; }
     var tb = el('table', 'sc-table'), hr = el('tr');
-    ['#', 'Học sinh', 'Reading', 'Listening', 'Writing', 'Dịch'].forEach(function(h){ hr.appendChild(el('th', null, h)); });
+    ['#', 'Học sinh', 'Reading', 'Listening', 'Writing', 'Speaking'].forEach(function(h){ hr.appendChild(el('th', null, h)); });
     var th = el('thead'); th.appendChild(hr); tb.appendChild(th);
     var body = el('tbody');
     rows.forEach(function(r, i){
-      var s = r.s, sc = window.I8_SCORE(w, s.attempts, s.essays, s.trans || []), tr = el('tr');
+      var s = r.s, sc = window.I8_SCORE(w, s.attempts, s.essays), tr = el('tr'), sf = (s.spfb || []).filter(function(x){ return x.week === w && x.band; })[0], sp = (s.spsub || []).filter(function(x){ return x.week === w; })[0];
       tr.appendChild(el('td', 'sc-no', String(i + 1)));
       var nt = el('td', 'sc-name'); var nb = el('button', null, nameOf(s.uid)); nb.type = 'button';
       nb.addEventListener('click', function(){ openSet[s.uid] = true; render(true); var d = list.querySelector('details.stu[data-uid="' + s.uid + '"]'); window.I8_CLS_OPEN(list); if(d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       nt.appendChild(nb); tr.appendChild(nt);
-      [sc.reading, sc.listening, sc.writing, sc.dich].forEach(function(v){ tr.appendChild(scCell(v)); });
+      [sc.reading, sc.listening, sc.writing, sf ? { main: sf.band } : sp ? { main: 'đã luyện', sub: sp.sec ? 'nói ' + Math.floor(sp.sec / 60) + ':' + p2(sp.sec % 60) : '' } : null].forEach(function(v){ tr.appendChild(scCell(v)); });
       body.appendChild(tr);
     });
     tb.appendChild(body);
     var wrap = el('div', 'sc-wrap'); wrap.appendChild(tb); host.appendChild(wrap);
   }
 
-  /* --- danh sách bài chờ chấm: đánh số, có đề + bài làm + ô chấm --- */
-  var SNQ = { reading: 'Passage 1', reading2: 'Passage 2', reading3: 'Passage 3', w2r1: 'Passage 1', w2r2: 'Passage 2', w2r3: 'Passage 3', w3r1: 'Passage 1', w3r2: 'Passage 2', w3r3: 'Passage 3', w4r1: 'Passage 1', w4r2: 'Passage 2', w4r3: 'Passage 3' };
-  function essayPrompt(week, task){
-    var boxes = document.querySelectorAll('#writing' + (week > 1 ? week : '') + ' .wtask-box');
-    return boxes[task - 1] ? boxes[task - 1].textContent.trim().replace(/\s+/g, ' ') : '';
-  }
-  function paraText(section, p){
-    var out = '';
-    document.querySelectorAll('#' + section + ' .passage p').forEach(function(x){ var s = x.querySelector('.para'); if(s && s.textContent.trim() === p) out = x.textContent.replace(/^\s*\w+\s+/, '').trim(); });
-    return out;
-  }
-  function qItem(n, q){
-    var s = q.s, x = q.x, box = el('article', 'q-item'); box.dataset.qUid = s.uid;
-    var V = q.kind === 'vocab', VX = V ? ((window.I8_VEX || {})[x.week] || { gap: [], tr: [] }) : null;
-    box.dataset.fbk = (q.kind === 'essay' ? 'tq/e/' : V ? 'tq/v/' : 'tq/t/') + s.uid + '/' + x.id;
-    var hd = el('div', 'q-hd');
-    hd.appendChild(el('span', 'q-no', String(n)));
-    var ht = el('div', 'q-ht');
-    ht.appendChild(el('b', null, nameOf(s.uid)));
-    ht.appendChild(el('span', null, (q.kind === 'essay' ? 'Writing Task ' + x.task : V ? 'Bài tập từ vựng' : 'Dịch ' + (SNQ[x.section] || x.section)) + ' · Tuần ' + x.week + ' · nộp ' + fmtWhen(x.at) + (q.kind === 'essay' ? ' · ' + x.words + ' từ' : '')));
-    hd.appendChild(ht);
-    /* xoá bài (vd: em nộp nhầm / nộp lại bài mới) */
-    var colName = q.kind === 'essay' ? 'essays' : V ? 'vocabex' : 'trans', arr = q.kind === 'essay' ? 'essays' : V ? 'vocabex' : 'trans';
-    var xb = el('button', 'q-del', 'Xoá bài'); xb.type = 'button'; xb.title = 'Xoá bài này khỏi danh sách chờ chấm';
-    var cf = el('div', 'q-delbox'); cf.hidden = true;
-    cf.appendChild(el('span', null, 'Xoá hẳn bài này của ' + nameOf(s.uid) + '? Em sẽ không thấy bài này nữa.'));
-    var yes = el('button', 'nb-yes', 'Xoá'); yes.type = 'button';
-    var no = el('button', 'nb-no', 'Không'); no.type = 'button';
-    var dst = el('span', 'nb-err');
-    cf.appendChild(yes); cf.appendChild(no); cf.appendChild(dst);
-    xb.addEventListener('click', function(){ cf.hidden = false; xb.hidden = true; try{ no.focus(); }catch(e){} });
-    no.addEventListener('click', function(){ cf.hidden = true; xb.hidden = false; dst.textContent = ''; });
-    yes.addEventListener('click', function(){
-      yes.disabled = true; yes.textContent = 'Đang xoá…'; dst.textContent = '';
-      Promise.resolve(db.collection('books/' + s.uid + '/' + colName).doc(x.id).delete()).then(function(){
-        s[arr] = (s[arr] || []).filter(function(y){ return y.id !== x.id; });
-        flash['done'] = { text: 'Đã xoá bài của ' + nameOf(s.uid) + '.', kind: 'good', until: Date.now() + 8000 };
-        enqueue(s); render(true);
-      }, function(){ yes.disabled = false; yes.textContent = 'Xoá'; dst.textContent = 'Chưa xoá được, thầy thử lại.'; });
-    });
-    hd.appendChild(xb); box.appendChild(hd); box.appendChild(cf);
-    var f = el('form', 'fb-form q-form'); f.noValidate = true;
-    if(q.kind === 'essay'){
-      var pr = essayPrompt(x.week, x.task);
-      box.appendChild(el('div', 'q-k', 'Đề bài'));
-      box.appendChild(el('div', 'q-prompt', pr || 'Đề Writing Task ' + x.task + ', Tuần ' + x.week));
-      box.appendChild(el('div', 'q-k', 'Bài làm của em'));
-      box.appendChild(el('div', 'essay-text q-work', x.text));
-    } else if(V){
-      box.appendChild(el('div', 'q-k', 'Phần 1 · điền từ (máy chấm)'));
-      var wr = []; x.ans.forEach(function(a, k){ var g = VX.gap[k]; if(g && !String(g[1]).split('|').some(function(v){ return v.toLowerCase() === a.toLowerCase().trim(); })) wr.push((k + 1) + '. ' + (a || '(trống)') + ' → ' + String(g[1]).split('|')[0]); });
-      box.appendChild(el('div', 'q-prompt', 'Đúng ' + x.score1 + '/' + x.total1 + (wr.length ? ' · Sai: ' + wr.join(' · ') : ' · không sai câu nào')));
-      box.appendChild(el('div', 'q-k', 'Phần 2 · dịch Việt → Anh (thầy chấm)'));
-      x.items.forEach(function(it){
-        var t = VX.tr[+it.n - 1] || [];
-        var r = el('div', 'vx-qrow');
-        r.appendChild(el('div', 'vx-qvi', it.n + '. ' + (t[0] || '') + (t[1] ? ' (' + t[1] + ')' : '')));
-        r.appendChild(el('div', 'essay-text q-work', it.en || '(bỏ trống)'));
-        if(t[2]) r.appendChild(el('div', 'vx-qkey', 'Gợi ý: ' + t[2]));
-        box.appendChild(r);
-      });
-    } else {
-      x.items.forEach(function(it){
-        box.appendChild(el('div', 'q-k', 'Đoạn ' + it.p + ' · đề (tiếng Anh)'));
-        box.appendChild(el('div', 'q-prompt', paraText(x.section, it.p) || 'Đoạn ' + it.p));
-        box.appendChild(el('div', 'q-k', 'Đoạn ' + it.p + ' · bài dịch của em'));
-        box.appendChild(el('div', 'essay-text q-work', it.vi || '(bỏ trống)'));
-      });
-    }
-    var key = (q.kind === 'essay' ? 'q/e/' : V ? 'q/v/' : 'q/t/') + s.uid + '/' + x.id;
-    var lb = el('label', null, V ? 'Điểm phần dịch' : q.kind === 'trans' ? 'Điểm' : 'Band (không bắt buộc)'); var sc = el('input'); sc.maxLength = 10; sc.placeholder = q.kind !== 'essay' ? 'vd: 8/10' : 'vd: 6.0'; sc.autocomplete = 'off'; lb.appendChild(sc);
-    var cm = null, lk = null;
-    if(q.kind === 'essay'){ lk = linkField(''); f.appendChild(lk.label); }
-    var lc = el('label', 'full', q.kind === 'essay' ? 'Nhận xét gửi em (không bắt buộc)' : 'Nhận xét gửi em'); cm = el('textarea'); cm.rows = 4; cm.maxLength = 6000; lc.appendChild(cm);
-    f.appendChild(lb); f.appendChild(lc);
-    var fixes = {};
-    if(V) x.items.forEach(function(it){
-      if(!it.en) return;
-      var l = el('label', 'full', 'Sửa câu ' + it.n + ' (không bắt buộc)'); var ta = el('textarea'); ta.rows = 2; ta.maxLength = 600; l.appendChild(ta); f.appendChild(l); fixes[it.n] = ta;
-    });
-    if(q.kind === 'trans') x.items.forEach(function(it){
-      var l = el('label', 'full', 'Bản chỉnh đoạn ' + it.p + ' (không bắt buộc)'); var ta = el('textarea'); ta.rows = 3; ta.maxLength = 4000; l.appendChild(ta); f.appendChild(l); fixes[it.p] = ta;
-    });
-    var row = el('div', 'sb-row'); var btn = el('button', 'submit-btn', 'Chấm xong, gửi cho em'); btn.type = 'submit';
-    var st = el('span', 'sb-status'); showFlash(key, st);
-    row.appendChild(btn); row.appendChild(st); f.appendChild(row);
-    if(lk) f.appendChild(el('div', 'ret-hint', LINK_HINT));
-    f.addEventListener('input', function(){ dirty(f); });
-    f.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var a = sc.value.trim(), t = cm ? cm.value.trim() : '', u = lk ? lk.input.value.trim() : '';
-      if(lk){
-        if(!u && !a && !t){ st.textContent = 'Thầy dán link bài chữa hoặc ghi nhận xét trước nhé.'; st.className = 'sb-status warn'; return; }
-        if(!linkOk(u)){ st.textContent = 'Link phải bắt đầu bằng https:// nhé.'; st.className = 'sb-status warn'; return; }
-      } else if(!a && !t){ st.textContent = 'Thầy ghi điểm hoặc nhận xét trước nhé.'; st.className = 'sb-status warn'; return; }
-      var upd = q.kind !== 'essay' ? { score: a, comment: t, fbAt: new Date().toISOString() } : { band: a, link: u, comment: t, fbAt: new Date().toISOString() };
-      if(q.kind !== 'essay'){ var fx = {}; Object.keys(fixes).forEach(function(p){ var v = fixes[p].value.trim(); if(v) fx[p] = v; }); if(Object.keys(fx).length) upd.fixes = fx; }
-      btn.disabled = true; st.textContent = 'Đang gửi…'; st.className = 'sb-status';
-      db.collection('books/' + s.uid + '/' + (q.kind === 'essay' ? 'essays' : V ? 'vocabex' : 'trans')).doc(x.id).update(upd).then(function(){ enqueue(s);
-        clean(f); flash['done'] = { text: 'Đã chấm bài của ' + nameOf(s.uid) + '.', kind: 'good', until: Date.now() + 8000 }; render(true);
-      }, function(){ btn.disabled = false; st.textContent = 'Chưa gửi được, thầy thử lại.'; st.className = 'sb-status warn'; });
-    });
-    box.appendChild(f);
-    return box;
-  }
-  function renderQueue(rows){
-    var host = document.getElementById('clsQueue'), items = [];
-    rows.forEach(function(r){
-      r.s.essays.forEach(function(x){ if(!(x.band || x.comment || x.link)) items.push({ kind: 'essay', s: r.s, x: x }); });
-      (r.s.trans || []).forEach(function(x){ if(!(x.score || x.comment)) items.push({ kind: 'trans', s: r.s, x: x }); });
-      
-    });
-    items.sort(function(a, b){ return a.x.at < b.x.at ? -1 : 1; });
-    document.getElementById('clsQn').textContent = items.length;
-    host.textContent = '';
-    var f = flash['done']; if(f && f.until > Date.now()) host.appendChild(el('p', 'sb-status good', f.text));
-    if(!items.length){ host.appendChild(el('div', 'stu-empty', 'Không còn bài nào chờ chấm.')); return; }
-    items.forEach(function(q, i){ host.appendChild(qItem(i + 1, q)); });
-  }
   document.getElementById('clsDueBtn').addEventListener('click', function(){ sortSel.value = 'due'; render(true); window.I8_CLS_OPEN(list); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  document.getElementById('clsWaitBtn').addEventListener('click', function(){ window.I8_CLS_OPEN('clsQueueBox'); document.getElementById('clsQueueBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   function schedule(){ if(timer) return; timer = setTimeout(render, 80); }
 
   function resolveNames(){
@@ -1029,7 +813,7 @@
     s.loadedA = true;
   }
   function mapE(snap, s){
-    s.essays = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, week: +x.week || 1, task: +x.task || 2, text: String(x.text || ''), words: +x.words || 0,
+    s.essays = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, self: !!x.self, week: +x.week || 1, task: +x.task || 2, text: String(x.text || ''), words: +x.words || 0,
       at: String(x.at || ''), band: String(x.band || '').slice(0, 6), comment: String(x.comment || '').slice(0, 6000), link: /^https:\/\/\S+$/.test(String(x.link || '')) ? String(x.link).slice(0, 800) : '' }; });
     s.loadedE = true;
   }
@@ -1132,14 +916,9 @@
     s.spfb = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, week: +x.week || 1, band: String(x.band || '').slice(0, 6), comment: String(x.comment || '').slice(0, 6000),
       link: /^https:\/\/\S+$/.test(String(x.link || '')) ? String(x.link).slice(0, 800) : '', at: String(x.at || '') }; });
   }
-  function mapAct(snap, s){ var d = snap.docs.filter(function(x){ return x.id === 'total'; })[0]; s.act = d ? (d.data() || null) : null; }
-  function mapSub(snap, s){ s.spsub = snap.docs.map(function(d){ var x = d.data() || {}; return { week: +x.week || 1, at: String(x.at || '') }; }); }
-  function spState(s, wk){
-    var sb = (s.spsub || []).filter(function(x){ return x.week === wk; })[0] || null;
-    var fb = (s.spfb || []).filter(function(x){ return x.week === wk; })[0] || null;
-    return { sub: sb, fb: fb, waiting: !!(sb && (!fb || fb.at < sb.at)) };
-  }
-  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['plog', 100, mapPL], ['vlog', 10, mapVL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 3, mapAct]];
+  function mapAct(snap, s){ var d = snap.docs.filter(function(x){ return x.id === 'total'; })[0], k = snap.docs.filter(function(x){ return x.id === 'kho'; })[0]; s.act = d ? (d.data() || null) : null; s.kho = k && (k.data() || {}).p || {}; }
+  function mapSub(snap, s){ s.spsub = snap.docs.map(function(d){ var x = d.data() || {}; return { week: +x.week || 1, at: String(x.at || ''), sec: +x.sec || 0 }; }); }
+  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['plog', 100, mapPL], ['vlog', 10, mapVL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 6, mapAct]];
   var lastPull = 0, pullFail = 0;
   /* đọc hết một bộ sưu tập theo từng đợt 1000 (sổ từ > 1000 từ vẫn đủ) */
   function allDocs(ref){
@@ -1179,6 +958,8 @@
   }
   function watch(s){ enqueue(s); }
   function unwatch(s){ var i = pullQ.indexOf(s); if(i >= 0) pullQ.splice(i, 1); }
+  /* trang Lịch sử học sinh (js/lich-su.js) đọc lại số liệu đã tải ở đây */
+  window.I8_CLS_ALL = function(){ return { s: students, sect: SECT, name: nameOf, me: myId, busy: pulling + pullQ.length, on: !!db, refresh: refreshAll }; };
   window.I8_CLASS_PULL = function(uid){ if(students[uid]) enqueue(students[uid]); };
 
   window.addEventListener('i8:roomdata', function(){ if(tabClass && !tabClass.hidden && viewOn()) schedule(); }); // giờ học của các em đến muộn hơn bài nộp
