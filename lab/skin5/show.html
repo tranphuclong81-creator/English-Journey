@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Nhân vật mới: bản xem thử</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>/*FONT*/
+:root{color-scheme:light;--ink:#2b2440;--paper:#fffaf0;--sub:#5f5674;--coral:#e8503c;--teal:#17776f;--line:#2b244022}
+*{box-sizing:border-box;margin:0;min-width:0}html,body{height:100%;overflow:hidden;background:#c3e8f8;color:var(--ink);font:600 16px/1.42 "Baloo 2",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+button,select{font:inherit;color:inherit;border:0;background:var(--paper);min-height:44px;border-radius:14px;padding:6px 16px;cursor:pointer;box-shadow:0 3px 0 #2b244026}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #2b244026}button:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+#top{position:fixed;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));pointer-events:none}#top>*{pointer-events:auto}
+#tabs,#sty{display:flex;gap:8px;align-items:center}#styw{display:flex;gap:9px;align-items:center}#styw>span{font-weight:800;white-space:nowrap}#styw i,#styw em{font-style:normal}#top button{white-space:nowrap}#sty button{width:44px;padding:0;font-weight:800}
+#card{position:fixed;left:14px;top:50%;transform:translateY(-54%);width:318px;background:var(--paper);border-radius:22px;padding:20px 20px 18px;box-shadow:0 10px 34px #2b244026}
+h1{font-size:27px;line-height:1.12;font-weight:800;text-wrap:balance}#card p{color:var(--sub);margin-top:6px}
+.rw{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:10px 0 0;margin-top:10px;border-top:2px solid var(--line)}.rw b{font-weight:800}
+.act{display:flex;gap:9px;margin-top:16px}.act button{flex:1;background:#efe7dc}.act .go{background:var(--coral);color:#fff;font-weight:800;flex:1.5}
+.ch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:2px solid var(--line)}.ch b{font-weight:800;width:100%}.ch button{background:#efe7dc;padding:4px 13px}.ch button[aria-pressed=true]{background:var(--ink)}.ch select{width:100%;background:#efe7dc}
+#chips{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:10px 14px max(14px,env(safe-area-inset-bottom));pointer-events:none}#chips>*{pointer-events:auto}
+.sk{display:flex;flex-direction:column;align-items:center;gap:2px;width:124px;padding:7px 6px 6px;border-radius:18px;font-size:14px;line-height:1.18;min-height:0}.sk canvas{width:74px;height:74px;border-radius:13px;display:block}.sk span{min-height:33px;display:grid;place-items:center;text-align:center;text-wrap:balance}
+#hint{position:fixed;right:16px;bottom:150px;background:#2b2440cc;color:#fff;border-radius:12px;padding:6px 13px;font-size:14px;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#c3e8f8;font-weight:800;font-size:20px;padding:24px}
+[hidden]{display:none!important}
+@media(max-width:760px){#top{padding:9px 10px;gap:6px}#top button{padding:4px 11px;font-size:15px}#sty button{width:40px;padding:0}#sty,#tabs{gap:6px}#styw{gap:6px}#styw>span{font-size:15px}#styw i{display:none}#styw em{text-transform:capitalize}
+ #card{left:8px;right:8px;top:auto;width:auto;transform:none;bottom:120px;padding:12px 14px;border-radius:18px;font-size:14.5px;line-height:1.34}h1{font-size:21px}#card p{margin-top:2px}.rw{grid-template-columns:68px 1fr;padding-top:5px;margin-top:5px}.act{margin-top:10px}
+ #chips{gap:6px;padding:6px 8px max(8px,env(safe-area-inset-bottom));height:112px}.sk{flex:1;width:auto;padding:5px 2px 4px;font-size:11.5px;border-radius:14px}.sk canvas{width:50px;height:50px;border-radius:10px}.sk span{min-height:28px}
+ body[data-tab=face] #chips{height:auto;flex-wrap:wrap}body[data-tab=face] #chips button{padding:3px 11px;font-size:14px;min-height:40px}.ch{margin-top:7px;padding-top:7px;gap:6px}.ch button{padding:2px 10px;min-height:40px;font-size:14px}.ch b{width:auto}.ch select{width:auto;flex:1;min-height:40px}#hint{display:none}}
+@media(max-height:620px) and (min-width:761px){#card{padding:14px 16px;font-size:14.5px;top:46%}h1{font-size:22px}.rw{padding-top:6px;margin-top:6px}.act{margin-top:10px}.sk{width:104px;font-size:12.5px}.sk canvas{width:52px;height:52px}#hint{bottom:124px}}
+</style></head><body data-tab="skin">
+<canvas id="gl" role="img" aria-label="Nhân vật 3D, kéo để xoay"></canvas>
+<div id="top"><div id="tabs"></div><div id="styw"><span><i>Kiểu </i><em>mặt</em></span><div id="sty"></div></div></div>
+<section id="card" aria-live="polite"></section><nav id="chips" data-k=""></nav>
+<div id="hint">Kéo để xoay, lăn chuột để phóng to, bấm vào nhân vật để dùng chiêu</div>
+<div id="load"><span id="lt">Đang dựng nhân vật…</span></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>/*JS*/</script>
+</body></html>
