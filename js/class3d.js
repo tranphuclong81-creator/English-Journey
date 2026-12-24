@@ -1008,7 +1008,7 @@ if(PAL)A.world.pals=PAL;
 const taken=i=>takenReal(i)||!!PAL&&PAL.seat(i);
 /* bạn đang mở web nhưng chưa vào phòng 3D: ngồi sẵn ở bàn. Chỗ ngồi tính từ mã của từng bạn nên máy nào cũng thấy giống nhau */
 function seatBg(){const all=[...peers.values()],used=new Set(all.filter(p=>!p.bg&&p.seat>=0).map(p=>p.seat));if(seat)used.add(seat.i);let n=0;for(const p of all.filter(p=>p.bg).sort((a,b)=>String(a.uid)<String(b.uid)?-1:1)){let h=7;for(const c of String(p.uid))h=(h*31+c.charCodeAt(0))>>>0;let i=h%12,k=0;while(used.has(i)&&++k<12)i=(i+1)%12;if(used.has(i))i=[12,13,14,15].find(q=>!used.has(q));if(i==null){p.seat=-1;p.tp=[-3.4+(n++%8)*.95,7.9,PI];continue}used.add(i);p.seat=i}}
-function count(){const n=peers.size+1;$('on').textContent=!A.room?'Chưa nối được phòng chung':PAL?([...peers.values()].filter(p=>(p.rm|0)===rm).length+1+PAL.size)+' bạn ở đây':n+' người trong phòng'}
+function count(){const n=peers.size+1;$('on').textContent=!A.room?'Chưa nối được phòng chung':A.world?([...peers.values()].filter(p=>(p.rm|0)===rm).length+1+(PAL?PAL.size:0))+' bạn ở đây':n+' người trong phòng'}
 /* gặp nhau ở sảnh hay trong phòng là thách đấu được ngay */
 const pkAsk=p=>A.room&&A.pk&&A.pk.net&&!(p.q&&/^(go|in|play|yes)$/.test(p.q.k))?[{t:'Thách đấu PK',go:1,f(){pkOpen(p)}}]:[];
 function meet(p){quest('pal');const nm=p.name;me.ry=Math.atan2(p.x-me.x,p.z-me.z);
