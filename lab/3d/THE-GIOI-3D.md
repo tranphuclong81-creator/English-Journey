@@ -47,3 +47,21 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - **Rạp phim**: D01 đến D12 là phim cũ; D13 đến D20 là phim 2 phút (`js/class3d-film2.js`, nguồn `lab/kho/play/long`). Dựng lại `js/class3d-film.js` từ `lab/3d/src/film` xong phải chạy thêm `python3 lab/3d/src/film5_patch.py js/class3d-film.js` (đọc `studio5.js` cùng thư mục).
 - **Thưởng phim**: bộ `gD` vẫn là 12 phim đầu, 8 phim mới là bộ `gD2` (trong `kho-quests.js`), để em đang làm dở không bị dời đích.
 - **Xưởng phim**: kịch bản và bản thu chỉ nằm trong máy của em (`i8-voice`).
+
+## Nhân vật mới và 5 skin Độc nhất (24/12/2026)
+
+- **Đầu mới**: `lab/3d/src/avatar5.js`. Da, tai, mắt, mí, mi, mày nằm chung một lưới, một shader (thuộc tính `pt`, `pq`); nét mặt, miệng, hướng nhìn chỉ là số truyền vào mỗi khung hình (`set5`, `emo5`, `step5`), nên mỗi người chỉ tốn một lần vẽ cho cả khuôn mặt. Hai mức chi tiết: `q` 1 cho mình trên máy tính, `q` 0 cho các bạn khác và điện thoại.
+- Lưới đầu và tóc dùng chung cho mọi người (`keep5`): **không** gọi `dispose` lên chúng. Màu da, màu tóc nằm trong shader.
+- `FST` 12 nét mặt, `HS5` 8 kiểu tóc, `EYC` 8 màu mắt, `EMO` cảm xúc. `MKEY` là thứ tự cảm xúc gửi qua phòng chung: chỉ được thêm vào cuối.
+- Phim, PK, Phố nói chuyện dùng `K.act5(A, tâm trạng, mắt, miệng, t, gx, gy)`.
+- `avatar5_patch.py` vá phần sống của nhân vật: dáng, điệu bộ, cảm xúc theo việc đang làm, tủ nhân vật, bảng biểu cảm (`#fmo`).
+- **Skin 45 đến 49**: `lab/3d/src/skin5.js` (đồ, hạt, kiểu nổ, chiêu), giá 3.000 XP ở `js/daily-tasks.js`, nhóm `dn`. Ảnh nhỏ `img/c3d-thumbs.webp`: 10 cột, 5 hàng.
+- Ảnh chân dung học sinh lưu ở `avt` có `v: 5`; ảnh cũ (mặt cũ) bị bỏ qua, máy của em tự chụp lại khi vào lớp.
+- Áp phích phim `img/play/D*.webp`, `img/gate/*`, `img/c3d-door.webp` vẫn vẽ nhân vật cũ.
+- Trên web lớp, `js/class3d-film.js` khác kho ba chỗ vì 8 phim 2 phút chưa đăng: `F2=[]`, chỗ treo áp phích, danh mục phim. Đăng lại tệp này thì phải giữ ba chỗ đó.
+
+## Xem trận PK (24/12/2026)
+
+- Hai bạn đang đấu gửi thêm bộ câu hỏi, mức cược và ai là chủ trận trong trạng thái có mặt (`forSee` ở `lab/pk/src/net.js`). Máy người xem dựng lại đúng trận từ dữ liệu đó (`lab/pk/src/watch.js`), không gửi gì cho hai bạn, không đụng tới XP.
+- `lab/3d/src/watch_patch.py`: `pkLive()` tìm các trận trong lớp, `pkTick()` hiện số trận trên nút PK và báo một lần cho mỗi trận, `pkWatch(id)` mở xem từ bất cứ phòng nào.
+- Đấu tập với máy thì không ai xem được.
