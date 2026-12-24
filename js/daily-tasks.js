@@ -309,6 +309,25 @@
     done: function(id, r, x){ var e = pkMine[id] || pkRows().filter(function(q){ return q.code === 'pk_' + id; })[0]; if(!e) return bal(); if(e.r === '?') try{ window.dispatchEvent(new CustomEvent('i8:pkend', { detail: { r: r, on: e.on, st: e.st } })); }catch(z){} var doc = Object.assign({}, e, { r: r, cost: r === 'w' ? -e.st : r === 'l' ? e.st : 0 }, x || {}); pkSave(id, doc).catch(function(){ setTimeout(function(){ pkSave(id, doc).catch(function(){}); }, 4000); }); return bal(); },
     stuck: function(){ return pkRows().filter(function(e){ return e.r === '?' && !pkMine[String(e.code).slice(3)] && Date.now() - new Date(e.at).getTime() > 12 * 60000; }); }
   };
+  /* Đấu trường Chuông Vàng, trận có thưởng do Thầy mở. Hạng nhất nhận một phiếu chọn skin (dòng bell_<mã trận>, sk: 1), dùng phiếu thì bộ đó ghi vào sổ như đã mua với giá 0.
+     Hạng nhì 1000 XP, hạng ba 500 XP; hạng nhất đã có đủ mọi bộ thì nhận 2000 XP. Mỗi trận một dòng nên không nhận hai lần được */
+  var BELLXP = { 1: 2000, 2: 1000, 3: 500, 4: 500, 5: 500 }; /* 4: bứt phá nhiều hạng nhất, 5: vé may mắn */
+  function bellRows(f){ return Object.keys(ledger).map(function(k){ return ledger[k]; }).filter(f).length; }
+  window.I8_BELLX = {
+    ready: function(){ return I8_PKX.ready(); }, skins: function(){ return I8_OUTFIT.sale().filter(function(r){ return !r.own; }); },
+    left: function(){ return this.ready() ? Math.max(0, bellRows(function(e){ return e.sk === 1 && String(e.code).indexOf('bell_') === 0; }) - bellRows(function(e){ return e.bell === 1 && String(e.code).indexOf('buy_s') === 0; })) : 0; },
+    win: function(rank, gid){
+      var code = 'bell_' + String(gid).replace(/[^\w-]/g, '').slice(0, 40); if(!this.ready() || !BELLXP[rank] || bellRows(function(e){ return e.code === code; })) return 0;
+      if(rank !== 1 || !this.skins().length){ award(code, BELLXP[rank], { r: rank }, 'Rung Chuông Vàng, ' + (rank === 4 ? 'bứt phá' : rank === 5 ? 'vé may mắn' : 'hạng ' + rank)); return rank; }
+      var lid = dkey() + '_' + code, doc = { day: dkey(), code: code, xp: 0, sk: 1, r: 1, at: new Date().toISOString() }, ref = db.collection('books/' + me + '/xp').doc(lid); ledger[lid] = doc; ledV++;
+      Promise.resolve(ref.set(doc)).catch(function(){ setTimeout(function(){ Promise.resolve(ref.set(doc)).catch(function(){ delete ledger[lid]; ledV++; }); }, 4000); }); return 1;
+    },
+    pick: function(id){
+      var k = 's' + (id | 0), r = I8_OUTFIT.sale().filter(function(x){ return x.id === id; })[0], lid = dkey() + '_buy_' + k; if(!r || !this.left() || owned(k) || inflight[lid]) return Promise.resolve(false);
+      inflight[lid] = 1; var doc = { day: dkey(), code: 'buy_' + k, xp: 0, cost: 0, bell: 1, at: new Date().toISOString() };
+      return Promise.resolve(db.collection('books/' + me + '/xp').doc(lid).set(doc)).then(function(){ ledger[lid] = doc; ledV++; delete inflight[lid]; I8_OUTFIT.setSpec(id); return true; }, function(){ delete inflight[lid]; return false; });
+    }
+  };
   /* cược bao nhiêu trận cũng được, nên sổ của những ngày đã qua gộp lại còn một dòng pk_sum mỗi ngày, để kho dữ liệu của lớp (tối đa 25.000 mục) không đầy dần.
      Dòng gộp ghi mã từng trận: lỡ tắt máy lúc đang dọn thì lần sau dọn tiếp, số XP không bị tính hai lần */
   function pkFold(){
