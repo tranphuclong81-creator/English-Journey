@@ -36,6 +36,7 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - **Phố nói chuyện**: lời ở `lab/street/talk.py`, mẫu ý ở `lab/street/noi.py`, thử bằng `node lab/street/thu_pho.js`.
 - **Phòng Food của Communication**: câu hỏi mở dùng `I8_SPEAK.free` (vá trong `lab/cafe/khu_patch.py`).
 - **Thầy xem lại**: làm xong một bài thì gọi `I8_PHIM.speech(mã, {t, s, mic, L})`; câu nói nằm ở `phim/{mã em}.V`, hiện trong trang Chấm Speaking, Thầy nhắn lại một câu thì học sinh có chuông.
+- **Kho phim và câu nói** (`js/film-box.js`): kho dữ liệu của cả lớp chỉ có 100 MB, đầy là không ai lưu được bài. Vì vậy mỗi học sinh giữ tối đa 280 giây giọng (khoảng 10 vai) và 24 phim. Thiếu chỗ thì phim Thầy đã xem, cũ nhất, nhường chỗ trước; toàn phim Thầy chưa xem thì web không nhận thêm và chỉ học sinh lưu phim về máy. Câu nói giữ tối đa 40 bài, khoảng 150.000 chữ.
 - **Giọng**: hai bộ nghe máy cùng kiểm (`lab/cafe/nghe2.py`, `sua_tieng.py`); câu nào nghe lệch thì đọc lại.
 
 ## Phần làm đêm 24/12 (thầy duyệt sáng 24/12)
@@ -45,9 +46,9 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - **Lồng tiếng**: `lab/3d/src/film`. `tape.js` cắt một tệp ghi âm dài thành từng câu theo kịch bản. Thu trực tiếp cần quyền micro (`microphone` trong khai báo); web lớp không khai báo vì artifact có quyền này chỉ dùng trong nội bộ tổ chức, học sinh được mời từ ngoài có thể không vào được. Thầy chốt: học sinh ghi bằng điện thoại rồi chọn tệp.
 - **Phố nói chuyện**: `python3 lab/street/build.py` tạo `js/class3d-street.js` và `js/talk-data.js`. Nói chuyện xong với ai lần đầu thì được 10 XP (`talkKit` trong `js/class3d-boot.js`, dòng sổ `talk_<mã>`).
 - **Hải đăng**: thư khoá ngay trên máy học sinh (RSA-OAEP + AES-GCM). Khoá công khai ở `thuK/pub`, khoá riêng của thầy ở `thuR/priv`, thư ở `thu`, trả lời ở `thuTL`. Thầy phải mở web một lần sau khi lên để máy thầy tạo khoá.
-- **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
+- **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), `phim` (đọc, ghi owner) cùng `phim/{self}` (đọc, ghi interact), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
 - **Đăng từng phần**: trong `index.html`, `gate.js` + `world-tracks.js` là cổng chọn khu (kèm phòng 12, 13), `letters.js` là Hải đăng, `pk-invite.js` là lời mời PK. Bỏ dòng nào thì sảnh tự ẩn phần đó.
-- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 457) và 256 MiB (đang 254). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB) và nhạc nền (72 MB).
+- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 478) và 256 MiB (đang 193, tối 24/12). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB). Nhạc nền đã bỏ hết (24/12).
 - **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, các bản vá `*_patch.py`, dựng Phố nói chuyện, rồi **`lab/cafe/khu_patch.py`** (phần Communication là thế giới riêng, nằm trong `class3d.js`, `class3d-food.js`, `class3d-film.js`), cuối cùng là eslint. Đừng sửa tay ba tệp này trong `js/`: lần dựng sau sẽ mất. Sửa thêm phần Communication thì thêm vào `khu_patch.py`.
 - **Bản xem thử**: `python3 lab/xem-thu/build.py <thư mục>` chép web, thêm `js/xem-thu.js` (thẻ "Xem thử" ở mép trái, chuyển qua lại giữa mắt học sinh và mắt thầy).
 - **Cảnh tuyết** ở `js/class3d-world.js`, tự tắt sau 10/1.
