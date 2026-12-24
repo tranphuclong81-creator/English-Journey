@@ -1,5 +1,5 @@
 /* ---------- Cổng vào: mở web là em chọn IELTS, Communication hay Lớp 9 ----------
-   Ba khu chung một sảnh 3D nên em nào cũng thấy nhau; chỉ bài và hoạt động trong từng phòng là khác (js/world-tracks.js).
+   IELTS và Lớp 9 chung một sảnh 3D nên thấy nhau. Communication là thế giới riêng: đảo riêng, ít nơi hơn, chỉ gặp người cùng khu.
    Lựa chọn nhớ ở localStorage 'i8-track'. Cổng hiện mỗi lần mở web; tải lại trang trong cùng một thẻ thì không hỏi lại.
    Địa chỉ đã chỉ tới một trang cụ thể (#week-5, #gt/week-2...) thì vào thẳng trang đó. Ảnh cổng: img/gate/, nguồn vẽ ở lab/gate/. */
 (function(){
@@ -37,7 +37,7 @@
     if(ov) return; o = o || {}; css();
     var w = el('div', 'gate'), sn = el('canvas', 'g-sn'), box = el('div', 'g-box'), row = el('div', 'g-row'), h = el('h1', '', 'Hôm nay em học gì?'), last = o.again ? cur : saved;
     h.id = 'gateT'; w.setAttribute('data-ugc', '1'); w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'gateT');
-    w.appendChild(sn); w.appendChild(el('div', 'g-land')); box.appendChild(h); box.appendChild(el('p', '', 'Ba cổng dẫn tới cùng một sảnh, học khu nào em vẫn gặp đủ các bạn.')); box.appendChild(row); w.appendChild(box);
+    w.appendChild(sn); w.appendChild(el('div', 'g-land')); box.appendChild(h); box.appendChild(el('p', '', 'IELTS và Lớp 9 chung một sảnh. Communication là một thế giới riêng.')); box.appendChild(row); w.appendChild(box);
     var L = T.map(function(t, i){
       var b = el('button', 'g-b' + (t.id === last ? ' was' : '')), a = el('span', 'g-ar'), inn = el('span', 'g-in'), tx = el('span', 'g-tx'), n = el('em'); b.type = 'button'; b.style.setProperty('--c', t.c); b.style.setProperty('--i', i);
       inn.appendChild(img('in-' + t.k)); a.appendChild(inn); a.appendChild(img('arch-' + t.k, 'g-arch')); var m = img('who-' + t.k, 'g-who'); m.style.height = t.h + '%'; m.style.left = t.x + '%'; a.appendChild(m);
