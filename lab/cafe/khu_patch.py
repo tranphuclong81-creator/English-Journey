@@ -10,7 +10,7 @@ def ed(f,L):
         n=s.count(a); assert n==1,(f,i,n,a[:90]); s=s.replace(a,b)
     open(f,'w',encoding='utf8').write(s)
 ed('js/class3d.js',[
- ("pre:[['C3D_FOOD','class3d-food.js']],n:'Nhà hàng'","pre:[['C3D_FOOD','class3d-food.js'],['C3D_CAFED','cafe-data.js']],n:'Nhà hàng'"),
+ ("pre:[['C3D_FOOD','class3d-food.js']],n:'Nhà hàng'","pre:[['C3D_FOOD','class3d-food.js'],['C3D_CAFED','cafe-data.js'],['I8_SPEAK','speak.js'],['C3D_CAFET','cafe-talk.js']],n:'Nhà hàng'"),
  ("const old5=n=>n===5&&RMOD[5]&&RMOD[5].z!==gz();","/* sảnh và rạp phim khác nhau giữa hai thế giới nên đổi khu thì dựng lại */\nconst old5=n=>(n===5||n===3)&&RMOD[n]&&RMOD[n].z!==gz();"),
  ("n={1:15,8:5,9:5,11:5,12:5,13:5}[n]","n={1:15,4:5,8:5,9:5,11:5,12:5,13:5}[n]"),
  ("if(old5(n)&&rm!==5)drop5();","if(old5(n)&&rm!==n)drop5(n);"),
