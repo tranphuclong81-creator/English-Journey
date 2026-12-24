@@ -33,7 +33,16 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - **Hải đăng**: thư khoá ngay trên máy học sinh (RSA-OAEP + AES-GCM). Khoá công khai ở `thuK/pub`, khoá riêng của thầy ở `thuR/priv`, thư ở `thu`, trả lời ở `thuTL`. Thầy phải mở web một lần sau khi lên để máy thầy tạo khoá.
 - **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
 - **Đăng từng phần**: trong `index.html`, `gate.js` + `world-tracks.js` là cổng chọn khu (kèm phòng 12, 13), `letters.js` là Hải đăng, `pk-invite.js` là lời mời PK. Bỏ dòng nào thì sảnh tự ẩn phần đó.
-- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 431) và 256 MiB (đang 181,7). Thêm ảnh thì gộp tấm. Nặng nhất là audio đề Listening (85 MB). Nhạc nền đã xoá khỏi web lớp ngày 24/12 theo thầy chốt: `index.html` không nạp `js/music-player.js` nữa, thư mục `music/` trong kho chỉ là bản lưu, đừng đăng lại.
+- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 457) và 256 MiB (đang 254). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB) và nhạc nền (72 MB).
 - **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, rồi `writing_patch`, `world_patch`, `pals_patch`, `tracks_patch`, rồi eslint.
 - **Bản xem thử**: `python3 lab/xem-thu/build.py <thư mục>` chép web, thêm `js/xem-thu.js` (thẻ "Xem thử" ở mép trái, chuyển qua lại giữa mắt học sinh và mắt thầy).
 - **Cảnh tuyết** ở `js/class3d-world.js`, tự tắt sau 10/1.
+
+## Trò luyện tập, phim 2 phút, giờ học tự tính (24/12/2026)
+
+- **Giờ học**: `js/room-desks.js` tự tính khi em có mặt (`autoTick`), không cần ngồi vào bàn. Đồng hồ ở góc trái: `clock_patch.py` (trong cảnh 3D) và `.sclk` (trang phẳng). Rời trang quá 1 phút hoặc không chạm 5 phút thì ngừng.
+- **Bục vinh danh** ở sảnh: `podium`, `fameDraw`, `famePanel` trong `js/class3d-world.js`.
+- **Trò chơi**: `js/arc-*.js`, `css/arc.css`; nguồn câu hỏi ở `lab/arc`. `lab/arc/wire.py` ghi danh mục vào `kho-index.js`, `kho-app.js`, `kho-quests.js`.
+- **Rạp phim**: D01 đến D12 là phim cũ; D13 đến D20 là phim 2 phút (`js/class3d-film2.js`, nguồn `lab/kho/play/long`). Dựng lại `js/class3d-film.js` từ `lab/3d/src/film` xong phải chạy thêm `python3 lab/3d/src/film5_patch.py js/class3d-film.js` (đọc `studio5.js` cùng thư mục).
+- **Thưởng phim**: bộ `gD` vẫn là 12 phim đầu, 8 phim mới là bộ `gD2` (trong `kho-quests.js`), để em đang làm dở không bị dời đích.
+- **Xưởng phim**: kịch bản và bản thu chỉ nằm trong máy của em (`i8-voice`).

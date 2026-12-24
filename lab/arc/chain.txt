@@ -1,0 +1,55 @@
+# Nghe rồi ghép: =id|...  rồi  phim:số câu | chữ nhiễu / chữ nhiễu | vì sao dễ nghe nhầm
+=W01|At the Clinic|Ghép câu ở phòng khám|1|5|Nghe cả câu một lần trước, rồi mới bấm.
+D13:2|though / fell|“feel a” đọc nối thành “fee-la”.
+D13:4|mike / noise|“making noises” có s ở cuối, nghe rất nhẹ.
+D13:6|will / waiting|“It’ll” đọc rất nhanh, gần như “itl”.
+D13:16|month / ate|“on Monday” chữ on đọc nhẹ.
+D13:18|story / extreme|“I’ve started”: chữ ’ve chỉ còn là một chút hơi.
+D13:28|spatial / offers|“on special offer” là đang giảm giá.
+D13:32|over / walking|“working overtime” là làm thêm giờ.
+D13:39|friends / quite|quiet có hai nhịp, quite chỉ một nhịp.
+=W02|Oliver's Big Day|Ghép câu buổi phỏng vấn|1|5|Chữ nào nghe rõ nhất thì đặt trước, chữ nhỏ thêm sau.
+D14:2|nerves / better|“a little bit” nói liền như một chữ.
+D14:4|please / quite|peace đọc giống hệt piece.
+D14:6|others / else|“in order” đọc nối n với o.
+D14:8|day / look|They và day gần giống nhau.
+D14:16|leaf / terrible|“I’ll leave you in peace” là không làm phiền nữa.
+D14:18|walk / weekends|work và walk khác nhau ở nguyên âm.
+D14:28|by / travel|“that could eat me”: could đọc rất nhẹ.
+D14:36|hour / will|“where we are” đọc nối r với a.
+=W03|Kitchen Rush|Ghép câu trong bếp|2|6|Bếp trưởng nói nhanh. Nghe chậm trước cũng được.
+D15:4|minute / heard|“She’s here” chữ s rất ngắn.
+D15:10|jeff / showed|“What should I do” nói liền thành một hơi.
+D15:12|solve / lonely|salt và solve khác nhau ở âm cuối.
+D15:18|edge / soaps|“soak up” là hút vào.
+D15:21|wands / doesn’t|“wants” kết thúc bằng ts.
+D15:22|big / minute|“It only takes” – only takes nối l với y.
+D15:31|there / torch|dare nghe giống there.
+D15:36|bike / folk|“put down her fork” – bỏ nĩa xuống.
+=W04|Night in the Forest|Ghép câu trong rừng|2|6|Khi sợ người ta nói nhỏ và nuốt chữ. Bắt chữ mang nghĩa trước.
+D16:4|gave / them|“I’ll give you that” là: cái đó thì tôi công nhận.
+D16:10|herd / nothing|hear và here đọc giống nhau.
+D16:12|wins / fool|full và fool khác nhau ở độ dài.
+D16:16|counted / checking|“There are no bears” đọc nối r.
+D16:22|sword / touch|thought có âm th và nguyên âm dài.
+D16:24|import / another|“the important things” – t cuối gần như mất.
+D16:32|ago / off|“on three” là đúng lúc đếm ba.
+D16:37|height / gate|fright là một phen hết hồn.
+=W05|Room 313|Ghép câu ở khách sạn|3|7|Giọng lịch sự có nhiều chữ nhỏ: quite, actually, I’m afraid.
+D18:4|won’t / bad|“there’s no bed” chữ there’s đọc rất nhẹ.
+D18:11|silva / fold|“folds down” có ba phụ âm liền nhau.
+D18:12|fall / saw|thought that was: ba chữ th, th, w liền nhau.
+D18:13|plead / arm|“That’s the fire alarm”.
+D18:24|quiet / appoint|“that’s not the point” là không phải chuyện chính.
+D18:26|clothing / sing|cupboard đọc là “cúp-bợt”, không có âm p.
+D18:34|rum / chain|“I’d like to change”: ’d rất khó nghe.
+D18:37|quite / bat|bath ở Anh đọc a dài.
+=W06|Breaking News|Ghép câu bản tin|3|7|Tin tức nói thành từng cụm. Ghép từng cụm một.
+D19:1|life / tent|live ở đây đọc là “lai-v”.
+D19:3|eight / making|ate và eight đọc giống nhau.
+D19:23|does / two|“will it be” đọc nối, nghe như “willi-bi”.
+D19:13|collected / counsel|council và counsel đọc giống hệt nhau.
+D19:15|lays / listen|lies và lays khác nhau ở nguyên âm.
+D19:24|expert / sum|expect kết thúc bằng ct.
+D19:29|hair / braking|hearing và hair in gần giống nhau.
+D19:37|good / know|“just knows” có s cuối.

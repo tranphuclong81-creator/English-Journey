@@ -1,0 +1,55 @@
+# Ô chữ: từ | loại | nghĩa | câu có ___
+=X01|Food and Drink|Ô chữ đồ ăn|1|6|Bắt đầu từ câu em chắc nhất, rồi dùng chữ cái chung.
+bitter|adj|đắng|Black coffee is ___, so I add sugar.
+fresh|adj|tươi|The fish is ___: they caught it this morning.
+menu|n|thực đơn|Could we see the ___, please?
+hungry|adj|đói|I skipped breakfast and now I'm really ___.
+boil|v|đun sôi|___ the eggs for eight minutes.
+meal|n|bữa ăn|Dinner is the biggest ___ of the day.
+spicy|adj|cay|This curry is so ___ that I'm crying.
+tray|n|cái khay|The waiter carried six glasses on one ___.
+=X02|City Life|Ô chữ thành phố|1|6|Câu có a thì chỗ trống là danh từ số ít.
+crowded|adj|đông đúc|The bus was so ___ that I couldn't move.
+traffic|n|giao thông, kẹt xe|We were late because of heavy ___.
+park|n|công viên|Children play football in the ___.
+rent|n|tiền thuê nhà|The ___ for this flat is too high.
+noise|n|tiếng ồn|I can't sleep with all that ___.
+corner|n|góc đường|Turn left at the next ___.
+street|n|con đường|Look both ways before you cross the ___.
+tower|n|tòa tháp|You can see the whole city from the top of the ___.
+=X03|At Work|Ô chữ công việc|2|7|Đếm ô trước khi gõ.
+interview|n|buổi phỏng vấn|She wore a suit to her job ___.
+manager|n|quản lý|Ask the ___ if you want a day off.
+retire|v|nghỉ hưu|My grandfather plans to ___ at sixty-five.
+earn|v|kiếm tiền|How much do nurses ___ in your country?
+skill|n|kỹ năng|Typing fast is a useful ___.
+hire|v|tuyển, thuê|The shop wants to ___ two more people.
+career|n|sự nghiệp|He began his ___ as a dishwasher.
+tired|adj|mệt|After a twelve-hour shift, everyone was ___.
+=X04|Task 1 Words|Ô chữ số liệu|2|7|Từ tả số liệu. Nhớ xem cần động từ hay danh từ.
+figure|n|con số|The ___ for 2010 was much lower.
+increase|v|tăng|Prices ___ every year.
+slight|adj|nhẹ|There was a ___ fall in March.
+trend|n|xu hướng|The graph shows an upward ___.
+peak|n|đỉnh|Sales reached a ___ of 900 in July.
+decade|n|thập kỷ|Ten years is a ___.
+average|n|trung bình|On ___, people slept for seven hours.
+steady|adj|đều đặn|There was a ___ rise of 5% a year.
+=X05|Nature|Ô chữ thiên nhiên|2|7|Từ hay gặp trong Reading về động vật.
+climate|n|khí hậu|The ___ is getting warmer.
+survive|v|sống sót|Few plants can ___ in the desert.
+extinct|adj|tuyệt chủng|The dodo is ___.
+forest|n|rừng|Bears live deep in the ___.
+insect|n|côn trùng|An ant is an ___.
+soil|n|đất|Rain washes the ___ into the river.
+protect|v|bảo vệ|New laws ___ the turtles.
+nest|n|tổ|The bird built a ___ on my window.
+=X06|Clever Words|Ô chữ khó|3|8|Từ học thuật vừa phải, dùng được ngay trong Task 2.
+essential|adj|thiết yếu|Clean water is ___ for life.
+benefit|n|lợi ích|The main ___ of cycling is that it is free.
+policy|n|chính sách|The school has a new ___ on phones.
+aware|adj|nhận biết|Most people are ___ of the danger.
+impact|n|tác động|Tourism has a big ___ on small islands.
+assume|v|cho rằng|Don't ___ that everyone agrees with you.
+reliable|adj|đáng tin|Is that website a ___ source?
+decline|n|sự suy giảm|There has been a ___ in the number of bees.

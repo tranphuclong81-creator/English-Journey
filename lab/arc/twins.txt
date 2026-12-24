@@ -1,0 +1,79 @@
+# Cặp đồng nghĩa: a | b | nghĩa
+=P01|Everyday Pairs|Từ quen, cách nói khác|1|4|Đề IELTS gần như không bao giờ dùng lại đúng từ trong bài.
+buy|purchase|mua
+help|assist|giúp đỡ
+start|begin|bắt đầu
+enough|sufficient|đủ
+fix|repair|sửa
+quick|rapid|nhanh
+choose|select|chọn
+famous|well-known|nổi tiếng
+old|elderly|lớn tuổi (nói về người)
+broken|damaged|bị hỏng
+wrong|incorrect|sai
+about|approximately|khoảng
+=P02|Reading Test Pairs|Cặp hay gặp trong Reading|2|5|Thấy một từ trong câu hỏi, thử đoán xem bài đọc sẽ nói cách nào.
+children|the young|trẻ em
+cheap|affordable|giá vừa túi tiền
+important|crucial|quan trọng
+because of|due to|do, vì
+get worse|deteriorate|xấu đi
+at first|initially|lúc đầu
+in danger|under threat|đang bị đe dọa
+make better|improve|cải thiện
+necessary|essential|cần thiết
+difficult|challenging|khó
+use up|exhaust|dùng cạn
+all over the world|globally|trên toàn thế giới
+=P03|Phrase Pairs|Cả cụm đổi cả cụm|2|5|Đừng tìm từng chữ. So **ý của cả cụm**.
+more than half|the majority|quá nửa, phần lớn
+twice a year|every six months|sáu tháng một lần
+free of charge|at no cost|miễn phí
+long ago|in the distant past|từ rất lâu
+not many people know|it is little known|ít ai biết
+kept secret|not made public|không công khai
+run out|be used up|cạn kiệt
+is responsible for|causes|gây ra
+take part in|participate in|tham gia
+on the whole|in general|nhìn chung
+get rid of|remove|loại bỏ
+on purpose|deliberately|cố ý
+=P04|Listening Pairs|Người ta nói một kiểu, đề ghi một kiểu|2|5|Trong Listening, đáp án thường là **từ em nghe**, còn câu hỏi thì đã đổi lời.
+half past nine|9.30|chín giờ rưỡi
+a fortnight|two weeks|hai tuần
+under sixteens|children|dưới 16 tuổi
+it costs nothing|free|không mất tiền
+next to|beside|bên cạnh
+bring your own food|meals are not provided|không có bữa ăn
+weekdays|Monday to Friday|ngày trong tuần
+phone us|call|gọi điện
+opposite|facing|đối diện
+sold out|no tickets left|hết vé
+in the open air|outdoors|ngoài trời
+the ground floor|street level|tầng trệt
+=P05|Task 1 Pairs|Đổi lời trong bài số liệu|2|5|Mỗi từ chỉ nên dùng một lần trong Task 1. Có cặp thì không lo lặp.
+went up|rose|tăng
+went down|declined|giảm
+stayed the same|remained stable|giữ nguyên
+reached the top|peaked|đạt đỉnh
+a big change|a dramatic shift|thay đổi lớn
+double|twice as much|gấp đôi
+a quarter|25%|một phần tư
+one in three|a third|một phần ba
+the number|the figure|con số
+people aged 65 and over|the elderly|người cao tuổi
+from 2000 to 2010|over a decade|trong mười năm
+moved up and down|fluctuated|dao động
+=P06|High Flyers|Cặp từ band cao|3|6|Học một từ khó thì gắn nó với một từ dễ em đã biết.
+common|widespread|phổ biến
+reduce|alleviate|làm nhẹ bớt
+strengthen|reinforce|củng cố
+harmful|detrimental|có hại
+very small|minute|rất nhỏ (đọc là “mai-NIUT”)
+clear|evident|rõ ràng
+doubt|scepticism|sự hoài nghi
+encourage|foster|khuyến khích, nuôi dưỡng
+short-lived|temporary|ngắn, tạm thời
+result|outcome|kết quả
+prevent|hinder|cản trở
+unavoidable|inevitable|không tránh được

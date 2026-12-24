@@ -27,7 +27,7 @@
   var bar = el('div', 'w3-bar'), back = el('button', 'w3-back'), ttl = el('b', 'w3-ttl'), add = el('button', 'w3-add');
   back.type = add.type = 'button'; back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span>Về thế giới 3D</span>';
   add.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Thêm từ</span>';
-  bar.appendChild(back); bar.appendChild(ttl); bar.appendChild(add); B.appendChild(bar);
+  bar.appendChild(back); if(window.I8_CLOCKEL) bar.appendChild(I8_CLOCKEL); bar.appendChild(ttl); bar.appendChild(add); B.appendChild(bar);
   back.addEventListener('click', function(){ location.hash = '#room'; });
   /* khung thêm từ tự đóng khi bấm ra ngoài, nên bấm nút lần nữa thì để nó đóng luôn */
   var wasOpen = false; function panel(){ return document.querySelector('.vs-panel'); }
@@ -42,14 +42,15 @@
   var was = false, w0 = document.querySelector('.c3d-wait'); function emit(k, x){ W.on.forEach(function(f){ f(k, x); }); }
   function route(){
     if(off){ if(location.hash !== '#room') return; off = false; put(FLAT, null); H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); if(w0 && !up()) w0.hidden = false; slow(); }
-    var h = (location.hash || '').slice(1), flat = h !== 'room'; if(was && !flat) setTimeout(emit, 60, 'back'); was = flat; H.classList.toggle('w3-scr', flat); if(flat) ttl.textContent = name(h); B.classList.remove('dsb-open');
+    var h = (location.hash || '').slice(1), flat = h !== 'room'; if(was && !flat) setTimeout(emit, 60, 'back'); was = flat; H.classList.toggle('w3-scr', flat); clockAt(); if(flat) ttl.textContent = name(h); B.classList.remove('dsb-open');
     /* về lại sảnh thì trang trở về đúng khu em chọn ở cổng, dù vừa ghé trang của khu khác */
     if(!flat && GATE && window.I8_ZONE) I8_ZONE.set(GATE.id());
     var host = $('c3dHost'); if(!host) return; host.style.zIndex = flat ? '-1' : '2147482000'; if(flat) host.style.display = ''; var wr = host.shadowRoot.getElementById('wrap'); if(wr) wr.classList.toggle('bk', flat);
   }
   window.addEventListener('hashchange', route);
   /* rời thế giới 3D, về trang thường ngay tại chỗ (không tải lại trang) */
-  function stop(h){ off = true; was = false; if(ov) ov.shut(); H.classList.remove('w3', 'w3-scr', 'w3-lite', 'c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; location.hash = h; window.scrollTo(0, 0); }
+  function clockAt(){ var c = window.I8_CLOCKEL, p = off ? B : bar; if(c && c.parentNode !== p){ if(off) B.appendChild(c); else bar.insertBefore(c, ttl); } }
+  function stop(h){ off = true; was = false; clockAt(); if(ov) ov.shut(); H.classList.remove('w3', 'w3-scr', 'w3-lite', 'c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; location.hash = h; window.scrollTo(0, 0); }
   function tap(c){ setTimeout(function(){ var b = document.querySelector(c); if(b) b.click(); }, 30); }
   /* mạng chậm hoặc máy yếu: chờ 12 giây chưa vào được thì đưa sẵn lối về trang thường */
   var esc = el('button', 'w3-esc', 'Lâu quá? Mở trang web kiểu cũ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', function(){ esc.hidden = true; stop(home()); });
@@ -177,7 +178,7 @@
   + 'html.c3d-on body.rv-focus #rv{inset:0!important;margin:auto!important;width:min(780px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 28px);padding:20px clamp(16px,4vw,40px) 26px!important;border-radius:26px!important;box-shadow:0 10px 0 #1b244040,0 0 0 200vmax #16263c66}'
   + '@media(max-width:640px){.w3-bar .w3-ttl{display:none}html.w3-scr body>.wrap,html.w3-scr body.dash>.wrap{margin:70px 0 0!important;border-radius:24px 24px 0 0;padding-inline:12px!important}}';
   document.head.appendChild(st);
-  if(off) return;
+  clockAt(); if(off) return;
   H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); slow();
   if(!entry || entry === 'world' || !location.hash) location.hash = '#room'; else route();
 })();

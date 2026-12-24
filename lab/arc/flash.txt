@@ -1,0 +1,37 @@
+# Đọc chớp: =id... ; > bài đọc ; câu hỏi | đúng / sai / sai | bằng chứng
+=F01|The Late Train|Đọc cụm: chuyến tàu trễ|1|4|Mắt dừng ở **giữa cụm**, đừng đọc từng chữ.
+>In Japan, a train company once said sorry because its train left twenty seconds early. No passengers had complained, and nobody missed the train. The company simply wanted its customers to trust the timetable. For many people around the world, the news was funny. In Japan, it was normal. Drivers there practise for years, and they use their hands and voice to check every signal.
+Why did the company say sorry?|The train left early / The train was late / A passenger was hurt|its train left twenty seconds early
+How many passengers complained?|None / Twenty / Many|No passengers had complained
+How do drivers check signals?|With their hands and voice / With a camera / With a partner|they use their hands and voice to check every signal
+What did people in other countries think?|It was funny / It was sad / It was wrong|the news was funny
+=F02|Sleep on It|Giấc ngủ và trí nhớ|1|4|Gặp số và tên riêng thì chậm lại một nhịp.
+>Students often stay up late before an exam. Scientists think this is a mistake. While we sleep, the brain sorts the day’s information and stores what matters. In one study, two groups learned the same list of words. The first group slept for eight hours. The second group stayed awake. The next day, the sleepers remembered about a third more words. Even a short nap after lunch can help, but more than thirty minutes may leave you feeling worse.
+What does the brain do during sleep?|Sorts and stores information / Stops working / Learns new words|the brain sorts the day’s information and stores what matters
+What did both groups learn?|The same list of words / Two different lists / A song|two groups learned the same list of words
+How much better did the sleepers do?|About a third / Twice as well / Only a little|remembered about a third more words
+What is the problem with a long nap?|You may feel worse / You forget everything / You cannot sleep at night|more than thirty minutes may leave you feeling worse
+=F03|Rooftop Honey|Nuôi ong trên mái nhà|2|5|Đọc câu đầu mỗi ý để nắm hướng đi của bài.
+>Paris is not the first place people think of when they talk about farming, yet hundreds of beehives now sit on its rooftops. Surprisingly, city bees often do better than bees in the countryside. The reason is variety. A large farm may grow a single crop, which flowers for only a few weeks. A city has parks, balconies and gardens, so something is always in flower. Farmers also use more chemicals than gardeners do. Still, experts warn that too many hives could leave wild bees without enough food.
+Why do city bees do well?|There are many kinds of flowers / There is less traffic / People feed them|The reason is variety
+What is the problem with a large farm?|One crop flowers for a short time / It is too noisy / It has too many bees|a single crop, which flowers for only a few weeks
+What do farmers use more of?|Chemicals / Water / Machines|Farmers also use more chemicals than gardeners do
+What do experts worry about?|Wild bees may lose food / Honey may be unsafe / Roofs may break|too many hives could leave wild bees without enough food
+=F04|The Lift Test|Vì sao có gương trong thang máy|2|5|Tìm **vấn đề → cách giải quyết → kết quả**.
+>The owners of a tall office building had a problem. Workers complained every day that the lifts were too slow. New lifts would cost a fortune, so the owners asked several experts for advice. Most talked about faster engines. One of them asked a different question: why do people hate waiting? Her answer was that they were bored. She suggested putting large mirrors beside the lift doors. The lifts did not become any faster, but the complaints almost disappeared, because people were busy looking at themselves.
+What did workers complain about?|Slow lifts / Dirty lifts / Small offices|the lifts were too slow
+Why did the owners not buy new lifts?|They were too expensive / There was no space / They took too long|New lifts would cost a fortune
+What was the real problem?|People were bored / People were late / People were tired|Her answer was that they were bored
+What changed after the mirrors?|There were fewer complaints / The lifts were faster / More people took the stairs|the complaints almost disappeared
+=F05|The Cost of Free|Đồ miễn phí có thật miễn phí|3|6|Chú ý từ chuyển ý: however, but, yet. Ý chính hay nằm ngay sau đó.
+>When something is free, we stop thinking carefully. In a well-known experiment, shoppers could buy a fine chocolate for fifteen cents or an ordinary one for one cent. Most chose the better chocolate. The researchers then cut both prices by a single cent, so the ordinary chocolate became free. The difference between the prices had not changed, yet most people now took the free one. Companies understand this well. Free delivery, for example, often persuades customers to add another item that they never planned to buy. The writer’s advice is simple: before you say yes, imagine that it costs one cent.
+At first, which chocolate did most people choose?|The better one / The ordinary one / Neither|Most chose the better chocolate
+What did the researchers change?|Both prices went down by one cent / Only one price changed / They used new chocolate|cut both prices by a single cent
+Why is free delivery useful for companies?|Customers buy more / Customers pay faster / It is cheap to do|often persuades customers to add another item
+What does the writer advise?|Imagine it has a small price / Never take free things / Compare many shops|imagine that it costs one cent
+=F06|Lost Languages|Ngôn ngữ đang biến mất|3|6|Thử tốc độ nhanh nhất. Quên một chữ cũng được, giữ lấy ý.
+>About seven thousand languages are spoken today, but half of them may be silent by the end of the century. Languages rarely die because people forget them. More often, parents decide that a bigger language will give their children a better future. Something is lost each time. Many small languages contain detailed knowledge of local plants, weather and animals that has never been written down. There are signs of hope, however. In Wales and New Zealand, schools where children learn entirely in the local language have brought young speakers back. Technology can record a language, but only families can keep it alive.
+How many languages may disappear this century?|About half / About a third / Nearly all|half of them may be silent by the end of the century
+Why do languages usually die?|Parents choose a bigger language / People forget them / Schools ban them|parents decide that a bigger language will give their children a better future
+What knowledge may be lost?|Facts about local nature / Old recipes / Famous stories|detailed knowledge of local plants, weather and animals
+What does the writer say about technology?|It is not enough by itself / It has saved many languages / It causes the problem|only families can keep it alive

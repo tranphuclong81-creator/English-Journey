@@ -21,6 +21,7 @@
   /* ---- trạng thái riêng của em (lưu trên máy, tải lại trang vẫn chạy tiếp) ---- */
   var st = { mode: 'focus', running: false, end: 0, left: FOCUS_(), seated: false, pending: false, last: 0, since: '', cv: 1, autoP: false, idleP: false };
   var sv = ls('i8-rm2-st'); if(sv && typeof sv === 'object') Object.keys(st).forEach(function(k){ if(k in sv) st[k] = sv[k]; });
+  if(!st.running && !st.pending) st.seated = st.idleP = st.autoP = false; /* phiên đếm ngược bỏ dở từ lần trước: thôi, giờ học đã tự tính (xem autoTick) */
   var log = ls('i8-rm2-log') || {}, ses = ls('i8-rm2-ses') || {}, goal = +ls('i8-room-goal') || 100;
   function weekKey(d){ d = new Date(d || Date.now()); var w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return dayKey(d); }
   /* Giờ học trước khi có Phòng học: ước tính từ lịch sử (giờ nộp bài, thời gian làm bài, giờ thêm từ vựng…).
@@ -112,7 +113,7 @@
   }
   function reload(){ var pl = st.left, pr = st.running, pm = st.mode, ps = st.since, x = ls('i8-rm2-st'); if(x && typeof x === 'object') Object.keys(st).forEach(function(k){ if(k in x) st[k] = x[k]; });
     if(pr && st.running && pm === st.mode && ps === st.since && st.left > pl) st.left = pl; /* đồng hồ đang chạy chỉ được giảm: bản lưu cũ từ tab khác không được kéo giờ lên lại */ log = ls('i8-rm2-log') || log; ses = ls('i8-rm2-ses') || ses; keepHigh(); }
-  function status(){ return !st.seated ? 'off' : (st.mode === 'break' || st.pending) ? 'break' : 'focus'; }
+  function status(){ return !st.seated ? (counting() ? 'focus' : 'off') : (st.mode === 'break' || st.pending) ? 'break' : 'focus'; }
 
   /* ---- đồng bộ với cả lớp qua cơ sở dữ liệu sẵn có ---- */
   var db = null, me = null, myName = '', myAlias = '', isOwner = false, others = {}, demo = false, lastPush = 0, user = null, prof = {}, profAsk = {};
@@ -178,7 +179,7 @@
   }
   function push(){
     if(!db || !me || !synced) return;
-    lastPush = Date.now();
+    lastPush = Date.now(); AU.dirty = false;
     var doc = { name: (myName || (isOwner ? 'Thầy Long' : '')).slice(0, 40), alias: myAlias, status: status(), end: st.running ? Date.now() + Math.round(remaining() * 1000) : 0, left: st.running ? 0 : Math.round(st.left),
                 since: st.since || '', at: new Date().toISOString(), lk: isoLook(), act: actNow(), ou: outfitNow(), hc: hoodNow(), pt: petNow() };
     Object.assign(doc, pubNow());
@@ -190,7 +191,7 @@
     Promise.resolve(db.collection('room').doc(me).set(doc)).catch(function(){});
     saveBook(false, keep, keepS, tt);
   }
-  setInterval(function(){ if(st.seated && Date.now() - lastPush > BEAT - 2000) push(); }, 15000);
+  setInterval(function(){ if(st.seated && Date.now() - lastPush > BEAT - 2000 || AU.dirty && Date.now() - lastPush > 2 * BEAT - 2000) push(); }, 15000);
   window.addEventListener('i8:name', function(){
     myName = String(window.I8_MYNAME || '').trim();
     if(st.seated) push();
@@ -245,8 +246,49 @@
     start: function(m){ cfg.f = Math.max(10, Math.min(120, +m || cfg.f)); saveCfg(); setMode('focus'); start(); },
     pause: function(){ if(st.running) pause(); },
     state: function(){ return { running: st.running && st.mode === 'focus', left: remaining(), min: cfg.f, done: !!st.pending }; },
-    days: function(){ return dmOf(log, myBf); }
+    days: function(){ return dmOf(log, myBf); },
+    /* đồng hồ giờ học hôm nay ở góc trái. why: '' đang tính, 'idle' em không chạm gì, 'break' đang nghỉ. Tài khoản của thầy: null */
+    clock: function(){ return autoOn() ? { s: (log[dayKey()] || 0) + AU.pend, why: AU.why, msg: AU.msg } : null; },
+    rules: ['Vào web là tính giờ, ở phòng nào cũng tính.', 'Rời trang quá 1 phút thì ngừng tính.', 'Không chạm gì 5 phút thì đồng hồ tự dừng.', 'Mở nhiều tab vẫn chỉ tính một lần.']
   };
+  /* ---- Giờ học tự tính: vào web là đếm, ở trang nào hay phòng nào cũng đếm, không cần ngồi vào bàn ----
+     Chỉ cộng giây em thật sự có mặt:
+     - chỉ một tab được đếm, mở nhiều tab không được nhân lên;
+     - sang tab khác hoặc tắt màn hình: quay lại trong 1 phút thì tính tiếp, lâu hơn thì khoảng đó không tính;
+     - không chạm gì quá 1 phút thì thời gian chỉ được giữ tạm (pend). Chạm lại trước 5 phút thì cộng vào, đủ 5 phút thì bỏ và đồng hồ dừng. Đang nghe audio trên trang vẫn tính;
+     - phiên đếm ngược (Focus) đang chạy thì chính nó cộng giờ, đồng hồ này đứng ngoài nên không giây nào bị tính hai lần.
+     Cứ đủ 25 phút tự tính thì ghi một phiên Focus như trước, trần XP mỗi ngày giữ nguyên. Tài khoản của thầy không tính. */
+  var AUK = 'i8-rm2-au', AU = { last: 0, pend: 0, why: 'wait', dirty: false, i0: 0, msg: '' };
+  function autoOn(){ return !!authed && !isOwner; }
+  function counting(){ return autoOn() && !document.hidden && AU.why === ''; }
+  function hhmm(){ var d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function credit(sec, now){
+    if(!(sec > 0)) return; addFocus(sec); ls('i8-rm2-log', log); AU.dirty = true;
+    var k = dayKey(), r = ls(AUK) || {}; if(r.d !== k) r = { d: k, s: 0 }; r.at = now; r.s = (+r.s || 0) + sec;
+    if(r.s >= 1500){ r.s -= 1500; ses[k] = (ses[k] || 0) + 1; ls('i8-rm2-ses', ses); checkBadges(); try{ window.dispatchEvent(new CustomEvent('i8:focusdone', { detail: { day: k, min: 25, verified: Math.round(log[k] || 0), n: ses[k] } })); }catch(e){} }
+    ls(AUK, r);
+  }
+  function autoTick(L){
+    var now = Date.now(), prev = AU.last; AU.last = now;
+    if(!autoOn()){ AU.why = authed ? 'off' : 'wait'; return; }
+    if(st.running){ credit(AU.pend, now); AU.pend = 0; AU.why = st.mode === 'break' ? 'break' : ''; return; }
+    if(document.hidden || !L) return;
+    if(audioOn()) lastAct = now;
+    var idle = now - lastAct;
+    if(idle >= IDLE){ if(AU.why !== 'idle') AU.i0 = lastAct; AU.pend = 0; AU.why = 'idle'; return; }
+    if(AU.why === 'idle') AU.msg = 'Lúc ' + hhmm() + ': em không chạm gì ' + Math.round((now - AU.i0) / 60000) + ' phút, khoảng đó không tính.';
+    AU.why = '';
+    var r = ls(AUK), c = prev ? now - prev : 0; if(c > MAXJ || c < 0) c = 1000; // thời gian nhảy vọt: không tính
+    if(r && r.at <= now) c = Math.min(c, now - r.at); // tab khác vừa đếm tới đâu thì tab này tính từ đó
+    c /= 1000; if(idle > 60000) AU.pend += c; else { credit(AU.pend + c, now); AU.pend = 0; }
+  }
+  function autoBack(){ // vừa quay lại trang
+    if(!autoOn() || st.running || !hiddenAt) return;
+    var now = Date.now(), r = ls(AUK), gone = now - hiddenAt, from = r && r.at <= now ? Math.max(hiddenAt, r.at) : hiddenAt;
+    if(gone <= GRACE){ if(AU.why !== 'idle') credit((now - from) / 1000, now); }
+    else { AU.pend = 0; AU.msg = 'Lúc ' + hhmm() + ': em rời trang ' + Math.round(gone / 60000) + ' phút, khoảng đó không tính.'; }
+    AU.why = ''; lastAct = AU.last = now;
+  }
   function finish(){
     st.running = false; st.left = 0;
     if(st.mode === 'focus'){ var k0 = dayKey(); ses[k0] = (ses[k0] || 0) + 1; ls('i8-rm2-ses', ses); lastBook = 0; st.pending = true; note = ''; celebrate(); checkBadges(); try{ window.dispatchEvent(new CustomEvent('i8:focusdone', { detail: { day: k0, min: cfg.f, verified: Math.round(log[k0] || 0), n: ses[k0] } })); }catch(e){} var rt = $('rmTimer'); rt.classList.remove('party'); void rt.offsetWidth; rt.classList.add('party'); }
@@ -255,7 +297,7 @@
   }
   function tick(){
     reload();
-    if(!lead()) return;
+    var L = lead(); autoTick(L); if(!L) return;
     var now = Date.now();
     if(!st.running){ return; }
     var prev = st.last || now, c; st.last = now;
@@ -284,7 +326,8 @@
     if(st.left <= 0.05) finish(); else save();
   }
   document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ tick(); hiddenAt = Date.now(); return; }
+    if(document.hidden){ tick(); hiddenAt = Date.now(); if(autoOn() && AU.dirty) push(); return; }
+    autoBack();
     if(st.running && st.mode === 'focus' && hiddenAt){ // quay lại trong 1 phút: cộng phần thời gian còn trong 1 phút đó
       var now = Date.now(), endW = hiddenAt + GRACE, c = Math.min(GRACE, Math.max(0, Math.min(now, endW) - Math.max(st.last || now, hiddenAt)));
       var use = Math.min(c / 1000, st.left); st.left -= use; addFocus(use); ls('i8-rm2-log', log); st.last = now; save();
@@ -423,7 +466,7 @@
   });
   var miniSig = '';
   function outside(){
-    var r = remaining(), on = st.seated, t = mmss(r), tot = st.mode === 'break' ? BREAK_() : FOCUS_();
+    var r = remaining(), on = st.seated && (st.running || st.pending || st.mode === 'break' || st.idleP || st.autoP), t = mmss(r), tot = st.mode === 'break' ? BREAK_() : FOCUS_();
     var lbl = st.pending ? '🎉 Đứng dậy nghỉ thôi!' : st.mode === 'break' ? '☕ ' + t + ' nghỉ' : '⏱ ' + t + (st.running ? ' Focus' : ' (dừng)');
     if(window.I8_TITLE) window.I8_TITLE('timer', on ? lbl : '');
     tabTime.hidden = !on; tabTime.textContent = st.pending ? '🎉' : t; tabTime.className = 'cnt rm-tabtime ' + (st.pending ? 'done' : st.mode) + (st.running ? '' : ' paused');
@@ -448,6 +491,24 @@
     }
     mini.querySelector('.rmm-t').textContent = st.pending ? 'Hết giờ học!' : t;
     mini.querySelector('.rmm-l').textContent = st.pending ? '' : st.idleP ? 'Tự dừng vì 5 phút không thao tác' : !st.running ? 'Tạm dừng · bấm ▶ để chạy tiếp' : st.mode === 'break' ? 'Đang nghỉ · còn lại' : 'Đang học · còn lại';
+  }
+
+  /* ---- đồng hồ giờ học hôm nay trên các trang phẳng (trong cảnh 3D thì class3d.js tự vẽ) ---- */
+  function hms(s){ s = Math.floor(s); return Math.floor(s / 3600) + ':' + p2(Math.floor(s / 60) % 60) + ':' + p2(s % 60); }
+  var clk = el('button', 'sclk'), clkT = el('b'), clkL = el('span'), clkP = null; clk.type = 'button'; clk.hidden = true; clk.appendChild(el('i')); { var cw = el('span', 'sclk-x'); cw.appendChild(clkT); cw.appendChild(clkL); clk.appendChild(cw); } document.body.appendChild(clk); window.I8_CLOCKEL = clk;
+  { var cs = el('style'); cs.textContent = '.sclk{position:fixed;left:14px;bottom:14px;z-index:86;display:flex;align-items:center;gap:9px;min-height:48px;border:0;border-radius:18px;padding:5px 16px 5px 13px;background:#fffaf0;color:#2b2440;font:700 15px/1.15 "Baloo 2",system-ui,sans-serif;text-align:left;box-shadow:0 4px 0 #2b244030;cursor:pointer}.sclk[hidden]{display:none}.sclk i{width:13px;height:13px;border-radius:50%;background:#1f9d7f;flex:none;animation:sclk 2s infinite}.sclk.z i{background:#e0862f;animation:none}@keyframes sclk{50%{box-shadow:0 0 0 6px #1f9d7f33}}.sclk-x{display:grid}.sclk b{font-size:20px;line-height:1;font-variant-numeric:tabular-nums}.sclk-x span{font-size:12.5px;color:#5d5673;white-space:nowrap}.w3-bar .sclk{position:static}'
+    + '.sclk-p{position:fixed;left:14px;z-index:96;width:min(330px,calc(100vw - 28px));background:#fffaf0;color:#2b2440;border-radius:20px;padding:14px 18px;box-shadow:0 6px 0 #2b244030,0 20px 50px #2b244040;font:600 15px/1.4 "Baloo 2",system-ui,sans-serif}.sclk-p b{display:block;font-size:18px}.sclk-p ul{margin:6px 0 0;padding-left:18px}.sclk-p p{margin:8px 0 0;color:#8a4a12}@media(prefers-reduced-motion:reduce){.sclk i{animation:none}}@media(max-width:640px){.w3-bar .sclk{padding:5px 11px;gap:7px}.w3-bar .sclk b{font-size:17px}.w3-bar .sclk-x span{display:none}}'; document.head.appendChild(cs); }
+  function clkShut(){ if(clkP){ clkP.remove(); clkP = null; } }
+  clk.addEventListener('click', function(e){
+    e.stopPropagation(); if(clkP){ clkShut(); return; }
+    var tt = totals(), r = clk.getBoundingClientRect(), up = r.top > innerHeight / 2; clkP = el('div', 'sclk-p'); clkP.setAttribute('role', 'dialog');
+    clkP.appendChild(el('b', null, 'Tuần này: ' + fmtMin(tt.w))); var u = el('ul'); window.I8_FOCUS.rules.forEach(function(t){ u.appendChild(el('li', null, t)); }); clkP.appendChild(u); if(AU.msg) clkP.appendChild(el('p', null, AU.msg));
+    clkP.style.left = Math.max(14, Math.min(r.left, innerWidth - 344)) + 'px'; clkP.style[up ? 'bottom' : 'top'] = (up ? innerHeight - r.top + 10 : r.bottom + 10) + 'px'; document.body.appendChild(clkP);
+  });
+  document.addEventListener('click', function(e){ if(clkP && !clkP.contains(e.target)) clkShut(); });
+  function drawClk(){
+    var c = window.I8_FOCUS.clock(), h = !c || document.documentElement.classList.contains('c3d-on') && location.hash === '#room'; clk.hidden = h; if(h){ clkShut(); return; }
+    clkT.textContent = hms(c.s); clkL.textContent = c.why === 'idle' ? 'Tạm dừng, chạm để học tiếp' : c.why === 'break' ? 'Đang nghỉ' : 'Giờ học hôm nay'; clk.classList.toggle('z', !!c.why);
   }
 
   /* ---- vẽ đồng hồ + thống kê ---- */
@@ -492,17 +553,9 @@
 
   // tải lại trang giữa phiên: cộng phần thời gian tập trung đã trôi qua, hết giờ thì xử lý luôn
   tick();
-  setInterval(function(){ tick(); if(!view.hidden) draw(); else outside(); }, 1000);
-  // mở trang là đồng hồ tự chạy (trừ tài khoản của thầy)
-  var authed = false;
-  // mở trang là em đã ngồi trong phòng học; bật "tự chạy" thì đồng hồ chạy luôn
-  function autoSeat(){
-    if(!authed || isOwner || st.seated) return;
-    if(cfg.auto){ start(); note = 'Đồng hồ đã tự chạy ' + cfg.f + ' phút. Em cứ sang Reading, Listening… để học, đồng hồ hiện ở góc phải.'; }
-    else { seat(); save(); push(); note = 'Em đã vào phòng học. Bấm Start khi bắt đầu học nhé.'; }
-    draw();
-  }
-  window.addEventListener('hashchange', function(){ if(location.hash === '#room') autoSeat(); setTimeout(draw, 0); });
+  setInterval(function(){ tick(); if(!view.hidden) draw(); else outside(); drawClk(); }, 1000);
+  var authed = false; { var rtl = $('rtAuto').closest('label'); if(rtl) rtl.hidden = true; } /* nút "tự chạy" thôi dùng: giờ học luôn tự tính */
+  window.addEventListener('hashchange', function(){ setTimeout(draw, 0); });
   draw();
 
   // máy khác của em đã học: gộp số liệu lại (lấy số lớn hơn từng ngày)
@@ -626,7 +679,7 @@
 
   window.CLS_AUTH.then(function(a){
     isOwner = !!a.isOwner; myName = String(window.I8_MYNAME || '').trim();
-    authed = true; setTimeout(autoSeat, 0);
+    authed = true; lastAct = Date.now();
     if(!a.db || !a.myId){
       demo = true; var t = Date.now();
       var dk = dayKey(), wk0 = weekKey();
