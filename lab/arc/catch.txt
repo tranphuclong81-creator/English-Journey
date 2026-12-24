@@ -1,0 +1,103 @@
+# Hứng từ: =id|...|rổ ; rổ   rồi  từ | rổ số | vì sao
+=C01|Up or Down?|Tăng hay giảm|1|4|Xếp vào đúng rổ: lên, xuống hay đứng yên.|Going up;Going down;Staying the same
+rise|0|tăng
+drop|1|giảm mạnh
+level off|2|chững lại
+climb|0|leo lên, tăng đều
+decline|1|suy giảm
+remain stable|2|giữ ổn định
+soar|0|tăng vọt
+plunge|1|lao dốc
+grow|0|lớn lên, tăng
+shrink|1|co lại
+fall|1|giảm
+double|0|gấp đôi
+halve|1|còn một nửa
+stay constant|2|không đổi
+rocket|0|tăng như tên lửa
+stand still|2|đứng yên
+=C02|Formal or Friendly?|Viết bài hay nhắn bạn|2|4|Bài thi Writing cần từ **trang trọng**, nói chuyện thì từ thân mật mới tự nhiên.|For an essay;For a friend
+children|0|children trang trọng hơn kids.
+kids|1|kids là từ nói.
+a lot of|1|Bài viết nên dùng many hoặc a great deal of.
+a great deal of|0|rất nhiều, trang trọng.
+gonna|1|gonna chỉ dùng khi nói.
+therefore|0|do đó.
+stuff|1|stuff quá chung, bài viết nên gọi đúng tên thứ đó.
+purchase|0|mua, trang trọng hơn buy.
+awesome|1|từ khen thân mật.
+beneficial|0|có lợi.
+guys|1|cách gọi thân mật.
+obtain|0|đạt được, có được.
+however|0|tuy nhiên.
+super cool|1|chỉ dùng khi nói.
+individuals|0|các cá nhân.
+yeah|1|thay cho yes khi nói.
+=C03|Count It?|Đếm được hay không|1|4|Không đếm được thì **không thêm s**, không dùng a/an, và đi với much.|Many (đếm được);Much (không đếm được)
+information|1|information không bao giờ có s.
+suggestion|0|a suggestion, many suggestions.
+advice|1|advice: a piece of advice.
+traffic|1|traffic: heavy traffic.
+vehicle|0|vehicles.
+equipment|1|equipment không có s.
+tool|0|tools.
+luggage|1|luggage: a piece of luggage.
+suitcase|0|suitcases.
+homework|1|homework không có s.
+exercise|0|bài tập thì đếm được: many exercises.
+furniture|1|furniture không có s.
+research|1|do some research.
+study|0|một nghiên cứu: many studies.
+pollution|1|pollution không đếm được.
+problem|0|problems.
+=C04|Word Doctor|Danh từ, động từ hay tính từ|2|5|Nhìn đuôi từ: -tion, -ment là danh từ; -ise, -en là động từ; -ful, -ive là tính từ.|Noun;Verb;Adjective
+pollution|0|-tion là đuôi danh từ.
+pollute|1|động từ: làm ô nhiễm.
+harmful|2|-ful là đuôi tính từ.
+improvement|0|-ment là đuôi danh từ.
+widen|1|-en: làm cho rộng ra.
+effective|2|-ive là đuôi tính từ.
+reduce|1|động từ: giảm.
+reduction|0|danh từ của reduce.
+economic|2|thuộc về kinh tế.
+economy|0|nền kinh tế.
+modernise|1|-ise: làm cho hiện đại.
+convenience|0|-ence là đuôi danh từ.
+convenient|2|-ent ở đây là tính từ.
+success|0|succeed là động từ, successful là tính từ.
+succeed|1|động từ: thành công.
+reliable|2|-able là đuôi tính từ.
+=C05|For or Against?|Ủng hộ hay phản đối|2|4|Reading hay hỏi **thái độ** của người viết. Để ý từ khen, từ chê.|Positive;Negative
+benefit|0|lợi ích
+drawback|1|hạn chế
+promising|0|đầy hứa hẹn
+misleading|1|gây hiểu lầm
+valuable|0|quý giá
+costly|1|tốn kém
+reliable|0|đáng tin
+flawed|1|có lỗi, chưa đúng
+groundbreaking|0|đột phá
+harsh|1|khắc nghiệt
+thriving|0|phát triển mạnh
+outdated|1|lỗi thời
+encouraging|0|đáng khích lệ
+doubtful|1|đáng ngờ
+rewarding|0|đáng công
+inadequate|1|không đủ
+=C06|Little Words|Giới từ đi với động từ|3|5|Học động từ thì học luôn chữ đi kèm nó.|in;on;to;for
+invest|0|invest in education
+depend|1|depend on the weather
+lead|2|lead to problems
+apply|3|apply for a job
+succeed|0|succeed in finding
+focus|1|focus on one task
+contribute|2|contribute to society
+wait|3|wait for the bus
+result|0|result in: dẫn tới (result from: do đâu mà ra)
+rely|1|rely on friends
+belong|2|belong to me
+prepare|3|prepare for the exam
+specialise|0|specialise in history
+spend money|1|spend money on books
+object|2|object to the plan
+search|3|search for a solution

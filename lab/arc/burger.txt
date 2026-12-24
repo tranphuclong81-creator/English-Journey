@@ -1,0 +1,79 @@
+# Burger trả lời: =id.. ; ?phần|câu hỏi ; rồi 3 dòng: đúng / sai / sai || vì sao đúng / vì sao sai 1 / vì sao sai 2
+=U01|About You|Part 1: nói về em|1|5|Part 1: mỗi câu trả lời **2 đến 3 câu** là vừa.
+?Part 1|Do you work or study?
+I'm a student at the moment. / Yes, I do. / Work and study are important.||Trả lời thẳng vào câu hỏi. / Câu hỏi có “or”, không trả lời Yes được. / Nói chung chung, chưa nói về em.
+I'm in my last year, so I'm quite busy. / Because everybody must study. / The reason is that because I study.||Thêm một chi tiết thật về mình. / Nghe như học thuộc, không phải chuyện của em. / “the reason is that because” thừa từ.
+For example, I have three projects to finish this month. / For example, students. / And my brother likes football.||Ví dụ cụ thể, có con số. / Chưa thành câu. / Lạc sang chuyện khác.
+?Part 1|What do you like about your hometown?
+What I like most is the river. / My hometown is have a river. / It is located in the south of Vietnam.||Mở đầu “What I like most is” rất tự nhiên. / “is have” sai: dùng has. / Câu hỏi là thích gì, không phải ở đâu.
+It's quiet, and the air is much cooler there. / It's more quieter than. / I like because beautiful.||Hai lý do ngắn, dễ nói. / “more quieter” là so sánh hai lần. / Thiếu it is: because it is beautiful.
+I often walk there with my grandmother after dinner. / There are many rivers in the world. / Rivers contain water.||Một thói quen thật làm câu trả lời sống động. / Quá chung chung. / Đúng nhưng không nói gì về em.
+?Part 1|How often do you cook?
+Not very often, maybe twice a week. / I like cook. / Yes, I can cook very well.||“How often” cần câu trả lời về tần suất. / Thiếu to hoặc -ing: I like cooking. / Trả lời câu hỏi khác.
+My mum gets home early, so she usually does it. / Because I don't cook. / Cooking is good for health.||Lý do thật, nối bằng so. / Lặp lại ý vừa nói. / Không giải thích vì sao ít nấu.
+But I do make a pretty good omelette. / Omelette is eggs. / In conclusion, cooking is important.||Kết bằng một chi tiết vui. / Không thêm được gì. / Đây là nói chuyện, không phải viết bài.
+=U02|Free Time|Part 1: sở thích|1|5|Đừng nói “I like it because it is interesting”. Nói **interesting ở chỗ nào**.
+?Part 1|What kind of music do you like?
+I'm really into old love songs. / Music is a kind of art. / I like to music.||“I'm into” là cách nói tự nhiên. / Định nghĩa âm nhạc, không nói về em. / “like to music” sai: like music.
+The words are simple, so I can sing along. / Because it's interesting and good. / They sing very well than others.||Nói rõ vì sao thích. / interesting và good quá chung. / Thiếu better: better than others.
+I play them in the car, and my sister always complains. / For example, songs. / Songs were invented long ago.||Một cảnh nhỏ có thật. / Chưa phải ví dụ. / Lạc đề.
+?Part 1|Do you prefer reading or watching films?
+Watching films, definitely. / Yes, I prefer. / Both reading and watching are hobbies.||Chọn một rồi nhấn thêm một chữ. / Câu “or” không trả lời Yes. / Chưa trả lời.
+After a long day, I'm too tired to read. / Films is easier. / Because reading is reading.||Lý do rất đời thường. / Films số nhiều: are easier. / Chưa có lý do.
+Last night, I watched a comedy and forgot all my homework. / Last night I watch a film. / Films have actors and sound.||Ví dụ gần đây, dùng đúng quá khứ. / Last night cần watched. / Không nói về em.
+?Part 1|Do you like taking photos?
+Yes, but mostly of food. / Yes, I like take photo. / Photos are taken by cameras.||Yes rồi thêm một chi tiết bất ngờ. / Thiếu -ing: taking photos. / Không trả lời câu hỏi.
+I don't like being in photos myself. / I like it because I like it. / It is a hobby which is hobby.||Cho thấy tính cách. / Lặp ý. / Câu rối, không có ý.
+My phone is full of noodles from different cities. / My phone is a phone. / Therefore, photography has advantages.||Hình ảnh cụ thể, dễ nhớ. / Không thêm gì. / Nghe như bài viết.
+=U03|Everyday Choices|Part 1 khó hơn một chút|2|6|Có thể nói “It depends”, nhưng phải nói **depends on what**.
+?Part 1|Are you a morning person?
+Not at all. I'm useless before nine. / Yes, I'm a morning. / Morning is the start of the day.||Ngắn, tự nhiên và có duyên. / Thiếu person. / Không trả lời.
+I usually study at night, so I go to bed late. / I am go to bed late. / Because the sun rises.||Nêu nguyên nhân rõ ràng. / “am go” sai. / Không liên quan.
+This morning, I put salt in my coffee by mistake. / This morning was morning. / Many people drink coffee.||Một ví dụ vui và thật. / Không có ý. / Chuyện của người khác.
+?Part 1|Do you often use public transport?
+It depends on the weather. / Public transport is includes buses. / I am often use it.||Tốt khi giải thích tiếp ở lớp sau. / “is includes” sai. / “am often use” sai.
+If it rains, the bus is far better than my bike. / If it will rain, I go bus. / Rain is water.||Nói rõ depends thế nào. / If + hiện tại đơn; go by bus. / Không có ý.
+Last week I read half a book on the way to school. / Last week I am reading. / Buses are vehicles for passengers.||Thêm một lợi ích qua câu chuyện nhỏ. / Sai thì. / Định nghĩa, không phải ví dụ.
+?Part 1|What do you do when you feel stressed?
+I clean my room. / I feel stress. / Stress is a common problem in society.||Trả lời bất ngờ và rất rõ. / Chưa nói làm gì; feel stressed. / Đây là ý cho Task 2.
+It sounds boring, but it helps me stop thinking. / Because clean is clean. / It makes me to relax.||Đoán trước phản ứng người nghe: rất tự nhiên. / Không có ý. / make + người + động từ, không có to.
+Before my last exam, even the windows were shining. / Before exam, I take exam. / For example, stress, work, study.||Kết bài hài hước, có hình ảnh. / Lặp. / Liệt kê, chưa thành ví dụ.
+=U04|Big Questions|Part 3: xã hội|2|7|Part 3 nói về **mọi người**, không nói về mình. Câu trả lời dài 4 đến 5 câu.
+?Part 3|Why do some people prefer living in big cities?
+I think the main reason is work. / I live in a small town. / City is big and people is many.||Nêu ngay một lý do chính. / Part 3 hỏi về người nói chung. / Sai hòa hợp: people are.
+Cities simply have more companies and better pay. / Because they are prefer it. / Work is working.||Giải thích vì sao có việc. / “are prefer” sai. / Không có ý.
+A young engineer, for instance, may find ten jobs in the city but none at home. / For instance, me. / For example, cities are big.||Ví dụ về một kiểu người, rất hợp Part 3. / Quá ngắn và nói về mình. / Lặp ý đã có.
+?Part 3|Should children help with housework?
+Yes, I believe they should, even from a young age. / I always wash the dishes. / Yes, they should to help.||Có ý kiến và mức độ. / Nói về mình, chưa trả lời. / Sau should không có to.
+It teaches them that a home is everyone's job. / Because housework is work in the house. / It make them good.||Lý do có chiều sâu. / Định nghĩa. / Thiếu s: makes.
+Even a five-year-old can put toys away or set the table. / Five-years-old children are five. / Some mothers cook soup.||Ví dụ nhỏ, ai cũng hình dung được. / Sai cách viết: a five-year-old. / Không phải ví dụ cho ý này.
+?Part 3|Has technology made people less friendly?
+In some ways, yes, but not completely. / Technology is computers and phones. / Yes, it has made less friend.||Câu trả lời cân bằng rất hợp Part 3. / Định nghĩa. / Sai dạng từ: less friendly.
+People look at screens when they could be talking. / Because technology is modern. / They are look at phone.||Chỉ ra điều gì đã thay đổi. / Chưa giải thích. / “are look” sai.
+On the other hand, my grandparents now see us every night on video calls. / On the other hand, yes. / In the past, there were no phones and in the future phones.||Đưa ra mặt còn lại bằng ví dụ. / Chưa có ý. / Lan man.
+=U05|Agree or Not|Part 3: đồng ý hay không|2|7|Không đồng ý vẫn lịch sự: “I’m not sure that’s true”.
+?Part 3|Do you think books will disappear?
+I doubt it, to be honest. / No, they won't disappear because disappear. / Books are written by writers.||“I doubt it” ngắn mà rất bản xứ. / Lặp từ. / Không trả lời.
+People said the same thing when radio and television arrived. / Because book is good. / Paper comes from trees.||So với quá khứ là cách lập luận hay. / Quá chung. / Lạc đề.
+In my city, two new bookshops have opened this year. / Two bookshop open. / Yesterday I bought a pen.||Bằng chứng cụ thể. / Sai số nhiều và thì. / Không liên quan.
+?Part 3|Is it better to work for a big company or a small one?
+For a first job, I'd say a small one. / It is better yes. / Companies can be big or small.||Giới hạn “for a first job” làm ý rất rõ. / Câu “or” không trả lời yes. / Chưa chọn.
+You get to try many different tasks. / You can to do many thing. / Because small is not big.||Lý do chính rõ ràng. / can + động từ, many things. / Không có ý.
+In a big firm, you might spend a whole year doing one thing. / A firm is a company. / My uncle is forty.||So sánh với bên kia để làm rõ. / Định nghĩa. / Lạc đề.
+?Part 3|Should museums be free?
+Ideally, yes, at least for local people. / Museums are place for old things. / Yes, should.||Có điều kiện đi kèm, nghe chín chắn. / Sai số nhiều, chưa trả lời. / Thiếu they.
+Taxes already pay for most of them. / Because free is not money. / It is more cheap.||Lý do logic. / Rối nghĩa. / cheaper.
+Visitors from abroad could still buy a ticket, as they do in some cities. / For example, free museum. / Museums open at nine.||Đưa ra giải pháp cụ thể. / Chưa thành ví dụ. / Không liên quan.
+=U06|Think on Your Feet|Part 3 khó|3|8|Bí ý thì mua thời gian: “That’s a tricky one” rồi nói tiếp.
+?Part 3|Why do people enjoy scary films?
+That's a tricky one. I suppose it's fear without real danger. / Because they are scary films which scary. / I don't know this question.||Mua thời gian rồi có ý ngay. / Lặp từ. / Đừng bỏ câu hỏi.
+Your heart races, but you know you're safe on the sofa. / Your heart is race. / Films are made by directors.||Giải thích bằng cảm giác thật. / “is race” sai. / Không liên quan.
+It's a bit like a roller coaster: people scream, then queue again. / For example, ghosts, zombies, monsters. / Roller coasters are tall.||So sánh là một cách làm ví dụ rất hay. / Liệt kê, chưa giải thích. / Chưa nối vào ý.
+?Part 3|What makes a good leader?
+Above all, I'd say the ability to listen. / Leader is leader of people. / Good leader must to be good.||“Above all” cho thấy em biết chọn ý. / Định nghĩa vòng. / must be, không có to.
+People work harder when they feel heard. / Because he listen. / Listening is a skill in IELTS.||Nối nguyên nhân với kết quả. / Thiếu s. / Lạc đề.
+A manager who asks “What do you need?” often solves a problem before it grows. / For example, Steve Jobs. / Managers have a lot of money.||Ví dụ có tình huống. / Nêu tên thôi thì chưa đủ. / Không liên quan.
+?Part 3|Will people travel less in the future?
+Possibly, though not because they want to. / In the future, they will be travel. / Travelling is my hobby.||Có sắc thái: possibly, though. / “will be travel” sai. / Nói về mình.
+Flying may simply become too expensive. / The future is after now. / Because the travel is less.||Dự đoán với may rất hợp. / Không có ý. / Lặp câu hỏi.
+We already see families choosing a beach nearby instead of one abroad. / Families are choose beach. / Beaches have sand.||Bằng chứng từ hiện tại. / “are choose” sai. / Không liên quan.

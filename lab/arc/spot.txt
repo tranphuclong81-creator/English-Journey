@@ -1,0 +1,70 @@
+# Nghe bắt chữ sai: =id.. ; +băng|tên đoạn|câu đầu-câu cuối ; số câu: chữ giả|chữ thật (thật phải có trong băng)
+=O01|Cooking Class|Bắt chữ sai trong cuộc gọi|1|6|Số, tên và món đồ là chỗ hay bị đổi nhất.
++A1|Booking a class|30-38
+31: umbrella|apron
+33: bag|box
+36: milk|eggs
+38: cook|teacher
++A1|Finding the school|39-47
+40: library|station
+42: under|above
+42: bread|flower
+47: twenty-second|twenty-first
+=O02|Lost Property|Bắt chữ sai trong mẫu đơn|1|6|Nghe cả câu, đừng dừng lại ở chữ vừa nghi ngờ.
++A2|The bag|27-34
+28: grey|green
+29: back|front
+32: jumper|sweater
+34: pocket|jacket
++A2|What happens next|40-48
+40: eight|six
+41: morning|evening
+44: passports|laptops
+47: Monday|Sunday
+=O03|Students Talking|Hai bạn bàn bài thuyết trình|2|7|Hai người nói chuyện thì hay đổi ý. Coi chừng chữ phủ định.
++A5|Too much to say|3-13
+4: thirteen|fifteen
+9: future|history
+10: long|dull
+13: change|drop
++A5|What stays in|14-28
+15: quarter|third
+17: page|slide
+20: photo|name
+27: milk|bread
+=O04|The Survey|Thầy và trò bàn khảo sát|2|7|Có chữ thay vào vẫn **đúng ngữ pháp**, nên phải nghe chứ không đoán.
++A6|Too many questions|4-14
+4: checked|written
+11: twenty|twelve
+13: boring|confusing
+14: teachers|friends
++A6|Who will answer?|15-27
+19: hours|minutes
+22: poster|link
+23: cheap|quick
+27: surprising|one-sided
+=O05|The Honeybees|Bài giảng về loài ong|3|8|Bài giảng dài hơn, chữ giả cũng gần nghĩa hơn.
++A7|Leaving home|4-13
+4: small|crowded
+6: rock|branch
+10: youngest|oldest
+12: fourteen|forty
+13: warm|small
++A7|The dance|15-28
+16: speed|length
+20: follows|copies
+26: low|high
+27: wings|muscles
+=O06|The Umbrella|Lịch sử cây dù|3|8|Màn khó nhất: có năm chữ mỗi đoạn.
++A8|From sun to rain|4-12
+5: tall|hot
+6: rain|shade
+7: silk|paper
+9: nineteenth|eighteenth
+11: jealous|furious
++A8|Steel and pockets|18-25
+18: price|weight
+19: carry|open
+20: shop|factory
+23: born|injured
+25: light|short

@@ -1,0 +1,68 @@
+# Cùng chữ, khác ý: giọng ; câu ; *chữ được nhấn | ý đúng | ý sai / ý sai | giải thích
+=Z01|Who, What, When|Nhấn chữ nào, ý chữ đó|1|5|Chữ được nhấn thường **sửa lại** điều người kia vừa nói sai.
+>uf1|I ordered a green tea.
+4|Not a coffee!|Not a black tea! / My friend didn't order it.|Nhấn tea: món em gọi là trà, không phải thứ khác.
+3|Not a black tea!|Not a coffee! / I didn't make it myself.|Nhấn green: loại trà mới là điều cần sửa.
+0|It wasn't my sister who ordered it.|Not a coffee! / I didn't drink it.|Nhấn I: người gọi là tôi, không phải ai khác.
+>um1|She's leaving on Monday morning.
+3|Not on Sunday.|Not in the evening. / Her brother isn't leaving.|Nhấn Monday: sửa lại ngày.
+4|Not in the evening.|Not on Sunday. / She isn't arriving.|Nhấn morning: sửa lại buổi.
+1|She isn't arriving, she's going away.|Not on Sunday. / Not in the evening.|Nhấn leaving: đi chứ không phải đến.
+=Z02|Small Word, Big Meaning|Chữ nhỏ mà ý lớn|2|5|Khi **can, do, is, not** được nhấn, người nói đang cãi lại.
+>um2|I didn't say you were late.
+3|Somebody was late, but not you.|I only thought it. / I said you were early.|Nhấn you: có người trễ, nhưng không phải bạn.
+2|I only thought it, or wrote it.|Somebody else was late. / You were too early.|Nhấn say: không nói ra, có thể chỉ nghĩ.
+0|Another person said it.|I only thought it. / You weren't late yesterday.|Nhấn I: người khác nói, không phải tôi.
+>uf2|We can meet at the station.
+1|You think it's impossible, but it's possible.|Not at the airport. / Only you and I, nobody else.|can bình thường đọc rất nhẹ. Nhấn can là để nói: được chứ!
+5|Not at the airport.|It is possible, really. / We can't call each other.|Nhấn station: sửa lại nơi gặp.
+0|Just us, without the others.|Not at the airport. / Yes, it's possible.|Nhấn We: chỉ mình với bạn.
+=Z03|Listening for the Point|Ý thật của người nói|3|6|Đọc cả ba ý trước khi nghe lại lần hai.
+>uf4|This coffee isn't bad.
+3|It's quite good, actually.|The tea is bad. / Another coffee is bad.|not bad với giọng nhấn vào bad: khá ngon đó chứ.
+0|Another coffee was bad.|It's delicious. / The cake is bad.|Nhấn This: ly này thì được, ly kia thì không.
+1|Something else here is bad.|It's too hot. / I want another cup.|Nhấn coffee: cà phê thì ổn, món khác thì chưa chắc.
+>am1|My brother bought the red car.
+4|He had other colours to choose from.|He didn't rent it. / My sister didn't buy it.|Nhấn red: chọn màu đỏ chứ không phải màu khác.
+2|He didn't rent it.|He didn't want the blue one. / It isn't my brother's bike.|Nhấn bought: mua hẳn, không phải thuê.
+1|Not my sister.|Not the blue car. / He didn't sell it.|Nhấn brother: người mua là anh tôi.
+=Z01|Who, What, When|Nhấn chữ nào, ý chữ đó|1|5|Chữ được nhấn thường **sửa lại** điều người kia vừa nói sai.
+>uf1|Anna lost her blue bag.
+0|It wasn't Maria who lost it.|Not her red one. / She didn't sell it.|Nhấn Anna: người bị mất là Anna, không phải ai khác.
+3|Not her red one.|It wasn't Maria who lost it. / Not her phone.|Nhấn blue: sửa lại màu.
+1|She didn't sell it.|Not her red one. / It wasn't Maria's bag.|Nhấn lost: bị mất, không phải bán đi.
+=Z04|Office Problems|Chuyện ở chỗ làm|2|5|Hỏi thầm: người này đang **sửa lại** chữ nào của người kia?
+>um2|I sent the email yesterday.
+1|I didn't just write it. It's gone.|Not this morning. / My manager didn't send it.|Nhấn sent: đã gửi thật rồi, không chỉ viết.
+4|Not this morning.|I didn't just write it. / Not the letter.|Nhấn yesterday: sửa lại thời gian.
+0|My manager didn't do it. I did.|Not the letter. / Not this morning.|Nhấn I: người gửi là tôi.
+>uf1|My manager wants a new laptop.
+1|Not my teacher.|She already has a new phone. / She doesn't want an old one.|Nhấn manager: người muốn là sếp.
+4|She doesn't want an old one.|She doesn't want a phone. / My teacher wants it.|Nhấn new: máy mới, không phải máy cũ.
+>uf4|We need two more chairs.
+2|Not three.|We have enough tables, not chairs. / They don't need any.|Nhấn two: sửa lại số lượng.
+4|Not tables.|Not three. / We don't want them, we need them.|Nhấn chairs: cần ghế, không phải thứ khác.
+=Z05|Friendly Arguments|Cãi nhau cho vui|3|5|Chữ như **did, is, really** bình thường đọc nhẹ. Nhấn vào là đang cãi lại hoặc nhấn mạnh.
+>um1|I did lock the door.
+1|You think I forgot, but I'm sure I locked it.|Somebody else locked it. / I locked the window, too.|did thêm vào và được nhấn: chắc chắn là có làm.
+4|Not the window.|I'm sure I didn't forget. / I only closed it.|Nhấn door: khóa cửa ra vào, không phải cửa sổ.
+>uf2|Tom is coming to the party.
+1|You're wrong. He really will be there.|Not his sister. / Not to the meeting.|is bình thường đọc lướt. Nhấn is để cãi: có chứ!
+0|Not his sister.|He really will be there. / He's leaving the party.|Nhấn Tom: người đến là Tom.
+5|Not to the meeting.|Not his sister. / He's driving there.|Nhấn party: sửa lại nơi Tom đến.
+>uf1|She was angry with me.
+4|She was fine with everybody else.|She isn't angry now. / She was only tired.|Nhấn me: giận tôi, không giận ai khác.
+1|But she isn't now.|She was fine with everybody else. / Her brother was angry.|Nhấn was: chuyện đó qua rồi.
+2|She wasn't just tired.|She isn't now. / Not with you.|Nhấn angry: giận thật, không phải cảm xúc khác.
+=Z06|Between the Lines|Ý nằm giữa hai dòng|3|6|Người nói không nói thẳng. Chữ được nhấn cho em biết phần họ **để ngỏ**.
+>am1|He said he was sorry.
+1|But I'm not sure he meant it.|Another person said sorry. / He said he was happy.|Nhấn said: miệng nói vậy, chưa chắc thật lòng.
+4|He didn't say he was busy.|I'm not sure he meant it. / She was sorry, too.|Nhấn sorry: điều anh ấy nói là xin lỗi.
+>uf4|I liked the old film.
+3|But not the new one.|But I didn't love the book. / My friends hated it.|Nhấn old: ngầm nói bản mới không hay bằng.
+0|But my friends didn't.|But not the new one. / I haven't seen it yet.|Nhấn I: tôi thì thích, người khác thì không.
+4|But I didn't like the book.|But not the new one. / But my friends didn't.|Nhấn film: phim thì hay, thứ khác như sách thì không.
+>um2|You can borrow my bike today.
+5|But I need it back tomorrow.|But don't take my car. / But your brother can't.|Nhấn today: chỉ hôm nay thôi.
+4|But don't take my car.|But I need it back tomorrow. / But you can't buy it.|Nhấn bike: xe đạp thì được, thứ khác thì không.
+0|But your brother can't.|But I need it back tomorrow. / But don't take my car.|Nhấn You: bạn thì được, người khác thì không.

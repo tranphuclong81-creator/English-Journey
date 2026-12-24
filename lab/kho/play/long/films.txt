@@ -1,0 +1,343 @@
+# Kịch bản phim dài. Mỗi câu: vai|nét mặt cử chỉ|lời (*chữ nhấn*)|nghĩa|thêm (fx:tên, gap:giây, wide)
+=D13|clinic|2|The Noisy Stomach|Cái bụng biết kêu|A:Dr Patel:Bác sĩ:um2|B:Sophie:Bệnh nhân:uf3
+@Bụng của Sophie kêu lạ suốt ba ngày nay. Bác sĩ Patel muốn nghe hết câu chuyện.
+%Câu hỏi có/không thì lên giọng. Câu hỏi bắt đầu bằng what, where, how thì xuống giọng.
+A|happy offerR|Good *morning*! Come in and take a *seat*.|Chào buổi sáng! Mời vào ngồi.
+B|worry hold|*Thank* you, doctor. I feel a bit *silly*, actually.|Cảm ơn bác sĩ. Thật ra em thấy hơi ngớ ngẩn.
+A|ok note|Nobody is silly in *here*. What seems to be the *problem*?|Ở đây không ai ngớ ngẩn cả. Em bị sao vậy?
+B|worry hold|It's my *stomach*. It keeps making *noises*.|Là cái bụng em. Nó cứ kêu hoài.
+A|ok think|Noises? What *kind* of noises?|Kêu hả? Kêu kiểu gì?
+B|worry shh|Just *wait*. It'll do it again in a *second*.|Bác sĩ chờ chút. Một giây nữa nó kêu lại đó.|fx:growl,gap:2.2
+A|wow cheer|Good *heavens*! Was that *you*?|Trời đất! Là em đó hả?
+B|sad hold|Now you *see*? It happened in the *library* yesterday.|Bác sĩ thấy chưa? Hôm qua nó kêu ngay trong thư viện.
+A|happy note|I'm so *sorry*. Did anyone *hear* it?|Tội em quá. Có ai nghe không?
+B|mad shrug|*Everyone* heard it! A little boy thought there was a *bear*.|Ai cũng nghe! Một cậu bé tưởng có con gấu.
+A|wow think|A bear? In the *library*?|Gấu hả? Trong thư viện?
+B|sad shrug|He *hid* under the table. The librarian asked me to *leave*.|Cậu bé trốn dưới gầm bàn. Cô thủ thư mời em ra ngoài.
+A|ok note|I see. Does it *hurt* at all?|Tôi hiểu. Có đau chút nào không?
+B|ok shrug|No, not *really*. It's just very *loud*.|Không, không hẳn. Chỉ là to lắm.
+A|ok think|And when did it *start*?|Vậy bắt đầu từ khi nào?
+B|worry think|On *Monday*, I think. Or was it *Sunday* night?|Em nghĩ là thứ Hai. Hay tối Chủ nhật nhỉ?
+A|ok note|Have you *changed* anything recently? Your *diet*, for example?|Gần đây em có thay đổi gì không? Ví dụ chuyện ăn uống?
+B|happy point|Well, I've started a new *plan*. It's extremely *healthy*.|À, em vừa bắt đầu một chế độ mới. Tốt cho sức khỏe lắm.
+A|ok think|And who *recommended* this plan?|Ai khuyên em theo chế độ này vậy?
+B|happy point|My *cousin*. He read about it on the *internet*.|Anh họ em. Anh ấy đọc trên mạng.
+A|ok hips|That sounds *sensible*. What do you have for *breakfast*?|Nghe hợp lý đó. Bữa sáng em ăn gì?
+B|happy hold|*Beans*.|Đậu.
+A|ok note|Very *good*. And for *lunch*?|Tốt lắm. Còn bữa trưa?
+B|ok hold|*More* beans. With a little *cabbage*.|Thêm đậu nữa. Với chút bắp cải.
+A|worry think|I *see*. And what about *dinner*?|Tôi hiểu rồi. Thế bữa tối?
+B|worry shh|Bean *soup*. Is that a *problem*?|Súp đậu. Vậy có sao không ạ?|gap:1.1
+A|wow shrug|Sophie, how many beans do you eat in a *day*?|Sophie, một ngày em ăn bao nhiêu đậu?
+B|ok think|About two *kilos*. They were on *special offer*.|Khoảng hai ký. Đậu đang giảm giá mà.
+A|happy point|Well, I think we've found your *bear*.|À, tôi nghĩ ta tìm ra con gấu của em rồi.
+B|wow offer|You mean it's just the *beans*? I'm not *ill*?|Ý bác sĩ chỉ là do đậu? Em không bệnh ạ?
+A|happy idle|You're perfectly *fine*. But your stomach is working *overtime*.|Em hoàn toàn khỏe. Nhưng bụng em đang làm thêm giờ.
+B|happy heart|Oh, what a *relief*! So what should I *eat*?|Ôi, nhẹ cả người! Vậy em nên ăn gì?
+A|happy note|Fruit, rice, fish, *anything* you like. Just cut *down* on the beans.|Trái cây, cơm, cá, gì cũng được. Chỉ cần ăn bớt đậu lại.
+B|sad shrug|But I've still got *forty* tins at home!|Nhưng nhà em còn bốn mươi lon!
+A|wow shrug|*Forty*? Where do you *keep* them all?|Bốn mươi? Em cất ở đâu cho hết?
+B|worry hold|Under the *bed*. And in the *bath*.|Dưới gầm giường. Và trong bồn tắm.
+A|happy hips|Then give them to a *friend*. A friend with a *quiet* job.|Vậy tặng cho bạn đi. Người bạn làm việc nơi yên tĩnh.|fx:growl,gap:1.6
+B|wow offer|Doctor! That wasn't *me* this time!|Bác sĩ! Lần này không phải em!
+A|worry hold|No. That was *me*. I skipped *breakfast*.|Không. Là tôi đó. Tôi bỏ bữa sáng.
+B|happy offerR|Would you like some *beans*?|Bác sĩ ăn chút đậu không?
+=D14|office|2|The Wrong Interview|Phỏng vấn nhầm phòng|A:Ms Grant:Người phỏng vấn:uf4|B:Oliver:Người xin việc:um3
+@Oliver muốn xin một việc yên tĩnh ở thư viện. Nhưng cậu vừa bước vào nhầm phòng.
+%Nhắc lại lời người khác để tỏ ra ngạc nhiên thì lên giọng thật cao: “A lion?”
+A|happy offerR|You must be *Oliver*. Please, sit *down*.|Chắc cậu là Oliver. Mời ngồi.
+B|worry hold|Thank you. I'm a little bit *nervous*.|Cảm ơn cô. Tôi hơi hồi hộp.
+A|happy note|That's quite *normal*. So, why do you want this *job*?|Chuyện thường mà. Vậy sao cậu muốn công việc này?
+B|happy heart|Well, I've always loved *peace* and *quiet*.|Dạ, tôi luôn thích sự bình yên và tĩnh lặng.
+A|wow think|Peace and *quiet*? That's an *unusual* answer.|Bình yên và tĩnh lặng? Câu trả lời lạ đó.
+B|happy offer|I'm also very *organised*. I put everything in *order*.|Tôi còn rất ngăn nắp. Tôi xếp mọi thứ theo thứ tự.
+A|ok note|Good. They do like to stand in a *line*.|Tốt. Bọn chúng đúng là thích đứng xếp hàng.
+B|ok think|*They*? Oh, you mean the *books*.|Bọn chúng? À, ý cô là sách.
+A|wow shrug|*Books*? No, I mean the *lions*.|Sách? Không, ý tôi là sư tử.|gap:1.2
+B|wow cheer|I'm sorry, did you say *lions*?|Xin lỗi, cô vừa nói sư tử hả?
+A|happy hips|*Three* of them. The big one is called *Princess*.|Ba con. Con to nhất tên là Princess.
+B|worry shrug|There are lions in the *library*?|Trong thư viện có sư tử à?
+A|happy point|What *library*? This is the *circus*!|Thư viện nào? Đây là rạp xiếc mà!|fx:reveal,gap:1.4
+B|wow hold|The *circus*? But the sign says Room *Twelve*!|Rạp xiếc? Nhưng bảng ghi Phòng Mười Hai mà!
+A|ok shrug|The *library* is Room *Twenty*. It's down the *hall*.|Thư viện là Phòng Hai Mươi. Cuối hành lang.
+B|worry offer|Oh, I'm *terribly* sorry. I'll leave you in *peace*.|Ôi, tôi thành thật xin lỗi. Tôi không làm phiền cô nữa.
+A|happy up|Wait a *moment*! Can you stay *calm* under pressure?|Khoan đã! Cậu có giữ bình tĩnh khi áp lực không?
+B|ok think|I work with *teenagers* at the weekend. So, *yes*.|Cuối tuần tôi làm việc với thiếu niên. Nên là có.
+A|happy note|*Teenagers*? That's even more *dangerous*.|Thiếu niên hả? Vậy còn nguy hiểm hơn.
+B|ok shrug|They only bite at *exam* time.|Các em chỉ cắn vào mùa thi thôi.
+A|happy note|Do you have a *loud* voice?|Cậu có giọng to không?
+B|ok shh|No, a very *soft* one. I usually *whisper*.|Không, giọng rất nhỏ. Tôi thường nói thì thầm.
+A|wow clap|*Perfect*! Princess *hates* shouting.|Tuyệt! Princess ghét ai la hét.
+B|worry shrug|You can't be *serious*. I've never even had a *cat*!|Cô đùa rồi. Tôi còn chưa từng nuôi mèo!
+A|ok point|Cats are *difficult*. Lions are *easy*.|Mèo mới khó. Sư tử thì dễ.
+B|worry think|Easy? In what *way*?|Dễ hả? Dễ chỗ nào?
+A|ok hips|How do you feel about *travelling*?|Cậu thấy sao về việc đi đây đi đó?
+B|ok think|I *like* travelling. But not with something that could *eat* me.|Tôi thích đi. Nhưng không phải với thứ có thể ăn thịt tôi.
+A|happy offer|The pay is *excellent*. And you get free *popcorn*.|Lương rất tốt. Và cậu được bắp rang miễn phí.
+B|wow think|Free *popcorn*? *Every* day?|Bắp rang miễn phí? Mỗi ngày luôn?
+A|happy point|Every *single* day. With *butter*.|Mỗi ngày không sót ngày nào. Có bơ.
+B|worry hold|What happened to the *last* person?|Người trước làm sao rồi?
+A|ok shrug|Oh, he's *fine*. He runs much *faster* now.|Ồ, anh ấy ổn. Giờ chạy nhanh hơn nhiều.|fx:roar,gap:1.9
+B|wow cheer|What on *earth* was that?|Cái gì vậy trời?
+A|happy heart|That's *Princess*. I think she *likes* you!|Princess đó. Tôi nghĩ nó thích cậu!
+B|sad shrug|I think I'll try Room *Twenty*.|Tôi nghĩ tôi sẽ thử Phòng Hai Mươi.
+A|sad shrug|Are you *sure*? She doesn't smile at *everybody*.|Anh chắc chưa? Nó đâu có cười với ai cũng vậy.
+B|worry point|Was that a *smile*? I could see *all* her teeth.|Đó là cười hả? Tôi thấy hết hàm răng luôn.
+A|happy wave|If the library says *no*, you know where we *are*.|Nếu thư viện từ chối thì cậu biết chỗ tụi tôi rồi đó.
+B|happy think|Could I take some popcorn *with* me?|Tôi xin ít bắp rang mang theo được không?
+=D15|kitchen|2|Seven Minutes to Seven|Bảy phút nữa tới bảy giờ|A:Chef Rosa:Bếp trưởng:uf2|B:Danny:Phụ bếp mới:am1
+@Nhà phê bình ẩm thực nổi tiếng đang ngồi bàn số một, mà đây là đêm đầu tiên Danny vào bếp.
+%Ra lệnh thì xuống giọng dứt khoát. Nhờ lịch sự thì lên giọng nhẹ ở cuối.
+A|mad hips|Danny! Where are my *onions*?|Danny! Hành của tôi đâu?
+B|worry hold|They're *coming*, Chef! I'm nearly *finished*!|Có ngay, thưa bếp trưởng! Em gần xong rồi!
+A|worry point|We have seven *minutes*. She's *here* already.|Ta còn bảy phút. Cô ấy tới rồi.
+B|ok think|*Who's* here already?|Ai tới rồi ạ?
+A|worry shh|*Vera Stone*. The toughest food critic in the *country*.|Vera Stone. Nhà phê bình ẩm thực khó tính nhất nước.
+B|wow cheer|*The* Vera Stone? In *our* restaurant?|Vera Stone đó hả? Ở nhà hàng mình?
+A|worry hips|She once closed a café because of a cold *spoon*.|Bà ấy từng làm một quán đóng cửa vì cái muỗng lạnh.
+B|wow hold|A *spoon*? I'd better check the *spoons*!|Cái muỗng? Để em kiểm tra mấy cái muỗng!
+A|mad point|Table *one*. So don't *burn* anything.|Bàn số một. Nên đừng làm cháy cái gì hết.
+B|worry hips|Yes, Chef. No, Chef. What should I do *first*?|Dạ. Không ạ. Em làm gì trước đây?
+A|ok pointL|*Taste* the soup. Then tell me what it *needs*.|Nếm súp đi. Rồi nói tôi biết nó thiếu gì.
+B|happy hold|Mm. It's *lovely*. Maybe a little more *salt*?|Ừm. Ngon ạ. Chắc thêm chút muối nữa?
+A|ok up|A *little*. Just a *pinch*.|Một chút thôi. Một nhúm thôi.|fx:splash,gap:1.3
+B|wow cheer|Oh *no*. The lid came *off*.|Ôi không. Cái nắp rớt ra.
+A|wow cheer|You put in the whole *jar*?|Em đổ nguyên hũ vô hả?
+B|sad offer|Not the *whole* jar. There's a *spoonful* left.|Đâu phải nguyên hũ. Còn một muỗng mà.
+A|mad shrug|We can't serve *that*! It's like the *sea*!|Không thể dọn cái đó ra! Mặn như nước biển!
+B|worry think|Could we add some *potatoes*? They soak *up* salt.|Mình cho thêm khoai tây được không? Khoai hút muối mà.
+A|ok think|That takes *twenty* minutes. We've got *five*.|Cái đó mất hai mươi phút. Ta còn năm phút.
+B|worry offer|What about something *cold*? Something really *simple*?|Hay món gì lạnh? Món gì thật đơn giản?
+A|mad hips|Vera Stone doesn't want *simple*. She wants *magic*.|Vera Stone không cần đơn giản. Cô ấy cần điều kỳ diệu.
+B|happy heart|My *grandmother* makes a tomato salad. It only takes *three* minutes.|Bà em có món gỏi cà chua. Chỉ mất ba phút.
+A|wow shrug|A *salad*? For the toughest critic in the *country*?|Món gỏi? Cho nhà phê bình khó tính nhất nước?
+B|happy point|*Trust* me, Chef. It made my grandfather *cry*.|Tin em đi. Món đó từng làm ông em khóc.
+A|ok think|*Fine*. What do you *need*?|Được rồi. Em cần gì?
+B|happy up|Tomatoes, mint, lime, and a lot of *hope*.|Cà chua, bạc hà, chanh, và thật nhiều hy vọng.
+A|ok point|The mint is in the *fridge*. Behind the *cheese*.|Bạc hà trong tủ lạnh. Sau miếng phô mai.
+B|happy offerR|Got it! It smells *wonderful*.|Thấy rồi! Thơm quá.
+A|happy note|*Chop* the tomatoes. I'll do the *dressing*.|Em cắt cà chua. Tôi làm nước trộn.|fx:chop,gap:1.8
+B|worry hold|Should I add some *salt*, Chef?|Em cho thêm muối không ạ?
+A|mad point|Don't you *dare* touch the salt!|Em mà dám đụng vô hũ muối!
+B|happy clap|Only *joking*! It's ready. It looks *beautiful*.|Em giỡn thôi! Xong rồi. Đẹp quá.
+A|worry think|Is she still *smiling*?|Bà ấy còn cười không?
+B|worry shh|She wasn't smiling *before*, Chef.|Trước giờ bà ấy có cười đâu, Bếp trưởng.
+A|worry offerR|Take it *out*, please. And try not to *trip*.|Mang ra đi. Và cố đừng vấp nhé.|fx:steps,gap:2.0
+B|wow offer|Chef, she took one *bite*, and she put down her *fork*.|Bếp trưởng ơi, cô ấy ăn một miếng rồi bỏ nĩa xuống.
+A|sad hold|Oh *no*. It's *over*. What did she *say*?|Ôi không. Hết rồi. Cô ấy nói gì?
+B|happy cheer|She said, could she have the *recipe*?|Cô ấy nói, cho cô ấy xin công thức được không?
+A|wow hug|You're *joking*! Danny, you're a *star*!|Em giỡn hả! Danny, em là ngôi sao!
+B|happy heart|Then can I go home *now*? My shoes are full of *soup*.|Vậy em về được chưa ạ? Giày em đầy súp.
+=D16|camp|2|What Was That Noise?|Tiếng gì vậy?|A:Kate:Người nhát:uf1|B:Mike:Người tự tin:am2
+@Hai người bạn, một cái lều nhỏ và khu rừng tối om. Có cái gì đó đang động đậy.
+%Nói nhỏ và thấp giọng khi hồi hộp, rồi bật cao khi bất ngờ. Liệt kê thì lên, lên, rồi xuống.
+B|happy offer|Isn't this *amazing*? No phones, no traffic, no *homework*.|Tuyệt quá đúng không? Không điện thoại, không xe cộ, không bài tập.
+A|worry hold|No lights, no doors, no *bathroom*.|Không đèn, không cửa, không nhà vệ sinh.
+B|happy point|Look *up*! You can see every single *star*.|Nhìn lên đi! Thấy từng ngôi sao luôn.
+A|ok think|It *is* beautiful. I'll give you *that*.|Đẹp thật. Cái đó thì tớ công nhận.
+B|happy point|That one is called the *Great Bear*.|Chòm kia tên là Gấu Lớn.
+A|ok shrug|It looks more like a *saucepan*.|Nhìn giống cái nồi hơn.
+B|happy offerR|Do you want another *marshmallow*?|Cậu ăn thêm kẹo dẻo không?
+A|happy hold|Yes, *please*. I like mine really *burnt*.|Có chứ. Tớ thích nướng cháy cháy.|fx:rustle,gap:1.6
+A|wow shh|*Wait*. What was *that*?|Khoan. Tiếng gì vậy?
+B|ok shrug|What was *what*? I didn't hear *anything*.|Tiếng gì đâu? Tớ có nghe gì đâu.
+A|worry point|Something *moved*. Over *there*, behind the tent.|Có cái gì động đậy. Đằng kia, sau cái lều.
+B|happy hips|It's only the *wind*, Kate. The forest is *full* of noises.|Gió thôi mà Kate. Rừng đầy tiếng động.
+A|mad shrug|The wind doesn't have *feet*, Mike!|Gió đâu có chân, Mike!|fx:steps,gap:1.8
+B|worry shh|Okay. I heard *that* one.|Rồi. Cái đó thì tớ nghe.
+A|worry hold|What if it's a *bear*?|Lỡ là gấu thì sao?
+B|ok think|There are no bears in this *country*. I *checked*.|Nước này không có gấu. Tớ tra rồi.
+A|worry shrug|Did you check for *wolves*? Or *ghosts*?|Cậu có tra chó sói không? Hay ma?
+B|happy shrug|You can't look up *ghosts* on a camping website.|Trang web cắm trại đâu có mục tra ma.
+A|mad hips|You said camping was *relaxing*!|Cậu nói cắm trại thư giãn lắm mà!
+B|ok shrug|It *is* relaxing. We're just not very *good* at it.|Thư giãn thật mà. Chỉ là tụi mình chưa giỏi thôi.
+A|worry shh|Turn on the *torch*. *Slowly*.|Bật đèn pin lên. Từ từ thôi.
+B|worry hold|The *torch*? I thought *you* had the torch.|Đèn pin hả? Tớ tưởng cậu cầm.
+A|mad hips|You said you'd packed *everything*!|Cậu nói cậu mang đủ hết rồi mà!
+B|worry offer|I packed the *important* things. Chocolate, a guitar, *more* chocolate.|Tớ mang mấy thứ quan trọng. Sô cô la, đàn ghi ta, thêm sô cô la.
+A|mad shrug|*Brilliant*. We'll sing to the *monster*.|Hay ghê. Mình sẽ hát cho quái vật nghe.|fx:rustle,gap:1.6
+B|wow cheer|It's getting *closer*! What do we *do*?|Nó tới gần hơn kìa! Mình làm gì đây?
+A|worry point|You go and *look*. This was *your* idea.|Cậu ra xem đi. Ý của cậu mà.
+B|worry hold|*Me*? You're the one with the *stick*!|Tớ hả? Cậu mới là người cầm cây!
+A|worry hold|It's not a *weapon*. It's for the *marshmallows*!|Đây đâu phải vũ khí. Để nướng kẹo dẻo mà!
+B|worry offer|Then offer it a *marshmallow*!|Vậy mời nó một viên kẹo dẻo đi!
+A|ok hold|All right. We'll go *together*. On *three*.|Được rồi. Mình đi chung. Đếm tới ba.
+B|worry hips|One. Two. Do we go *on* three, or *after* three?|Một. Hai. Mình đi ngay lúc ba hay sau ba?
+A|mad point|Just *go*!|Đi đi!|fx:reveal,gap:1.7
+B|wow shrug|Oh! It's a *duck*.|Ơ! Là một con vịt.
+A|wow heart|It's a tiny little *duck*! And it's wearing our *map*!|Một con vịt bé xíu! Mà nó đang đội bản đồ của mình!
+B|happy offerR|I think it wants a *marshmallow*.|Tớ nghĩ nó muốn ăn kẹo dẻo.
+A|happy offer|Hello, *you*. You gave us a terrible *fright*!|Chào em. Em làm tụi chị sợ muốn chết!
+B|happy hips|I *told* you there was nothing to be afraid of.|Tớ đã nói là không có gì phải sợ mà.
+A|happy shrug|You were hiding behind the *guitar*, Mike.|Cậu trốn sau cây đàn đó, Mike.
+B|happy think|I was *protecting* it. Now, who's going to tell the *duck* a story?|Tớ bảo vệ cây đàn mà. Giờ ai kể chuyện cho con vịt nghe đây?
+=D17|space|3|Noodles in Space|Tô mì ngoài vũ trụ|A:Captain Zara:Thuyền trưởng:af1|B:Finn:Kỹ sư:um1
+@Cách Trái Đất bốn trăm cây số, một cái đèn đỏ bắt đầu nháy. Finn chỉ định nấu bữa trưa thôi mà.
+%Đổi chữ nhấn là đổi nghĩa: “I didn't press it” khác “I didn't PRESS it”. Giữ giọng bình tĩnh thì đều và thấp.
+A|happy wave|Good morning, *Earth*. This is Captain *Zara* speaking.|Chào buổi sáng, Trái Đất. Thuyền trưởng Zara đây.
+A|ok hips|All systems are *normal*. The crew is *calm*.|Mọi hệ thống bình thường. Phi hành đoàn bình tĩnh.
+B|worry cheer|*Captain*! Something's gone *terribly* wrong!|Thuyền trưởng! Có chuyện khủng khiếp rồi!|fx:alarm,gap:1.2
+A|ok shh|*Most* of the crew is calm. What is it, *Finn*?|Đa số phi hành đoàn bình tĩnh. Gì vậy Finn?
+B|worry point|There's a red *light*. And it's *flashing*!|Có đèn đỏ. Mà nó đang nháy!
+A|ok think|Which red *light*? We have *forty* of them.|Đèn đỏ nào? Mình có bốn mươi cái.
+B|worry shrug|The big one that says do not *touch*.|Cái to ghi là không được đụng vào.
+A|mad hips|Finn. Did you *touch* it?|Finn. Cậu đụng vào hả?
+B|sad offer|I didn't touch it on *purpose*. I *floated* into it.|Tôi đâu có cố ý. Tôi trôi vào nó.
+A|ok note|Okay. Let's stay *calm* and check the *list*.|Rồi. Bình tĩnh và xem danh sách nào.
+B|worry hold|I *am* calm! This is my *calm* face!|Tôi bình tĩnh mà! Mặt bình tĩnh của tôi đây!
+A|ok note|*Oxygen*?|Ôxy?
+B|ok hips|Oxygen's *fine*.|Ôxy ổn.
+A|ok note|*Water*?|Nước?
+B|worry think|The water's fine *too*. Mostly.|Nước cũng ổn. Phần lớn.
+A|wow think|What do you mean, *mostly*?|Phần lớn nghĩa là sao?
+B|worry offer|Some of it is in my *noodles*. And the noodles are in the *air*.|Một ít nằm trong tô mì. Còn tô mì thì bay trên không.
+A|wow shrug|You cooked *noodles*? In zero *gravity*?|Cậu nấu mì? Trong môi trường không trọng lực?
+B|sad shrug|I was *hungry*! Space food tastes like *paper*.|Tôi đói mà! Đồ ăn vũ trụ dở như giấy.
+A|mad hips|We have *rules* about cooking, Finn.|Chúng ta có nội quy nấu ăn mà, Finn.
+B|sad shrug|The rules didn't mention *noodles*.|Nội quy đâu có nhắc tới mì.
+A|mad point|Where are the noodles *now*, Finn?|Mì giờ ở đâu hả Finn?
+B|worry pointL|One is on the *window*. One is in your *hair*.|Một cọng trên cửa sổ. Một cọng trên tóc chị.
+A|wow cheer|And where's the *rest* of it?|Phần còn lại đâu?
+B|worry shh|I think it's inside the *engine*.|Tôi nghĩ nó ở trong động cơ.|fx:alarm,gap:1.6
+A|worry phone|*Earth*, this is Zara. We have a small *problem*.|Trái Đất, Zara đây. Chúng tôi có một vấn đề nhỏ.
+B|worry shh|Don't tell them about the *noodles*!|Đừng kể với họ vụ mì!
+A|ok phone|No, no, it's nothing *serious*. It's just a little *lunch*.|Không, không có gì nghiêm trọng. Chỉ là bữa trưa thôi.
+B|worry shh|Is Earth *angry*?|Trái Đất có giận không?
+A|ok phone|Earth wants to know what *flavour* it was.|Trái Đất muốn biết đó là mì vị gì.
+B|happy think|Wait! I've got an *idea*. Turn off the *fans*!|Khoan! Tôi có ý này. Tắt quạt đi!
+A|wow shrug|The *fans*? Why the *fans*?|Quạt hả? Sao lại quạt?
+B|happy point|The fans pull everything into the *engine*. No fans, no *noodles*!|Quạt hút mọi thứ vào động cơ. Không quạt là không mì!
+A|happy up|That is *actually* quite clever. Fans going off *now*.|Thật ra ý đó khá thông minh. Tắt quạt đây.|fx:power,gap:1.7
+B|worry hold|Nothing's *happening*. Why isn't anything *happening*?|Không có gì xảy ra. Sao không có gì xảy ra hết?
+A|ok hips|Be *patient*. Give it a *second*.|Kiên nhẫn đi. Chờ một giây.
+B|happy cheer|The light's gone *green*! We *did* it!|Đèn chuyển xanh rồi! Mình làm được rồi!
+A|happy phone|Earth, the problem is *solved*. All systems are *normal*.|Trái Đất, đã xử lý xong. Mọi hệ thống bình thường.
+B|happy heart|So can I finish my lunch *now*?|Vậy giờ tôi ăn trưa tiếp được chưa?
+A|happy hold|*Yes*, Finn. But you're eating it in the *bathroom*.|Được, Finn. Nhưng cậu ăn trong nhà vệ sinh nhé.
+=D18|hotel|3|Room 313|Phòng 313|A:Mr Bell:Lễ tân:um1|B:Claire:Khách:af2
+@Claire chỉ muốn ngủ một giấc. Nhưng căn phòng khách sạn này thì không nghĩ vậy.
+%Than phiền lịch sự: giọng xuống rồi hơi lên ở cuối nghe nhẹ nhàng hơn. Giọng đều đều nghe như đang giận.
+A|happy offer|Good *evening*, madam. Is everything all *right*?|Chào buổi tối. Mọi thứ ổn chứ thưa cô?
+B|ok hips|I'm *afraid* not. I'm in Room three one *three*.|Tôi e là không. Tôi ở phòng ba một ba.
+A|wow note|Ah. Three one *three*. What *seems* to be the trouble?|À. Ba một ba. Có vấn đề gì vậy ạ?
+B|ok shrug|I don't want to *complain*, but there's no *bed*.|Tôi không muốn than phiền, nhưng phòng không có giường.
+A|wow think|No *bed*? Are you quite *sure*?|Không có giường? Cô chắc chứ?
+B|mad shrug|It's a difficult thing to *miss*.|Cái đó khó mà không thấy lắm.
+A|ok think|Did you check behind the *curtain*?|Cô xem sau tấm rèm chưa?
+B|worry shrug|I found a *chair*, a lamp, and a very small *door*.|Tôi thấy một cái ghế, một cái đèn và một cánh cửa rất nhỏ.
+A|happy point|Have you looked in the *wall*?|Cô đã tìm trong tường chưa?
+B|wow offer|I'm *sorry*? In the *wall*?|Xin lỗi, sao cơ? Trong tường?
+A|happy up|It *folds* down. There's a little silver *handle*.|Nó gập xuống. Có một tay cầm bạc nhỏ.
+B|ok think|I *see*. I thought that was for the *window*.|Tôi hiểu rồi. Tôi tưởng cái đó để mở cửa sổ.
+A|worry hold|Please don't pull the *window* one. That's the fire *alarm*.|Xin đừng kéo cái ở cửa sổ. Đó là chuông báo cháy.
+B|worry think|That explains the *firemen*.|Vậy là hiểu sao có lính cứu hỏa.|gap:1.1
+A|wow cheer|You pulled the *alarm*?|Cô kéo chuông rồi hả?
+B|ok shrug|Only *once*. They were very *nice* about it.|Có một lần thôi. Họ cũng dễ thương lắm.
+A|worry note|Ah. So *that's* why the guests are in the garden.|À. Thảo nào khách đang đứng hết ngoài vườn.
+B|sad hug|I did *wonder* about that.|Tôi cũng thắc mắc chuyện đó.
+A|worry offer|I do *apologise*. Is there anything *else*, madam?|Tôi thành thật xin lỗi. Còn gì nữa không thưa cô?
+B|ok note|Well, *yes*. The shower only has *hot* water.|À, có. Vòi sen chỉ có nước nóng.
+A|happy hips|Most guests *like* hot water.|Phần lớn khách thích nước nóng mà.
+B|mad point|It's *boiling*. I made *tea* with it.|Nó sôi luôn. Tôi pha trà bằng nước đó.
+A|happy think|And how *was* the tea?|Thế trà ngon không ạ?
+B|ok hold|Quite *good*, actually. But that's not the *point*.|Thật ra cũng ngon. Nhưng đó không phải vấn đề.
+A|ok note|Of *course* not. I'll send someone up straight *away*.|Dĩ nhiên rồi. Tôi cho người lên ngay.
+B|worry shh|And one more *thing*. Somebody is *singing* in the cupboard.|Còn một chuyện nữa. Có ai đó đang hát trong tủ.
+A|happy heart|Oh, that'll be *Gerald*!|À, chắc là Gerald!
+B|wow cheer|Who on *earth* is Gerald?|Gerald là ai vậy trời?
+A|happy point|The hotel *parrot*. He only sings when he's *happy*.|Con vẹt của khách sạn. Nó chỉ hát khi vui thôi.
+B|sad shrug|It's three o'clock in the *morning*.|Ba giờ sáng rồi.
+A|happy shrug|He used to sing in a *musical*.|Nó từng hát nhạc kịch đó.
+B|mad hips|I *know*. He's told me *twice*.|Tôi biết. Nó kể tôi hai lần rồi.
+A|happy clap|He must *really* like you.|Chắc nó thích cô lắm.
+B|mad hips|I'd like to change my *room*, if that's *possible*.|Tôi muốn đổi phòng, nếu được.
+A|worry note|Let me *see*. We do have the Royal *Suite*.|Để tôi xem. Chúng tôi có phòng Hoàng Gia.
+B|happy think|Does it have a *bed*? And *cold* water?|Có giường không? Và nước lạnh nữa?
+A|happy offer|It has *two* beds and a very quiet *bath*.|Có hai giường và một bồn tắm rất yên tĩnh.
+B|happy heart|That sounds *wonderful*. How much *extra* is it?|Nghe tuyệt quá. Thêm bao nhiêu tiền?
+A|happy hips|For *you*, madam, nothing at *all*.|Với cô thì không mất gì cả.|fx:squawk,gap:1.6
+B|wow offer|Why is the parrot carrying my *suitcase*?|Sao con vẹt lại xách va li của tôi?
+=D19|news|3|Live in Ten Seconds|Mười giây nữa lên sóng|A:Helen:Người dẫn chương trình:uf4|B:Jay:Phóng viên thời tiết:am1
+@Bản tin tối sắp lên sóng thì máy tính làm mất kịch bản. Helen và Jay đành tự nghĩ ra tin.
+%Dẫn chương trình: mỗi cụm nhấn đúng một chữ, xuống giọng ở cuối tin. Giữa câu thì treo giọng, đừng hạ.
+B|worry note|Helen, we're live in ten *seconds*, and the screen is *empty*.|Helen, mười giây nữa lên sóng mà màn hình trống trơn.
+A|wow shrug|*Empty*? Where's my *script*?|Trống? Kịch bản của tôi đâu?
+B|worry shrug|The computer *ate* it. You'll have to make it *up*.|Máy tính nuốt mất rồi. Chị phải tự nghĩ ra thôi.
+A|worry hold|I can't make up the *news*, Jay!|Tôi không thể bịa tin tức được, Jay!
+B|worry up|Three, two, one. *Smile*!|Ba, hai, một. Cười lên!|fx:jingle,gap:2.6
+A|happy table|Good *evening*, and welcome to the six o'clock *news*.|Chào buổi tối, mời quý vị đến với bản tin sáu giờ.
+A|worry table|Tonight's top story is very, very *important*.|Tin chính tối nay vô cùng quan trọng.
+B|worry shh|Say something about the *mayor*!|Nói gì đó về thị trưởng đi!
+A|happy table|The mayor has opened a new *bridge*. It goes *all* the way across the river.|Thị trưởng vừa khánh thành cây cầu mới. Nó bắc qua hết con sông.
+B|wow shrug|That's what bridges *do*, Helen.|Cầu nào chẳng vậy, Helen.
+A|ok note|The mayor said it was the *happiest* day of his life.|Thị trưởng nói đó là ngày vui nhất đời ông.
+B|worry shh|He says that about every *bridge*.|Khánh thành cầu nào ông cũng nói vậy.
+A|ok table|In other news, a *cat* has been elected to the school *council*.|Tin khác, một con mèo được bầu vào hội đồng trường.
+B|wow cheer|*What*? Where did you get *that*?|Gì cơ? Chị lấy đâu ra tin đó vậy?
+A|happy table|Students say she *listens*, she never *lies*, and she sleeps in *meetings*.|Học sinh nói bé mèo biết lắng nghe, không nói dối, và ngủ trong cuộc họp.
+B|happy shh|So, just like the *other* members.|Vậy thì y như mấy thành viên khác.
+A|worry offerR|And now over to *Jay*, with the *weather*.|Và bây giờ mời Jay với phần thời tiết.
+B|wow hold|*Me*? But the weather map isn't *working*!|Tôi hả? Nhưng bản đồ thời tiết hư rồi!
+A|happy offer|Jay is just looking out of the *window* for us.|Jay đang nhìn ra cửa sổ giúp chúng ta.
+B|worry point|Thank you, *Helen*. Well, it's *dark*.|Cảm ơn Helen. À, trời tối.
+A|happy think|How *dark*, exactly?|Tối cỡ nào, chính xác ấy?
+B|ok shrug|Very. I can see my own *face* in the window.|Tối lắm. Tôi thấy mặt mình trong cửa kính.
+A|happy think|And will it be dark *tomorrow*, too?|Ngày mai trời có tối không ạ?
+B|ok point|Only at *night*. In the morning, we expect some *sun*.|Chỉ ban đêm thôi. Buổi sáng dự kiến có nắng.
+A|happy clap|Wonderful. Should people bring an *umbrella*?|Tuyệt. Mọi người có nên mang dù không?
+B|happy shrug|If it *rains*, yes. If it *doesn't*, no.|Nếu mưa thì có. Nếu không mưa thì không.|fx:phone,gap:1.5
+A|happy clap|Very *helpful*. And what about the *wind*?|Rất hữu ích. Còn gió thì sao?
+B|worry hold|My *hair* says it's quite *strong*.|Tóc tôi nói là gió khá mạnh.
+A|worry phone|I'm hearing some breaking *news*. The computer is *back*!|Tôi vừa nhận tin nóng. Máy tính chạy lại rồi!
+B|happy cheer|Oh, thank *goodness*! What does it *say*?|Ơn trời! Nó ghi gì vậy?
+A|wow note|It says a cat has been elected to the school *council*.|Nó ghi một con mèo được bầu vào hội đồng trường.|gap:1.3
+B|wow shrug|You're *not* serious.|Chị không đùa chứ.
+A|wow note|And the mayor has opened a new *bridge*.|Và thị trưởng vừa khánh thành cây cầu mới.
+B|wow hold|Helen, that's *creepy*. How did you *know*?|Helen, ghê quá. Sao chị biết?
+A|happy table|A good journalist just *knows*.|Nhà báo giỏi thì tự khắc biết.
+B|happy point|Then tell me one more *thing*. Will I get a pay *rise*?|Vậy nói tôi nghe thêm một chuyện. Tôi có được tăng lương không?
+A|ok shh|And that's *all* we have time for tonight!|Và chương trình tối nay đến đây là hết!
+B|mad hips|*Helen*! We've got *four* minutes left!|Helen! Còn tận bốn phút nữa!
+A|happy wave|Good *night*, everyone. And vote for the *cat*!|Chúc mọi người ngủ ngon. Và nhớ bầu cho con mèo!
+=D20|museum|3|The Dinosaur Blinked|Khủng long vừa chớp mắt|A:Emily:Học sinh đi lạc:af1|B:Mr Hughes:Bảo vệ:um2
+@Emily ngủ quên trong chuyến tham quan. Nửa đêm ở bảo tàng, con khủng long đang nhìn cô bé.
+%Không tin thì giọng xuống dài. Rất tin thì nhấn vào động từ: “It DID move!”
+A|worry shh|*Hello*? Is anybody *there*?|Xin chào? Có ai ở đó không?
+B|mad point|*Stop* right there! The museum closed at *six*!|Đứng lại đó! Bảo tàng đóng cửa lúc sáu giờ!
+A|wow cheer|Oh, *please* don't shout! I'm not a *thief*!|Ôi, xin chú đừng la! Cháu không phải kẻ trộm!
+B|ok hips|Then what are you *doing* here at midnight?|Vậy nửa đêm cháu làm gì ở đây?
+A|sad shrug|I came with my *school*. I sat down behind the *mummy*, and I fell *asleep*.|Cháu đi với trường. Cháu ngồi sau xác ướp rồi ngủ quên.
+B|wow think|Behind the *mummy*? Most people run *away* from it.|Sau xác ướp? Đa số người ta chạy xa nó mà.
+A|ok shrug|It was a very long *tour*.|Chuyến tham quan dài quá trời.
+B|happy offer|Fair *enough*. Come on, I'll call your *parents*.|Cũng phải. Đi nào, chú gọi cho ba mẹ cháu.
+A|worry heart|Please *don't*. They think I'm at my *grandma's*.|Đừng mà. Ba mẹ tưởng con ở nhà bà.
+B|ok hips|And where does your *grandma* think you are?|Thế bà tưởng cháu ở đâu?
+A|worry point|Wait. Did you *see* that?|Khoan. Chú có thấy không?
+B|ok shrug|See *what*?|Thấy gì?
+A|wow point|The *dinosaur*. It just *blinked*!|Con khủng long. Nó vừa chớp mắt!|fx:creak,gap:1.4
+B|happy hips|It's sixty-six million years *old*, my dear. It doesn't *blink*.|Nó sáu mươi sáu triệu tuổi rồi cháu. Nó không chớp mắt.
+A|mad hips|It *did* blink! I was looking *right* at it!|Nó có chớp mà! Cháu nhìn thẳng vào nó luôn!
+B|happy think|You're *tired*. It's just the *shadows*.|Cháu mệt rồi. Chỉ là bóng tối thôi.
+A|worry hold|Do shadows usually *smell* of peppermint?|Bóng tối thường có mùi bạc hà hả chú?
+B|worry shh|*Peppermint*? No. No, they *don't*.|Bạc hà? Không. Không có.|fx:rumble,gap:1.6
+A|wow cheer|Now its *tail* moved! You *must* have seen that!|Giờ đuôi nó động đậy! Chú phải thấy cái đó chứ!
+B|sad offer|All *right*. All right. Can you keep a *secret*?|Được rồi. Được rồi. Cháu giữ bí mật được không?
+A|wow think|That depends. How *big* is the secret?|Còn tùy. Bí mật lớn cỡ nào ạ?
+B|happy point|About twelve *metres* long. Her name is *Doris*.|Dài khoảng mười hai mét. Tên bà ấy là Doris.
+A|wow heart|The dinosaur is *alive*? And she's called *Doris*?|Con khủng long còn sống? Và tên là Doris?
+B|happy hold|She sleeps all *day*. At night, we play *chess*.|Ban ngày bà ấy ngủ. Ban đêm tụi chú chơi cờ.
+A|wow shrug|*Chess*? With those tiny little *arms*?|Chơi cờ? Với hai cái tay bé xíu đó?
+B|happy shrug|I move the pieces *for* her. She's terribly *good*.|Chú đi quân giùm. Bà ấy chơi giỏi kinh khủng.
+A|happy think|Who usually *wins*?|Ai hay thắng ạ?
+B|sad shrug|She does. She's had a *lot* of time to practise.|Bà ấy. Bà ấy có quá nhiều thời gian để tập.
+A|ok think|How many people *know* about this?|Có bao nhiêu người biết chuyện này?
+B|ok think|There's me, there's Doris, and now there's *you*.|Có chú, có Doris, và giờ có cháu.
+A|worry hold|I won't tell a *soul*. I *promise*.|Cháu không kể ai đâu. Cháu hứa.
+B|happy heart|I *believe* you. Would you like to say *hello*?|Chú tin cháu. Cháu muốn chào bà ấy không?
+A|happy wave|Good *evening*, Doris. I love your *teeth*.|Chào buổi tối bà Doris. Cháu thích răng của bà lắm.|fx:rumble,gap:1.7
+B|happy clap|She says you've got lovely *manners*.|Bà ấy nói cháu lễ phép lắm.
+A|wow cheer|She can *talk*?|Bà ấy biết nói hả?
+B|ok shh|Only to people who *listen*.|Chỉ nói với người biết lắng nghe.
+A|happy think|Can I come back *tomorrow* night?|Tối mai cháu quay lại được không?
+B|ok think|What about your *homework*?|Còn bài tập về nhà thì sao?
+A|happy point|It's a history *project*. I think I've found an *expert*!|Là bài lịch sử đó chú. Cháu nghĩ cháu tìm được chuyên gia rồi!

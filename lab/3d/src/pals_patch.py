@@ -40,7 +40,7 @@ R("for(const p of peers.values())peerStep(p,dt);for(const a of actors){const h=g
 R("if(p.rm===rm)t(p.x,p.z,1.9,'Tương tác với '+p.name,()=>meet(p));", "if(p.rm===rm)t(p.x,p.z,1.9,'Tương tác với '+p.name,()=>meet(p));if(PAL&&!FD.focus)PAL.near(t);")
 R("if(!p.rm)t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));", "if(!p.rm)t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));if(PAL)PAL.near(t);")
 R("const from=rm;rm=n;me.rm=n;", "const from=rm;if(PAL)PAL.clear();rm=n;me.rm=n;")
-R("$('on').textContent=A.room?(n+' người trong phòng'):'Chưa nối được phòng chung'", "$('on').textContent=!A.room?'Chưa nối được phòng chung':PAL?([...peers.values()].filter(p=>(p.rm|0)===rm).length+1+PAL.size)+' bạn ở đây':n+' người trong phòng'")
+R("$('on').textContent=A.room?(n+' người trong phòng'):'Chưa nối được phòng chung'", "$('on').textContent=!A.room?'Chưa nối được phòng chung':A.world?([...peers.values()].filter(p=>(p.rm|0)===rm).length+1+(PAL?PAL.size:0))+' bạn ở đây':n+' người trong phòng'")
 R("function endTalk(){talking=null;", "function endTalk(){talking=null;if(PAL)PAL.shut();")
 R("function openChat(foc){", "function openChat(foc){count();")
 

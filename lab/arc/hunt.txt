@@ -1,0 +1,35 @@
+# Thợ săn lỗi: =id|... ; #tiêu đề ; đoạn văn có {sai|đúng|nhiễu|nhiễu|vì sao}
+=H01|My Weekend|Bài viết về cuối tuần|1|5|Đọc hết một lượt trước. Lỗi hay nằm ở **động từ** và **số nhiều**.
+#A good weekend
+Last Saturday I {go|went|going|gone|Chuyện thứ Bảy tuần trước nên dùng quá khứ: went.} to the lake with my family. There {was|were|is|be|“many people” là số nhiều nên dùng were.} many people there, but we found {a|an|the|some|“empty” bắt đầu bằng nguyên âm nên dùng an.} empty table near the water.
+My brother is very good {in|at|on|with|good at + việc mình giỏi.} cooking, so he made {a|-|an|one|“lunch” trong câu này không cần mạo từ: make lunch.} lunch for everyone. The food was {delicious|delicious|x|x|} and cheap.
+In the afternoon we {swam|swam|x|x|} for two {hour|hours|hour’s|houres|Hai giờ là số nhiều: hours.}. I felt {tiring|tired|tire|tiredly|Người cảm thấy mệt: tired. Việc làm mình mệt: tiring.} but happy. I want {go|to go|going|goes|want to + động từ.} there again next month.
+=H02|A Letter to the Café|Thư góp ý cho quán|1|5|Thư gửi người lạ thì phải lịch sự và **đúng dạng từ**.
+#Dear Manager
+I am writing to {complain|complain|x|x|} about my visit {in|on|at|to|Ngày cụ thể dùng on: on Sunday.} Sunday. I {have waited|waited|wait|was wait|Có thời gian cụ thể trong quá khứ (Sunday) nên dùng quá khứ đơn.} forty minutes for {an|a|the an|some|“sandwich” bắt đầu bằng phụ âm nên dùng a.} sandwich.
+When it arrived, the bread was {coldly|cold|colder than|coldness|Sau was cần tính từ: cold.}. I asked the waiter for help, but he {didn’t answered|didn’t answer|not answered|doesn’t answered|Sau didn’t là động từ nguyên mẫu.} me.
+I {suggest|suggest|x|x|} that you train your staff more {careful|carefully|care|careless|Bổ nghĩa cho động từ train cần trạng từ: carefully.}. I look forward to {hear|hearing|heard|be hearing|look forward to + V-ing.} from you soon.
+=H03|City Bikes|Task 1: xe đạp công cộng|2|6|Lỗi Task 1 hay gặp: thì, giới từ đi với số, và so sánh.
+#The number of people using city bikes
+The line graph {show|shows|showing|is show|“The line graph” là số ít nên shows.} the number of people who used city bikes {between|between|x|x|} 2010 {to|and|until|or|between đi với and. from đi với to.} 2020.
+Overall, the number of users {rose|rose|x|x|} in both cities, and Hue had the {higher|highest|most high|high|Bài này nói mức cao nhất trong cả giai đoạn: the highest.} figure at the end of the period.
+In 2010, about 2,000 people used the bikes in Hue. The figure rose {sharp|sharply|sharpness|sharper|Bổ nghĩa cho động từ rose cần trạng từ sharply.} from 2,000 {at|to|by|in|from con số này to con số kia.} 9,000 in 2015.
+In contrast, there was a {slightly|slight|slighter|slightest|Trước danh từ fall là tính từ slight.} fall in Da Nang, {when|where|which|what|Nói thêm về nơi chốn: where.} the number of {user|users|using|uses|the number of + danh từ số nhiều.} dropped to 1,500.
+=H04|Phones at School|Task 2: điện thoại ở trường|2|7|Task 2 hay sai ở **sự hòa hợp chủ ngữ động từ** và **từ nối**.
+#Should students use phones at school?
+Nowadays, almost every {students|student|student’s|of students|every + danh từ số ít.} has a phone. Some parents {thinks|think|thinking|is think|“parents” số nhiều nên think.} that schools should ban them, but I do not agree {about|with|to|for|agree with + ý kiến.} this idea.
+Firstly, phones {can|can|x|x|} help students {finding|find|finds|to finding|help + người + động từ nguyên mẫu.} information quickly. Although some students play games in class, {but|-|so|and|Đã có Although thì bỏ but.} teachers can set clear rules.
+Secondly, {it is|it is|x|x|} important for parents to contact {their|their|x|x|} children. For example, if a child {will miss|misses|missed|is miss|Sau if nói về tương lai dùng hiện tại đơn.} the bus, one short call can solve the problem.
+In conclusion, phones have both {advantage|advantages|an advantage|advantaged|both … and … ở đây nói nhiều lợi ích: số nhiều.} and drawbacks, but teaching students to use them well is {more better|better|the better|more good|better đã là so sánh hơn.} than banning them.
+=H05|How Chocolate Is Made|Task 1: quy trình làm sô-cô-la|2|6|Quy trình thì dùng **bị động**. Tìm chỗ nào quên is/are hoặc quên V3.
+#From bean to bar
+The diagram {illustrates|illustrates|x|x|} how chocolate {makes|is made|is making|made|Sô-cô-la được làm ra: is made.}. There are six stages, {begin|beginning|begun|began|Mệnh đề rút gọn chủ động: beginning with.} with the harvest and ending with packaging.
+First, the ripe pods {are cut|are cut|x|x|} from the trees and the beans are {took|taken|taking|take|Bị động cần V3: are taken.} out. {After|Then|When|While|Nối hai bước bằng một trạng từ: Then. After phải có câu hoặc danh từ đi kèm.}, they are left under leaves for {a|-|the|an|“for several days” không có mạo từ a.} several days.
+Next, the beans are {dry|dried|drying|dryed|V3 của dry là dried.} in the sun and {transport|transported|transporting|transports|Song song với are dried: (are) transported.} to a factory. At the factory, they are roasted {in|at|on|by|Nhiệt độ đi với at: at 120 degrees.} 120 degrees.
+Finally, the liquid chocolate is poured into moulds, {cool|cooled|cools|to cooling|Ba động từ song song: poured, cooled and wrapped.} and wrapped.
+=H06|Working from Home|Task 2 nâng cao|3|8|Đoạn này lỗi khó thấy hơn: mạo từ, đại từ và dạng danh từ.
+#Is working from home a good thing?
+In recent {year|years|a year|yearly|In recent years luôn ở số nhiều.}, a growing number of companies {has|have|having|is|“a growing number of companies” dùng động từ số nhiều.} allowed their staff to work from home. I believe this trend is {largely|largely|x|x|} positive.
+The most obvious benefit is {that|that|x|x|} people save time. Workers {which|who|whose|what|Workers là người: who.} live far from the city can avoid spending two hours a day {to travel|travelling|travel|on travel to|spend time + V-ing.}. This gives them more time for {exercise|exercise|x|x|} and family.
+However, some people find {difficult|it difficult|is difficult|that difficult|find it + tính từ + to do: cần it giữ chỗ.} to separate work {with|from|to|of|separate A from B.} home life. {Beside|Besides|Beside of|Despite|Besides: ngoài ra. Beside: bên cạnh (vị trí).}, new employees may miss the {advices|advice|advise|an advice|advice không đếm được.} of experienced colleagues.
+On balance, if companies {would offer|offer|will offer|offering|Câu if về tương lai dùng hiện tại đơn.} one or two office days each week, they can enjoy the best of both worlds.

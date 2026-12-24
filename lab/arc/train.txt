@@ -1,0 +1,55 @@
+# Đoàn tàu câu: =id|tên|nghĩa|mức|phút|mẹo   rồi   nghĩa | toa / toa / toa | toa thừa / toa thừa | vì sao | thứ tự khác (nếu có, a/b/c ; …)
+=S01|Everyday Express|Câu đơn cho chắc|1|5|Câu tiếng Anh gần như luôn đi theo thứ tự: **ai → làm gì → cái gì → ở đâu → khi nào**.
+Tôi thường nấu ăn ở nhà vào cuối tuần.|I / usually cook / at home / at the weekend|am / in home|“usually” đứng trước động từ thường. Nơi chốn đứng trước thời gian.|I / usually cook / at the weekend / at home
+Chị tôi làm việc cho một công ty nhỏ.|My sister / works / for a small company|work / to|“My sister” là một người, nên động từ thêm s: works.
+Tôi đã ở đây được ba năm.|I / have lived / here / for three years|am living / since|Việc bắt đầu trong quá khứ và vẫn còn: have lived. Khoảng thời gian dùng for.
+Bạn có thường đi xem phim không?|Do you / often go / to the cinema / ?|Are you / goes|Câu hỏi với động từ thường mượn do. “often” đứng trước “go”.
+Có rất nhiều quán cà phê gần nhà tôi.|There are / a lot of cafés / near / my house|It has / much|Nói “có” thứ gì ở đâu đó thì dùng there is, there are.
+Hôm qua trời mưa nên chúng tôi ở nhà.|It rained yesterday, / so / we stayed / at home|because / we stay|Kết quả đứng sau so. Chuyện hôm qua nên stayed.
+Tôi thích uống trà hơn cà phê.|I prefer / tea / to / coffee|than / more|prefer A to B, không dùng than.
+Phim này hay hơn tôi nghĩ.|This film / is better / than / I expected|more better / that|better đã là so sánh hơn, không thêm more.
+=S02|Joining Line|Nối hai ý thành một câu|1|6|Một câu chỉ cần **một** từ nối cho hai ý. Có although thì thôi but, có because thì thôi so.
+Dù đắt nhưng điện thoại này rất đáng tiền.|Although / it is expensive, / this phone / is worth the money|but / despite|Although đã mang nghĩa “dù”, không thêm but nữa.
+Cô ấy học chăm vì muốn đi du học.|She studies hard / because / she wants / to study abroad|so / because of|Sau because là một câu có chủ ngữ và động từ.
+Vì kẹt xe nên tôi đến trễ.|Because of / the traffic, / I / arrived late|Because / so|“the traffic” chỉ là danh từ nên dùng because of.
+Nếu trời đẹp, chúng ta sẽ đi biển.|If / the weather is nice, / we will go / to the beach|will be / when|Sau if nói về tương lai vẫn dùng hiện tại đơn.
+Tôi vừa nghe nhạc vừa làm bài tập.|I listen to music / while / I do / my homework|during / meanwhile|while đi với một câu; during chỉ đi với danh từ.
+Người đàn ông sống cạnh nhà tôi là bác sĩ.|The man / who lives / next door to me / is a doctor|which / he is|who nói thêm về người. Không lặp lại he.
+Đó là quyển sách đã thay đổi cách nghĩ của tôi.|That is / the book / which changed / the way I think|who / what|which dùng cho đồ vật.
+Anh ấy không chỉ hát hay mà còn viết nhạc.|He not only / sings well / but also / writes songs|and / too|not only … but also là một cặp.
+=S03|Task 1 Line|Tả số liệu, biểu đồ|2|6|Câu tả số liệu cần đủ ba thứ: **cái gì, thay đổi ra sao, bao nhiêu và khi nào**.
+Số du khách tăng mạnh từ năm 2010 đến 2020.|The number of tourists / increased / sharply / between 2010 and 2020|sharp / the amount of|Tả động từ increased cần trạng từ sharply. Đếm được nên number.
+Có một sự giảm nhẹ về giá nhà.|There was / a slight / fall / in house prices|slightly / of house prices|Trước danh từ fall là tính từ slight. fall đi với in.
+Tỉ lệ này đạt đỉnh ở mức 65% vào năm 2015.|The figure / peaked / at 65% / in 2015|on 65% / was peaked|peak at + con số. peak là động từ thường, không cần was.
+Doanh số giữ nguyên trong ba năm tiếp theo.|Sales / remained stable / over the next / three years|were remained / stably|remain + tính từ: remained stable.
+Số xe hơi gấp đôi số xe đạp.|There were / twice as many cars / as / bicycles|than / double more|twice as many … as: gấp đôi.
+Ngược lại, tỉ lệ người đi bộ giảm xuống còn 10%.|In contrast, / the proportion of people / who walked / fell to 10%|fell by 10% / walking who|fell to = giảm xuống còn. fell by = giảm đi bao nhiêu.
+Nhìn chung, xe buýt là phương tiện phổ biến nhất.|Overall, / the bus / was / the most popular / form of transport|more popular / most of|So sánh nhất cần the most.
+Con số năm 2020 cao hơn nhiều so với năm 2000.|The figure in 2020 / was much higher / than / that in 2000|more higher / as|that thay cho “the figure” để khỏi lặp.
+=S04|Process Line|Tả quy trình|2|6|Quy trình thường không quan tâm ai làm, nên dùng **bị động**: is/are + V3.
+Đầu tiên, hạt cà phê được hái bằng tay.|First, / the coffee beans / are picked / by hand|pick / with hand|Hạt cà phê không tự hái, nên are picked.
+Sau đó chúng được phơi khô dưới nắng.|After that, / they / are dried / in the sun|is dried / drying|they số nhiều nên are dried.
+Sau khi được rửa sạch, chai được nghiền nhỏ.|After / being washed, / the bottles / are crushed|washed / crush|After + being + V3 khi chủ ngữ bị tác động.
+Nước được đun nóng đến khi sôi.|The water / is heated / until / it boils|it will boil / heats|Sau until dùng hiện tại đơn, không dùng will.
+Quy trình gồm năm bước chính.|The process / consists of / five main stages|is consisted of / include of|consist of không dùng ở dạng bị động.
+Rác được phân loại, rồi chở đến nhà máy.|The waste / is sorted / and then / taken to a factory|and then taking / sort|Hai động từ nối bằng and phải cùng dạng: sorted … taken.
+Bước cuối cùng là đóng gói sản phẩm.|The final step / is / to pack / the products|packed / are|the final step is to + động từ.
+Khi đã nguội, thủy tinh sẵn sàng để dùng.|Once / it has cooled, / the glass / is ready / to use|cooling it / for using|Once + một câu trọn vẹn: khi nào xong thì.
+=S05|Opinion Express|Nêu ý kiến Task 2|2|7|Mỗi câu một ý. Ý kiến rõ rồi mới tới lý do.
+Một số người cho rằng trẻ em nên học nấu ăn ở trường.|Some people / argue that / children / should learn to cook / at school|should to learn / argue about|Sau should là động từ nguyên mẫu.
+Tôi hoàn toàn đồng ý với quan điểm này.|I / completely agree / with this view|am completely agree / to this view|agree là động từ thường, không có am. agree with.
+Lý do chính là thức ăn nhanh quá rẻ.|The main reason / is that / fast food / is too cheap|is because of / cheaply|The main reason is that + câu.
+Điều này có thể dẫn đến các vấn đề sức khỏe.|This / can lead to / health problems|can leads / healthy problems|lead to + danh từ. health problems, không phải healthy.
+Chính phủ nên đầu tư nhiều hơn vào giao thông công cộng.|Governments / should invest more / in / public transport|on / should investing|invest in.
+Càng luyện tập nhiều, bạn càng tự tin.|The more / you practise, / the more confident / you become|more you / the confident|the more … the more …: càng … càng ….
+Thay vì cấm điện thoại, trường nên dạy cách dùng.|Instead of / banning phones, / schools / should teach / how to use them|ban phones / use how|Sau instead of là V-ing.
+Dù có những hạn chế, tôi tin lợi ích lớn hơn.|Despite / some drawbacks, / I believe / the benefits are greater|Although / despite of|Despite + danh từ, không có of.
+=S06|Fast Track|Câu dài cho band cao|3|8|Câu phức chỉ hay khi vẫn **rõ**. Tìm câu chính trước, gắn phần thêm sau.
+Chỉ khi mất đi sức khỏe, người ta mới trân trọng nó.|Only when / people lose their health / do they / appreciate it|they do / that|Only when đứng đầu thì đảo ngữ ở vế chính: do they.
+Nếu tôi có nhiều thời gian hơn, tôi sẽ học một nhạc cụ.|If I had / more time, / I would learn / a musical instrument|would have / I will learn|Điều không có thật ở hiện tại: If + quá khứ, would.
+Đây là một trong những lý do khiến giới trẻ rời quê.|This is / one of the reasons / why young people / leave the countryside|one of the reason / because|one of the + danh từ số nhiều.
+Điều quan trọng là phụ huynh phải làm gương.|It is important / that / parents / set a good example|for / give a good example|It is important that + câu. set an example.
+Công nghệ đã khiến việc giữ liên lạc dễ dàng hơn.|Technology / has made it easier / to keep / in touch|has made easier / keeping|make it easier to: cần it đứng giữ chỗ.
+Có ý kiến cho rằng quảng cáo ảnh hưởng xấu đến trẻ em.|It is often said / that advertising / has a harmful effect / on children|affect / to children|have an effect on. effect là danh từ.
+Nhờ có học bổng, cô ấy đã có thể đi du học.|Thanks to / the scholarship, / she was able / to study abroad|she could able / Thanks for|Thanks to + danh từ. was able to.
+Người lớn tuổi, nhiều người sống một mình, cần được hỗ trợ.|Elderly people, / many of whom / live alone, / need support|many of them / which|many of whom nối thẳng vào câu, many of them thì phải tách câu.

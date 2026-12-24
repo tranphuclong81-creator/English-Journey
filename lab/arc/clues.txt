@@ -1,0 +1,43 @@
+# Ba gợi ý: từ | loại | nghĩa | gợi ý khó ; vừa ; dễ | câu ví dụ
+=Q01|At Home|Đồ vật và việc nhà|1|5|Gợi ý đầu là khó nhất. Đoán được ngay thì được nhiều sao hơn.
+neighbour|n|hàng xóm|You did not choose this person. ; You may hear their music. ; They live next door.|Our neighbour feeds the cat when we are away.
+umbrella|n|cái ô|People often leave this on the bus. ; It opens and closes. ; You need it in the rain.|Take an umbrella, just in case.
+kitchen|n|nhà bếp|The best smells come from here. ; It is a room. ; You cook in it.|We all ended up talking in the kitchen.
+laundry|n|quần áo cần giặt|It is never finished for long. ; It goes round and round. ; It is dirty clothes.|I do my laundry on Sundays.
+ladder|n|cái thang|Some people think walking under it is unlucky. ; It has steps. ; You climb it to reach high places.|Hold the ladder while I change the light.
+recipe|n|công thức nấu ăn|Grandmothers often keep it secret. ; It has a list and some steps. ; You follow it to cook a dish.|The recipe says two eggs, not twelve.
+=Q02|Out and About|Đi lại, du lịch|1|5|Đọc kỹ từng chữ trong gợi ý: người, vật hay nơi chốn?
+luggage|n|hành lý|It sometimes flies to the wrong country. ; You pack it. ; It is all your bags.|My luggage arrived a day after me.
+passenger|n|hành khách|This person does not drive. ; They need a ticket. ; They sit on a bus, train or plane.|Every passenger must wear a seat belt.
+bridge|n|cây cầu|It joins two sides. ; Boats go under it. ; Cars cross a river on it.|The bridge was closed for repairs.
+delay|n|sự chậm trễ|Nobody at an airport likes this word. ; It means more waiting. ; Your train is late: that is a …|There was a two-hour delay.
+souvenir|n|quà lưu niệm|It helps you remember. ; Tourists buy it. ; It could be a small toy tower from Paris.|She bought a souvenir for each cousin.
+journey|n|chuyến đi|It has a start and an end. ; It can be long and tiring. ; It means travelling from one place to another.|The journey took nine hours.
+=Q03|People and Work|Con người, công việc|2|5|Nếu gợi ý nói “someone”, đáp án là người.
+volunteer|n|tình nguyện viên|This person works hard but has no salary. ; They choose to help. ; They work for free.|A volunteer showed us around the farm.
+colleague|n|đồng nghiệp|You see this person more than your friends. ; You share an office. ; They work with you.|My colleague covered for me when I was ill.
+deadline|n|hạn chót|It makes people work faster. ; It is a date or a time. ; Your essay must be finished by then.|The deadline is Friday at noon.
+experience|n|kinh nghiệm|You cannot buy it. ; Jobs often ask for it. ; You get it by doing something for years.|No experience is needed for this job.
+salary|n|lương|It usually comes once a month. ; People ask for more of it. ; It is money from your job.|The salary is low, but the work is fun.
+confident|adj|tự tin|Practice makes you this. ; Good speakers look this way. ; You believe you can do it.|She felt confident after the third lesson.
+=Q04|Our Planet|Môi trường|2|5|Chủ đề môi trường gặp ở cả bốn kỹ năng.
+drought|n|hạn hán|Farmers fear it. ; The ground cracks. ; There is no rain for a long time.|The drought lasted three years.
+recycle|v|tái chế|It gives old things a new life. ; You need the right bin. ; You do this with bottles and paper.|We recycle all our glass.
+species|n|loài|There are millions, and some are still unknown. ; Its singular and plural look the same. ; It is a kind of animal or plant.|This species lives only on one island.
+pollution|n|ô nhiễm|You can sometimes see it from space. ; Traffic makes it worse. ; It makes air or water dirty.|Air pollution is highest in the morning.
+habitat|n|môi trường sống|Without it, an animal cannot survive. ; It can be a forest or a river. ; It is the natural home of an animal.|The road cut the bears’ habitat in two.
+renewable|adj|tái tạo được|It will not run out. ; Wind and sun are this. ; It describes clean energy.|Half of our power is from renewable sources.
+=Q05|Ideas for Essays|Từ cho bài Task 2|3|6|Từ trừu tượng: tự nghĩ một ví dụ rồi hãy đoán.
+generation|n|thế hệ|There is often a gap between two of these. ; Your parents belong to a different one. ; It is all the people born at about the same time.|The older generation remembers life without phones.
+advantage|n|lợi thế|Tall players have one in basketball. ; Essays often ask for these. ; It is a good point.|One advantage of the city is choice.
+tradition|n|truyền thống|It is older than you. ; Families repeat it every year. ; Giving lucky money at Tet is one.|It is a tradition to visit teachers at Tet.
+government|n|chính phủ|It spends your money. ; People vote for it. ; It runs a country.|The government built three new schools.
+influence|n|ảnh hưởng|You cannot see it, but it changes people. ; Friends and famous people have a lot of it. ; It is the power to affect others.|Music had a strong influence on her.
+opportunity|n|cơ hội|It may knock only once. ; Take it before it goes. ; It is a chance to do something good.|The trip was an opportunity to practise English.
+=Q06|Science Corner|Từ hay gặp trong Reading khó|3|6|Từ khoa học trong bài đọc thường được giải thích ngay câu sau.
+evidence|n|bằng chứng|Detectives and scientists both need it. ; Without it, an idea is just a guess. ; It helps prove something is true.|There is no evidence that it works.
+ancient|adj|cổ đại|Museums love things like this. ; It describes Egypt’s pyramids. ; It means very, very old.|They found an ancient boat in the sand.
+experiment|n|thí nghiệm|Sometimes it goes wrong and teaches you more. ; It happens in a lab. ; Scientists do it to test an idea.|The experiment was repeated three times.
+predict|v|dự đoán|Weather reporters do this every day. ; It is about the future. ; You say what will happen.|Nobody could predict the result.
+surface|n|bề mặt|Most of it on Earth is water. ; A table has a flat one. ; It is the outside or top part of something.|The surface of the lake was frozen.
+theory|n|giả thuyết|It is more than a guess but not always proved. ; Einstein had a famous one. ; It is an idea that explains facts.|His theory explained why the birds left.

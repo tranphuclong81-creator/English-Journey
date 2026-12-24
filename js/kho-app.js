@@ -9,7 +9,7 @@ const BASE = (document.currentScript && document.currentScript.src || 'js/kho-ap
 const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3], m: a[4], nm: a[5], n: a[6] })), BY = {};
 /* 18 màn trò chơi (N điện thoại ồn ào, D lồng tiếng, B xếp phòng): tính XP như bài thường nhưng không nằm trong 100 bài */
 const GX = (IX.g || []).map(a => ({ id: a[0], y: a[1], on: '', lv: a[3], m: a[4], nm: a[5], n: a[6], g: 1 })), GM = IX.gm || {}, GK = Object.keys(GM).filter(k => GX.some(e => e.id[0] === k)); EX.concat(GX).forEach(e => BY[e.id] = e);
-const tabOf = id => BY[id] && BY[id].g ? 'G' : id[0], isL = e => e.id[0] === 'L' || e.y === 'phone', track = e => e.L || (e.on && D.L[e.on]) || null, SK = id => id[0] === 'R' ? 'r' : 'l';
+const GS = IX.gs || [], GSK = k => { const g = GS.find(z => z[3].includes(k)); return g ? g[2] : 'l'; }, tabOf = id => BY[id] && BY[id].g ? 'G' : id[0], isL = e => e.id[0] === 'L' || e.y === 'phone', track = e => e.L || (e.on && D.L[e.on]) || null, SK = id => BY[id] && BY[id].g ? (k => k === 'c' ? 'w' : k)(GSK(id[0])) : id[0] === 'R' ? 'r' : 'l';
 const SETS = Object.keys(IX.s), LI = { P: 'Reading', A: 'Listening' };
 const PASS = .7;
 const $c = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; };
@@ -35,9 +35,14 @@ const next = sk => EX.find(e => (!sk || e.id[0] === sk) && !done(e.id)) || EX.fi
 
 /* ---- tải đề ---- */
 let D = null, dataP = null;
-function data(){ return dataP || (dataP = new Promise((ok, no) => { if(window.I8_KHO_DATA) return ok(); const s = document.createElement('script'); s.src = BASE + 'js/kho-data.js'; s.onload = ok; s.onerror = () => { dataP = null; s.remove(); no(new Error('data')); }; document.head.appendChild(s); }).then(() => { D = window.I8_KHO_DATA; D.by = {}; D.e.forEach(e => D.by[e.id] = e); return D; })); }
+function data(){ return dataP || (dataP = new Promise((ok, no) => { if(window.I8_KHO_DATA) return ok(); const s = document.createElement('script'); s.src = BASE + 'js/kho-data.js'; s.onload = ok; s.onerror = () => { dataP = null; s.remove(); no(new Error('data')); }; document.head.appendChild(s); }).then(() => { { const o = D && D.by; D = window.I8_KHO_DATA; D.by = o || {}; } D.e.forEach(e => D.by[e.id] = e); return D; })); }
 const js1 = {}; function script1(f, ok){ return ok() ? Promise.resolve() : js1[f] || (js1[f] = new Promise((y, n) => { const s = document.createElement('script'); s.src = BASE + 'js/' + f; s.onload = y; s.onerror = () => { delete js1[f]; s.remove(); n(new Error(f)); }; document.head.appendChild(s); })); }
 /* dữ liệu trò chơi tải riêng, chỉ khi mở */
+const isArc = e => e.g && !/^(phone|dub|room|film)$/.test(e.y); let artP = null;
+const css1 = f => { if(document.querySelector('link[data-k="' + f + '"]')) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'css/' + f; l.dataset.k = f; document.head.appendChild(l); };
+function adata(){ css1('arc.css'); return Promise.all([script1('arc-data.js', () => window.I8_ARC_DATA), script1('arc-art.js', () => window.I8_ARCART), script1('voice-lab.js', () => window.I8_VOICE), script1('arc-app.js', () => window.I8_ARC).then(() => script1('arc-app2.js', () => window.I8_ARC && I8_ARC.G && I8_ARC.G.tone)).then(() => script1('arc-draw.js', () => window.I8_DRAW)).then(() => script1('arc-app3.js', () => window.I8_ARC && I8_ARC.G.paint))]).then(() => { D = D || {}; D.by = D.by || {}; I8_ARC_DATA.forEach(e => D.by[e.id] = e); I8_ARC.uid = me || 'x'; return D; }); }
+const art = () => artP || (artP = script1('arc-art.js', () => window.I8_ARCART).catch(() => { artP = null; }));
+function pict(k, c){ if(/[NDB]/.test(k)){ const im = $c('img', c); im.src = pic(k); im.alt = ''; im.loading = 'lazy'; return im; } const d = $c('span', c + ' sv'); art().then(() => { if(window.I8_ARCART) d.innerHTML = I8_ARCART.pic(k === 'f' ? '$' : k); }); return d; }
 function gdata(){ return Promise.all([data(), script1('play-data.js', () => window.I8_PLAY_DATA), script1('play-phone.js', () => window.I8_PHONE)]).then(() => { I8_PLAY_DATA.forEach(e => D.by[e.id] = e); return D; }); }
 
 /* ---- khung ---- */
@@ -45,7 +50,7 @@ let ov = null, top, main, foot, S = null, tick = 0, lastFocus = null;
 function build(){
   if(ov) return; ov = $c('div', 'kho-ov'); ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Practice'); ov.setAttribute('data-ugc', '1');
   top = $c('header', 'kh-top'); main = $c('main', 'kh-main'); foot = $c('footer', 'kh-foot'); ov.append(top, main, foot); document.body.appendChild(ov);
-  ov.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); if(S && !S.home) home(tabOf(S.e.id)); else close(); } });
+  ov.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); if(S && !S.home) home(BY[S.e.id].g ? '@' + S.e.id[0] : tabOf(S.e.id)); else if(S && S.gk) home('G'); else close(); } });
   ['keydown', 'keyup', 'keypress'].forEach(k => ov.addEventListener(k, e => e.stopPropagation()));
 }
 function show(){ build(); if(ov.hidden){ lastFocus = document.activeElement; ov.hidden = false; document.documentElement.classList.add('kho-on'); try{ const b = document.querySelector('.mu-mini .mu-pp'); if(b && b.textContent.indexOf('⏸') >= 0) b.click(); }catch(e){} hushRoom(true); emit('i8:kho-open'); } }
@@ -72,13 +77,13 @@ function lineNow(t, on){ if(!S || !S.tr) return; S.tr.forEach(x => x.el.classLis
 
 /* ---- màn hình 100 bài ---- */
 const TYPE = y => (IX.t[y] || [y, y])[1];
-function home(sk){
-  show(); stop(); clearInterval(tick); sk = sk || (S && S.e && tabOf(S.e.id)) || 'R'; if('NDB'.includes(sk)) sk = 'G'; S = { home: 1, sk: sk }; const all = count();
+function home(sk, gf){
+  show(); stop(); clearInterval(tick); sk = sk || (S && S.e && tabOf(S.e.id)) || 'R'; let gk = ''; if(sk[0] === '@'){ gk = sk[1]; sk = 'G'; } else if(sk !== 'G' && GK.includes(sk)){ gk = sk; sk = 'G'; } S = { home: 1, sk: sk, gk: gk, f: gf || '' }; const all = count();
   top.textContent = ''; const x = btn('kh-x', null, close); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Close'); const h = $c('div', 'kh-ti'); h.appendChild($c('strong', null, 'Climb to 100')); h.appendChild($c('span', null, 'Đường lên đỉnh 100 bài')); top.append(x, h); if(window.I8_KHOQ && !own) top.appendChild(btn('kh-ms', 'Missions', () => I8_KHOQ.open()));
   main.className = 'kh-main list'; main.textContent = ''; foot.textContent = ''; foot.hidden = false;
   const w = $c('div', 'kh-w'); main.appendChild(w); w.appendChild(climb(all));
   const tb = $c('div', 'kh-tabs'); [['R', 'Reading'], ['L', 'Listening']].forEach(([k, n]) => { const b = btn('kh-tab' + (k === sk ? ' on' : ''), null, () => home(k)); b.append(n + ' '); b.appendChild($c('i', null, count(e => e.id[0] === k) + '/50')); b.setAttribute('aria-pressed', k === sk); tb.appendChild(b); }); if(GK.length){ const b = btn('kh-tab' + (sk === 'G' ? ' on' : ''), null, () => home('G')); b.append('Games '); b.appendChild($c('i', null, gcount() + '/' + GX.length)); b.setAttribute('aria-pressed', sk === 'G'); tb.appendChild(b); } w.appendChild(tb);
-  if(sk === 'G') return games(w);
+  if(sk === 'G') return gk ? game(w, gk) : games(w);
   SETS.filter(s => (s[0] === 'P') === (sk === 'R')).forEach(s => { const I = IX.s[s], L = EX.filter(e => e.on === s), c = L.filter(e => done(e.id)).length, r = $c('section', 'kh-set' + (c === L.length ? ' ok' : '')); const hd = $c('div', 'kh-sh'); hd.appendChild($c('strong', null, I[0])); const sm = $c('span'); sm.append(I[1] + ' '); if(I[3]) sm.prepend('Part ' + I[3] + ' · '); hd.append(sm, stars(I[2])); r.appendChild(hd); const g = $c('div', 'kh-g'); L.forEach(e => g.appendChild(chip(e))); r.appendChild(g); w.appendChild(r); });
   const mi = $c('section', 'kh-set mi'), mh = $c('div', 'kh-sh'), ml = EX.filter(e => !e.on && e.id[0] === sk); mh.appendChild($c('strong', null, sk === 'R' ? 'Small skills' : 'Ear training')); mh.appendChild($c('span', null, ml.length + ' bài ngắn, mỗi bài một kỹ năng')); mi.appendChild(mh); const mg = $c('div', 'kh-g'); ml.forEach(e => mg.appendChild(chip(e))); mi.appendChild(mg); w.appendChild(mi);
   if(own) w.appendChild(teacher());
@@ -87,8 +92,16 @@ function home(sk){
 /* ba trò chơi: mỗi trò một khung tranh và các màn */
 const pic = k => BASE + 'img/play/' + k + '.webp';
 function games(w){
-  GK.forEach(k => { const L = GX.filter(e => e.id[0] === k), c = gcount(k), r = $c('section', 'kh-set gm' + (c === L.length ? ' ok' : '')), im = $c('img', 'gm-p'), b = $c('div', 'gm-b'), hd = $c('div', 'kh-sh'); im.src = pic(k); im.alt = ''; im.loading = 'lazy'; hd.append($c('strong', null, GM[k][0]), $c('span', null, GM[k][1])); b.append(hd, $c('p', 'gm-d', GM[k][2])); const g = $c('div', 'kh-g'); L.forEach(e => g.appendChild(gchip(e))); b.appendChild(g); r.append(im, b); w.appendChild(r); });
-  if(own) w.appendChild(teacher()); const n = gnext(), go = btn('kh-go', null, () => open(n.id)); go.append((gcount() >= GX.length ? 'Play again: ' : 'Next: ') + n.id + ' · ' + n.nm); foot.appendChild(go); main.scrollTop = 0;
+  const cur = S.f || '', mk = $c('div', 'gm-all'), bar = $c('div', 'gm-f'); w.append(bar, mk); if(own) w.appendChild(teacher());
+  const F = [['', 'All games']].concat(GS.map(g => [g[2], g[0]])), draw = f => { S.f = f; [...bar.children].forEach((b, i) => { b.classList.toggle('on', F[i][0] === f); b.setAttribute('aria-pressed', F[i][0] === f); }); mk.textContent = ''; GS.filter(g => !f || g[2] === f).forEach(g => { const s = $c('section', 'gm-s k-' + g[2]), h = $c('div', 'kh-sh'); h.append($c('strong', null, g[0]), $c('span', null, g[1])); const r = $c('div', 'gm-r'); s.append(h, r); [...g[3]].filter(k => GK.includes(k)).forEach(k => r.appendChild(gcard(k))); mk.appendChild(s); }); };
+  F.forEach(([k, n]) => bar.appendChild(btn('gm-fb', n, () => draw(k)))); draw(cur);
+  const n = gnext(), go = btn('kh-go', null, () => open(n.id)); go.append((gcount() >= GX.length ? 'Play again: ' : 'Next: ') + n.id + ' · ' + n.nm); foot.appendChild(go); main.scrollTop = 0;
+}
+function gcard(k){ const L = GX.filter(e => e.id[0] === k), c = gcount(k), b = btn('gm-c' + (c === L.length ? ' ok' : ''), null, () => home('@' + k)), t = $c('span', 'gm-t'), p = $c('span', 'gm-pr'); t.append($c('b', null, GM[k][0]), $c('small', null, GM[k][1])); L.forEach(e => p.appendChild($c('i', done(e.id) ? 'on' : null))); t.appendChild(p); b.append(pict(k, 'gm-i'), t); b.setAttribute('aria-label', GM[k][0] + ', ' + c + ' of ' + L.length + ' done'); return b; }
+/* một trò: tranh, cách chơi, các màn */
+function game(w, k){
+  const L = GX.filter(e => e.id[0] === k), c = gcount(k); const bk = btn('gm-bk', null, () => home('G')); bk.append(ic('back'), 'All games'); w.appendChild(bk); const r = $c('section', 'kh-set gm' + (c === L.length ? ' ok' : '')), b = $c('div', 'gm-b'), hd = $c('div', 'kh-sh'); hd.append($c('strong', null, GM[k][0]), $c('span', null, GM[k][1])); b.append(hd, $c('p', 'gm-d', GM[k][2])); const g = $c('div', 'kh-g'); L.forEach(e => g.appendChild(gchip(e))); b.appendChild(g); r.append(pict(k, 'gm-p'), b); w.appendChild(r);
+  const n = gnext(k), go = btn('kh-go', null, () => open(n.id)); go.append((c >= L.length ? 'Play again: ' : 'Next: ') + n.id + ' · ' + n.nm); foot.appendChild(go); main.scrollTop = 0;
 }
 function gchip(e){ const ok = done(e.id), b = btn('kh-c ' + e.id[0] + (ok ? ' ok' : '') + (perfect(e.id) ? ' pf' : ''), null, () => open(e.id)), p = P[e.id]; b.appendChild($c('b', null, e.id)); if(ok) b.appendChild(ic(perfect(e.id) ? 'flag' : 'ok')); b.appendChild($c('span', null, e.nm)); const i = $c('i', null, p && p.s ? '★'.repeat(p.s) + '☆'.repeat(3 - p.s) : p && p.t ? p.b + '/' + p.n : e.m + ' min'); if(p && p.s) i.className = 'kh-lvs'; b.appendChild(i); b.setAttribute('aria-label', e.id + ' ' + e.nm + (ok ? ', done' : '')); return b; }
 function chip(e){ const ok = done(e.id), b = btn('kh-c ' + e.id[0] + (ok ? ' ok' : '') + (perfect(e.id) ? ' pf' : ''), null, () => open(e.id)); const t = $c('b', null, e.id); b.appendChild(t); if(ok) b.appendChild(ic(perfect(e.id) ? 'flag' : 'ok')); b.appendChild($c('span', null, TYPE(e.y).replace(/^Part [\d, ]+: /, ''))); const p = P[e.id]; b.appendChild($c('i', null, p && p.t ? p.b + '/' + p.n : e.m + ' min')); b.setAttribute('aria-label', e.id + ' ' + e.nm + (ok ? ', done' : '')); return b; }
@@ -118,16 +131,22 @@ function lcs(a, b){ const m = a.length, n = b.length, d = Array.from({ length: m
 /* ---- một bài ---- */
 const CHO = { T: ['T', 'F', 'NG'] };
 function open(id){
-  if(!BY[id]) return; if(/^[DB]/.test(id)) return go3d(id); show(); stop(); clearInterval(tick); top.textContent = ''; main.className = 'kh-main'; main.textContent = ''; foot.textContent = ''; main.appendChild($c('p', 'kh-wait', 'Loading…'));
-  (BY[id].g ? gdata() : data()).then(() => { if(!ov.hidden) play(id); }, () => { main.textContent = ''; const p = $c('div', 'kh-wait'); p.appendChild($c('p', null, 'Could not load this exercise. Check your connection.')); p.appendChild(btn('kh-go', 'Try again', () => open(id))); main.appendChild(p); });
+  if(!BY[id]) return; if(/^[DBf]/.test(id)) return go3d(id); show(); stop(); clearInterval(tick); top.textContent = ''; main.className = 'kh-main'; main.textContent = ''; foot.textContent = ''; main.appendChild($c('p', 'kh-wait', 'Loading…'));
+  (isArc(BY[id]) ? adata() : BY[id].g ? gdata() : data()).then(() => { if(!ov.hidden) play(id); }, () => { main.textContent = ''; const p = $c('div', 'kh-wait'); p.appendChild($c('p', null, 'Could not load this exercise. Check your connection.')); p.appendChild(btn('kh-go', 'Try again', () => open(id))); main.appendChild(p); });
 }
-const actName = e => e.g || e.y === 'phone' ? 'Điện thoại ồn ào' : '100 bài · ' + (e.id[0] === 'R' ? 'Reading' : 'Listening');
+const actName = e => BY[e.id] && BY[e.id].g ? GM[e.id[0]][1] : '100 bài · ' + (e.id[0] === 'R' ? 'Reading' : 'Listening');
+function playArc(id){
+  const e = D.by[id]; S = { e: e, v: [], n: 1, t0: Date.now(), row: [], st: [], arc: 1 }; emit('i8:kho-ex', { id: id }); try{ I8_ACT.practice('kho' + SK(id), GM[id[0]][1]); }catch(x){}
+  top.textContent = ''; const bk = btn('kh-x', null, () => home('@' + id[0])); bk.appendChild(ic('back')); bk.setAttribute('aria-label', 'All levels'); const h = $c('div', 'kh-ti'); h.append($c('strong', null, GM[id[0]][0]), $c('span', null, e.nm)); const x = btn('kh-x', null, close); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Close'); top.append(bk, $c('b', 'kh-code a-' + GSK(id[0]), id), h, x);
+  delete main.dataset.side; const b = P[id]; S.pk = I8_ARC.mount(main, foot, e, { base: BASE, own: own, best: b && b.t ? b : null, report: (got, tot, z, f) => { const ok = got / tot >= PASS; if(own || !z.slow){ if(z.slow || !ok) report(id, got, tot, { s: 0, first: true }, f); return () => {}; } return report(id, got, tot, { s: z.s, first: true }, f); }, next: () => { const n = nextAfter(id); return n && n.id !== id ? n : null; }, open: open }); S.arc1 = 1;
+}
 function play(id){
+  if(isArc(BY[id])) return playArc(id);
   const e = D.by[id], L = track(e), R = e.on && D.P[e.on], y = e.y, dr = lsGet(DK(id));
   S = { e: e, v: dr && dr.v && dr.v.length === e.i.length ? dr.v : e.i.map(() => null), n: 0, t0: Date.now(), row: [], st: e.i.map(() => 0), tr: null }; emit('i8:kho-ex', { id: id });
   try{ I8_ACT.practice('kho' + SK(id), actName(e)); }catch(x){}
   /* thanh trên */
-  top.textContent = ''; const bk = btn('kh-x', null, () => home(tabOf(id))); bk.appendChild(ic('back')); bk.setAttribute('aria-label', 'All exercises'); const h = $c('div', 'kh-ti'); const s1 = $c('strong'); s1.append(TYPE(y)); h.appendChild(s1); h.appendChild($c('span', null, e.nm)); top.append(bk, $c('b', 'kh-code ' + id[0], id), h);
+  top.textContent = ''; const bk = btn('kh-x', null, () => home(BY[id].g ? '@' + id[0] : tabOf(id))); bk.appendChild(ic('back')); bk.setAttribute('aria-label', 'All exercises'); const h = $c('div', 'kh-ti'); const s1 = $c('strong'); s1.append(TYPE(y)); h.appendChild(s1); h.appendChild($c('span', null, e.nm)); top.append(bk, $c('b', 'kh-code ' + id[0], id), h);
   if(e.timer){ const tm = $c('span', 'kh-tm', mmss(e.timer)); top.appendChild(tm); tick = setInterval(() => { if(!S || S.e !== e || S.n) { clearInterval(tick); return; } const l = e.timer - (Date.now() - S.t0) / 1000; tm.textContent = l > 0 ? mmss(l) : 'Time is up'; tm.classList.toggle('late', l <= 0); if(l <= 0) clearInterval(tick); }, 500); }
   const x = btn('kh-x', null, close); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Close'); top.appendChild(x);
   /* thân */
@@ -251,21 +270,22 @@ let repAt = 0;
 function report(id, got, tot, x, f){
   const e = BY[id]; if(!e) return () => {}; repAt = Date.now(); x = x || {}; const ok = got / tot >= PASS, p = P[id] || (P[id] = { b: 0, n: tot, f: got, t: 0, ok: 0, d: day() }), first = x.first !== false; if(first){ p.t++; if(p.t === 1){ p.f = got; p.d = day(); } } p.n = tot; p.b = Math.max(p.b, got); if(ok && !p.ok){ p.ok = 1; p.o = day(); } if(x.s && ok) p.s = Math.max(p.s || 0, x.s); save();
   const on = ev => f && f(ev.detail); window.addEventListener('i8:award', on); const off = () => window.removeEventListener('i8:award', on); setTimeout(off, 9000);
-  if(!own){ emit('i8:sysact', { k: 'kho', id: id, y: e.y, on: '', n: tot, ok: got, pass: ok, first: first && x.all1 !== false, t: p.t, all: got === tot, s: x.s || 0 }); if(ok) emit('i8:sysact', { k: 'practice', t: 'l', n: Math.max(5, tot), ok: tot >= 5 ? got : 5 }); }
-  try{ if(ok) I8_ACT.done('khol', GM[id[0]][1]); }catch(z){} emit('i8:kho', { id: id, ok: ok, n: count() }); return off;
+  if(!own){ emit('i8:sysact', { k: 'kho', id: id, y: e.y, on: '', n: tot, ok: got, pass: ok, first: first && x.all1 !== false, t: p.t, all: got === tot, s: x.s || 0 }); if(ok) emit('i8:sysact', { k: 'practice', t: SK(id), n: Math.max(5, tot), ok: tot >= 5 ? got : 5 }); }
+  try{ if(ok) I8_ACT.done('kho' + SK(id), GM[id[0]][1]); }catch(z){} emit('i8:kho', { id: id, ok: ok, n: count() }); return off;
 }
 
 /* ---- thẻ ở trang Practice ---- */
 let cardEl = null, gameEl = null;
-/* hàng tranh ba trò chơi: bấm là vào màn kế tiếp */
-function tiles(hide){
-  if(!GK.length || !cardEl) return; if(!gameEl){ gameEl = $c('section', 'kho-games'); gameEl.setAttribute('data-ugc', '1'); cardEl.after(gameEl); } gameEl.hidden = hide; if(hide) return; const key = GK.map(k => gcount(k)).join() + own; if(gameEl.dataset.k === key) return; gameEl.dataset.k = key; gameEl.textContent = '';
-  GK.forEach(k => { const n = gnext(k), L = GX.filter(e => e.id[0] === k), b = btn('kg', null, () => gcount(k) >= L.length ? home('G') : open(n.id)), im = $c('img'), t = $c('span', 'kg-t'); im.src = pic(k); im.alt = ''; im.loading = 'lazy'; t.append($c('b', null, GM[k][0]), $c('span', null, GM[k][1])); const c = $c('i', null, gcount(k) + '/' + L.length); b.append(im, t, c); b.setAttribute('aria-label', GM[k][0] + ', ' + gcount(k) + ' of ' + L.length + ' done'); gameEl.appendChild(b); });
+/* hàng trò chơi ở trang Practice: trò của kỹ năng đang xem đứng trước, cuối hàng là nút xem hết */
+function tiles(hide, sk){
+  if(!GK.length || !cardEl) return; if(!gameEl){ gameEl = $c('section', 'kho-games'); gameEl.setAttribute('data-ugc', '1'); cardEl.after(gameEl); } gameEl.hidden = hide; if(hide) return; const key = GK.map(k => gcount(k)).join() + own + sk; if(gameEl.dataset.k === key) return; gameEl.dataset.k = key; gameEl.textContent = '';
+  const PICK = { R: 'FPQXEDK', L: 'DNWTBOV', W: 'fpcSHG' }[sk] || GK.join(''), h = $c('div', 'kg-h'); h.append($c('h3', null, 'Games'), btn('kg-all', 'See all ' + GK.length + ' games', () => home('G'))); gameEl.appendChild(h); const r = $c('div', 'kg-r'); gameEl.appendChild(r);
+  [...PICK].filter(k => GK.includes(k)).slice(0, 6).forEach(k => { const n = gnext(k), L = GX.filter(e => e.id[0] === k), b = btn('kg', null, () => gcount(k) >= L.length ? home('@' + k) : open(n.id)), t = $c('span', 'kg-t'); t.append($c('b', null, GM[k][0]), $c('span', null, GM[k][1])); const c = $c('i', null, gcount(k) + '/' + L.length); b.append(pict(k, 'kg-p'), t, c); b.setAttribute('aria-label', GM[k][0] + ', ' + gcount(k) + ' of ' + L.length + ' done'); r.appendChild(b); });
 }
 function card(){
   const host = document.getElementById('practiceHost'); if(!host || !host.parentNode) return; const R = document.getElementById('practiceHostL'), sk = R && !R.hidden ? 'L' : 'R', wr = host.hidden && (!R || R.hidden), playing = !!(host.querySelector('.pr-back') || (R && R.querySelector('.pr-back')));
   if(!cardEl){ cardEl = $c('section', 'kho-card'); cardEl.setAttribute('data-ugc', '1'); host.parentNode.insertBefore(cardEl, host); }
-  cardEl.hidden = wr || playing; tiles(cardEl.hidden); if(cardEl.hidden) return; const n = count(), c = count(e => e.id[0] === sk), nx = next(sk), key = [n, c, sk, nx.id, own].join(); if(cardEl.dataset.k === key) return; cardEl.dataset.k = key; cardEl.textContent = '';
+  const pw = wr && (() => { const h = document.getElementById('practiceHostW'); return !!h && !h.hidden && !h.querySelector('.pr-back'); })(); cardEl.hidden = wr || playing; tiles(playing || wr && !pw, wr ? 'W' : sk); if(cardEl.hidden) return; const n = count(), c = count(e => e.id[0] === sk), nx = next(sk), key = [n, c, sk, nx.id, own].join(); if(cardEl.dataset.k === key) return; cardEl.dataset.k = key; cardEl.textContent = '';
   const g = $c('div', 'kc-t'); g.appendChild($c('h3', null, 'Climb to 100')); const camp = IX.camp.find(z => n < z[0]); g.appendChild($c('p', null, (sk === 'R' ? 'Reading ' : 'Listening ') + c + '/50' + (camp ? ' · next camp at ' + camp[0] + ': +' + camp[1] + ' XP' : ' · you reached the top!'))); const b = $c('div', 'kh-bar mini'), f = $c('i'); f.style.width = cx(n) + '%'; b.appendChild(f); IX.camp.forEach(z => { const m = $c('span', n >= z[0] ? 'on' : null); m.style.left = cx(z[0]) + '%'; b.appendChild(m); }); g.appendChild(b); cardEl.appendChild(g);
   const a = $c('div', 'kc-a'), go = btn('kc-go', null, () => open(nx.id)); go.append($c('b', null, (P[nx.id] || n ? 'Next' : 'Start') + ': ' + nx.id), $c('span', null, TYPE(nx.y).replace(/^Part [\d, ]+: /, '') + ' · ' + nx.m + ' min')); const ln = $c('div', 'kc-ln'); ln.appendChild(btn('kc-all', 'See all 100', () => home(sk))); if(window.I8_KHOQ) ln.appendChild(btn('kc-all', own ? 'Class progress' : 'Missions', () => I8_KHOQ.open())); a.append(go, ln); cardEl.appendChild(a);
 }
@@ -274,6 +294,6 @@ function boot(){
   document.addEventListener('i8-prac-tab', () => setTimeout(card, 0)); window.addEventListener('i8:xp', card);
   if(window.CLS_AUTH) window.CLS_AUTH.then(a => { if(!a) return; db = a.db || null; me = a.myId || ''; own = !!a.isOwner; const old = P; P = lsGet(KEY()) || {}; mergeP(old); card(); if(!db || !me || own) return; Promise.resolve(db.collection('books/' + me + '/act').doc('kho').get()).then(s => { const x = s && s.data && s.data(); if(x && x.p) mergeP(x.p); lsSet(KEY(), P); card(); if(Object.keys(P).length && !(x && x.p)) push(); emit('i8:kho', { n: count() }); }, () => {}); });
 }
-window.I8_KHO = { open: open, list: home, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => Date.now() - repAt < 9000 || !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), games: GX, gcount: gcount, gnext: gnext, report: report, gm: GM, ex: EX, ix: IX, progress: () => P };
+window.I8_KHO = { open: open, list: home, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => Date.now() - repAt < 9000 || !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), games: GX, gcount: gcount, gnext: gnext, report: report, art: pict, gs: GS, me: () => me, gm: GM, ex: EX, ix: IX, progress: () => P };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

@@ -1,0 +1,49 @@
+# Đáp lại cho hợp: =id.. ; phim:câu | đáp đúng / sai / sai | vì sao   (đáp đúng trùng câu kế tiếp trong phim thì trò sẽ phát luôn câu đó)
+=J01|At the Doctor's|Ở phòng khám|1|Nghe xem câu đó **hỏi gì**: thời gian, đồ vật hay lời xin phép.
+D13:15|On Monday, I think. Or was it Sunday night? / Yes, it started. / In the library.|“When” hỏi thời gian.
+D13:7|I'm afraid it was. / I'm fine, thank you. / Yes, I was there.|“Was that you?” đang hỏi tiếng ồn có phải của bạn không.
+D13:21|Beans. / At seven o'clock. / With my sister.|“What” hỏi món gì.
+D13:32|Fruit, rice, fish, anything you like. Just cut down on the beans. / You shouldn't eat so late. / Yes, you should.|Hỏi “what should I eat” thì cần tên món.
+D13:40|Go on, then. Just a few. / I like you too. / Yes, I would be.|Lời mời thì nhận hoặc từ chối.
+D13:30|You're perfectly fine. But your stomach is working overtime. / Yes, I mean it. / No, you're beans.|Người ta lo, cần được trấn an.
+D13:9|Everyone heard it! A little boy thought there was a bear. / No, I didn't hear you. / It's here.|“Did anyone…” hỏi có ai nghe thấy không.
+=J02|Job Interview|Buổi phỏng vấn lạ|1|Câu hỏi “Do you…?” không bắt buộc trả lời bằng Yes, I do.
+D14:21|No, a very soft one. I usually whisper. / Yes, I'm loud voice. / It's on the radio.|Trả lời thẳng rồi thêm một chi tiết.
+D14:17|I work with teenagers at the weekend. So, yes. / Yes, I'm waiting. / No, it isn't raining.|“Can you stay calm” hỏi khả năng.
+D14:40|Of course. Take a whole bag. / Yes, you took it. / It's a good film.|“Could I…” là xin phép.
+D14:30|Every single day. With butter. / Yes, I'm free. / Only on the wall.|“Every day?” là hỏi lại cho chắc.
+D14:3|Well, I've always loved peace and quiet. / Yes, I want. / Tomorrow at nine.|“Why” cần một lý do.
+D14:32|Oh, he's fine. He runs much faster now. / He is a person. / It happens every day.|“What happened to…” là hỏi chuyện gì đã xảy ra với ai.
+D14:27|I like travelling. But not with something that could eat me. / I feel cold. / By bus, I think.|“How do you feel about…” là hỏi ý kiến.
+=J03|Under Pressure|Bếp đang gấp|2|Khi vội, người ta nói rất ngắn. Đáp cũng phải ngắn.
+D15:10|Taste the soup. Then tell me what it needs. / You did it first. / Yes, you should.|Hỏi việc cần làm đầu tiên.
+D15:25|Tomatoes, mint, lime, and a lot of hope. / No, I don't need. / At the market.|“What do you need?” cần tên thứ em cần.
+D15:31|Only joking! It's ready. It looks beautiful. / Yes, I dare. / Touch it, please.|“Don't you dare” là lời cấm, giọng rất gắt.
+D15:15|Not the whole jar. There's a spoonful left. / Yes, I like jars. / It's in the fridge.|Người kia đang sốc; đáp để giải thích.
+D15:37|She said, could she have the recipe? / She said me something. / She is sitting.|“What did she say?” cần thuật lại lời nói.
+D15:40|Go. You've earned it. / Your home is big. / Yes, you went.|“Can I go home now?” là xin về.
+D15:4|Vera Stone. The toughest food critic in the country. / I'm here already. / Since seven.|“Who” hỏi người.
+=J04|Around the Fire|Đêm cắm trại|2|Để ý giọng: đùa, sợ hay bực?
+D16:7|Yes, please. I like mine really burnt. / Yes, I do want. / It's another one.|Lời mời: Yes, please hoặc No, thanks.
+D16:17|You can't look up ghosts on a camping website. / Yes, I'm a ghost. / They checked me.|Cô ấy hỏi nửa đùa nửa sợ.
+D16:1|It is beautiful. I'll give you that. / Yes, it isn't. / No, I'm amazing.|“Isn't this amazing?” là mong người kia đồng ý.
+D16:27|Me? You're the one with the stick! / Yes, it's my ideas. / I'm looking at you.|Bị giao việc nguy hiểm thì đùn lại.
+D16:32|Just go! / Three o'clock. / After dinner.|Tình huống gấp, không ai giải thích dài.
+D16:37|Look, it's sorry. It's looking at its feet. / You're welcome. / Yes, I'm terrible.|Câu này nói với con vịt, giọng đã nhẹ nhõm.
+D16:9|What was what? I didn't hear anything. / It was nice. / That's mine.|“What was that?” là giật mình vì tiếng động.
+=J05|Polite Complaints|Phàn nàn lịch sự|3|“I'm afraid not” nghĩa là **không**, nói cho lịch sự.
+D18:1|I'm afraid not. I'm in Room three one three. / Yes, everything is. / I'm afraid of it.|I'm afraid not = tiếc là không ổn.
+D18:19|Well, yes. The shower only has hot water. / Yes, there isn't. / Anything is fine.|Được hỏi còn gì nữa không, đây là lúc nói vấn đề tiếp theo.
+D18:23|Quite good, actually. But that's not the point. / It was tea. / Yes, I had it.|“How was…” hỏi thấy thế nào.
+D18:36|It has two beds and a very quiet bath. / Yes, it does have. / The water is wet.|Hỏi có hay không, trả lời kèm chi tiết.
+D18:38|For you, madam, nothing at all. / Extra big. / It's on the third floor.|“How much extra” hỏi phải trả thêm bao nhiêu.
+D18:34|Let me see. We do have the Royal Suite. / Yes, it changes. / I like your room.|Khách yêu cầu gián tiếp, nhân viên đi tìm cách.
+D18:10|It folds down. There's a little silver handle. / It's OK, don't be sorry. / Yes, I'm the wall.|“I'm sorry?” lên giọng là: anh nói gì cơ?
+=J06|Quick Wits|Phản ứng nhanh|3|Có câu trong này nói mỉa. Nghe giọng, đừng chỉ nghe chữ.
+D17:8|I didn't touch it on purpose. I floated into it. / I touch it every day, thanks. / It touched.|Bị nghi thì chối khéo.
+D17:16|Some of it is in my noodles. And the noodles are in the air. / It means mostly. / Yes, I'm mean.|Người kia muốn nghe giải thích rõ hơn.
+D17:39|Yes, Finn. But you're eating it in the bathroom. / Lunch is a meal. / No, you finished me.|Đồng ý nhưng có điều kiện.
+D19:14|I made it up. You told me to! / I got it for free. / There, on the left.|“Where did you get that?” là hỏi nghe tin đó ở đâu ra.
+D19:23|Only at night. In the morning, we expect some sun. / Yes, tomorrow is Tuesday. / It was dark yesterday.|Đáp hài hước nhưng đúng câu hỏi.
+D20:20|That depends. How big is the secret? / Yes, I can keep it in my bag. / It's on the table.|Chưa hứa vội mà hỏi lại.
+D20:17|Peppermint? No. No, they don't. / Shadows are black. / I usually smell nice.|Câu hỏi nửa đùa nhưng rất có lý.

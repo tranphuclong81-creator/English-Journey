@@ -30,6 +30,7 @@
   var focus = {
     state: function(){ return window.I8_FOCUS ? I8_FOCUS.state() : { running: false, left: 0, min: 25 }; },
     start: function(m){ if(window.I8_FOCUS) I8_FOCUS.start(m); }, pause: function(){ if(window.I8_FOCUS) I8_FOCUS.pause(); },
+    clock: function(){ return window.I8_FOCUS && I8_FOCUS.clock ? I8_FOCUS.clock() : null; }, days: function(){ return window.I8_FOCUS ? I8_FOCUS.days() : {}; }, rules: window.I8_FOCUS && I8_FOCUS.rules || [],
     week: function(){ var s = 0, dm = window.I8_FOCUS ? I8_FOCUS.days() : {}, d = new Date(monday(new Date()) + 'T12:00:00'); for(var i = 0; i < 7; i++){ s += +dm[d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())] || 0; d.setDate(d.getDate() + 1); } return s; }
   };
   var inst = null, busy = false, O = null, own = false;
