@@ -22,3 +22,21 @@ if os.path.exists('/tmp/cafe/out/base.mp3'): shutil.copy('/tmp/cafe/out/base.mp3
 O={'G':G,'MIA':{k:list(t) for k,t in MIA.items()},'CHEF':{k:list(t) for k,t in CHEF.items()},'BAR':BAR,'BAROK':BAROK,'ITEM':ITEM,'FOOD':FOOD,'NUM':NUM,'VIN':VIN,'m':m.get('base',{})}
 open(R+'js/cafe-talk.js','w',encoding='utf8').write('/* Lời thoại Nhà hàng (dựng từ lab/cafe/talk.py bằng build.py, không sửa tay). Mỗi khách một chuyện; m là mốc giờ từng câu trong audio/cafe/<khách>.mp3. */\nwindow.C3D_CAFET='+json.dumps(O,ensure_ascii=False,separators=(',',':'))+';\n')
 print('khách',len(G),'có tiếng',[q['id'] for q in D if q['id'] in m],os.path.getsize(R+'js/cafe-talk.js')//1024,'KB')
+# ---- bếp ----
+from cook import C as CK,W as CW,END as CE
+Z=[]
+for q in CK:
+    B=[]
+    for x in q['beats']:
+        o={k:x[k] for k in ('k','go','need','key','do')}; o['say']=[list(s) for s in x['say']]; o['ok']=[L(l) for l in x['ok']]
+        if x['ask']: o['ask']=L(x['ask'])
+        if x['soft']: o['soft']=x['soft']
+        if x['half']: o['half']=[{'p':a,'l':L(l)} for a,l in x['half']]
+        if x['no']: o['no']=[{'p':n[0],'l':L(n[1]),'tip':n[2] if len(n)>2 else ''} for n in x['no']]
+        if x['info']: o['info']=x['info']
+        B.append(o)
+    a='ck_'+q['id']; Z.append({'id':q['id'],'name':q['name'],'vi':q['vi'],'tb':q['tb'],'intro':q['intro'],'beats':B,'words':q['words'],'m':m.get(a,{})})
+    if os.path.exists(f'/tmp/cafe/out/{a}.mp3') and a in m: shutil.copy(f'/tmp/cafe/out/{a}.mp3',R+'audio/cafe/')
+if os.path.exists('/tmp/cafe/out/ckw.mp3'): shutil.copy('/tmp/cafe/out/ckw.mp3',R+'audio/cafe/')
+open(R+'js/cook-talk.js','w',encoding='utf8').write('/* Lời thoại trong bếp (dựng từ lab/cafe/cook.py bằng build.py, không sửa tay). do: việc tay làm sau khi nói xong. */\nwindow.C3D_COOKT='+json.dumps({'C':Z,'W':CW,'END':{k:list(v) for k,v in CE.items()},'m':m.get('ckw',{})},ensure_ascii=False,separators=(',',':'))+';\n')
+print('món',len(Z),'có tiếng',[q['id'] for q in CK if 'ck_'+q['id'] in m],os.path.getsize(R+'js/cook-talk.js')//1024,'KB')
