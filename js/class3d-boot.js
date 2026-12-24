@@ -68,7 +68,7 @@
   var DL = null; if(window.claude && claude.use) try{ Promise.resolve(claude.use('downloads')).then(function(d){ DL = d || null; }, function(){}); }catch(e){}
   function playKit(){
     if(!window.I8_KHO || !I8_KHO.report) return null;
-    return { get save(){ return window.claude && claude.use ? DL && DL.save ? function(b, n){ return DL.save({ filename: n, data: b }); } : null : undefined; }, owner: own, report: I8_KHO.report, done: I8_KHO.done, go: function(k){ var n = I8_KHO.gnext(k), L = I8_KHO.games.filter(function(e){ return e.id[0] === k; }); if(!n || I8_KHO.gcount(k) >= L.length) I8_KHO.list('G'); else I8_KHO.open(n.id); }, prog: function(id){ return I8_KHO.progress()[id] || null; },
+    return { films: window.I8_PHIM && I8_PHIM.ok ? I8_PHIM : null, get save(){ return window.claude && claude.use ? DL && DL.save ? function(b, n){ return DL.save({ filename: n, data: b }); } : null : undefined; }, owner: own, report: I8_KHO.report, done: I8_KHO.done, go: function(k){ var n = I8_KHO.gnext(k), L = I8_KHO.games.filter(function(e){ return e.id[0] === k; }); if(!n || I8_KHO.gcount(k) >= L.length) I8_KHO.list('G'); else I8_KHO.open(n.id); }, prog: function(id){ return I8_KHO.progress()[id] || null; },
       next: function(id){ var L = I8_KHO.games.filter(function(e){ return !id || e.id[0] === id[0]; }), i = L.findIndex(function(e){ return e.id === id; }), M = L.slice(i + 1).concat(L.slice(0, Math.max(0, i))); var n = M.filter(function(e){ return !I8_KHO.done(e.id); })[0]; return n ? n.id : ''; },
       data: function(){ return window.I8_PLAY_DATA ? Promise.resolve(window.I8_PLAY_DATA) : load(base + 'play-data.js').then(function(){ return window.I8_PLAY_DATA; }); } };
   }

@@ -1596,7 +1596,7 @@ async function goRoom(n,tx){if(gz())n={1:15,4:5,8:5,9:5,11:5,12:5,13:5}[n]||n;el
 {const G=(A.world?[5]:[0,4,3,2,1]).map(n=>{const b=btn('',()=>{shut('bMore','more');goRoom(n)},'go');b.append(el('span','',n?ROOM[n].n:'Về phòng học'));$('more').prepend(b);return[n,b]}),o=$('bMore').onclick;$('bMore').onclick=()=>{G.forEach(([n,b])=>b.hidden=n===rm);o()}}
 $('bShop').onclick=()=>rm===2?shop():goRoom(2);$('bHub').onclick=()=>goRoom(5);
 /* mở thẳng một màn trò chơi (từ trang Luyện tập hoặc bảng nhiệm vụ): vào đúng phòng rồi chạy màn đó */
-async function play(id,back){const n={D:3,B:3,f:3,s:3}[id[0]],b=id[0]==='B',r0=rm;if(!ROOM[n])return;for(let i=0;i<200&&(!ready||moving);i++)await new Promise(r=>setTimeout(r,60));if(rm!==n)await goRoom(n,b?'Đang dựng căn phòng…':'');/* xếp phòng mở từ lớp thì xong lại về lớp */if(rm===n&&FD&&FD.open)FD.open(id,back||(b&&r0!==n?()=>goRoom(r0):null));else if(back)back()}
+async function play(id,back){const n={D:3,B:3,f:3,s:3,'@':3}[id[0]],b=id[0]==='B',r0=rm;if(!ROOM[n])return;for(let i=0;i<200&&(!ready||moving);i++)await new Promise(r=>setTimeout(r,60));if(rm!==n)await goRoom(n,b?'Đang dựng căn phòng…':'');/* xếp phòng mở từ lớp thì xong lại về lớp */if(rm===n&&FD&&FD.open)FD.open(id,back||(b&&r0!==n?()=>goRoom(r0):null));else if(back)back()}
 
 /* ================= Võ đài PK: nút chỉ hiện khi trang ngoài bật (A.pk). Mã nặng chỉ tải lúc bấm ================= */
 function drop5(n){const f=RMOD[n];if(!f)return;delete RMOD[n];root.querySelectorAll('.fm'+n).forEach(b=>b.remove());if(f.hide)f.hide();if(f.dispose)f.dispose();S.remove(f.group);f.group.traverse(m=>{if(m.isMesh)m.geometry.dispose()});if(FD===f)FD=null}

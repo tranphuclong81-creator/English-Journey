@@ -50,6 +50,6 @@ R("[['Phim dài',FID],['Phim ngắn',OLD]]","[['Phim 2 phút',F2],['Phim dài',F
 R("  /* cửa về lớp */","  studioCorner(D,B,L);\n  /* cửa về lớp */")
 R("function hall(D,B,L){",P['corner']+"\nfunction hall(D,B,L){")
 R("back1=done||null;return openFilm(id)}","if(id[0]==='f'||id==='studio'){back1=done||null;return openStudio(id==='studio'?'':id)}back1=done||null;return openFilm(id)}")
-R("menu:[['Danh sách phim',list]]","menu:[['Danh sách phim',list],['Xưởng phim của em',()=>openStudio()]]")
+R("menu:[['Danh sách phim',list],","menu:[['Danh sách phim',list],['Xưởng phim của em',()=>openStudio()],")
 R("dbg:{get show(){return show},","dbg:{openStudio,stCast,stWrite,stRec,stShow,stHome,stEnd,stTape,stFile,takeFile,tape,get SF(){return SF},set SF(v){SF=v},get cur1(){return cur1},get VL(){return VL},get show(){return show},")
 open(f,'w',encoding='utf8').write(s);print('film5 ok',len(s))

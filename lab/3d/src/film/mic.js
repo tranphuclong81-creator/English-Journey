@@ -1,4 +1,4 @@
-/* ================= Thu giọng em: chỉ mở micro lúc em bấm Thu, xong câu là tắt. Bản thu nằm trong máy em, không gửi đi đâu ================= */
+/* ================= Thu giọng em: chỉ mở micro lúc em bấm Thu, xong câu là tắt. Bản thu nằm trong máy em, chỉ gửi cho Thầy khi em bấm Gửi (boxui.js) ================= */
 const SR0=24000,micSess=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
 /* vì sao chưa thu được: page trang này không được phép, deny em chưa cho phép, none không có micro, busy app khác đang dùng, old trình duyệt cũ */
 function micWhy(e){const n=e&&e.name||'';if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return'old';let ok=true;try{const p=document.permissionsPolicy||document.featurePolicy;if(p&&p.allowsFeature)ok=p.allowsFeature('microphone')}catch(x){}if(!ok)return'page';return n==='NotAllowedError'||n==='SecurityError'?'deny':n==='NotFoundError'||n==='OverconstrainedError'?'none':n==='NotReadableError'||n==='AbortError'?'busy':'err'}
@@ -26,7 +26,7 @@ function cleanTake(x,sr,ref){const k=sr/SR0,n=Math.floor(x.length/k),y=new Float
   for(let i=0;i<=b-a;i++){const tg=e[a+i]>th*.75||e[a+i+1]>th||i&&e[a+i-1]>th?1:.22;for(let j=0;j<F0;j++){gt+=(tg-gt)*.004;const o=i*F0+j;let v=Math.tanh(z[o]*g*gt*1.05)/1.05;if(o<190)v*=o/190;if(o>N1-1200)v*=(N1-o)/1200;out[o]=Math.max(-1,Math.min(1,v))*32767}}
   const F1=1200;for(let i=0;i<N1;i+=F1){let s=0,c=0;for(let j=i;j<Math.min(N1,i+F1);j++){s+=out[j]*out[j];c++}ez.push(Math.sqrt(s/c))}const q=[...ez].sort((p,r)=>p-r)[Math.floor(ez.length*.92)]||1;return{pcm:out,d:N1/SR0,e:ez.map(v=>Math.round(clamp(Math.pow(v/q,.8),0,1)*9)).join(''),vo:+vo.toFixed(2),at:Date.now()}}
 /* ---- cất bản thu trong máy để em quay lại làm tiếp ---- */
-const TK={m:{},db:undefined},tkKey=(f,w,i)=>(A.me&&A.me.id||'x')+'|'+f+'|'+w+'|'+i;
+/* VS: đang xem một phim đã gửi {u, key, n, f, lk, own} */let VS=null;const TK={m:{},db:undefined},tkKey=(f,w,i)=>(VS?'@'+VS.u+'/'+VS.key:A.me&&A.me.id||'x')+'|'+f+'|'+w+'|'+i;
 function tkDb(){if(TK.db===undefined)TK.db=new Promise((ok,no)=>{let r;try{r=indexedDB.open('c3d-dub',1)}catch(e){return no(e)}r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'));setTimeout(()=>no(new Error('slow')),2500)}).catch(()=>null);return TK.db}
 async function tkPut(k,v){TK.m[k]=v;try{const d=await tkDb();if(d)d.transaction('t','readwrite').objectStore('t').put({pcm:v.pcm,d:v.d,e:v.e,vo:v.vo,at:v.at},k)}catch(e){}}
 async function tkLoad(f,w,L){try{const d=await tkDb();if(!d)return;await Promise.all(L.map(l=>{const k=tkKey(f,w,l.i);return TK.m[k]||new Promise(ok=>{const r=d.transaction('t').objectStore('t').get(k);r.onsuccess=()=>{if(r.result&&r.result.pcm)TK.m[k]=r.result;ok()};r.onerror=()=>ok()})}))}catch(e){}}

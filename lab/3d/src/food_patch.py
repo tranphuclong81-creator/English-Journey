@@ -150,7 +150,7 @@ open('/home/claude/english-journey/js/class3d-shop.js','w',encoding='utf8').writ
 
 FS='/tmp/film/src/'
 fh="/* ---------- Rạp phim của phòng học 3D: 6 phim hoạt hình để lồng tiếng, 6 căn phòng để nghe rồi xếp đồ (tệp dựng tự động) ---------- */\nwindow.C3D_FILM=K=>{const{T,S,Build,Cut,MT,M0,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,A,PI,TAU,CO,SI,clamp,wrap}=K;const M=(k,f)=>M0('P:'+k,f),lath=(k,p,n=32)=>M('la'+k,()=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),n));\n"
-open('/home/claude/english-journey/js/class3d-film.js','w',encoding='utf8').write(fh+''.join(open(FS+f,encoding='utf8').read()+'\n' for f in ['setkit.js','filmsets.js','filmsets2.js','actkit.js','useset.js','doll.js','filmshow.js','films.js','act2.js','films2.js','rooms.js','roomcore.js','mic.js','tape.js','filmui.js','roomui.js','filmroom.js'])+"};\n")
+open('/home/claude/english-journey/js/class3d-film.js','w',encoding='utf8').write(fh+''.join(open(FS+f,encoding='utf8').read()+'\n' for f in ['setkit.js','filmsets.js','filmsets2.js','actkit.js','useset.js','doll.js','filmshow.js','films.js','act2.js','films2.js','rooms.js','roomcore.js','mic.js','tape.js','filmui.js','boxui.js','roomui.js','filmroom.js'])+"};\n")
 
 PS='/tmp/pk/src/'
 ph="/* ---------- Võ đài PK của phòng học 3D: cổng đá, hư không, võ đài nổi, hai bạn đấu từ vựng (tệp dựng tự động) ---------- */\nwindow.C3D_PK=K=>{const{T,S,Build,Cut,MT,M0,rb,box,cyl,cap,sph,tor,cone,matP,matS,matG,canvasTex,X,ZF,ZB,ZC,ZL,HT,el,$,A,PI,TAU,CO,SI,clamp,wrap}=K;const M=(k,f)=>M0('K:'+k,f),lath=(k,p,n=32)=>M('la'+k,()=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),n));\n"

@@ -22,7 +22,7 @@
   document.body.appendChild(toast);
   var baseTitle = document.title;
 
-  function all(){ var out = []; Object.keys(lists).forEach(function(k){ if((k === 'teacher') !== isOwner) return; out = out.concat(lists[k]); }); out.sort(function(a, b){ return a.when < b.when ? 1 : -1; }); return out; }
+  function all(){ var out = []; Object.keys(lists).forEach(function(k){ if((k.indexOf('teacher') === 0) !== isOwner) return; out = out.concat(lists[k]); }); out.sort(function(a, b){ return a.when < b.when ? 1 : -1; }); return out; }
   function isNew(it){ return it.seen !== it.stamp && local[it.key] !== it.stamp; }
   function unseen(){ return all().filter(isNew); }
 
@@ -40,6 +40,7 @@
   function findTarget(key){ return document.querySelector('[data-fbk="' + key + '"]'); }
   function go(it){
     closePanel(); hideToast();
+    if(it.run){ markSeen(it); it.run(); return; } /* mục tự mở nơi của nó (phim học sinh gửi, js/film-box.js) */
     var h = it.hash || ('#week-' + it.week);
     if(location.hash !== h) location.hash = h;
     if(it.prep) try{ it.prep(); }catch(e){}
@@ -93,7 +94,7 @@
     toast.textContent = '';
     var ic = el('span', 'fb-tic', isOwner ? '📥' : '🎉'); toast.appendChild(ic);
     var t = el('div', 'fb-tt');
-    t.appendChild(el('b', null, isOwner ? (news.length > 1 ? 'Có ' + news.length + ' bài mới nộp!' : 'Có bài mới nộp!') : (news.length > 1 ? 'Thầy đã chữa ' + news.length + ' bài của em!' : 'Thầy đã chữa bài của em!')));
+    t.appendChild(el('b', null, news.length === 1 && news[0].hd ? news[0].hd : isOwner ? (news.length > 1 ? 'Có ' + news.length + ' bài mới nộp!' : 'Có bài mới nộp!') : (news.length > 1 ? 'Thầy đã chữa ' + news.length + ' bài của em!' : 'Thầy đã chữa bài của em!')));
     t.appendChild(el('span', null, news.length > 1 ? news.map(function(x){ return x.label; }).slice(0, 3).join(' · ') + (news.length > 3 ? '…' : '') : news[0].label + ' · ' + (news[0].sub || news[0].what)));
     toast.appendChild(t);
     var v = el('button', 'fb-tgo', 'Xem ngay'); v.type = 'button';
