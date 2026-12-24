@@ -33,7 +33,7 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 - **Hải đăng**: thư khoá ngay trên máy học sinh (RSA-OAEP + AES-GCM). Khoá công khai ở `thuK/pub`, khoá riêng của thầy ở `thuR/priv`, thư ở `thu`, trả lời ở `thuTL`. Thầy phải mở web một lần sau khi lên để máy thầy tạo khoá.
 - **Khi đưa lên web lớp** phải khai báo thêm quy tắc dữ liệu: `thu` (đọc, ghi: interact), `thuK` (đọc view, ghi owner), `thuR` (đọc, ghi owner), `thuTL` (đọc view, ghi owner), và `downloads: true` cho nút "Lưu phim về máy". Quyền đọc không được cao hơn quyền ghi, nên không làm được hộp thư "chỉ ghi".
 - **Đăng từng phần**: trong `index.html`, `gate.js` + `world-tracks.js` là cổng chọn khu (kèm phòng 12, 13), `letters.js` là Hải đăng, `pk-invite.js` là lời mời PK. Bỏ dòng nào thì sảnh tự ẩn phần đó.
-- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 457) và 256 MiB (đang 254). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB) và nhạc nền (72 MB).
+- **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 431) và 256 MiB (đang 181,7). Thêm ảnh thì gộp tấm. Nặng nhất là audio đề Listening (85 MB). Nhạc nền đã xoá khỏi web lớp ngày 24/12 theo thầy chốt: `index.html` không nạp `js/music-player.js` nữa, thư mục `music/` trong kho chỉ là bản lưu, đừng đăng lại.
 - **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, rồi `writing_patch`, `world_patch`, `pals_patch`, `tracks_patch`, rồi eslint.
 - **Bản xem thử**: `python3 lab/xem-thu/build.py <thư mục>` chép web, thêm `js/xem-thu.js` (thẻ "Xem thử" ở mép trái, chuyển qua lại giữa mắt học sinh và mắt thầy).
 - **Cảnh tuyết** ở `js/class3d-world.js`, tự tắt sau 10/1.
