@@ -123,3 +123,11 @@ Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/cla
 - **Hiện ra** (`SIG.TL.arrive`): cột sáng, Thầy giáng xuống, bung sáu cánh, màn hình lóe một lần. Trong 40 giây chỉ có một lần đầy đủ, các lần sau là bản ngắn. Máy bật giảm chuyển động thì lóe nhẹ.
 - **Bay** (`SIG.TL.fly`): giữ Space hoặc nút Bay lên, giữ C hoặc nút Bay xuống, thả tay thì lơ lửng. Độ cao gửi bằng `y` trong tin. Ngoài đảo cao nhất 11, trong phòng theo trần (`lim`). Đang mở bảng, ngồi hay thi thì không bay. Bay quá 1,4 thì không ai đấm tới. Qua mái nhà: `bound` trong `js/class3d-world.js`.
 - **Đừng cho bộ khác** dùng lại sáu cánh, cột sáng, lóe màn hình hay bay: Thầy muốn chỉ mình Thầy có.
+
+## Nhà hàng: bấm thẳng vào đồ vật (25/12/2026)
+
+- **Lấy đồ trong tủ, giỏ, ngăn kéo, kệ, quầy đồ dùng**: bấm vào chính món đồ hay vào nhãn đều được (`under()` trong `js/class3d-that.js`). Trước đó chỉ có nhãn nhỏ là bấm được.
+- **Đang trong ca**: bấm vào tủ, bếp, khay món, quầy nước, máy tính tiền, bàn, khách thì nhân vật tự đi vòng bàn ghế tới nơi rồi làm (`tap()`, `route()`, `walk()`), y như bấm nút vàng. Bấm phím đi hoặc cần gạt thì dừng. Chưa có phiếu món mà bấm vào bếp thì hiện câu nhắc.
+- `C.veil` (js/class3d-cafe.js): hàm cho biết ai phải tạm giấu vì đứng chắn trước mắt khi nhìn gần. Thầy Dài đứng chờ ở x = 2, không che tủ nào.
+- Trong bếp máy quay lùi ra ngoài quầy (`lim`, `KTOP`) để thấy cả dãy tủ.
+- Thầy Long đang làm việc trong quán: trên máy của Thầy vành sáng tắt, cánh khép nhỏ (`lam` trong `lab/long/long.js`); người khác vẫn thấy đủ.
