@@ -91,6 +91,13 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - **Thưởng** chỉ có khi Thầy bật công tắc "Trận có thưởng" và có từ 3 em: hạng nhất chọn 1 skin, hạng nhì 1000 XP, hạng ba 500 XP; từ 6 em thì thêm vé may mắn 500 và bứt phá 500. Ghi vào sổ XP qua `I8_BELLX` trong `js/daily-tasks.js`, mỗi trận một dòng `bell_<mã trận>`.
 - **Câu hỏi**: `js/pk-data.js` và `js/bell-data.js` (dựng bằng `lab/chuong/cauhoi.py`). Lời hướng dẫn làm bài viết tiếng Việt cho kịp giờ (bảng `VI` trong `man.js`), đoạn đọc và đáp án giữ tiếng Anh.
 - **Lật kèo** (`luat.js`): hộp bí ẩn mạnh dần theo hạng thấp, đấm lấy điểm, câu cuối chọn chắc ăn hay liều. Kết quả hộp và cú đấm tính từ mã trận nên máy nào cũng ra giống nhau, không gửi thêm gì.
-- **Đấm bạn**: `lab/dam/dam.js`, vá vào `js/class3d.js` bằng `lab/dam/patch.py`. Đầu méo dần theo số cú đấm rồi tự tròn lại. Không có nút khi bạn đang làm bài, và không có trong Food, nhà hàng, Phố nói chuyện (`DMQ`).
+- **Đấm bạn**: `lab/dam/dam.js`, vá vào `js/class3d.js` bằng `lab/dam/patch.py`. Đầu méo dần theo số cú đấm rồi tự tròn lại. Không có nút khi bạn đang làm bài, và không có trong Food, nhà hàng, Phố nói chuyện, phòng khám (`DMQ`).
+
+## Nốc ao (25/12/2026)
+
+- Tệp chạy là `js/class3d-ko.js`, chép y nguyên từ `lab/ko/ko.js`. Chỗ gọi sang nằm trong `js/class3d.js`, vá bằng `lab/ko/patch.py` (chạy sau `lab/dam/patch.py`). Thiếu tệp thì nút Đấm vẫn chạy như cũ.
+- Ăn đủ 10 cú liên tiếp thì bất tỉnh 10, 15 hoặc 30 giây, bốc ngẫu nhiên. Máy của người bị đấm tự đếm, tự bốc rồi báo bằng mục `b` trong tin vị trí: `[1,n,giây]` đang nằm, `[2,n,0]` đội nồi, `[3,n,0]` đang đỡ.
+- Chỉ có ở chỗ chơi: đảo, sảnh trường, cửa hàng, rạp phim (`PLAY`). Đang học, đang mở bảng, đang PK, trong Đấu trường thì không bao giờ bất tỉnh. Đang nằm mà vào học, vào PK hoặc vào Đấu trường thì tỉnh ngay.
+- Trò thêm: vạch 10 nấc trên đầu; cú 3 xoay, cú 5 văng, cú 7 bẹp; nút Đỡ (phím G) dội cú đấm lại; dội nước cứu bạn, mỗi xô bớt 5 giây; tỉnh dậy đội nồi 60 giây không ai đấm được. Thầy không bao giờ gục, đủ 10 cú thì Thầy đấm trả.
 - Dựng lại lõi thì `go.sh` đã gọi `lab/chuong/khu_patch.py`, `lab/dam/patch.py`, `lab/chuong/build.py` ở cuối.
 - **Khung nói** (`js/speak.js`): ô nói chỉ đúng phím micro của từng máy. Trên Mac, lần đầu nhấn F5 máy hỏi bật Dictation và lấy mất con trỏ; khung nói báo bấm Enable rồi nhấn lại. Nút micro chỉ xanh khi chữ thật sự đang vào.
