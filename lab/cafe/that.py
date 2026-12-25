@@ -4,6 +4,8 @@
 # Mỗi câu: (tiếng Anh, tiếng Việt, cảm xúc, cử chỉ). Dựng ra js/shift-talk.js bằng build_that.py, thu tiếng bằng gen_that.py.
 DISH={'soup':('the chicken soup','súp gà','chicken soup'),'friedrice':('the fried rice','cơm chiên','fried rice'),'noodles':('the beef noodles','mì bò','beef noodles'),'salad':('the salad','salad','salad'),'burger':('the burger','burger','burger'),'pizza':('the mushroom pizza','pizza nấm','mushroom pizza'),'fish':('the grilled fish','cá nướng','grilled fish')}
 ALL=list(DISH)
+from mon import M as MON,MANY,CU,KE,KM,GU,NHOM,TH as TH2,DOC
+DISH.update({k:t[:3] for k,t in MON.items()})
 # lời dặn: mã -> (bậc E, nghĩa, các cách nói bậc H, chữ trên sổ, nghĩa trên sổ, mẫu chấm)
 REQ={
 'noonion':("No onions, please.",'Đừng cho hành nhé.',["Could you leave out the onions, please?","Could you hold the onions? I can't stand them.","No onions in it, if you don't mind."],'no onions','không hành','no|without|not|hold|leave|remove onion|onions|union'),
@@ -16,6 +18,7 @@ REQ={
 'lesssugar':("Not too sweet, please.",'Đừng ngọt quá nhé.',["Half the usual sugar, if you can.","Could you make it less sweet, please?","I'd rather it wasn't too sweet."],'less sugar','ít đường','less|not|half|little|no sugar|sweet|sugars|swift')}
 # món nào hợp lời dặn nào
 FIT={'soup':['noonion','lesssalt'],'friedrice':['noegg','lesssalt','nospicy'],'noodles':['noonion','nospicy'],'salad':['noonion'],'burger':['noonion','xcheese'],'pizza':['xcheese'],'fish':['nogarlic','lesssalt'],'coffee':['noice','lesssugar'],'bubbletea':['noice','lesssugar'],'water':['noice']}
+FIT.update({k:t[7] for k,t in MON.items()}); FIT['fish'].append('noonion') if 0 else None
 # chỗ ngồi khách muốn: mã -> (bàn nào đúng, câu nhắc khi dẫn sai nếu mức Dễ)
 WISH={'':[0,1,2,3],'win':[0,2],'mid':[1],'bar':[3],'nobar':[0,1,2],'nowin':[1,3]}
 v,m='vui vẻ','mừng rỡ'
@@ -82,6 +85,10 @@ dict(id='raj',name='Raj',e='in2',t='H',like=['salad','pizza','friedrice'],d=[(''
  wok=("This is very comfortable. Thank you.",'Chỗ này thoải mái lắm. Cảm ơn bạn.'),wno=("Excuse me, I asked for a different place.",'Xin lỗi, tôi xin chỗ khác mà.'),yes=("Yes, everything is correct.",'Vâng, đúng hết rồi.'),no=("No, there is a small mistake. I will repeat.",'Không, có chút nhầm lẫn. Tôi nhắc lại nhé.'),half=("Correct, but something is missing.",'Đúng, nhưng còn thiếu.'),sv=("Thank you. It smells wonderful.",'Cảm ơn bạn. Thơm quá.'),wd=("I'm afraid this is not my order.",'Tôi e là món này không phải của tôi.'),dr=("Thank you very much.",'Cảm ơn bạn nhiều.'),
  bill=("May I have the bill, please?",'Cho tôi tính tiền nhé?'),bye=("Thank you for taking such good care of me.",'Cảm ơn bạn đã chăm sóc tôi chu đáo.'),meh=("Thank you. Good night.",'Cảm ơn. Chúc ngủ ngon.'),late=("Excuse me, is anyone serving this table?",'Bạn ơi, có ai phục vụ bàn này không?'),gone=("I have an early flight, so I cannot wait. Good night.",'Tôi có chuyến bay sớm nên không đợi được. Chúc ngủ ngon.'),
  ev=[('meat',["Are you quite sure there's no meat in this?",'Bạn chắc là món này không có thịt chứ?'],["Good. Thank you for checking.",'Tốt. Cảm ơn bạn đã xem giúp.']),('talk',["Is the food very different in the north and the south of Vietnam?",'Đồ ăn miền Bắc và miền Nam Việt Nam có khác nhau nhiều không?'],["I see. I must try both, then.",'Tôi hiểu rồi. Vậy tôi phải thử cả hai.']),('napkin',["Could I have a few more napkins, please?",'Cho tôi thêm vài cái khăn giấy nhé?'],["Thank you. Very kind.",'Cảm ơn bạn. Tử tế quá.'])])]
+# thêm món mới vào gu của từng khách; món gọi thành câu theo thứ tự trong danh sách nên món cũ giữ nguyên chỗ, tiếng cũ dùng lại được
+for q in P:
+    q['like']=list(q['like'])+[k for k in GU[q['id']] if k not in q['like']]
+    if q['t']=='H': q['ch']=list(q['ch'])+[k for k in GU[q['id']] if k not in q['ch']][:3]
 # khách chưa nghe ra
 PD={'tom':(("Sorry? Can you say that again?",'Hả? Bạn nói lại được không?'),("Hmm, I don't understand.",'Ừm, mình chưa hiểu.')),'lily':(("Sorry, can you say that again?",'Xin lỗi, bạn nói lại nhé?'),("I'm not sure what you mean.",'Mình chưa hiểu ý bạn.')),'green':(("Pardon? Can you say it again, please?",'Hả? Cháu nói lại được không?'),("I'm sorry, I don't understand.",'Xin lỗi, tôi chưa hiểu.')),
 'emma':(("Sorry, what did you say?",'Xin lỗi, bạn nói gì?'),("I don't quite understand.",'Mình chưa hiểu lắm.')),'sam':(("Sorry, one more time?",'Xin lỗi, nói lại lần nữa nha?'),("Hmm, I didn't get that.",'Ừm, mình chưa nghe ra.')),'kate':(("Sorry? Could you say that again?",'Xin lỗi? Bạn nói lại được không?'),("I'm not sure what you mean.",'Mình chưa hiểu ý bạn.')),
@@ -127,6 +134,7 @@ THING={
 'gloves':('oven gloves','găng tay lò nướng',1,'glove|gloves|globe|globes',['db','co']),'salt':('salt','muối',0,'@salt',['sh','dt']),'oil':('oil','dầu ăn',0,'oil|oils|all|old',['sh','co']),'flour':('flour','bột mì',0,'flour|flower|flowers|floor',['sh','cb']),
 'spoon':('spoon','muỗng',0,'@spoon',['dt']),'fork':('fork','nĩa',0,'fork|forks|folk',['dt']),'peeler':('peeler','đồ gọt vỏ',0,'peeler|peelers|pillar|killer',['dt','db']),'grater':('grater','đồ bào',0,'grater|greater|graters',['db','hk']),'scissors':('scissors','kéo',1,'scissors|scissor|sisters',['db','dt']),'plate':('plate','dĩa',0,'plate|plates|play',['co','sh']),'sugar':('sugar','đường',0,'sugar|sugars',['sh']),'pepper':('pepper','tiêu',0,'@pepper',['sh','dt']),
 'tomato':('tomatoes','cà chua',1,'@tomato',['fr']),'cucumber':('cucumber','dưa leo',0,'@cucumber',['fr']),'cabbage':('cabbage','bắp cải',0,'@cabbage',['fr','bk']),'chicken':('chicken','thịt gà',0,'@chicken',['fr']),'carrot':('carrots','cà rốt',1,'@carrot',['fr','bk']),'onion':('onion','hành tây',0,'@onion',['bk']),'beef':('beef','thịt bò',0,'@beef',['fr']),'bread':('bread','bánh mì',0,'@bread',['sh','cb']),'cheese':('cheese','phô mai',0,'@cheese',['fr']),'rice':('rice','cơm',0,'@rice',['fr']),'egg':('eggs','trứng',1,'@egg',['fr']),'mushroom':('mushrooms','nấm',1,'@mushroom',['fr','bk']),'milk':('milk','sữa',0,'@milk',['fr']),'strawberry':('strawberries','dâu',1,'@strawberry',['fr'])}
+THING.update({k:t[:5] for k,t in TH2.items()})
 # mỗi món cần: đồ dùng (Thầy Dài dặn thêm), nguyên liệu lấy theo câu học sinh vừa nói
 NEED={'salad':(['knife','board','bowl','salt'],"And we need a knife, a cutting board, a mixing bowl and some salt.",'Còn cần thêm dao, thớt, tô trộn và ít muối.'),
 'soup':(['knife','board','pot','ladle','salt'],"And we need a knife, a cutting board, a pot, a ladle and some salt.",'Còn cần thêm dao, thớt, nồi, vá múc súp và ít muối.'),
@@ -136,6 +144,7 @@ NEED={'salad':(['knife','board','bowl','salt'],"And we need a knife, a cutting b
 'cake':(['bowl','whisk','flour','gloves'],"And we need a mixing bowl, a whisk, some flour and the oven gloves.",'Còn cần thêm tô trộn, cây đánh trứng, ít bột mì và găng tay lò nướng.')}
 # ---------------- câu mẫu của học sinh (giọng F3) ----------------
 ONE={'soup':'one chicken soup','friedrice':'one fried rice','noodles':'one bowl of beef noodles','salad':'one salad','burger':'one burger','pizza':'one mushroom pizza','fish':'one grilled fish'}
+ONE.update({k:t[3] for k,t in MON.items()})
 DK={'coffee':('an iced coffee','two iced coffees','cà phê đá'),'bubbletea':('a bubble tea','two bubble teas','trà sữa'),'water':('a glass of water','two glasses of water','nước lọc')}
 NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 def num(n): return NUM[n] if n<21 else ('twenty','thirty')[n//10-2]+('-'+NUM[n%10] if n%10 else '')
@@ -146,7 +155,7 @@ SAY={
 'bye':"Here's your change. Thank you, and see you again!",'nochange':"Thank you very much. Have a good evening!",'yeschef':"OK, chef!",'cakeplease':"Can I have a piece of cake, please?",'waterplease':"Can I have some more water, please?"}
 for k,(a,vi,n) in DISH.items():
     SAY['rb_'+k]=f"So, that's {ONE[k]}."; SAY['ra_'+k]=f"And {ONE[k]}."; SAY['ch_'+k]=f"{ONE[k][0].upper()+ONE[k][1:]}, please!"; SAY['ca_'+k]=f"And {ONE[k]}, please!"
-    SAY['sv_'+k]=("Here are" if k=='noodles' else "Here's")+f" your {n}. Enjoy your meal!"; SAY['sa_'+k]=("And here are" if k=='noodles' else "And here's")+f" the {n}."; SAY['cd_'+k]=f"The {n} {'are' if k=='noodles' else 'is'} cold. Can you heat {'them' if k=='noodles' else 'it'} up, please?"
+    SAY['sv_'+k]=("Here are" if k in MANY else "Here's")+f" your {n}. Enjoy your meal!"; SAY['sa_'+k]=("And here are" if k in MANY else "And here's")+f" the {n}."; SAY['cd_'+k]=f"The {n} {'are' if k in MANY else 'is'} cold. Can you heat {'them' if k in MANY else 'it'} up, please?"
 for k,(a,b,_) in DK.items(): SAY[f'rd_{k}1']=f"And {a}."; SAY[f'rd_{k}2']=f"And {b}."; SAY[f'br_{k}1']=f"Can I have {a}, please?"; SAY[f'br_{k}2']=f"Can I have {b}, please?"; SAY[f'sd_{k}1']=f"Here's your {a.split(' ',1)[1] if k!='water' else 'water'}."; SAY[f'sd_{k}2']=f"Here are your {b.split(' ',1)[1]}." if k!='water' else "Here's your water."
 for k,q in REQ.items(): SAY['rq_'+k]={'noonion':'With no onions, please.','xcheese':'With extra cheese, please.','nogarlic':'With no garlic, please.','noegg':'With no egg, please.','lesssalt':'With less salt, please.','nospicy':'Not spicy, please.','noice':'With no ice, please.','lesssugar':'With less sugar, please.'}[k]
 for n in range(1,5): SAY[f'tb_{n}']=f"It's for table {NUM[n]}."
@@ -215,6 +224,9 @@ if __name__=='__main__':
 # ---- lời cho vai đầu bếp và quầy nước trong ca thật: đọc lại phiếu, bấm chuông, báo nước xong
 UP1=lambda t:t[0].upper()+t[1:]
 for k in DISH: SAY['cn_'+k]=UP1(ONE[k])+'.'
+for k in DISH:
+    t=KE.get(k) or MON[k][8:12]; SAY['ab_'+k]=t[0]; SAY['ah_'+k]=t[2]
+BAO.update({'ab1':("Tell me about this dish. What's in it?",'Em kể về món này đi. Trong đó có gì?','vui vẻ','offer'),'ab2':("Do you know this dish? Where is it from?",'Em biết món này không? Nó của nước nào?','vui vẻ','phone'),'ab3':("Imagine I'm a guest. How would you describe this dish to me?",'Giả sử thầy là khách. Em tả món này cho thầy nghe thế nào?','vui vẻ','offer'),'abk1':("Nice! You really know your food.",'Hay! Em rành đồ ăn ghê.','mừng rỡ','thumb'),'abk2':("That sounds delicious. Let's cook!",'Nghe ngon quá. Nấu thôi!','mừng rỡ','cheer')})
 SAY.update({'rr_noonion':'No onions.','rr_xcheese':'Extra cheese.','rr_nogarlic':'No garlic.','rr_noegg':'No egg.','rr_lesssalt':'Less salt.','rr_nospicy':'Not spicy.','rr_noice':'No ice.','rr_lesssugar':'Less sugar.'})
 for n in range(1,5): SAY[f'gt_{n}']=f"For table {NUM[n]}. Got it!"; SAY[f'fu_{n}']=f"For table {NUM[n]}!"
 SAY.update({'dn_coffee1':'One iced coffee.','dn_coffee2':'Two iced coffees.','dn_bubbletea1':'One bubble tea.','dn_bubbletea2':'Two bubble teas.','dn_water1':'One glass of water.','dn_water2':'Two glasses of water.','crup':'Coming right up!','drup':'The drinks are ready!','nox':'Not quite. Listen again, please.'})

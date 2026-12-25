@@ -3,7 +3,7 @@ f='js/class3d-food.js'; s=open(f,encoding='utf8').read()
 def r(a,b,n=1):
     global s; assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
 r("const IT={fruit:`","const A2=!!K.fd,IT=K.fd?K.fd.IT:{fruit:`"); r("const VB=`","const VB=K.fd?K.fd.VB:`"); r("const RC=[\n","const RC=K.fd?K.fd.RC:[\n"); r("const CL={'Khẩu vị'","const CL=K.fd?K.fd.CL:{'Khẩu vị'"); r("const SP={1:`","const SP=K.fd?K.fd.SP:{1:`"); r("const P2=[{t:","const P2=K.fd?[]:[{t:")
-r("const G0=new T.Group();S.add(G0);G0.visible=false;const own=[]","if(K.parts)return{FM,VM,sfx,ding,aud,hs,mx,ns,rv,lath,pot,CATN:0};\nconst G0=new T.Group();S.add(G0);G0.visible=false;const own=[]")
+r("const G0=new T.Group();S.add(G0);G0.visible=false;const own=[]","if(K.parts)return{FM,VM,sfx,ding,aud,hs,mx,ns,rv,lath,pot,plate,bowl,leafG,veinC,tubeP,dumpl,CATN:0};\nconst G0=new T.Group();S.add(G0);G0.visible=false;const own=[]")
 r("let ac,nbuf;function aud","var ac,nbuf;function aud"); r("spk=(t,ro)=>{const b=b1(","spk=(t,ro)=>{if(A2&&!K.vhas(t))return el('i');const b=b1(")
 r("stall(D,-6.75,1.05,5.7,'fruit',fr.slice(9),[4,4],'#e0503a','Tropical fruit')","A2?stall(D,-6.75,1.05,5.7,'meat',by('meat').slice(0,5),[3,2],'#c8504a','Meat & fish'):stall(D,-6.75,1.05,5.7,'fruit',fr.slice(9),[4,4],'#e0503a','Tropical fruit')")
 r("stall(D,-6.75,4.75,5.7,'meat',by('meat'),[5,4,4],'#3a78c0','Meat, fish & dairy')","A2?stall(D,-6.75,4.75,5.7,'meat',by('meat').slice(5),[3,2],'#3a78c0','Rice, bread & milk'):stall(D,-6.75,4.75,5.7,'meat',by('meat'),[5,4,4],'#3a78c0','Meat, fish & dairy')")

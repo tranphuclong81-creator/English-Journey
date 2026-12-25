@@ -1,7 +1,7 @@
 # Thu tiếng cho "Ca thật" và "Đi tìm đồ" của Nhà hàng: python3 gen_that.py thu [mã...] | dong
 #   thu   đọc từng câu (máy nghe lại, sai chữ thì đọc lại), mỗi người một tệp mp3 trong /tmp/cafe/t
 #   dong  gom các tệp thành audio/cafe/that1..3.mp3, ghi mốc vào /tmp/cafe/that_marks.json
-import sys,json,os,subprocess,hashlib,time; R='/home/claude/english-journey/'; sys.path[:0]=[R+'lab/cafe',R+'lab/voice','/tmp/kho/play','/tmp/tts','/tmp/vx']
+import sys,json,os,subprocess,hashlib,time; R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/'; sys.path[:0]=[R+'lab/cafe',R+'lab/voice','/home/claude/english-journey/lab/voice','/tmp/kho/play','/tmp/tts','/tmp/vx']
 from that import *
 O='/tmp/cafe/t'; CA='/tmp/cafe/c'; MK='/tmp/cafe/that_marks.json'; SR=24000; os.makedirs(O,exist_ok=True); os.makedirs(CA,exist_ok=True)
 CALM={'wno','no','wd','half','meh','gone'}
@@ -34,7 +34,9 @@ def sets():
 def thu(want):
     import numpy as np,soundfile as sf,librosa
     from st import say; from post import trim; from asr import asr; from gen_kho import wer; from gen_d2 import VO,HOT,COLD,SOFT,env; import vo
-    def one(v,tx,em):
+    def one(v,tx0,em):
+        tx=tx0
+        for a_,b_ in DOC: tx=tx.replace(a_,b_)
         h=hashlib.sha1(f'{v}|{em in HOT}|{em in COLD}|{tx}'.encode()).hexdigest()[:14]; f=f'{CA}/{h}'
         if os.path.exists(f+'.npy'): return np.load(f+'.npy'),json.load(open(f+'.json'))
         if v in vo.VO: a,m=vo.say(v,tx); a=np.asarray(a,dtype=np.float32)*1.05; m={'e':m['e'],'h':m['h']}

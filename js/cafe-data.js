@@ -1,6 +1,8 @@
 /* ---------- Nhà hàng của Communication: lời thoại, món, gợi ý (mức A2) ----------
    Chỉ có chữ, không có mã chạy. Muốn thêm món hay câu thì thêm ở đây. Tiếng Anh giữ trong mức A2, câu ngắn, dùng được ngoài đời. */
 window.C3D_CAFED={
+/* bảng thực đơn treo tường: đủ món của ca thật (lab/cafe/mon.py) */
+BOARD:[["Vietnamese",[["beef noodles",6],["grilled fish",9],["beef pho",6],["banh mi",5],["spring rolls",5],["pork chop with rice",7],["crispy pancake",7]]],["Chinese",[["fried rice",6],["dumplings",6],["fried noodles",6],["sweet and sour pork",8],["steamed buns",5],["hot pot",11]]],["American",[["burger",7],["steak",11],["fried chicken",8],["hot dog",5],["pancakes",5],["mac and cheese",6]]],["European",[["chicken soup",5],["salad",4],["mushroom pizza",8],["spaghetti",8],["lasagne",9],["fish and chips",9],["omelette",5],["paella",10]]]],
 /* món: n tên, a một phần, b hai phần, p giá (đô), v nghĩa, g đồ cần lấy trong tủ lạnh, s các bước [quầy, câu lệnh, nghĩa, câu em nói khi làm] */
 DISH:{
 soup:{n:'chicken soup',a:'a bowl of chicken soup',b:'two bowls of chicken soup',p:5,v:'súp gà',g:['chicken','carrot','onion'],s:[['wash','Wash the carrots.','Rửa cà rốt.',"I'm washing the carrots."],['slice','Cut the chicken.','Cắt thịt gà.',"I'm cutting the chicken."],['boil','Boil the soup for ten minutes.','Nấu súp mười phút.',"I'm boiling the soup."]]},

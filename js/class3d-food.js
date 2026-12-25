@@ -274,7 +274,7 @@ const eggR=(a,k)=>.128*(1+.13*Math.sin(a*3+k)+.09*Math.sin(a*5+k*2)+.04*Math.sin
 /* ================= Dựng phòng Food ================= */
 const rows=s=>s.trim().split('\n').map(l=>l.split('|')),ITEM=[],IX={},VERB=rows(VB).map(r=>({k:r[0],w:r[1],ip:r[2],vi:r[3],f3:r[4],en:r[5],ev:r[6],tip:r[7]})),VX={};VERB.forEach(v=>VX[v.k]=v);
 const CATN={fruit:'Trái cây',veg:'Rau củ',meat:'Thịt, cá, trứng, sữa',dish:'Món ăn, đồ uống'};for(const c in IT)rows(IT[c]).forEach(r=>{const o={k:r[0],c,w:r[1],ip:r[2],vi:r[3],co:r[4],cv:r[5],en:r[6],ev:r[7]};IX[o.k]=o;ITEM.push(o)});
-if(K.parts)return{FM,VM,sfx,ding,aud,hs,mx,ns,rv,lath,pot,CATN:0};
+if(K.parts)return{FM,VM,sfx,ding,aud,hs,mx,ns,rv,lath,pot,plate,bowl,leafG,veinC,tubeP,dumpl,CATN:0};
 const G0=new T.Group();S.add(G0);G0.visible=false;const own=[];const block=(x,z,w,d)=>own.push([x-w/2,x+w/2,z-d/2,z+d/2]);
 const pln=(tex,w,h,x,y,z,ry,basic)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),basic?new T.MeshBasicMaterial({map:tex}):new T.MeshLambertMaterial({map:tex}));m.position.set(x,y,z);m.rotation.y=ry||0;G0.add(m);return m};
 const F4='"Baloo 2",system-ui,sans-serif',labels=[];let foc=null,dish=null,chef,rec=null,stp=0,anims=[],fxT=0;
