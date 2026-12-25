@@ -1,6 +1,6 @@
 # Dựng js/cafe-talk.js từ talk.py và mốc giọng; chép tiếng vào audio/cafe/. Chạy sau gen.py.
 import json,os,shutil,sys
-R='/home/claude/english-journey/'; sys.path.insert(0,R+'lab/cafe'); from talk import *
+R='/home/claude/english-journey/'; sys.path.insert(0,R+'lab/cafe'); from talk import *; import xung
 MK='/tmp/cafe/marks.json'; m=json.load(open(MK)) if os.path.exists(MK) else {}; os.makedirs(R+'audio/cafe',exist_ok=True)
 L=lambda l:[l[0],l[1],l[2],l[3],l[4]]; G=[]
 for q in D:
@@ -19,6 +19,8 @@ for q in D:
     f='/tmp/cafe/out/'+q['id']+'.mp3'
     if os.path.exists(f) and q['id'] in m: shutil.copy(f,R+'audio/cafe/')
 if os.path.exists('/tmp/cafe/out/base.mp3'): shutil.copy('/tmp/cafe/out/base.mp3',R+'audio/cafe/')
+for g in G: xung.beats(g['beats'])
+CHEF={k:[t[0],xung.thay(t[1]),*t[2:]] for k,t in CHEF.items()}
 O={'G':G,'MIA':{k:list(t) for k,t in MIA.items()},'CHEF':{k:list(t) for k,t in CHEF.items()},'BAR':BAR,'BAROK':BAROK,'ITEM':ITEM,'FOOD':FOOD,'NUM':NUM,'VIN':VIN,'m':m.get('base',{})}
 open(R+'js/cafe-talk.js','w',encoding='utf8').write('/* Lời thoại Nhà hàng (dựng từ lab/cafe/talk.py bằng build.py, không sửa tay). Mỗi khách một chuyện; m là mốc giờ từng câu trong audio/cafe/<khách>.mp3. */\nwindow.C3D_CAFET='+json.dumps(O,ensure_ascii=False,separators=(',',':'))+';\n')
 print('khách',len(G),'có tiếng',[q['id'] for q in D if q['id'] in m],os.path.getsize(R+'js/cafe-talk.js')//1024,'KB')
@@ -38,6 +40,8 @@ for q in CK:
     a='ck_'+q['id']; Z.append({'id':q['id'],'name':q['name'],'vi':q['vi'],'tb':q['tb'],'intro':q['intro'],'beats':B,'words':q['words'],'m':m.get(a,{})})
     if os.path.exists(f'/tmp/cafe/out/{a}.mp3') and a in m: shutil.copy(f'/tmp/cafe/out/{a}.mp3',R+'audio/cafe/')
 if os.path.exists('/tmp/cafe/out/ckw.mp3'): shutil.copy('/tmp/cafe/out/ckw.mp3',R+'audio/cafe/')
+for g in Z: xung.beats(g['beats'])
+CE={k:[v[0],xung.thay(v[1]),*v[2:]] for k,v in CE.items()}
 open(R+'js/cook-talk.js','w',encoding='utf8').write('/* Lời thoại trong bếp (dựng từ lab/cafe/cook.py bằng build.py, không sửa tay). do: việc tay làm sau khi nói xong. */\nwindow.C3D_COOKT='+json.dumps({'C':Z,'W':CW,'END':{k:list(v) for k,v in CE.items()},'m':m.get('ckw',{})},ensure_ascii=False,separators=(',',':'))+';\n')
 print('món',len(Z),'có tiếng',[q['id'] for q in CK if 'ck_'+q['id'] in m],os.path.getsize(R+'js/cook-talk.js')//1024,'KB')
 # ---- khách ----

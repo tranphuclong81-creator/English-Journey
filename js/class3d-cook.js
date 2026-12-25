@@ -1,5 +1,5 @@
 /* ---------- Nhà hàng, vai đầu bếp (Communication, mức A2) ----------
-   Mỗi món là một chuỗi bước: học sinh NÓI trước với bếp trưởng Bảo hoặc Mia, rồi tự tay làm bước đó và thấy từng cái một:
+   Mỗi món là một chuỗi bước: học sinh NÓI trước với bếp trưởng Thầy Dài hoặc Mia, rồi tự tay làm bước đó và thấy từng cái một:
    rửa từng củ cho hết đất, cầm dao cắt từng lát, bật bếp, cho từng thứ vào nồi, khuấy, rắc muối, lật thịt, canh giờ lò, nói tên từng lớp để xếp burger.
    Lời ở lab/cafe/cook.py → js/cook-talk.js, tiếng ở audio/cafe/ck_*.mp3. Khung nói, giọng, diễn xuất dùng chung với js/class3d-cafe.js (C). */
 window.C3D_COOK=(K,C)=>{
@@ -173,6 +173,6 @@ function step(dt,t){if(tw.length){const L=tw;tw=[];for(const w of L){w.t+=dt*100
   if(P&&bub.length&&hot.pot)for(const b of bub){b.p+=dt*(hot.pot===2?2.4:1.3);if(b.p>1){b.p=0;const a=R1()*TAU,r=.22*Math.sqrt(R1());b.position.set(CO(a)*r,.335,SI(a)*r)}b.scale.setScalar(SI(b.p*PI)*(hot.pot===2?1.7:1)+.01)}else for(const b of bub)b.scale.setScalar(.01);
   if(foam)foam.children.forEach((b,i)=>{b.position.y=.36+((t*.35+b.p)%1)*-.3+.05;b.scale.setScalar(.7+SI(t*6+i)*.25)});if(flame&&flame.scale.x>.1)flame.rotation.y=SI(t*21)*.05;if(P&&P.sm&&R1()<dt*16)smoke(R1()<.5?'#4a4654':'#8a8494');if(P&&hot[ves]&&R1()<dt*5)smoke('#ffffff')}
 ui();
-/* cho ca thật (js/class3d-that.js): từng việc, câu Bảo hỏi, dọn bàn bếp */
+/* cho ca thật (js/class3d-that.js): từng việc, câu Thầy Dài hỏi, dọn bàn bếp */
 async function ask(r,id,k,st,hi){const q=D.C.find(c=>c.id===id),b=q&&q.beats.find(x=>x.k===k);if(!b)return;C.loadA('ck_'+id);C.loadA('ckw');clear();who='';lastX=clamp(STX[st].x-.95,-6.5,5.6);talkTo('b');K.me.x=clamp(STX[st].x,-8.5,7.5);K.me.z=-4.35;C.bar.show(true);C.bar.mute(true);await says(C.bao,'ck_'+id,'a_'+k,b.ask,r);await turn(hi?{...b,say:[hi[0],...b.say]}:b,C.bao,'ck_'+id,r,{gen:TK.CHEFG,...(hi?{sk:hi[1],mid:'t_say'}:{}),again:()=>says(C.bao,'ck_'+id,'a_'+k,b.ask,r)});for(let j=0;j<b.ok.length;j++)if(b.ok[j][0]==='b')await says(C.bao,'ck_'+id,'o_'+k+'_'+j,b.ok[j],r);C.gb.hidden=true;C.bar.show(false);C.bao.look=null;who=''}
 return{menu,cook,step,DO,ask,served,whole,off(){clear();who=''},fresh(){for(const k in KEEP)delete KEEP[k];hot={};ves=null},clear(){clear();ves=null;who='';if(ci)ci.hidden=true;if(cvb)cvb.hidden=true;if(ctb)ctb.hidden=true},dbg:{DO,stage,vessel,whole,served,lay2,get cur(){return cur},get P(){return P},piece,bits,KEEP,tap,layer,pizza,cakeB,tin,patty,talkTo,PT}}};
