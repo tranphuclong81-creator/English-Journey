@@ -313,6 +313,9 @@
   var pkMine = {};
   function pkRows(){ return Object.keys(ledger).map(function(k){ return ledger[k]; }).filter(function(e){ return String(e.code || '').indexOf('pk_') === 0; }); }
   function pkSave(id, doc){ var lid = doc.day + '_pk_' + id; ledger[lid] = doc; pkMine[id] = doc; ledV++; render(); return Promise.resolve(db.collection('books/' + me + '/xp').doc(lid).set(doc)); }
+  /* Chiêu chọc bạn trong lớp 3D (js/class3d-ko.js): mỗi chiêu 500 XP, mua một lần dùng mãi, dòng sổ buy_c<số>. Thứ tự phải trùng bảng SK bên đó */
+  var CHG = 500, CHL = [['❄️', 'Cục tuyết', 'Ném cục tuyết vào bạn'], ['🍰', 'Bánh kem', 'Úp bánh kem vào mặt bạn'], ['🍌', 'Vỏ chuối', 'Bạn giẫm vỏ chuối, té ngửa'], ['💃', 'Bắt nhảy', 'Bạn nhảy múa không dừng được'], ['🎈', 'Đầu to', 'Đầu bạn phình to 8 giây'], ['🐜', 'Tí hon', 'Bạn nhỏ xíu trong 8 giây'], ['🧊', 'Đông đá', 'Bạn đứng im trong khối băng'], ['🌪️', 'Lốc xoáy', 'Lốc cuốn bạn quay mòng mòng'], ['🫧', 'Bóng bay', 'Bạn phồng lên, bay rồi nổ'], ['⚡', 'Sét đánh', 'Sét đánh bạn đen thui'], ['📕', 'Sách rơi', 'Sách IELTS khổng lồ rơi trúng đầu'], ['🐔', 'Hoá gà', 'Biến bạn thành con gà']];
+  window.I8_CHIEU = { price: CHG, own: function(i){ return owned('c' + (i | 0)); }, open: function(i){ sgOpen('ch', i); } };
   /* Bị đánh gục nhiều lần liền trong lớp 3D thì mất 1 hoặc 2 XP (js/class3d-ko.js). Mỗi ngày một dòng guc_ngay, nhiều nhất 6 XP, không bao giờ âm */
   var gucQ = Promise.resolve();
   window.I8_KOX = { lose: function(n){ try{
@@ -587,6 +590,7 @@
     if(sgTab !== 'ci' && !ownerMode) body.appendChild(el('div', 'fs-bal', '💰 XP dùng được: ' + bal() + '  ·  tổng đã kiếm: ' + xpAll()));
     if(sgTab === 'ci') return sgRenderCi(body);
     if(sgTab === 'pet') return sgRenderPet(body);
+    if(sgTab === 'ch') return sgRenderCh(body);
     var ready = !!(window.I8_ISO && I8_ISO.ready()), list = sgList(), worn = sgWorn(), um = unlockedMax();
     if(sgSel < 0) sgSel = worn;
     var cur = list.filter(function(o){ return o.id === sgSel; })[0] || list[0];
@@ -637,6 +641,21 @@
     });
     body.appendChild(car);
   }
+  var sgCh = 0;
+  function sgRenderCh(body){
+    try{ I8_ISO.setPreview(null); }catch(e){}
+    var r = CHL[sgCh] || CHL[0], ok = owned('c' + sgCh), top = el('div', 'fs-top'), pv = el('div', 'fs-pv'), info = el('div', 'fs-info'), ic = el('span', null, r[0]); ic.style.cssText = 'font-size:84px;line-height:1;margin:auto'; pv.appendChild(ic);
+    info.appendChild(el('h4', null, r[1])); info.appendChild(el('p', null, r[2])); info.appendChild(el('span', 'fs-chip' + (ok ? ' ok' : ''), ownerMode ? 'Giá cho học sinh: ' + CHG + ' XP' : ok ? 'Đã sở hữu' : '🔒 Giá ' + CHG + ' XP'));
+    if(!ok){ info.appendChild(buyBtn('c' + sgCh, CHG, 'chiêu ' + r[1], function(){ setTimeout(sgRender, 80); })); }
+    info.appendChild(el('small', 'fs-note', ok ? 'Lại gần một bạn trong lớp 3D, bấm nút tím "Chiêu" rồi chọn.' : 'Mua một lần, dùng mãi mãi. Dùng chiêu thì tốn sức chứ không tốn XP.'));
+    top.appendChild(pv); top.appendChild(info); body.appendChild(top);
+    var car = el('div', 'fs-car');
+    CHL.forEach(function(q, i){
+      var o = owned('c' + i), c = el('button', 'fs-card' + (i === sgCh ? ' sel' : '')), th = el('div', 'fs-th'), e = el('span', null, q[0]); c.type = 'button'; e.style.cssText = 'font-size:40px;line-height:1;margin:auto'; th.appendChild(e);
+      c.appendChild(th); c.appendChild(el('div', 'fs-cn', q[1])); var pz = el('small', null, o ? 'Đã sở hữu' : CHG + ' XP'); pz.style.cssText = 'display:block;margin-top:2px;font-size:11px;font-weight:700;color:' + (o ? '#8fd6a8' : '#ffd979'); c.appendChild(pz); c.addEventListener('click', function(){ sgCh = i; sgRender(); }); car.appendChild(c);
+    });
+    body.appendChild(car);
+  }
   function sgRenderCi(body){
     var st = ciState();
     if(ownerMode){ body.appendChild(el('p', 'fs-msg', 'Thầy không cần điểm danh. Bảng này dành cho các em nhé 😄')); return; }
@@ -652,14 +671,14 @@
     bt.addEventListener('click', function(){ ciClaim(); }); body.appendChild(bt);
     body.appendChild(el('p', 'fs-note', st.done ? 'Mai quay lại để giữ chuỗi nhé. Đủ 5 ngày liên tiếp là có quà lớn ở hộp 🎁.' : 'Mỗi ngày điểm danh được ' + CI_XP + ' XP. Ngày thứ 5 liên tiếp được ' + CI_GIFT + ' XP. Bỏ lỡ một ngày thì chuỗi bắt đầu lại.'));
   }
-  function sgOpen(tab){
+  function sgOpen(tab, i){ if(tab === 'ch' && i >= 0 && CHL[i]) sgCh = i | 0;
     if(!sgOv){
       sgOv = el('div', 'fs-ov'); sgOv.hidden = true;
-      sgOv.innerHTML = '<div class="fs-box" role="dialog" aria-label="Cửa hàng"><div class="fs-bar"><div class="fs-tabs"><button type="button" class="fs-tab" data-t="skin">👗 Trang phục</button><button type="button" class="fs-tab" data-t="pet">🐾 Thú cưng</button><button type="button" class="fs-tab" data-t="ci">📅 Điểm danh</button></div><button type="button" class="fs-x" aria-label="Đóng">✕</button></div><div class="fs-body"></div></div>';
+      sgOv.innerHTML = '<div class="fs-box" role="dialog" aria-label="Cửa hàng"><div class="fs-bar"><div class="fs-tabs" style="flex-wrap:wrap"><button type="button" class="fs-tab" data-t="skin">👗 Trang phục</button><button type="button" class="fs-tab" data-t="pet">🐾 Thú cưng</button><button type="button" class="fs-tab" data-t="ch">🥊 Chiêu</button><button type="button" class="fs-tab" data-t="ci">📅 Điểm danh</button></div><button type="button" class="fs-x" aria-label="Đóng">✕</button></div><div class="fs-body"></div></div>';
       document.body.appendChild(sgOv);
       sgOv.addEventListener('click', function(e){ if(e.target === sgOv) sgClose(); });
       sgOv.querySelector('.fs-x').onclick = sgClose;
-      sgOv.querySelectorAll('.fs-tab').forEach(function(t){ t.addEventListener('click', function(){ sgTab = t.dataset.t; if(sgTab === 'ci' || sgTab === 'pet'){ try{ I8_ISO.setPreview(null); }catch(e){} } sgRender(); }); });
+      sgOv.querySelectorAll('.fs-tab').forEach(function(t){ t.addEventListener('click', function(){ sgTab = t.dataset.t; if(sgTab === 'ci' || sgTab === 'pet' || sgTab === 'ch'){ try{ I8_ISO.setPreview(null); }catch(e){} } sgRender(); }); });
       document.addEventListener('keydown', function(e){ if(sgOv && !sgOv.hidden && e.key === 'Escape') sgClose(); });
     }
     sgTab = tab; sgSel = -1; sgTh = {}; sgOv.hidden = false; sgRender();

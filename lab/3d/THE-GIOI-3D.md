@@ -109,6 +109,7 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - Nằm trong `lab/ko/ko.js` (chép sang `js/class3d-ko.js`), từ chỗ `const SK=[`. Không đụng `js/class3d.js`. Mọi lời gọi đi qua `safe()`: lỗi thì chỉ phần Chiêu tự tắt, Đấm và phần còn lại chạy như cũ.
 - Tin `{k:'sk',to,c}` là ra chiêu, `{k:'sr',to,c}` là bị đỡ nên dội về. Trang mở từ trước (bản cũ) nhận tin này thì bỏ qua.
 - Chống spam: sức 100 hồi 2,5 mỗi giây (nhớ trong sessionStorage), thời gian chờ từng chiêu, nghỉ 1,5 giây giữa hai chiêu, người trúng miễn 5 giây, chọc một bạn quá 4 lần trong 1 phút thì tha bạn 30 giây.
+- Mua ở Cửa hàng: mỗi chiêu 500 XP một lần, dòng sổ `buy_c<số>`, bảng `CHL` và `I8_CHIEU` trong `js/daily-tasks.js` (thứ tự phải trùng `SK`). Quầy 3D là `stall()` trong `js/class3d-shop.js`. Thầy có sẵn cả 12.
 - Chỉ ở nơi có nốc ao (`PLAY`). Đang học, mở bảng, ngồi, PK thì không trúng.
 - Mất XP: `I8_KOX.lose` trong `js/daily-tasks.js`, dòng sổ `guc_ngay` (dùng `cost` như PK). Trong 10 phút: gục lần 2 và 3 mất 1, từ lần 4 mất 2, một ngày tối đa 6, không âm, Thầy đánh thì không trừ.
 
