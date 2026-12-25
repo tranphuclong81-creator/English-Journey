@@ -104,6 +104,14 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - Dựng lại lõi thì `go.sh` đã gọi `lab/chuong/khu_patch.py`, `lab/dam/patch.py`, `lab/chuong/build.py` ở cuối.
 - **Khung nói** (`js/speak.js`): ô nói chỉ đúng phím micro của từng máy. Trên Mac, lần đầu nhấn F5 máy hỏi bật Dictation và lấy mất con trỏ; khung nói báo bấm Enable rồi nhấn lại. Nút micro chỉ xanh khi chữ thật sự đang vào.
 
+## Chiêu chọc nhau (25/12/2026)
+
+- Nằm trong `lab/ko/ko.js` (chép sang `js/class3d-ko.js`), từ chỗ `const SK=[`. Không đụng `js/class3d.js`. Mọi lời gọi đi qua `safe()`: lỗi thì chỉ phần Chiêu tự tắt, Đấm và phần còn lại chạy như cũ.
+- Tin `{k:'sk',to,c}` là ra chiêu, `{k:'sr',to,c}` là bị đỡ nên dội về. Trang mở từ trước (bản cũ) nhận tin này thì bỏ qua.
+- Chống spam: sức 100 hồi 2,5 mỗi giây (nhớ trong sessionStorage), thời gian chờ từng chiêu, nghỉ 1,5 giây giữa hai chiêu, người trúng miễn 5 giây, chọc một bạn quá 4 lần trong 1 phút thì tha bạn 30 giây.
+- Chỉ ở nơi có nốc ao (`PLAY`). Đang học, mở bảng, ngồi, PK thì không trúng.
+- Mất XP: `I8_KOX.lose` trong `js/daily-tasks.js`, dòng sổ `guc_ngay` (dùng `cost` như PK). Trong 10 phút: gục lần 2 và 3 mất 1, từ lần 4 mất 2, một ngày tối đa 6, không âm, Thầy đánh thì không trừ.
+
 ## Khu Đóng vai đời thật và nhà hàng bản 2 (25/12/2026)
 
 - **Khu**: danh sách nơi nằm trong `vai.l` ở `js/world-boot.js` (Nhà hàng 14, Phòng khám 18, Phòng Food, Siêu thị sắp mở). Dựng xong nơi mới thì bỏ `soon`, thêm `rm`. Thẻ có hình vẽ ở `PICV` trong `js/class3d-school.js`.

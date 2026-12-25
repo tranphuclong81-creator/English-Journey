@@ -259,7 +259,7 @@
   function xpWeeks(){ var o = {}; Object.keys(ledger).forEach(function(k){ var e = ledger[k]; if(e.day && (+e.xp || 0) > 0) o[vnWeekStart(e.day)] = 1; }); return Object.keys(o).length; }
   function xpStat(){ var t = vnToday(), x = xpAll(), um = unlockedMax(x), nx = OUT[um + 1], ws = vnWeekStart(t), pw = vnShift(ws, -7); return { d: t, a: x, l: Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + ((e.day >= pw && e.day < ws && (+e.xp || 0) > 0) ? +e.xp : 0); }, 0), nw: xpWeeks(), w: xpSince(vnWeekStart(t)), m: xpSince(t.slice(0, 8) + '01'), lv: um, name: OUT[um][1], base: OUT[um][0], next: nx ? nx[0] : 0, loaded: loaded }; }
   window.I8_XPSTAT = { get: xpStat, levels: function(){ return OUT.map(function(o){ return [o[0], o[1]]; }); } };
-  function spent(){ return Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + (/^(buy|pk)_/.test(String(e.code || '')) && !pkIn(e) ? (+e.cost || 0) : 0); }, 0); }
+  function spent(){ return Object.keys(ledger).reduce(function(a, k){ var e = ledger[k]; return a + (/^(buy|pk|guc)_/.test(String(e.code || '')) && !pkIn(e) ? (+e.cost || 0) : 0); }, 0); }
   /* trận PK đã nằm trong dòng gộp của ngày đó (pkFold bên dưới) thì không tính lần nữa */
   function pkIn(e){ var c = String(e.code || ''), t; if(c.indexOf('pk_') !== 0 || c === 'pk_sum') return false; t = ledger[e.day + '_pk_sum']; return !!(t && t.ids && t.ids.indexOf(c.slice(3)) >= 0); }
   function bal(){ return Math.max(0, xpAll() - spent()); }
@@ -313,6 +313,13 @@
   var pkMine = {};
   function pkRows(){ return Object.keys(ledger).map(function(k){ return ledger[k]; }).filter(function(e){ return String(e.code || '').indexOf('pk_') === 0; }); }
   function pkSave(id, doc){ var lid = doc.day + '_pk_' + id; ledger[lid] = doc; pkMine[id] = doc; ledV++; render(); return Promise.resolve(db.collection('books/' + me + '/xp').doc(lid).set(doc)); }
+  /* Bị đánh gục nhiều lần liền trong lớp 3D thì mất 1 hoặc 2 XP (js/class3d-ko.js). Mỗi ngày một dòng guc_ngay, nhiều nhất 6 XP, không bao giờ âm */
+  var gucQ = Promise.resolve();
+  window.I8_KOX = { lose: function(n){ try{
+    if(!I8_PKX.ready()) return 0; var day = dkey(), id = day + '_guc_ngay', o = ledger[id] || {}, c = +o.cost || 0, x = Math.min(n | 0, 6 - c, Math.floor(bal())); if(!(x > 0)) return 0;
+    var doc = { day: day, code: 'guc_ngay', xp: 0, cost: c + x, n: (+o.n || 0) + 1, at: new Date().toISOString() }; ledger[id] = doc; ledV++;
+    gucQ = gucQ.then(function(){ return db.collection('books/' + me + '/xp').doc(id).set(doc); }).catch(function(){ if(ledger[id] === doc){ if(o.code) ledger[id] = o; else delete ledger[id]; ledV++; } }); popCard(); return x;
+  }catch(e){ return 0; } } };
   window.I8_PKX = {
     ready: function(){ return !!(loaded && ledFull && db && me && !ownerMode); }, bal: bal, me: function(){ return me || ''; },
     hold: function(id, st, op){ if(!this.ready() || !(st > 0) || bal() < st) return Promise.reject(new Error('xp')); var doc = { day: dkey(), code: 'pk_' + id, xp: 0, cost: st, st: st, r: '?', op: String(op && op.u || ''), on: String(op && op.n || '').slice(0, 40), at: new Date().toISOString() }; return pkSave(id, doc).catch(function(e){ delete ledger[doc.day + '_pk_' + id]; ledV++; throw e; }); },
