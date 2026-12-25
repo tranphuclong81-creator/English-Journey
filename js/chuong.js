@@ -76,7 +76,7 @@ function start(){const L=inQ();if(!L.length)return;const Q=pickAll(),q=Q.map(i=>
 function absorb(){if(!own||!D||D.st!=='run'&&D.st!=='end'||!G){if(openN&&own&&D&&D.st==='lobby')draw(1);return}let ch=0,nw=0;const v=vNow(),c=segAt(v);
   for(const[k,a]of ans){if(a.g!==D.g||k===uid)continue;if(!G.P.some(p=>p[0]===k)){if(!mineH()||D.st!=='run'||G.P.length>=CAP||a.x)continue;const ji=c.p==='fin'?NQ:c.p==='intro'?0:c.p==='hold'||c.p==='box'?c.i:c.i+1;if(ji>=NQ)continue;D.P.push([k,str(a.n,40),ji]);nw=1;ch=1}const B=G.A[k]||(G.A[k]=[]);(Array.isArray(a.a)?a.a:[]).slice(0,NQ).forEach((x,i)=>{if(!Array.isArray(x)||x[0]<0||x[0]==null||B[i]||i<G.fz&&mineH()&&G.hot)return;const o=G.op[i][x[0]|0];if(o===undefined)return;B[i]=[o,clamp(+x[1]||0,.15,G.L[i])];ch=1});if(!!a.u!==!!G.U[k]){a.u?G.U[k]=1:delete G.U[k];ch=1}if(a.ring)G.ring=1}
   if(ch){G.v++;if(openN)draw(0)}if(nw)pub()}
-const ansd=(k,i)=>!!(G.A[k]&&G.A[k][i]),away=(p,i)=>{const a=ans.get(p[0]);return!a||a.x||i>p[2]+1&&!ansd(p[0],i-1)&&!ansd(p[0],i-2)};
+const ansd=(k,i)=>!!(G.A[k]&&G.A[k][i]),away=(p,i)=>{const a=ans.get(p[0]);return!ansd(p[0],i)&&(!a||a.x||i>p[2]+1&&!ansd(p[0],i-1)&&!ansd(p[0],i-2))};
 const jump=(v,d=.7)=>{const s=sNow(),k=D.K.filter(x=>x[0]<=s).slice(-1);D.K=(k.length?k:D.K.slice(0,1)).concat([[Math.round(s+d*1000),v,1]])};
 /* kết quả câu i: mỗi em một dòng [điểm câu này, tổng, hạng, số câu đúng liền] */
 function settle(i){const c=calc(i+1),q=G.q[i],R={};G.fz=D.fz=i+1;G.hot=1;c.L.forEach((x,r)=>R[x.k]=[x.last,x.s,r+1,x.st,x.hit?1:0]);D.r={i,ok:G.op[i].indexOf(okI(q)),R};D.ev=BOXQ(i)?(c.ev[i]||[]).map(e=>[e.a,e.b,e.d,e.w]):null;if(i<NQ-1&&BOXQ(i+1)){const I=c.it[i+1],T={};for(const p of G.P){const m=I[p[0]];if(m)T[p[0]]=[m.t,m.v?nameOf(m.v):'',cutOf(i+1,p[0]).map(x=>G.op[i+1].indexOf(x))]}D.it={i:i+1,R:T}}
@@ -86,7 +86,7 @@ function prizeOf(F,k,e){if(!D.pz||F.length<MINP)return 0;const i=F.indexOf(k);if
 /* mốc của phần trao giải, tính từ đầu đoạn cuối */
 function finT(){const n=D.f?D.f.length:0,e=D.e2||{},S=[];let t=2.4;if(e.lu){S.push(['lu',t]);t+=4.2}if(e.up){S.push(['up',t]);t+=4}if(n>2){S.push([2,t]);t+=4}if(n>1){S.push([1,t]);t+=4}S.push([0,t]);t+=5.5;S.push(['ring',t]);return{S,T:t}}
 function hostTick(){if(!D)return;const q0=Date.now()-ansAt;if(D.st==='lobby'){if(q0>4000)askAll();return}if(!mineH()||D.st!=='run'||!G)return;const v=vNow(),c=segAt(v);if(c.p==='ask'&&q0>2500||c.p==='fin'&&q0>3000)askAll();if(c.p==='wait'&&wAsk!==D.g+c.i&&v>c.a+.5){wAsk=D.g+c.i;askAll()}if(D.K.some(k=>k[0]>sNow()))return;
-  if(c.p==='ask'){const P=G.P.filter(p=>p[2]<=c.i&&!away(p,c.i));if(P.length&&P.every(p=>ansd(p[0],c.i))&&v>c.a+.8&&c.b-v>1.2&&!stopped()){settle(c.i);jump(seg('show',c.i).a,.9);pub()}}
+  if(c.p==='ask'){const P=G.P.filter(p=>p[2]<=c.i&&!away(p,c.i));if(P.length&&P.every(p=>ansd(p[0],c.i))&&v>c.a+.8&&c.b-v>1.2&&!stopped()){settle(c.i);jump(seg('show',c.i).a,1.2);pub()}}
   else if(c.p==='wait'&&G.fz<=c.i){const all=G.P.every(p=>ansd(p[0],c.i)||p[2]>c.i);if(v>c.a+(all?.05:1.15)){settle(c.i);pub()}}
   else if((c.p==='show'||c.p==='fin')&&G.fz<=Math.min(c.i,NQ-1)){while(G.fz<=Math.min(c.i,NQ-1))settle(G.fz);pub()}
   if(c.p==='fin'&&D.f&&v>c.a+(D.ft||0)+14){D.st='end';pub();draw(1)}}
