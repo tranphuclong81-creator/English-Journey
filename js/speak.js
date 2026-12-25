@@ -169,11 +169,11 @@ function coach(ta,box,O){var got=false,ask=false,W=0,H=0;
     off:function(){clearTimeout(W);clearTimeout(H);box.classList.remove('hr')}}}
 /* ================= Nghe tự động =================
    Trình duyệt nghe hộ và gửi chữ về: tới lượt học sinh thì tự bật, nhân vật nói thì tự tắt, nói xong im một chút thì tự gửi. Học sinh chỉ bấm Cho phép micro một lần.
-   Cần trang có quyền speech (đặt window.I8_SPEECH=1) và trình duyệt có SpeechRecognition (Chrome, Edge, Safari). Trong app Claude hoặc nơi không có thì học sinh dùng micro của bàn phím như cũ. */
+   Cần trang có quyền speech (đã khai cho web lớp 25/12; đặt window.I8_SPEECH=0 để tắt) và trình duyệt có SpeechRecognition (Chrome, Edge, Safari). Trong app Claude hoặc nơi không có thì học sinh dùng micro của bàn phím như cũ. */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var AU=(function(){var K='i8-auto-mic',on=false,st='',r=null,cb=null,L=[],quick=0,ask=0,t0=0;
   try{on=localStorage.getItem(K)==='1'}catch(e){}
-  function can(){return !!SR&&!!window.I8_SPEECH}
+  function can(){return !!SR&&window.I8_SPEECH!==0}
   function save(v){on=v;try{if(v)localStorage.setItem(K,'1');else localStorage.removeItem(K)}catch(e){}}
   function tell(){L=L.filter(function(q){return !q.el||q.el.isConnected||!q.was||(q.was=q.el.isConnected)});L.slice().forEach(function(q){if(q.el&&q.el.isConnected)q.was=true;try{q.f()}catch(e){}})}
   function start(){if(!can()||!on||!cb||r)return;var x,my=cb;try{x=new SR()}catch(e){st='bad';return tell()}r=x;t0=Date.now();x.lang='en-US';x.interimResults=true;x.maxAlternatives=1;x.continuous=DEV!=='an';
@@ -200,7 +200,7 @@ function bar(root,O){
   var PH=DEV==='wi'?'Bấm vào đây, nhấn Windows + H rồi nói':DEV==='ma'?'Bấm vào đây, nhấn phím micro (F5) rồi nói':'Bấm vào đây rồi nói';
   function raws(){var v=ta.value.trim();return v?v.split(/\s+/):[]}
   function live(){if(atx)return atx;var R=raws();if(used>R.length+2)used=0;return R.slice(used).join(' ')}
-  function paint(){var t=live(),me=mute&&mine,au=AU.on,ov=used>0||me||!!atx;B.classList.toggle('au',au);B.classList.toggle('lis',au&&!mute&&AU.live);B.classList.toggle('ov',ov);if(ov){tx.textContent=me?mine:t||(mute?'…':'Em nói tiếp nhé');tx.className='tx'+(me?' m':t?'':' e')}ta.placeholder=mute?'Nghe đã nhé…':au?(AU.st==='tap'?'Bấm micro rồi nói':AU.live?'Em nói đi, máy đang nghe…':'Đang mở micro…'):PH;ta.classList.toggle('two',!ov&&ta.scrollHeight>ta.clientHeight+6);sd.disabled=!t||mute}
+  function paint(){var t=live(),me=mute&&mine,au=AU.on,ov=used>0||me||!!atx;B.classList.toggle('au',au);B.classList.toggle('lis',au&&!mute&&AU.live);B.classList.toggle('ov',ov);if(ov){tx.textContent=me?mine:t||(mute?'…':'Em nói tiếp nhé');tx.className='tx'+(me?' m':t?'':' e')}ta.placeholder=mute?'Nghe đã nhé…':au?(AU.st==='tap'?'Bấm micro rồi nói':AU.live?'Máy đang nghe…':'Đang mở micro…'):PH;ta.classList.toggle('two',!ov&&ta.scrollHeight>ta.clientHeight+6);sd.disabled=!t||mute}
   function status(t,c,x){tipOn=false;st.className='st'+(c?' '+c:'');st.replaceChildren();if(x)st.append(x);var s=el('span');if(t&&t.nodeType)s.append(t);else s.textContent=t||'';st.append(s);return st}
   function more(){var b=keep(el('button','','Cách bật micro'));b.onclick=function(){how(root)};st.append(b)}
   function tip(){tip1();tipOn=true}

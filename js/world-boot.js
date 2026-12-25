@@ -130,7 +130,6 @@
     shop: 'M5 8h14l-1 12H6zM9 11V7a3 3 0 0 1 6 0v4', skin: 'M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z', pet: 'M12 12.500c-3 0-5 3-5 5.200S9.200 20.500 12 20.500s5-.6 5-2.800-2-5.200-5-5.200zM5.500 11v.01M9.500 6.500v.01M14.500 6.500v.01M18.500 11v.01', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', score: 'M4 20h16M7 20v-6M12 20V6M17 20v-9', badge: 'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 13l-2 8 5-3 5 3-2-8', fame: 'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8' };
   function pkOpen(){ var h = $('c3dHost'), b = h && h.shadowRoot.getElementById('bPk'); if(b) b.click(); }
   /* nơi nhập vai của Communication: mỗi nơi một phòng 3D, học sinh đóng vai và nói tiếng Anh như ngoài đời */
-  var ROLE = [{ k: 'rest', n: 'Nhà hàng', rm: 14, c: '#f0648f', s: 'Phục vụ, đầu bếp, khách' }, { k: 'clinic', n: 'Phòng khám', rm: 18, c: '#2f9f88', s: 'Bác sĩ, bệnh nhân' }];
   function nav(){
     var id = GATE ? GATE.id() : 'ielts', gt = id === 'gt', w = W.week(), g = W.prog(w), D = due().length, n = words().length;
     var week = { k: 'week', n: 'Bài tuần', rm: 7, c: '#5fb04c', s: 'Tuần ' + w + (g && g.n ? ', xong ' + g.d + '/' + g.n : '') }, voc = { k: 'voc', n: 'Từ vựng', rm: 6, c: '#8f73e6', s: D ? D + ' từ cần ôn' : n ? n + ' từ trong sổ' : 'Sổ từ của em', due: D },
