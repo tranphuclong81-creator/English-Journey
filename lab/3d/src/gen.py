@@ -46,7 +46,7 @@ rep("  const fz=.42;","""  const fz=.42;
   if(o.xm&&!s.crown&&!s.hat&&!s.ears&&!s.grad&&!s.beret&&!s.comb&&!s.horn&&!s.phones){H.add(tor(.375,.07),'#fff',0,y+.25,0,PI/2);for(let i=0;i<5;i++)H.add(sph(.37-i*.07,14,10),'#d81f33',i*i*.02,y+.3+i*.1-i*i*.012,-.02*i);H.add(sph(.08),'#fff',.37,y+.5,-.1)}""")
 rep("return{root,bodyG,head,fm,P,girl,top:s.crown||s.hat||s.antler||s.grad?1.95:1.65}}","return{root,bodyG,head,fm,P,girl,s,top:(s.crown||s.hat||s.antler||s.grad||s.horn||s.plume||o.xm?1.95:1.65)+(s.mount?.62:0)}}")
 # ---------- scene ----------
-scene=open('/tmp/p3d/scene.js',encoding='utf8').read()+open('/tmp/p3d/skin5.js',encoding='utf8').read()
+scene=open('/tmp/p3d/scene.js',encoding='utf8').read()+open('/tmp/p3d/skin5.js',encoding='utf8').read()+open('/tmp/p3d/skin10.js',encoding='utf8').read()
 cut("/* ================= Cảnh ================= */","/* ================= Bảng ================= */",scene)
 js=js.replace("const seats=[];for(const z of[-2.6,.1,2.8])for(const x of[-4.8,-1.6,1.6,4.8])seats.push([x,z]);","")
 # ---------- actors ----------

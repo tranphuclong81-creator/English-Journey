@@ -1,0 +1,5 @@
+# tấm ảnh 60 trang phục (10 cột, 6 hàng) cho web phẳng, vẽ bằng chính nhân vật
+import sys; sys.path.insert(0,'/tmp/sk10'); from page10 import *
+p=P(); u=p.ev("""const W=138,H=152,s=document.createElement('canvas');s.width=W*10;s.height=H*6;const x=s.getContext('2d');x.imageSmoothingQuality='high';
+const HR=[0,3,6,5,0,4,7,1,6,2],N10={50:0,51:6,52:0,53:7,54:3,55:1,56:6,57:4,58:2,59:7},ids=K.SK.map(k=>k.id).sort((a,b)=>a-b);for(const i of ids){const c=document.createElement('canvas'),q=N10[i]!=null?N10[i]:i===48?3:i===49?4:i===47||i===46||i===45?0:i===17||i===40||i===34?5:HR[i%10];K.thumb({skin:i,hood:0,tone:[0,0,1,0,0,2,0,1,0,0][(i*3)%10],hair:q,hc:i>=50?(i===57||i===59?1:0):[0,1,0,2,0,1,3][i%7],face:i===51||i===57?4:0,eye:i>=50?[5,0,3,2,4,0,1,2,3,2][i-50]:[0,0,1,2,0,3,0,1][i%8]},c);x.drawImage(c,0,0,c.width,c.height,(i%10)*W,(i/10|0)*H,W,H)}return[ids.length,s.toDataURL('image/webp',.86),s.toDataURL('image/jpeg',.9)]""")
+print(u[0],p.er[:3]); open('/home/claude/ej-main/img/c3d-thumbs.webp','wb').write(base64.b64decode(u[1].split(',')[1])); open('/tmp/sk10/thumbs.jpg','wb').write(base64.b64decode(u[2].split(',')[1])); p.close()
