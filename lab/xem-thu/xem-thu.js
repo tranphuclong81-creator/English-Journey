@@ -2,7 +2,7 @@
    Một thẻ nhỏ ở mép trái: đổi giữa "xem như học sinh" và "xem như thầy", và lối đi nhanh tới từng phần mới. */
 (function(){
   var K = 'i8-xem', hs = true; try{ hs = sessionStorage.getItem(K) !== 'thay'; }catch(e){}
-  window.I8_XEMTHU = { hs: hs };
+  window.I8_XEMTHU = { hs: hs }; window.I8_SPEECH = 1; /* bản xem thử có quyền nghe bằng trình duyệt */
   function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
   function inst(){ var i = window.C3D && C3D.inst; return i && i.dbg && i.dbg.me ? i : null; }
   function wait(f, ms){ return new Promise(function(ok, no){ var t = Date.now(); (function w(){ var v = null; try{ v = f(); }catch(e){} if(v) return ok(v); if(Date.now() - t > (ms || 60000)) return no(); setTimeout(w, 150); })(); }); }
