@@ -250,7 +250,7 @@
       if(was !== undefined && was !== e.n && myPeer && e.to === myPeer && !in3d() && /^(invite|wave|five)$/.test(e.k)) hello(String(s.n || 'Một bạn').slice(0, 40), e.k === 'invite');
     });
     if(window.I8_GATE){ var nk = {}; Object.keys(tk).forEach(function(k){ nk[tk[k]] = (nk[tk[k]] || 0) + 1; }); I8_GATE.who(nk); }
-    var n = Object.keys(who).map(function(k){ return who[k]; }), em = door.querySelector('.c3d-who'); em.textContent = !n.length ? '' : 'Đang có mặt: ' + n.slice(0, 4).join(', ') + (n.length > 4 ? ' và ' + (n.length - 4) + ' bạn nữa' : '');
+    var n = Object.keys(who).map(function(k){ return who[k]; }), em = door.querySelector('.c3d-who'), tx = !n.length ? '' : 'Đang có mặt: ' + n.slice(0, 4).join(', ') + (n.length > 4 ? ' và ' + (n.length - 4) + ' bạn nữa' : ''); if(em.dataset.k !== tx){ em.dataset.k = tx; em.textContent = tx; }
   }
   if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
     if(!a || !window.claude || !claude.use) return; AU = a; own = !!a.isOwner;

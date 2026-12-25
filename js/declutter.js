@@ -12,5 +12,5 @@
   run();
   document.addEventListener('DOMContentLoaded', run);
   window.addEventListener('load', run);
-  try{ new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); }catch(e){}
+  try{ var tm = 0; new MutationObserver(function(recs){ if(tm) return; for(var i = 0; i < recs.length; i++){ var a = recs[i].addedNodes; for(var j = 0; j < a.length; j++) if(a[j].nodeType === 1 && a[j].childElementCount){ tm = setTimeout(function(){ tm = 0; run(); }, 400); return; } } }).observe(document.body, { childList: true, subtree: true }); }catch(e){}
 })();

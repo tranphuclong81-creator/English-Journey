@@ -223,17 +223,17 @@
       LAST_DONE[r.id] = !!r.done;
     });
     if(!rows.length) h += '<div class="dp-empty">Missions will appear here once you sign in.</div>';
-    box.innerHTML = h;
+    if(box.__h !== h){ box.__h = h; box.innerHTML = h; }
   }
   /* Danh sách đề: thêm trạng thái, nút Start/Continue, ảnh bìa; lọc theo tab */
   function decorateHub(host, sk){
     host.querySelectorAll('.pr-card[data-act="book"]').forEach(function(c){
       var bk = c.dataset.bk, S = KEYS[sk] && KEYS[sk][bk] ? bookState(sk, bk) : { st: 'ns' };
       if(DEMO) S = { st: (bk === 'c21' || bk === 'c20') ? 'ip' : bk === 'c19' ? 'cp' : 'ns' };
-      c.dataset.st = S.st;
+      if(c.dataset.st !== S.st) c.dataset.st = S.st;
       var b = c.querySelector('.pr-tx b');
       if(b && !b.querySelector('.dp-st')) b.insertAdjacentHTML('beforeend', '<span class="dp-st ' + S.st + '">' + (S.st === 'cp' ? 'Completed' : S.st === 'ip' ? 'In progress' : 'Not started') + '</span>');
-      else if(b){ var e = b.querySelector('.dp-st'); e.className = 'dp-st ' + S.st; e.textContent = S.st === 'cp' ? 'Completed' : S.st === 'ip' ? 'In progress' : 'Not started'; }
+      else if(b){ var e = b.querySelector('.dp-st'), ec = 'dp-st ' + S.st; if(e.dataset.k !== S.st || e.className !== ec){ e.dataset.k = S.st; e.className = ec; e.textContent = S.st === 'cp' ? 'Completed' : S.st === 'ip' ? 'In progress' : 'Not started'; } }
       var cta = c.querySelector('.dp-cta'); if(!cta){ cta = el('span', 'dp-cta'); c.appendChild(cta); }
       var lbl = S.st === 'ip' ? 'Continue' : S.st === 'cp' ? 'Review' : 'Start', cls = 'dp-cta' + (S.st === 'ip' ? ' pri' : '');
       if(cta.className !== cls) cta.className = cls; if(cta.textContent !== lbl) cta.textContent = lbl;
@@ -260,12 +260,13 @@
       var vis = hub.querySelectorAll('.pr-card[data-act="book"]'), n = 0; vis.forEach(function(c){ if(f === 'all' || c.dataset.st === f) n++; });
       if(f !== 'all' && vis.length && !n) hub.parentNode.insertBefore(el('div', 'dp-empty', 'No tests in this group yet.'), hub.nextSibling); });
   }
+  function setT(e, t){ if(e.dataset.k !== t){ e.dataset.k = t; e.textContent = t; } }
   function onHosts(){
     var m = curSkill(), id = m === 'l' ? 'practiceHostL' : m === 'w' ? 'practiceHostW' : 'practiceHost', host = $(id);
     var inHub = !!(host && host.querySelector('.pr-hub') && !host.querySelector('.pr-back'));
     var lib = cards.lib, tabs = lib.querySelector('#dpTabs'), title = $('dpLibT');
-    if(m === 'r' || m === 'l'){ decorateHub(host, m); title.textContent = 'Cambridge Library'; tabs.style.display = ''; }
-    else { title.textContent = m === 'w' ? 'Writing Practice' : 'Practice'; tabs.style.display = 'none'; }
+    if(m === 'r' || m === 'l'){ decorateHub(host, m); setT(title, 'Cambridge Library'); tabs.style.display = ''; }
+    else { setT(title, m === 'w' ? 'Writing Practice' : 'Practice'); tabs.style.display = 'none'; }
     var play = !((m === 'r' || m === 'l') && inHub) && !(m === 'w' && host && !host.querySelector('.pr-back') && !host.querySelector('.pr-q,.pr-stmt'));
     /* Writing: giữ bố cục dashboard khi đang ở màn chọn bài; khi đang làm bài thì dùng một cột cho rộng */
     dp.classList.toggle('dp-play', !!(host && host.querySelector('.pr-back, .pr-q, .pr-stmt, .pr-row, .mp-wrap, .lq-btn, textarea')) && !(host.querySelector('.pr-hub') && !host.querySelector('.pr-back')));
@@ -273,7 +274,8 @@
   }
   function watch(){
     ['practiceHost', 'practiceHostL', 'practiceHostW', 'practiceHostGP', 'practiceHostB', 'practiceHostLG'].forEach(function(id){ var h = $(id); if(!h || h.__dpw) return; h.__dpw = 1;
-      try{ new MutationObserver(function(){ clearTimeout(watch.t); watch.t = setTimeout(function(){ onHosts(); paintMissions(); }, 60); }).observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
+      /* 26/12/2026: trước đây việc trang trí lại đánh thức chính bộ canh này nên chạy mãi 16 lần mỗi giây trên mọi trang. Giờ trang ẩn thì thôi, và bỏ qua thay đổi do mình gây ra */
+      try{ var mo = new MutationObserver(function(){ var pv = $('viewPractice'); if(pv && pv.hidden) return; clearTimeout(watch.t); watch.t = setTimeout(function(){ onHosts(); paintMissions(); watch.all.forEach(function(m){ m.takeRecords(); }); }, 60); }); (watch.all = watch.all || []).push(mo); mo.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
     view.querySelector('.pr-skill').addEventListener('click', function(){ setTimeout(function(){ onHosts(); paintMissions(); paintSkills(); }, 120); });
   }
   function refresh(){ if(!dp) return; paintLevel(); paintMissions(); paintSkills(); onHosts(); }

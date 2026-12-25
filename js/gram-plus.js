@@ -1051,6 +1051,8 @@ IR('under_land', 17, '\\b(under|beneath|below|in) the (land|earth)\\b(?! (?:and|
 
 /* chính tả tự động: từ không có trong từ điển lớp nhưng sai đúng 1 ký tự so với một từ phổ biến */
 var DICT = null, DRANK = null, VALID = null;
+/* danh sách từ 445 KB chỉ cần khi chấm Writing: tải sau khi web đã mở xong, lúc máy rảnh */
+if(typeof document !== 'undefined' && !root.I8_VALID){ (function(){ var b = (document.currentScript && document.currentScript.src || 'js/gram-plus.js').replace(/gram-plus\.js.*$/, ''); function go(){ var s = document.createElement('script'); s.src = b + 'spell-valid.js'; s.async = true; s.onerror = function(){ s.remove(); setTimeout(go, 15000); }; document.head.appendChild(s); } function on(){ setTimeout(function(){ if(root.requestIdleCallback) root.requestIdleCallback(go, { timeout: 6000 }); else go(); }, 5000); } if(document.readyState === 'complete') on(); else root.addEventListener('load', on); })(); }
 function dictInit(){
   if(DICT && VALID) return true;
   var raw = root.I8_DICT, vl = root.I8_VALID; if(!raw || !vl) return false;

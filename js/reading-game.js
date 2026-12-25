@@ -2,6 +2,7 @@
 /* Reading game — pixel adventure engine (Week 2 · Passage 2 "coral reefs" & Passage 3 "Robots and us") */
 (function(){
   'use strict';
+  var RGB = (document.currentScript && document.currentScript.src || 'js/reading-game.js').replace(/reading-game\.js.*$/, '');
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function el(t, c, h){ var e = document.createElement(t); if(c) e.className = c; if(h != null) e.innerHTML = h; return e; }
   function btn(txt, cls, fn){ var b = el('button', cls || 'rg-btn', txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
@@ -755,6 +756,8 @@
   }
   function stage(body){
     var wrap = el('div', 'rg-stage'), ch0 = G && G.CH[S.ch], src = ch0 && window.RG_IMG && window.RG_IMG[ch0.scene];
+    /* ảnh nặng 1,7 MB nên chỉ tải khi mở trò chơi, tải xong thì thay vào chỗ hình vẽ */
+    if(!window.RG_IMG && !stage.ld){ stage.ld = 1; var sc = document.createElement('script'); sc.src = RGB + 'data-rgimg.js'; sc.onload = function(){ var w = root && root.querySelector('.rg-stage'), c = G && G.CH[S.ch], u = c && window.RG_IMG && window.RG_IMG[c.scene], k = w && w.querySelector('.rg-cv'); if(u && k){ var im = el('img', 'rg-img'); im.src = u; im.alt = c.title; im.draggable = false; k.replaceWith(im); } }; sc.onerror = function(){ sc.remove(); stage.ld = 0; }; document.head.appendChild(sc); }
     if(src){ var im = el('img', 'rg-img'); im.src = src; im.alt = ch0.title; im.draggable = false; wrap.appendChild(im); body.appendChild(wrap); return wrap; }
     cv = el('canvas', 'rg-cv'); cv.width = 160; cv.height = 90; wrap.appendChild(cv); body.appendChild(wrap); drawScene(); return wrap;
   }

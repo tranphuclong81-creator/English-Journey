@@ -679,7 +679,7 @@
   .dh-num b{font-size:40px; line-height:1; font-variant-numeric:tabular-nums; color:var(--primary-ink)}
   .dh-num span{font-size:13px; font-weight:700; color:var(--ink-muted)}
   .due-hero.hot .dh-num{background:#fff} .due-hero.hot .dh-num b{color:#C2410C}
-  .due-hero.hot .dh-num{animation:dhPulse 1.8s ease-in-out infinite}
+  .due-hero.hot .dh-num{animation:dhPulse 1.8s steps(4) infinite}
   @keyframes dhPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.7)} 50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
   .due-hero.ok .dh-num b{color:var(--good)}
   .dh-tx{flex:1 1 220px; min-width:0}
