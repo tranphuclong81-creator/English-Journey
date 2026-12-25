@@ -30,7 +30,7 @@ if 'goi' in NG:
     O['goi']=[]
     for g in load():
         q=NG['goi'][g['id']]; cv=lambda T:[[s,*rd([a,b])] for s,a,b in T]
-        O['goi'].append(dict(id=g['id'],lv=g['lv'],pic=g['pic'],noise=g['noise'],who=g['who'],at=g['at'],nm=g['nm'],vi=g['vi'],head=g['head'],open=[[w,cv(T)] for w,T in q['open']],close=[[w,cv(T)] for w,T in q['close']],ask=[[cv([a])[0],cv([b])[0]] for a,b in q['ask']],s=[dict(q=s['q'],ask=cv(z['ask']),V=[dict(T=cv(T),a=a,w=w) for T,(t,a,w) in zip(z['V'],s['V'])]) for s,z in zip(g['slots'],q['s'])]))
+        O['goi'].append(dict(id=g['id'],lv=g['lv'],pic=g['pic'],noise=g['noise'],who=g['who'],at=g['at'],nm=g['nm'],vi=g['vi'],head=g['head'],open=[[w,cv(T)] for w,T in q['open']],close=[[w,cv(T)] for w,T in q['close']],ask=[[cv([a])[0],[' '.join(x[0] for x in b),*rd([b[0][1],b[-1][2]])]] for a,b in q['ask']],s=[dict(q=s['q'],ask=cv(z['ask']),V=[dict(T=cv(T),a=a,w=w) for T,(t,a,w) in zip(z['V'],s['V'])]) for s,z in zip(g['slots'],q['s'])]))
 if 'phong' in NG:
     from phong import R,IT,VI,FILL
     O['ph']={r:dict(items=q['items'],spots={s:list(x) for s,x in q['spots'].items()},t={c:rd(t) for c,t in NG['phong'][r].items()}) for r,q in R.items()}; O['it']={k:[a,b,VI[k]] for k,(a,b) in IT.items()}; O['fill']=FILL
