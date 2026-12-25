@@ -23,7 +23,7 @@
   function game(id, r){
     if(id.indexOf('PK:') === 0){ var q = id.split(':'); r.t = 'Đấu PK' + (q[2] ? ' với ' + q.slice(2).join(':') : ''); r.r = q[1] === 'w' ? 'Thắng' : q[1] === 'l' ? 'Thua' : 'Hòa'; r.good = q[1] === 'w'; r.s = 'Cược ' + r.n0 + ' XP'; return r; }
     if(/^GT:/.test(id)){ var z = id.split(':'); r.k = 'work'; r.t = 'Communication tuần ' + z[1] + ': ' + (GTN[z[2]] || z[2]) + (z[2] === 'ls' && z[3] ? ' phần ' + (+z[3] + 1) : ''); r.s = ''; r.r = r.ok + '/' + r.n0; r.good = r.n0 > 0 && r.ok / r.n0 >= .7; return r; }
-    if(/^MG:/.test(id)){ r.k = 'work'; r.t = 'Lớp mất gốc: ' + id.split(':').slice(2).join(':'); r.s = { g: 'Ngữ pháp', r: 'Reading', l: 'Listening', v: 'Từ vựng' }[id[3]] || ''; r.r = r.ok + '/' + r.n0; r.good = r.n0 > 0 && r.ok / r.n0 >= .7; return r; }
+    if(/^MG:/.test(id)){ r.k = 'work'; r.t = (id[3] === 'i' ? '' : 'Lớp mất gốc: ') + id.split(':').slice(2).join(':'); r.s = { g: 'Ngữ pháp', r: 'Reading', l: 'Listening', v: 'Từ vựng' }[id[3]] || ''; r.r = r.ok + '/' + r.n0; r.good = r.n0 > 0 && r.ok / r.n0 >= .7; return r; }
     if(/^G9:/.test(id)){ r.k = 'work'; r.t = 'Lớp mất gốc, bài tuần ' + id.split(':')[1] + ': ' + id.split(':').slice(2).join(':'); r.s = ''; r.r = r.ok + '/' + r.n0; r.good = r.n0 > 0 && r.ok / r.n0 >= .7; return r; }
     /* màn chơi mãi (S3-12: trò S, mức 3, màn 12) */
     var K = window.I8_KHO, v = K && K.vt && K.vt(id); if(v && K.gm[v.k]){ r.t = K.gm[v.k][1] + ': ' + K.TI[v.t][1] + ', màn ' + v.n; r.s = K.gm[v.k][0] + ', band ' + K.TI[v.t][2]; r.r = r.ok + '/' + r.n0; r.good = r.n0 > 0 && r.ok / r.n0 >= .7; return r; }

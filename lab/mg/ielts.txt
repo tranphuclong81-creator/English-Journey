@@ -1,0 +1,184 @@
+# IELTS chớp nhoáng: tf đúng sai không nói, pa cùng nghĩa, he tiêu đề, co từ đi với nhau, er tìm lỗi, re viết lại, sp câu trả lời Speaking, or xếp câu trả lời, li nghe bẫy, ln nghe điền. Số sau mã là mức: 2 Vừa, 3 Khó, 4 Siêu khó
+tf|2|Most visitors come to the island by boat.|All visitors arrive by boat.|F|Most là phần lớn, All là tất cả.
+tf|2|The museum was built in 1902 and repaired in 1998.|The museum is more than a hundred years old.|T|Xây năm 1902 nên đã hơn một trăm năm.
+tf|2|The course costs $200, including books.|Students have to pay extra for books.|F|Including books: giá đã gồm sách.
+tf|2|Many farmers in the valley grow tea.|Tea is the most profitable crop in the valley.|N|Bài chỉ nói nhiều người trồng, không nói cây nào lời nhất.
+tf|2|The library is closed on public holidays.|You cannot borrow books there on New Year's Day.|T|New Year's Day là ngày lễ nên thư viện đóng cửa.
+tf|2|Tom left the company after an argument with his manager.|Tom's manager also left the company.|N|Không có thông tin về người quản lý.
+tf|2|The bridge can carry up to forty tonnes.|A fifty-tonne truck can safely cross the bridge.|F|Up to forty là nhiều nhất bốn mươi.
+tf|3|The survey found that few teenagers read newspapers regularly.|Reading newspapers is uncommon among teenagers.|T|Few = uncommon.
+tf|3|Only after three failed attempts did the team reach the summit.|The team reached the summit on their first attempt.|F|Thất bại ba lần rồi mới tới.
+tf|3|The new vaccine has been tested on animals.|The vaccine is safe for humans.|N|Mới thử trên động vật, chưa nói gì về người.
+tf|3|Unlike her sisters, Marie received a formal education.|Marie's sisters did not go to school.|T|Unlike: khác với các chị em, nghĩa là họ không được học bài bản.
+tf|3|The factory once employed nearly 2,000 people; today, 300 remain.|The factory has fewer workers than in the past.|T|Từ gần 2.000 còn 300.
+tf|3|Visitors are advised to book in advance during the summer.|It is impossible to visit in summer without booking.|F|Advised là nên, không phải bắt buộc.
+tf|3|Bees are responsible for pollinating about a third of the food we eat.|Bees are becoming rarer every year.|N|Câu gốc không nói số ong tăng hay giảm.
+tf|3|The author spent his childhood in Kenya before moving to Britain at the age of ten.|The author was born in Kenya.|N|Sống tuổi thơ ở Kenya chưa chắc sinh ra ở đó.
+tf|3|The price of solar panels fell by ninety per cent between 2010 and 2020.|Solar panels were ten times cheaper in 2020 than in 2010.|T|Giảm 90% còn một phần mười.
+tf|4|The findings, while encouraging, are far from conclusive.|The researchers have proved their theory.|F|Far from conclusive: còn xa mới chắc chắn.
+tf|4|It was not until the 1950s that plastic became affordable for ordinary households.|Before 1950, plastic was too expensive for most families.|T|Tới thập niên 1950 mới vừa túi tiền.
+tf|4|Critics argue that the policy benefits landlords at the expense of tenants.|The policy has harmed tenants.|N|Đó là ý của người phê bình, câu không xác nhận là sự thật.
+tf|4|The species was thought to be extinct until a single specimen was caught in 1938.|Several specimens were found in 1938.|F|A single là chỉ một con.
+tf|4|No other city in the region has invested as heavily in cycling.|This city has spent more on cycling than any other in the region.|T|Không thành phố nào đầu tư nhiều bằng.
+tf|4|The two languages share a grammar but almost none of their vocabulary.|Speakers of one language can easily understand the other.|N|Bài nói về ngữ pháp và từ vựng, không nói họ có hiểu nhau không.
+tf|4|Contrary to popular belief, the invention was the work of a team rather than one genius.|Many people think a single person was behind the invention.|T|Contrary to popular belief: người ta vẫn tưởng là một người.
+tf|4|The treatment works best when it is given within an hour.|The treatment has no effect after an hour.|F|Works best trong một giờ, sau đó vẫn có tác dụng nhưng kém hơn.
+pa|2|The test was easier than I expected.|I thought the test would be more difficult.|I expected an easy test.|The test was too difficult for me.|Dễ hơn mình tưởng nghĩa là mình tưởng khó hơn.
+pa|2|It is not necessary to bring food.|You don't have to bring food.|You mustn't bring food.|You should bring some food.|Not necessary = don't have to.
+pa|2|She is not old enough to drive.|She is too young to drive.|She is old, but she can drive.|She doesn't want to drive.|Not old enough = too young.
+pa|2|I haven't seen him for two years.|The last time I saw him was two years ago.|I saw him for two years.|I first met him two years ago.|Hai năm rồi chưa gặp.
+pa|2|Nobody in the class is taller than Nam.|Nam is the tallest in the class.|Nam is not tall.|Everyone in the class is tall.|Không ai cao hơn nghĩa là cao nhất.
+pa|2|The film was so boring that we left early.|We left early because the film was very boring.|We were bored because we left early.|The film finished early.|So ... that nói nguyên nhân và kết quả.
+pa|3|Despite the rain, the concert went ahead.|The concert took place although it was raining.|The concert was cancelled because of the rain.|It rained after the concert.|Went ahead = vẫn diễn ra.
+pa|3|The number of cyclists has doubled since 2015.|There are twice as many cyclists now as in 2015.|There were two cyclists in 2015.|Cycling was more popular in 2015.|Doubled = twice as many.
+pa|3|He would have passed if he had studied harder.|He didn't study hard enough, so he failed.|He studied hard and passed.|He will pass if he studies.|Điều kiện loại 3: chuyện đã không xảy ra.
+pa|3|The government is likely to raise taxes.|Taxes will probably go up.|Taxes have already gone up.|People like paying taxes.|Likely = probably.
+pa|3|Parking is prohibited outside the school.|You are not allowed to park outside the school.|It is hard to find parking near the school.|Parents must park outside the school.|Prohibited = not allowed.
+pa|3|The results were far better than those of last year.|Last year's results were much worse.|The results were similar to last year's.|Last year's results were very good.|Far better = much better.
+pa|3|It took him three hours to finish the report.|He spent three hours finishing the report.|He finished the report at three.|He started the report three hours ago.|It takes ... to = spend ... V-ing.
+pa|4|Hardly any of the original buildings survived the fire.|Almost all of the original buildings were destroyed.|Most of the buildings were saved.|The buildings were hard to burn.|Hardly any = gần như không.
+pa|4|Few would dispute the value of early education.|Most people agree that early education is valuable.|Some people argue about early education.|Early education has little value.|Few would dispute: ít ai phản đối.
+pa|4|The scheme has yet to produce any benefits.|So far the scheme has brought no benefits.|The scheme will never bring benefits.|The scheme has already been useful.|Has yet to = vẫn chưa.
+pa|4|Rising rents have driven many artists out of the area.|Many artists have left because housing became too expensive.|Many artists drive to work in the area.|Artists have made the area more expensive.|Drive out of = buộc phải rời đi.
+pa|4|Under no circumstances should the door be left open.|The door must always be closed.|The door may be left open sometimes.|The door doesn't open.|Under no circumstances = tuyệt đối không.
+pa|4|The report plays down the risks of the project.|The report makes the risks seem smaller than they are.|The report explains the risks in detail.|The report stops the project.|Play down = nói nhẹ đi.
+pa|4|Were it not for tourism, the village would be empty.|Tourism keeps people living in the village.|There are no tourists in the village.|The village is empty because of tourism.|Were it not for = nếu không nhờ có.
+he|2|Ants live in large groups. Some look for food, some look after the young, and others guard the door. Every ant has a job, and nobody tells them what to do.|How ants share the work|What ants eat|Why ants are dangerous|Cả đoạn kể con nào làm việc gì.
+he|2|The first bicycles had no pedals. People sat on them and pushed the ground with their feet. Pedals were added in the 1860s, and rubber tyres came twenty years later.|How the bicycle developed|The best bicycle to buy|Accidents on bicycles|Các mốc thời gian cho thấy sự thay đổi.
+he|2|If you plan to run your first race, start slowly. Run for ten minutes a day in the first week and add five minutes each week. Rest for two days before the race.|Advice for new runners|The history of running|A famous race|Đoạn toàn lời khuyên.
+he|2|Many offices now have quiet rooms. Workers can sit there for fifteen minutes, close their eyes and rest. Companies say people make fewer mistakes in the afternoon.|A break that helps people work better|Offices are too small|Why workers are often late|Phòng nghỉ và lợi ích của nó.
+he|3|Tomatoes were once feared in Europe. Wealthy people ate them from metal plates, and the acid in the fruit released poison from the metal. The tomato was blamed, although the plate was guilty.|A food that was wrongly accused|How to cook tomatoes safely|Europe's favourite vegetable|Cà chua bị đổ oan, thủ phạm là cái đĩa.
+he|3|City birds sing at a higher pitch than birds of the same species in the forest. The low sounds of traffic would hide a deeper song, so singing higher helps them to be heard by a partner.|Adapting to a noisy home|Why birds avoid cities|The dangers of traffic|Chim đổi giọng để hợp với nơi ồn.
+he|3|A cheap camera and a free app are enough to count elephants from the air. Work that used to take twenty rangers a month is now finished by two people in a week.|Technology saves time and labour|Elephants are disappearing|Training new rangers|So sánh trước và sau khi có công nghệ.
+he|3|The scheme gave every child in the district a free violin. Two years later, most of the instruments were in cupboards. Nobody had thought about paying for teachers.|A generous plan with a missing part|Music improves children's marks|Why violins are expensive|Tặng đàn mà không có thầy dạy.
+he|3|Coffee shops are full of people working alone. Few of them need the coffee; most say that being near strangers makes it easier to concentrate than sitting in a silent room at home.|Working better in company|The price of coffee|Making friends in cafés|Ý chính: ở gần người lạ dễ tập trung hơn.
+he|4|For decades, forest fires were put out as quickly as possible. Dead wood piled up on the ground, so when a fire finally escaped control, it burned hotter and spread further than any before. Some rangers now light small fires on purpose.|When prevention makes the problem worse|New equipment for firefighters|The beauty of forests after fire|Dập lửa quá kỹ lại làm cháy to hơn.
+he|4|Early maps placed the mapmaker's own country in the centre. Distances were stretched to make important cities look closer, and unknown regions were filled with monsters. A map told you as much about its author as about the world.|Maps as a reflection of their makers|Mistakes that sank ships|How to read an old map|Bản đồ cho thấy cái nhìn của người vẽ.
+he|4|Patients who were shown a photograph of trees after surgery asked for less medicine than those facing a blank wall. The effect was small but it appeared again in three later trials, and hospitals have begun to redesign their wards.|Modest evidence, practical changes|A cure without medicine|Why surgery is becoming safer|Bằng chứng nhỏ nhưng bệnh viện đã đổi thiết kế.
+he|4|The island's language had no word for left or right. Speakers said that a cup was to the north of a plate. As a result, even small children could point to the north with their eyes closed.|How words can shape an ability|A language without grammar|Teaching children geography|Cách nói làm trẻ luôn biết hướng bắc.
+he|4|Free museums attract more visitors, but surveys show that most of the extra visits are made by people who already went to museums. Those who never go are kept away by a sense that the place is not for them, not by the price.|The real barrier is not money|How to run a free museum|Visitors who never pay|Rào cản là cảm giác không thuộc về, không phải giá vé.
+co|2|The number of students [increased|grew up|raised] to 500 in 2020.|Con số tăng dùng increase. Raise cần có vật phía sau, grow up là lớn lên.
+co|2|There was a sharp [fall|fell|falling] in prices.|Sau tính từ sharp cần danh từ: a fall.
+co|2|Parents play an important [role|rule|part of] in education.|Play a role in: đóng vai trò.
+co|2|People should [spend|use|make] more time with their families.|Spend time with.
+co|2|Smoking is [harmful|harm|harmfully] to our health.|Be + tính từ, harmful to.
+co|2|The figure for Japan [remained|kept|stayed on] stable at 20%.|Remain stable: giữ nguyên.
+co|2|This problem can be [solved|answered|done] by the government.|Solve a problem.
+co|2|Children who eat fast food tend to [put on|take on|get on] weight.|Put on weight: tăng cân.
+co|3|Sales [peaked|topped|headed] at 3 million in July.|Peak at: đạt đỉnh ở mức.
+co|3|The government should [take|make|do] measures to reduce pollution.|Take measures: đưa ra biện pháp.
+co|3|There is a [growing|increase|rising up] demand for clean energy.|Growing demand: nhu cầu ngày càng tăng.
+co|3|The chart shows the [proportion|number|amount] of income spent on food, in per cent.|Phần trăm thì dùng proportion.
+co|3|This has a serious [effect|affect|effective] on the environment.|Have an effect on, effect là danh từ.
+co|3|Many people struggle to make ends [meet|join|close].|Make ends meet: đủ sống qua ngày.
+co|3|The population is [expected|hoped|waited] to reach 9 billion by 2050.|Be expected to: được dự đoán.
+co|3|Working from home allows employees to strike a [balance|equality|middle] between work and life.|Strike a balance.
+co|4|Exports [accounted|counted|amounted] for half of the total income.|Account for: chiếm. Amount thì đi với to.
+co|4|This policy could [widen|broaden up|enlarge] the gap between rich and poor.|Widen the gap: nới rộng khoảng cách.
+co|4|The benefits [outweigh|overweigh|outnumber] the drawbacks.|Outweigh: lớn hơn, nặng hơn.
+co|4|Prices [fluctuated|flickered|floated] between $20 and $30 over the period.|Fluctuate: dao động.
+co|4|Governments must [address|dress|direct] the root causes of crime.|Address a cause: giải quyết nguyên nhân.
+co|4|The two lines [converged|crashed|combined up] at 40% in 2010.|Converge: hai đường gặp nhau.
+co|4|Tourism has [taken its toll|done its job|paid its price] on the local environment.|Take its toll on: gây hại dần cho.
+co|4|It is often [argued|discussed|debated] that technology isolates people.|It is argued that. Discuss và debate không đi với that.
+er|2|The number of|student has|risen since|2010.|2|students has|The number of + danh từ số nhiều.
+er|2|People|is spending|more money|on travel.|2|are spending|People là số nhiều.
+er|2|The chart show|the prices of|three products|in 2015.|1|The chart shows|Chủ ngữ số ít nên động từ thêm s.
+er|2|In my opinion,|children should|to learn|a musical instrument.|3|learn|Sau should là động từ nguyên mẫu.
+er|2|There are|many informations|on the internet|today.|2|a lot of information|Information không đếm được.
+er|2|I am agree|with the idea|that homework|is useful.|1|I agree|Agree là động từ, không dùng am.
+er|3|Despite of|the high cost,|many families|own two cars.|1|Despite|Despite không có of. In spite of mới có.
+er|3|The amount of|people who cycle|to work has|doubled.|1|The number of|People đếm được nên dùng number.
+er|3|Cars cause|more pollution|than|train do.|4|trains do|Danh từ đếm được số nhiều phải có s.
+er|3|If governments|will invest|in buses,|traffic will improve.|2|invest|Sau if không dùng will.
+er|3|One of the main|reason|is that housing|is expensive.|2|reasons|One of the + danh từ số nhiều.
+er|3|The price rose|from $5|to $8|between 2010 to 2015.|4|between 2010 and 2015|Between đi với and, from đi với to.
+er|3|Students which|study abroad|often become|more independent.|1|Students who|Người thì dùng who.
+er|4|Not only does it|save money,|but it also|reduce waste.|4|reduces waste|Chủ ngữ it nên thêm s.
+er|4|The figures for|men was|considerably higher|than those for women.|2|men were|Chủ ngữ là figures, số nhiều.
+er|4|Having finished school,|a job was|difficult|to find for him.|2|he found it|Người học xong là he, nên chủ ngữ vế sau phải là he.
+er|4|Governments should|discourage people|to drive|in city centres.|3|from driving|Discourage somebody from doing.
+er|4|It is high time|we take|this problem|more seriously.|2|we took|It is high time + quá khứ đơn.
+er|4|The more|people travel,|the most|carbon they produce.|3|the more|Càng ... càng: the more ... the more.
+er|4|Neither the parents|nor the school|are|responsible for this.|3|is|Neither A nor B: động từ theo B, là the school.
+re|2|I started learning English five years ago.|I have been learning English for five years.
+re|2|It isn't necessary to wear a tie.|You don't have to wear a tie.
+re|2|My bag is bigger than yours.|Your bag is not as big as mine.
+re|2|They built this school in 1995.|This school was built in 1995.
+re|2|He is very tired, so he can't drive.|He is too tired to drive.
+re|3|Although it was cold, we went swimming.|Despite the cold we went swimming.
+re|3|I regret not studying harder.|I wish I had studied harder.
+re|3|The number of cars increased quickly.|There was a rapid increase in the number of cars.
+re|3|People say that he is a millionaire.|He is said to be a millionaire.
+re|3|Without your help, I would have failed.|If you had not helped me I would have failed.
+re|3|This is the first time I have eaten sushi.|I have never eaten sushi before.
+re|4|He finished lunch and then went back to work.|Having finished lunch he went back to work.
+re|4|I had never seen such a big crowd.|Never before had I seen such a big crowd.
+re|4|Someone must have stolen my bike.|My bike must have been stolen.
+re|4|The noise made it impossible for me to sleep.|The noise prevented me from sleeping.
+re|4|It is possible that prices will fall next year.|Prices may well fall next year.
+sp|2|Do you like cooking?|Yes, I do. I usually make dinner at weekends because it helps me relax.|Yes.|Cooking is an activity of preparing food.|Trả lời thẳng, rồi thêm khi nào và vì sao.
+sp|2|What do you do in your free time?|I mostly play badminton with my cousins. We go to a court near my house twice a week.|Free time.|I am a free person and I like time.|Có việc cụ thể, với ai, bao lâu một lần.
+sp|2|Is your hometown a good place to live?|I think so. It's quiet, and everything I need is only ten minutes away.|My hometown is Hai Duong.|Good place is very good for people good.|Có ý kiến và lý do.
+sp|2|Do you prefer tea or coffee?|Coffee, definitely. I have one every morning, or I can't wake up properly.|Tea or coffee is a drink.|I prefer.|Chọn một thứ rồi nói thêm.
+sp|2|How often do you use your phone?|All the time, to be honest. I check it as soon as I wake up.|Phone is useful for the society.|Often use.|To be honest nghe rất tự nhiên.
+sp|2|Did you enjoy school when you were a child?|Most of it. I loved art, but I was terrible at maths, so I hated tests.|I am enjoy school very much.|Yes, school when child.|Có hai mặt và dùng đúng quá khứ.
+sp|3|Why do people like living in big cities?|Mainly for work, I suppose. There are far more jobs, and salaries tend to be higher.|Because city is big and big is good.|I live in a big city.|Trả lời về mọi người, có lý do rõ.
+sp|3|Describe a person who has helped you.|I'd like to talk about my neighbour, Mrs Lan, who taught me to swim when I was eight.|A person is my neighbour. She is a person.|Many people help other people every day.|Mở bài nói ngay là ai và giúp việc gì.
+sp|3|Do you think children should do housework?|Definitely, as long as it suits their age. It teaches them to be responsible.|Housework is cleaning, washing and cooking.|Children is should do it.|Có điều kiện as long as và lý do.
+sp|3|Has technology changed the way we communicate?|Hugely. My parents used to write letters, whereas I talk to friends abroad every day for free.|Yes, technology change.|Technology is a computer.|So sánh trước và nay bằng whereas.
+sp|3|What would you change about your school?|If I could change one thing, I'd start lessons later, because everyone is half asleep at seven.|I change my school last year.|My school have many thing.|Dùng câu giả định đúng với would.
+sp|3|Is it important to learn history?|It is, although I didn't think so at school. It helps us understand why things are the way they are.|History is important because it is important.|Yes, very history.|Có ý riêng và lý do không lặp.
+sp|4|Why are some people reluctant to use public transport?|Convenience plays a big part. If a bus only comes every forty minutes, driving is hard to resist.|Because they are reluctant.|Public transport is a transport for public.|Nêu yếu tố rồi minh họa bằng tình huống.
+sp|4|Will printed books disappear one day?|I doubt it. They may become less common, much like records did, but people still enjoy owning them.|Yes, disappear, because of the internet and the internet.|Books are printed by machines.|Dự đoán có mức độ và so sánh.
+sp|4|How can governments encourage people to eat better?|One option would be to tax sugary drinks, though that alone wouldn't be enough without cheaper healthy food.|Government say people eat good food.|People should eat rice, fish, meat and vegetables.|Có giải pháp và nhìn ra giới hạn của nó.
+sp|4|Do you think competition is good for children?|Up to a point. It can motivate them, but it backfires when they start to fear losing.|Competition is good and bad, so good and bad.|I won a competition when I was ten years old and I got a bike.|Up to a point: đồng ý một phần.
+sp|4|Is it better to travel alone or with others?|It depends on what you're after. Alone, you meet more people; with friends, you share the memories.|Alone is one person and others is many.|I travelled to Da Lat last year by bus.|Cân nhắc cả hai mặt.
+sp|4|What makes a good leader?|For me, it comes down to listening. A leader who never listens will soon have nobody to lead.|A good leader is a leader who is good.|My leader is Mr Ba.|Một ý chính nói cho sâu.
+or|2|Do you like sports?|Yes, I really like badminton.|I play it with my brother every Sunday.|It keeps me fit and helps me relax.
+or|2|Where do you live?|I live in a small flat in Da Nang.|It's on the fifth floor, so we can see the sea.|My favourite place there is the balcony.
+or|2|What is your favourite food?|I'd have to say noodle soup.|My mother makes it every weekend.|The smell always reminds me of my childhood.
+or|3|Should students wear uniforms?|Personally, I think they should.|The main reason is that it makes everyone look equal.|For example, nobody can laugh at a classmate's cheap clothes.|That's why most parents support it.
+or|3|Describe a place you often visit.|I'd like to tell you about a small park near my home.|I first went there when I was about six.|These days I go there to run after school.|What I love most is how quiet it is in the evening.
+or|3|Why do people move to cities?|I think the biggest reason is work.|Cities simply have more companies and higher salaries.|My cousin, for instance, doubled his income after moving to Hanoi.|So it's easy to understand why villages are getting emptier.
+or|4|Is working from home a good idea?|On the whole, I'd say it is.|People save the time they used to spend in traffic.|That said, it can be lonely, especially for those who live alone.|So the ideal might be two or three days at home each week.
+or|4|Do advertisements affect children?|There's no doubt that they do.|Children often can't tell the difference between facts and advertising.|A friend's son, for example, refused to eat anything but one brand of cereal.|For this reason, some countries have banned advertising to children.
+or|4|Will people work less in the future?|It's hard to say, but I suspect they will.|Machines are already doing many routine jobs.|If that continues, companies may move to a four-day week.|Whether people will earn the same is another question.
+li|2|uk1|The meeting is on Tuesday. Oh no, sorry, it's on Thursday this week.|When is the meeting?|Thursday|Tuesday|Saturday|Sorry là lúc người nói sửa lại.
+li|2|uk5|I wanted the blue one, but they only had black, so I bought that.|What colour did he buy?|black|blue|white|Muốn xanh nhưng chỉ còn đen.
+li|2|us1|The bus usually leaves at nine fifteen, but today it's leaving at nine thirty.|What time does the bus leave today?|9.30|9.15|9.50|Sau but mới là giờ hôm nay.
+li|2|uk2|You can pay by card, but if you pay in cash, you get ten per cent off.|How can you get a discount?|by paying in cash|by paying by card|by paying online|Ten per cent off khi trả tiền mặt.
+li|2|us4|It's not the first door on the left. It's the second one, next to the lift.|Which door is it?|the second|the first|the third|Not the first ... the second.
+li|2|uk6|I was going to take the train, but my sister offered to drive me.|How is he travelling?|by car|by train|on foot|Was going to: định thôi, không làm.
+li|2|uk3|Lunch is included in the price, but drinks are not.|What do people have to pay extra for?|drinks|lunch|nothing|Drinks are not included.
+li|2|us2|There were twenty people at first, but five of them left early.|How many people stayed?|fifteen|twenty|twenty-five|20 trừ 5.
+li|3|uk7|The hotel wasn't cheap, but considering the view, I'd say it was worth every penny.|What does he think of the hotel?|It was good value.|It was too expensive.|It had a poor view.|Worth every penny: đáng tiền.
+li|3|uk1|I thought the talk would be dull, but I couldn't have been more wrong.|What does she think of the talk?|It was interesting.|It was boring.|It was wrong.|Couldn't have been more wrong: nghĩ sai hoàn toàn.
+li|3|e6|We used to open on Mondays, but these days we're closed at the start of the week and open every other day.|When is the shop closed?|on Mondays|at weekends|on Tuesdays|Start of the week = Monday.
+li|3|uk4|Ben was supposed to give the presentation, but he's lost his voice, so I'll be doing it instead.|Who will give the presentation?|the speaker|Ben|nobody|I'll be doing it instead.
+li|3|us3|It took us four hours to get there and only half that time to get back.|How long was the journey back?|two hours|four hours|half an hour|Một nửa của bốn giờ.
+li|3|uk2|The gym's fine, though to be honest, I only joined for the swimming pool.|Why did she join the gym?|to swim|to lose weight|because it is cheap|I only joined for the pool.
+li|3|uk5|Everyone kept telling me to see the castle, but it was the little market that I'll remember.|What did he like most?|the market|the castle|the people|Sau but là điều anh ấy nhớ.
+li|3|us1|I'd recommend booking online. You can buy tickets at the door, but they cost three pounds more.|Why should people book online?|It is cheaper.|It is faster.|There are no tickets at the door.|Mua tại cửa đắt hơn ba bảng.
+li|4|uk6|I can't say I'm surprised that the project failed. Nobody had bothered to ask the residents what they wanted.|Why did the project fail, in his view?|Local people were not consulted.|There was not enough money.|The residents were surprised.|Nobody had bothered to ask the residents.
+li|4|uk3|The sample was on the small side, but that worries me less than the fact that everyone in it was a volunteer.|What is her main concern?|the type of participants|the size of the sample|the lack of volunteers|Lo hơn là việc ai cũng tự nguyện.
+li|4|uk7|It isn't that I dislike modern art. I just think the gallery could do with something older for a change.|What does he want?|some older works|no modern art at all|a new gallery|Could do with: cần có thêm.
+li|4|e3|If I were you, I'd leave the introduction until last. You can't introduce something you haven't written yet.|What does she advise?|writing the introduction at the end|starting with the introduction|leaving out the introduction|Leave until last: để làm sau cùng.
+li|4|co1|Attendance has gone up every year since we opened, with the exception of last year, when the building was being repaired.|When did attendance fall?|last year|when they opened|every year|With the exception of last year.
+li|4|us4|To call it a success would be going too far, but it was hardly the disaster the papers described.|What does he think of the event?|It was neither very good nor very bad.|It was a disaster.|It was a great success.|Không thành công lớn, cũng không phải thảm họa.
+li|4|uk4|She may be new, but she's already forgotten more about this subject than I'll ever know.|What does the speaker mean?|The new colleague knows a great deal.|The new colleague forgets things.|The speaker is an expert.|Cách nói khen: biết rất nhiều.
+li|4|e8|We considered moving the whole department, but in the end only the design team went. The rest of us are still here.|What happened?|One team moved.|The whole department moved.|Nobody moved.|Only the design team went.
+ln|2|uk1|My name is Clarke. That's C, L, A, R, K, E.|What is her surname?|Clarke|Đánh vần C, L, A, R, K, E.
+ln|2|uk5|My number is oh one six two, five five nine.|Viết số điện thoại (7 số)|0162559|Oh là số 0.
+ln|2|us1|The address is forty-seven Garden Street.|Số nhà là bao nhiêu?|47|Forty-seven là 47, không phải 40 hay 70.
+ln|2|uk2|The tickets cost fifteen pounds each. Not fifty, fifteen.|Giá mỗi vé (số)|15|Fifteen nhấn ở âm cuối, fifty nhấn ở âm đầu.
+ln|2|uk6|The class starts on the third of March.|Ngày mấy tháng Ba? (số)|3|The third là ngày 3.
+ln|3|uk3|You need to email me at the office. My name is Hughes, H, U, G, H, E, S.|Viết họ của người nói|Hughes|H, U, G, H, E, S.
+ln|3|us4|The reference number is B, seven, double four, one, K.|Viết mã số|B7441K|Double four là 44.
+ln|3|uk4|It was three hundred and sixty, but with the student discount it comes to two hundred and eighty-eight.|Sau khi giảm còn bao nhiêu? (số)|288|Giá đầu là 360, giá đã giảm là 288.
+ln|3|uk7|The journey is about one thousand, two hundred and fifty kilometres.|Bao nhiêu ki-lô-mét? (số)|1250|One thousand, two hundred and fifty.
+ln|3|e2|The nearest station is Baker's Wood. That's B, A, K, E, R, S, and then wood, as in trees.|Tên nhà ga (hai từ)|Bakers Wood|Bakers rồi tới Wood.
+ln|4|uk6|Between nineteen eighty and two thousand and five, the figure fell from sixty-six to just sixteen per cent.|Con số cuối là bao nhiêu phần trăm?|16|Fell to just sixteen.
+ln|4|co1|The speaker will be Doctor Whyte, spelt W, H, Y, T, E, rather than the colour.|Viết họ của diễn giả|Whyte|Viết với chữ y, không phải white.
+ln|4|uk2|The rent is six hundred and fifteen a month, and that doesn't include water, which is another thirty-five.|Tổng tiền mỗi tháng (số)|650|615 cộng 35 là 650.
+ln|4|us3|We've moved the deadline from the thirtieth to the thirteenth, so you've got less time than you thought.|Hạn mới là ngày mấy? (số)|13|From the thirtieth to the thirteenth.

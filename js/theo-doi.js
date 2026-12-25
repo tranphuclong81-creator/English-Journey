@@ -71,6 +71,8 @@ function choose(k, n, seen){
   var q = kho(), a = null; if(k === 'w' && !n){ a = docTask(); if(a) return a; }
   /* từ vựng: ngày ôn sổ từ, ngày học từ mới, xen kẽ */
   if(k === 'v'){ var d = due(), od = Math.floor((Date.now() + 252e5) / 864e5) % 2; if(d >= 5 && (n + od) % 2 === 0) return { ty: 'words', t: 'Ôn ' + Math.min(d, 20) + ' từ trong sổ', s: d + ' từ tới hạn ôn', why: 'Ôn đúng ngày thì nhớ lâu' }; if(q && (n + od) % 2) return gameTask('v', 'PQ'); }
+  /* dạng mới Chớp nhoáng (js/mg-app.js): cứ ba lần làm thêm có một lần */
+  if(track() === 'ielts' && window.I8_MG && /[rlws]/.test(k) && n % 3 === 1) return { ty: 'mg', g: 'mg' + k + n, z: k, t: 'Chớp nhoáng ' + K[k][0], s: { r: 'Đúng sai, cùng nghĩa, tiêu đề', l: 'Nghe bẫy, nghe số và đánh vần', w: 'Cụm từ, tìm lỗi, viết lại câu', s: 'Chọn và xếp câu trả lời' }[k], why: 'Dạng mới, làm trong ba phút' };
   if(q && (k === 'r' || k === 'l') && track() !== 'gt'){ var W = weak().filter(function(o){ return o.k === k; }); for(var i = 0; i < W.length; i++){ var e = near(q.ex.filter(function(x){ return x.y === W[i].y && !q.done(x.id) && seen.indexOf(x.id) < 0; }), true); if(e) return exTask(e, 'Dạng em hay sai: đúng ' + Math.round(W[i].f / W[i].n * 100) + '%'); } if((n + hash(dk() + k)) % 2 === 0){ var x = near(q.ex.filter(function(z){ return z.id[0] === (k === 'r' ? 'R' : 'L') && !q.done(z.id) && seen.indexOf(z.id) < 0; })); if(x) return exTask(x, 'Bài mới, đúng mức em chọn'); } }
   return gameTask(k, seen);
 }
@@ -80,7 +82,7 @@ function plan(){ var s = state(), r = rec(), q = kho(), tk = track(), w = weekTa
 function tally(P){ var F = P.filter(function(p){ return p.k !== 't'; }); return [F.filter(function(p){ return p.ok; }).length, F.length]; }
 function go(p){
   var a = p.a, q = kho(), r = rec(); r.x = r.x || {}; if(p.ok){ var L = r.x[p.k] = r.x[p.k] || []; L.push(KEY(a)); if(L.length > 6) L.shift(); keep(); } shut(); if(own && a.ty === 'doc'){ window.open(a.u, '_blank', 'noopener'); return; }
-  if(a.ty === 'ex') q.open(a.id); else if(a.ty === 'vt') q.open(a.g + a.lv + '-' + q.vnext(a.g, a.lv)); else if(a.ty === 'words') location.hash = '#words'; else if(a.ty === 'doc') window.open(a.u, '_blank', 'noopener'); else if(a.ty === 'trk') I8_TRACKS[track()].open(a.w, a.el);
+  if(a.ty === 'mg') I8_MG.open('i:' + a.z); else if(a.ty === 'ex') q.open(a.id); else if(a.ty === 'vt') q.open(a.g + a.lv + '-' + q.vnext(a.g, a.lv)); else if(a.ty === 'words') location.hash = '#words'; else if(a.ty === 'doc') window.open(a.u, '_blank', 'noopener'); else if(a.ty === 'trk') I8_TRACKS[track()].open(a.w, a.el);
   else if(a.ty === 'week'){ var W = window.I8_WORLD; if(W && H.classList.contains('w3')) return W.open(a.w, a.el); location.hash = '#week-' + a.w; var n = 0; (function w(){ var m = document.querySelector('.station.selected'); if(m && +m.dataset.week === a.w && B.classList.contains('fu-home')) return setTimeout(function(){ I8_FU.sel(a.el); }, 90); if(n++ < 80) setTimeout(w, 50); })(); }
 }
 

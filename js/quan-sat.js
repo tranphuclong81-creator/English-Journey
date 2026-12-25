@@ -52,13 +52,13 @@
     return r;
   }
   var NH = [['bt', 'Bài tuần'], ['rl', 'Luyện Reading, Listening'], ['tv', 'Từ vựng'], ['np', 'Ngữ pháp'], ['tro', 'Trò chơi học'], ['pk', 'Đấu PK, Chuông Vàng'], ['kh', 'Việc khác']];
-  var PH = { wk_r: 'bt', wk_l: 'bt', wk_w: 'bt', wk_s: 'bt', wk_v: 'bt', wk_x: 'bt', wk: 'bt', exam: 'bt', gt: 'bt', g9: 'bt', voc: 'tv', word: 'tv', game: 'tv', k_r: 'rl', k_l: 'rl', pr_r: 'rl', pr_l: 'rl', arc: 'tro', film: 'tro', food: 'tro', cafe: 'tro', pho: 'tro', gr: 'np', mg_g: 'np', mg_r: 'rl', mg_l: 'rl', mg_v: 'tv', mg: 'np', pk: 'pk', see: 'pk', bell: 'pk' };
+  var PH = { wk_r: 'bt', wk_l: 'bt', wk_w: 'bt', wk_s: 'bt', wk_v: 'bt', wk_x: 'bt', wk: 'bt', exam: 'bt', gt: 'bt', g9: 'bt', voc: 'tv', word: 'tv', game: 'tv', k_r: 'rl', k_l: 'rl', pr_r: 'rl', pr_l: 'rl', arc: 'tro', film: 'tro', food: 'tro', cafe: 'tro', pho: 'tro', gr: 'np', mg_g: 'np', mg_r: 'rl', mg_l: 'rl', mg_v: 'tv', mg_i: 'rl', mg: 'np', pk: 'pk', see: 'pk', bell: 'pk' };
   /* những việc đã làm trong [a, b): theo nhóm và theo ngày */
   function viec(u, s, a, b){
     var r = { bt: 0, rl: 0, tv: 0, np: 0, tro: 0, pk: 0, n: 0 }, ng = {};
     function c(k, d, n){ if(!(d >= a && d < b)) return; n = n || 1; r[k] += n; r.n += n; ng[d] = (ng[d] || 0) + n; }
     ['attempts', 'essays', 'vocabex', 'spsub', 'exams'].forEach(function(k){ (s[k] || []).forEach(function(x){ if(x.at) c('bt', dayOf(x.at)); }); });
-    (X[u] || []).forEach(function(e){ var k = String(e.code || ''), d = e.day; if(/^k_[RL]\d/.test(k) || 0) c('rl', d); else if(k === 'mg'){ if(e.g) c('np', d, +e.g); if((+e.r || 0) + (+e.l || 0)) c('rl', d, (+e.r || 0) + (+e.l || 0)); if(e.v) c('tv', d, +e.v); } else if(/^k_[A-Za-z]/.test(k)) c('tro', d); else if(/^(pgram_|body_)/.test(k)) c('np', d); else if(/^(q_vocab|q_s_rv|q_s_vt|q_s_vx)$/.test(k)) c('tv', d); else if(/^bell_/.test(k)) c('pk', d); });
+    (X[u] || []).forEach(function(e){ var k = String(e.code || ''), d = e.day; if(/^k_[RL]\d/.test(k) || 0) c('rl', d); else if(k === 'mgi') c('rl', d, +e.n || 1); else if(k === 'mg'){ if(e.g) c('np', d, +e.g); if((+e.r || 0) + (+e.l || 0)) c('rl', d, (+e.r || 0) + (+e.l || 0)); if(e.v) c('tv', d, +e.v); } else if(/^k_[A-Za-z]/.test(k)) c('tro', d); else if(/^(pgram_|body_)/.test(k)) c('np', d); else if(/^(q_vocab|q_s_rv|q_s_vt|q_s_vx)$/.test(k)) c('tv', d); else if(/^bell_/.test(k)) c('pk', d); });
     var P = demPK(u, a, b); Object.keys(P.ng).forEach(function(d){ c('pk', d, P.ng[d]); }); r.ng = ng; r.P = P; return r;
   }
   function phan(g, a, b){ var o = {}, z = 0, D = g && g.d || {}; Object.keys(D).forEach(function(k){ if(!(k >= a && k < b)) return; Object.keys(D[k]).forEach(function(f){ var n = +D[k][f][1] || 0, q = PH[f] || 'kh'; o[q] = (o[q] || 0) + n; z += n; }); }); o.z = z; return o; }
