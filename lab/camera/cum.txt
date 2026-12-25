@@ -1,0 +1,64 @@
+go to sleep|sleep|đi ngủ|🛌|🌙🧸
+go to bed|go|đi ngủ|🛏️|🌙🧸
+get up|get|thức dậy|🥱|⏰🌅
+wake up|wake|thức giấc|🥱|⏰🌅
+get dressed|get|mặc đồ|👕|🧦👖
+brush my teeth|brush|đánh răng|🪥|🦷✨
+brush your teeth|brush|đánh răng|🪥|🦷✨
+brush his teeth|brush|đánh răng|🪥|🦷✨
+brush her teeth|brush|đánh răng|🪥|🦷✨
+take a shower|take|tắm|🚿|🧴🧼
+have a shower|have|tắm|🚿|🧴🧼
+take a bath|take|tắm bồn|🛀|🧼🫧
+take a photo|take|chụp ảnh|📸|😄✌️
+take a picture|take|chụp ảnh|📸|😄✌️
+have breakfast|have|ăn sáng|🥞|🌅🥛
+have lunch|have|ăn trưa|🍱|🕛
+have dinner|have|ăn tối|🍲|🌙🍚
+go to school|go|đi học|🎒|🚶🏫
+go home|go|về nhà|🏠|🚶
+go shopping|go|đi mua sắm|🛍️|🛒👗
+go swimming|go|đi bơi|🏊|🌊🥽
+go fishing|go|đi câu cá|🎣|🐟
+go camping|go|đi cắm trại|🏕️|🔥🌲
+play football|play|chơi đá bóng|⚽|🥅🏃
+play games|play|chơi trò chơi|🎮|😄
+play the guitar|play|chơi đàn ghi-ta|🎸|🎶
+play the piano|play|chơi đàn piano|🎹|🎶
+play badminton|play|chơi cầu lông|🏸|🏃
+play basketball|play|chơi bóng rổ|🏀|⛹️
+ride a bike|ride|đạp xe|🚴|🚲🌳
+ride a horse|ride|cưỡi ngựa|🏇|🐴
+drink water|drink|uống nước|🚰|💧😋
+drink coffee|drink|uống cà phê|☕|😌
+drink milk|drink|uống sữa|🥛|🐄
+eat ice cream|eat|ăn kem|🍦|😋☀️
+eat an apple|eat|ăn táo|🍎|😋
+eat pizza|eat|ăn pizza|🍕|😋
+read a book|read|đọc sách|📖|🤓🛋️
+read a newspaper|read|đọc báo|📰|☕
+write a letter|write|viết thư|✍️|✉️📮
+do my homework|do|làm bài tập|📝|📚🤓
+do homework|do|làm bài tập|📝|📚🤓
+do the housework|do|làm việc nhà|🧹|🧺🧽
+wash my hands|wash|rửa tay|🧼|👐💧
+wash the dishes|wash|rửa bát|🧽|🍽️🫧
+clean my room|clean|dọn phòng|🧹|🛏️✨
+watch tv|watch|xem tivi|📺|🍿🛋️
+watch a movie|watch|xem phim|🎬|🍿
+watch a film|watch|xem phim|🎬|🍿
+listen to music|listen|nghe nhạc|🎧|🎵🎶
+climb a mountain|climb|leo núi|🧗|🏔️
+catch a bus|catch|bắt xe buýt|🚌|🚏
+catch a cold|catch|bị cảm|🤧|🤒🌡️
+make a cake|make|làm bánh|🎂|🥚🥣
+buy a car|buy|mua xe hơi|🚗|💵🔑
+buy a house|buy|mua nhà|🏡|💵🔑
+fly a kite|fly|thả diều|🪁|🌤️
+plant a tree|plant|trồng cây|🌳|🌱💧
+fall asleep|fall|ngủ thiếp đi|😴|🌙💤
+get married|get|kết hôn|💒|💍❤️
+have a party|have|mở tiệc|🎉|🎈🎂
+blow out the candles|blow|thổi nến|🎂|🌬️🕯️
+feed the cat|feed|cho mèo ăn|🐱|🥣🐟
+walk the dog|walk|dắt chó đi dạo|🐕|🚶🌳

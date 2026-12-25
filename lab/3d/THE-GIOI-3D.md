@@ -174,3 +174,12 @@ Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/cla
 - **Hai đường thời gian thực** (`I8_LINE` trong `js/class3d-boot.js`). Sổ thật ngày 25/12 cho thấy nền tảng không cấp phòng chung cho học sinh (`use('room')` trả về null, mã `khong-co-phong`), chỉ máy Thầy có. Máy nào không có phòng chung thì ghi chỗ đứng vào sổ `here/{id}`, kèm bước chân `tr`; máy khác thấy vậy thì cũng ghi để hai bên thấy nhau, và phát lại bước chân nên vẫn đi mượt, chậm khoảng 1 đến 2 giây. Cả lớp đều có phòng chung thì không ghi lượt nào.
 - Nhịp ghi: có người cần xem ở cùng phòng thì khoảng 1 giây (đông thì thưa ra), không có thì 4 giây, đứng yên thì 25 giây. Gặp `resource_exhausted` thì nghỉ 20 giây để không giành hạn mức với việc lưu bài.
 - Thử: `on11.py cong|nhin|hai|vua` (bảng, hai em đều không có phòng, rớt mạng), `on13.py` (Chuông Vàng), `on14.py` (PK), `on5.py 40 60 so` (độ mượt). Chạy từng cái một, bốn trình duyệt một lúc thì số đo sai.
+
+## Đài quan sát, Lớp mất gốc, bài chớp nhoáng (26/12/2026)
+
+- **Đài quan sát** (`js/quan-sat.js`, nhà `DQ` trong `js/class3d-world.js`): chỉ có trên máy Thầy. Số trận PK thật = hợp của sổ XP `pk_*`, `pk_sum.ids` và `pk/{trận}-{uid}`; đừng đếm một nguồn.
+- **Lớp mất gốc** thay Lớp 9: nội dung là tệp chữ trong `lab/mg/*.txt`, `lab/mg/web.py` ghép thành `js/mg-data.js`; giọng đọc `lab/mg/tieng.py` ghép thành `audio/mg/*.mp3`, mốc giờ ở `lab/mg/tieng.json`. Sửa chữ thì chạy lại cả hai. Ứng dụng: `js/mg-app.js` (`I8_MG.open('home'|'g'|'r'|'l'|'v'|'i')`). Khóa cũ vẫn là `g9` để không mất dữ liệu của học sinh đang học.
+- **XP dồn** (`I8_LED.add` trong `js/daily-tasks.js`): mỗi ngày một dòng cho mã `mg` và `mgi`, vì sổ chỉ chứa 25.000 mục.
+- **Chớp nhoáng** (IELTS): 10 dạng, nằm chung trong `mg-app.js`, nội dung `lab/mg/ielts.txt`, trần 150 XP một ngày.
+- **Lớp phủ mới** phải có tên trong danh sách được hiện `html.c3d-on body>*:not(...)` và trong `cover()` ở `js/class3d-boot.js`, nếu không thì bị cảnh 3D che.
+- **Camera dạy từ** là trang riêng của Thầy, nguồn ở `lab/camera/`, không nằm trong web lớp vì web lớp không được xin quyền camera.

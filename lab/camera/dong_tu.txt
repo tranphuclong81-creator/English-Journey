@@ -1,0 +1,140 @@
+sleep|slept|slept|ngủ|đi ngủ,ngủ|🛌|🌙💤
+wake|woke|woken|thức giấc|thức dậy,thức giấc,tỉnh dậy|🥱|⏰🌅
+get|got|got|lấy, nhận được|nhận được,lấy được|🎁|🤲
+go|went|gone|đi|đi học,đi|🚶|🗺️🏫
+come|came|come|đến, tới|đến đây,tới|👋|🏠🚪
+eat|ate|eaten|ăn|ăn cơm,ăn|🍽️|🍚😋
+drink|drank|drunk|uống|uống nước,uống|🥤|💧😋
+see|saw|seen|nhìn thấy|nhìn thấy,thấy|👀|🔭✨
+look|looked|looked|nhìn|nhìn|🧐|👀
+watch|watched|watched|xem|xem phim,xem tivi,xem|📺|🍿🛋️
+hear|heard|heard|nghe thấy|nghe thấy|👂|🔊
+listen|listened|listened|lắng nghe|nghe nhạc,lắng nghe|🎧|🎵🙂
+speak|spoke|spoken|nói|nói tiếng anh,phát biểu|🗣️|💬
+say|said|said|nói ra|nói rằng|💬|😮
+tell|told|told|kể, bảo|kể chuyện,kể|📖|🗣️👂
+talk|talked|talked|nói chuyện|nói chuyện,trò chuyện|🧑‍🤝‍🧑|💬💬
+ask|asked|asked|hỏi|hỏi|🙋|❓
+answer|answered|answered|trả lời|trả lời|💁|✅💬
+read|read|read|đọc|đọc sách,đọc|📖|🤓💡
+write|wrote|written|viết|viết thư,viết|✍️|📝✉️
+learn|learnt|learnt|học được|học được|🧠|📚💡
+study|studied|studied|học bài|học bài,ôn bài|🧑‍💻|📚✏️
+teach|taught|taught|dạy|dạy học,dạy|👨‍🏫|📚🧑‍🎓
+think|thought|thought|suy nghĩ|suy nghĩ,nghĩ|🤔|💭💡
+know|knew|known|biết|biết|💡|🧠
+understand|understood|understood|hiểu|hiểu bài,hiểu|👌|💡😀
+forget|forgot|forgotten|quên|quên|🤦|❓🔑
+remember|remembered|remembered|nhớ ra|nhớ ra|☝️|💡🧠
+buy|bought|bought|mua|đi mua sắm,mua|🛍️|💵🛒
+sell|sold|sold|bán|bán|🏪|💵🍎
+pay|paid|paid|trả tiền|trả tiền|💳|💵🧾
+give|gave|given|cho, tặng|tặng quà,tặng,cho|🎁|🤲❤️
+take|took|taken|lấy, cầm|cầm lấy,mang theo|🤏|📦
+bring|brought|brought|mang tới|mang tới,mang đến|🧺|🚶
+send|sent|sent|gửi|gửi thư,gửi|📤|✉️🚀
+make|made|made|làm ra|làm bánh,làm ra|🛠️|🎂
+do|did|done|làm|làm bài tập,làm bài|📝|✅
+cook|cooked|cooked|nấu ăn|nấu cơm,nấu ăn,nấu|👩‍🍳|🍳🍲
+bake|baked|baked|nướng bánh|nướng bánh|🍞|🔥🧑‍🍳
+cut|cut|cut|cắt|cắt|✂️|📄
+wash|washed|washed|rửa, giặt|rửa tay,rửa bát,rửa,giặt|🧼|💧👐
+clean|cleaned|cleaned|dọn dẹp|dọn phòng,dọn dẹp,lau nhà|🧹|🪣✨
+brush|brushed|brushed|đánh, chải|đánh răng,chải tóc|🪥|🦷✨
+wear|wore|worn|mặc|mặc đồ,mặc|👕|🧢👖
+sit|sat|sat|ngồi|ngồi xuống,ngồi|🪑|🧘
+stand|stood|stood|đứng|đứng lên,đứng|🧍|
+walk|walked|walked|đi bộ|đi bộ|🚶|🌳👟
+run|ran|run|chạy|chạy bộ,chạy|🏃|💨👟
+jump|jumped|jumped|nhảy lên|nhảy lên|🤸|⬆️
+swim|swam|swum|bơi|đi bơi,bơi|🏊|🌊🥽
+fly|flew|flown|bay|bay|✈️|☁️🐦
+drive|drove|driven|lái xe|lái xe|🚗|🛣️🚦
+ride|rode|ridden|cưỡi, đạp xe|đạp xe,cưỡi ngựa|🚴|🚲🌳
+climb|climbed|climbed|leo|leo núi,leo|🧗|🏔️
+dance|danced|danced|nhảy múa|nhảy múa,khiêu vũ|💃|🎵🪩
+sing|sang|sung|hát|ca hát,hát|🧑‍🎤|🎤🎶
+play|played|played|chơi|chơi đá bóng,chơi game,chơi|⚽|🎮😄
+win|won|won|thắng|chiến thắng,thắng|🏆|🥇🎉
+lose|lost|lost|thua, làm mất|làm mất,thua|😭|🔍❓
+find|found|found|tìm thấy|tìm thấy|🔍|🔑😀
+look for|looked for|looked for|tìm kiếm|tìm kiếm|🕵️|🔍👣
+open|opened|opened|mở|mở cửa,mở ra|📂|🚪🔓
+close|closed|closed|đóng|đóng cửa,đóng lại|🚪|🔒
+break|broke|broken|làm vỡ, gãy|làm vỡ,bị vỡ|💔|🔨💥
+fix|fixed|fixed|sửa|sửa chữa,sửa xe|🔧|🚲
+build|built|built|xây|xây nhà,xây|👷|🏗️🧱
+draw|drew|drawn|vẽ|vẽ tranh,vẽ|🖍️|🖼️
+paint|painted|painted|tô, sơn|sơn nhà,tô màu|🎨|🖌️🌈
+grow|grew|grown|lớn lên, trồng|lớn lên,mọc lên|🌱|🌳☀️
+plant|planted|planted|trồng cây|trồng cây|🪴|🌱💧
+cry|cried|cried|khóc|khóc|😭|💧
+laugh|laughed|laughed|cười to|cười to|😂|🤣
+smile|smiled|smiled|mỉm cười|mỉm cười|😊|🌸
+feel|felt|felt|cảm thấy|cảm thấy|🥰|💓
+love|loved|loved|yêu|yêu|❤️|🥰
+like|liked|liked|thích|thích|👍|😊
+hate|hated|hated|ghét|ghét|😡|👎
+want|wanted|wanted|muốn|muốn|🤩|✨
+need|needed|needed|cần|cần|🙏|❗
+help|helped|helped|giúp|giúp đỡ,giúp|🤝|💪❤️
+meet|met|met|gặp|gặp nhau,gặp gỡ|🤝|👋☕
+visit|visited|visited|thăm|đi thăm,thăm|🏡|🎁👵
+call|called|called|gọi|gọi điện,gọi|📞|📱🗣️
+leave|left|left|rời đi|rời đi|🧳|🚪👋
+arrive|arrived|arrived|đến nơi|đến nơi|🛬|📍
+wait|waited|waited|chờ|chờ đợi,chờ,đợi|⏳|🚏😐
+start|started|started|bắt đầu|bắt đầu|🏁|🚀
+begin|began|begun|bắt đầu|khởi đầu|🎬|🚀
+finish|finished|finished|hoàn thành|hoàn thành,làm xong|🏁|✅🎉
+stop|stopped|stopped|dừng lại|dừng lại|🛑|✋
+work|worked|worked|làm việc|làm việc|👩‍💻|💼🏢
+travel|travelled|travelled|đi du lịch|đi du lịch,du lịch|🧳|✈️🏖️
+fall|fell|fallen|ngã, rơi|bị ngã,rơi xuống|🍂|🤕⬇️
+catch|caught|caught|bắt, chụp lấy|bắt bóng,bắt được|🧤|⚾
+throw|threw|thrown|ném|ném|🤾|🏐💨
+kick|kicked|kicked|đá|đá bóng,sút bóng|⚽|🥅🦵
+hit|hit|hit|đánh, đập|đập vào|🏏|💥
+push|pushed|pushed|đẩy|đẩy|🛒|👐
+pull|pulled|pulled|kéo|kéo|🧲|💪
+carry|carried|carried|khiêng, mang|khiêng,bưng|📦|💪
+hold|held|held|cầm, giữ|nắm tay,cầm giữ|🤲|🥚
+keep|kept|kept|giữ|cất giữ|🔐|📦
+put|put|put|đặt, để|đặt lên,để lên|📥|📚
+turn|turned|turned|rẽ, xoay|rẽ trái,rẽ phải|↩️|🔄
+cost|cost|cost|có giá|có giá|🏷️|💰
+spend|spent|spent|tiêu, dành|tiêu tiền|💸|🛍️⏰
+save|saved|saved|tiết kiệm, cứu|tiết kiệm|🐷|🪙
+steal|stole|stolen|ăn trộm|ăn trộm,lấy cắp|🦹|💰🏃
+hide|hid|hidden|trốn, giấu|trốn,giấu|🫣|📦
+fight|fought|fought|đánh nhau|đánh nhau|🥊|💥
+choose|chose|chosen|chọn|lựa chọn|👉|🅰️🅱️
+change|changed|changed|thay đổi|thay đổi|🔄|🦋
+try|tried|tried|cố gắng, thử|cố gắng|💪|🎯
+use|used|used|dùng|sử dụng|📱|👆
+show|showed|shown|cho xem|cho xem|🖼️|👉
+share|shared|shared|chia sẻ|chia sẻ|🍕|🤝
+join|joined|joined|tham gia|tham gia|🧩|🤝
+live|lived|lived|sống, ở|sống ở|🏠|👨‍👩‍👧‍👦
+stay|stayed|stayed|ở lại|ở lại|🛋️|🏠
+die|died|died|chết|chết|🥀|🪦
+bite|bit|bitten|cắn|bị cắn|🐕|🦷😣
+hurt|hurt|hurt|làm đau|bị đau|🤕|🩹
+shine|shone|shone|chiếu sáng|chiếu sáng|☀️|✨
+rain|rained|rained|mưa|trời mưa|🌧️|☔
+snow|snowed|snowed|tuyết rơi|tuyết rơi|🌨️|⛄❄️
+ring|rang|rung|reo|chuông reo|🔔|📞
+wish|wished|wished|ước|ước|🌠|🙏
+celebrate|celebrated|celebrated|ăn mừng|ăn mừng|🥳|🎉🎂
+relax|relaxed|relaxed|thư giãn|thư giãn|🧘|🛁🎵
+exercise|exercised|exercised|tập thể dục|tập thể dục|🏋️|💪
+camp|camped|camped|cắm trại|cắm trại|🏕️|🔥🌲
+fish|fished|fished|câu cá|câu cá|🎣|🐟🌊
+lie|lay|lain|nằm|nằm xuống|🛏️|😌
+blow|blew|blown|thổi|thổi nến,thổi|🌬️|🎂🎈
+freeze|froze|frozen|đóng băng|đóng băng|🥶|🧊
+shake|shook|shaken|lắc, bắt tay|bắt tay|🤝|🥤
+have|had|had|có|có|🫴|📦
+be|was / were|been|thì, là, ở|là|🧍|✨
+feed|fed|fed|cho ăn|cho mèo ăn,cho ăn|🥣|🐱🐶
+marry|married|married|cưới|kết hôn,cưới|💒|💍❤️
