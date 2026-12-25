@@ -108,7 +108,7 @@
     if(busy) return; busy = true; wait0.hidden = false;
     var use = function(n){ return window.claude && claude.use ? Promise.race([Promise.resolve(claude.use(n)).catch(function(){ return null; }), new Promise(function(r){ setTimeout(r, 6000, null); })]) : Promise.resolve(null); };
     if(!document.getElementById('c3dFont')){ var l = document.createElement('link'); l.id = 'c3dFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap'; document.head.appendChild(l); }
-    Promise.all([ window.THREE ? 0 : load('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'), window.C3D ? 0 : load(base + 'class3d.js'), window.CLS_AUTH || Promise.resolve({}), use('room'), wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 6000) ]).then(function(r){
+    Promise.all([ window.THREE ? 0 : load('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'), window.C3D ? 0 : (window.C3D_LONG ? Promise.resolve() : Promise.resolve(load(base + 'class3d-long.js')).catch(function(){})).then(function(){ return load(base + 'class3d.js'); }), window.CLS_AUTH || Promise.resolve({}), use('room'), wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 6000) ]).then(function(r){
       if(location.hash !== '#room') return; /* em đã sang trang khác trong lúc chờ */
       var au = r[2] || {}; own = !!au.isOwner; O = window.I8_OUTFIT; var mine = players().filter(function(p){ return p.mine; })[0], name = String(window.I8_MYNAME || '').trim() || (own ? 'Thầy Long' : mine && mine.name) || 'Em';
       document.documentElement.classList.add('c3d-on');

@@ -182,7 +182,7 @@ async function build(prog){ui();const b=new Build(),l=new Build();land(b,l);prog
  for(const f of FM)podium(f);fameDraw();built=true;prog(1);W.on.push((k,x)=>{if(dead)return;if(k==='room')paintDock(x);if(/^(words|reviewed|did)$/.test(k))quests();if(k==='back'&&K.rm===5||k==='track'){drawFlags();quests()}if(k==='track')paintGate()})}
 /* ================= Đi lại: vòng đảo, cầu gỗ, tường nhà ================= */
 function bound(a,r){const pier=Math.abs(a.x)<1.15&&a.z>17;if(pier&&a.z>EDGE-1){a.x=clamp(a.x,-1,1);a.z=Math.min(a.z,32)}else{const d=Math.hypot(a.x,a.z);if(d>EDGE){a.x*=EDGE/d;a.z*=EDGE/d}if(LHO){const dx=a.x-LH.x,dz=a.z-LH.z,q=Math.hypot(dx,dz),m=3.3+r;if(q<m&&q>1e-4){a.x=LH.x+dx/q*m;a.z=LH.z+dz/q*m}}}
- for(const p of PL){if(!p.w)continue;const dx=a.x-p.x,dz=a.z-p.z,c=CO(p.ry),s=SI(p.ry);let u=dx*c-dz*s,v=dx*s+dz*c;const w=p.w/2+r,h=p.d/2+r;if(Math.abs(u)>=w||Math.abs(v)>=h)continue;const m=[w-Math.abs(u),h-Math.abs(v)];if(m[0]<m[1])u=Math.sign(u)*w;else v=Math.sign(v)*h;a.x=p.x+u*c+v*s;a.z=p.z-u*s+v*c}
+ for(const p of PL){if(!p.w)continue;const dx=a.x-p.x,dz=a.z-p.z,c=CO(p.ry),s=SI(p.ry);let u=dx*c-dz*s,v=dx*s+dz*c;const w=p.w/2+r,h=p.d/2+r;if(Math.abs(u)>=w||Math.abs(v)>=h)continue;/* Thầy bay qua mái nhà */if(a.fh&&a.y>=p.h){a.flo=Math.max(a.flo||0,p.h+1.7);continue}const m=[w-Math.abs(u),h-Math.abs(v)];if(m[0]<m[1])u=Math.sign(u)*w;else v=Math.sign(v)*h;a.x=p.x+u*c+v*s;a.z=p.z-u*s+v*c}
  for(const[x,z,q]of circ){const dx=a.x-x,dz=a.z-z,d=Math.hypot(dx,dz),R=q+r;if(d<R&&d>1e-4){a.x=x+dx/d*R;a.z=z+dz/d*R}}}
 /* máy quay không chui vào nhà: tia nhìn chạm khối nhà nào thì dừng trước khối đó */
 const OBS=LHO?PL.concat([{x:LH.x,z:LH.z,ry:LH.ry,w:4.4,d:4.4,h:10.6}]):PL;

@@ -113,3 +113,13 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - **Bếp trưởng máy tên Thầy Dài** (Thầy Long đặt). Cách xưng hô thầy và em ở `lab/cafe/xung.py`, chỉ đổi phần nghĩa tiếng Việt.
 - **Nghe tự động** (`AU` trong `js/speak.js`): dùng `SpeechRecognition` của trình duyệt, cần khai báo quyền `speech` và `window.I8_SPEECH=1`. Hiện chỉ bật ở bản xem thử. Trong app Claude không có quyền này. Muốn bật ở web lớp phải thử trước với một học sinh được mời từ ngoài.
 - **Giới hạn của trang**: 512 tệp và 256 MB. Nhớ đếm trước khi thêm tệp tiếng mới.
+
+## Bộ riêng của Thầy Long: Chí Tôn Ánh Sáng (số 90)
+
+Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/class3d-long.js` (sửa ở nguồn, đừng sửa bản chép). `js/class3d-boot.js` nạp tệp này trước `js/class3d.js`; thiếu tệp thì Thầy mặc bộ 7 và đi bộ như thường.
+
+- **Chỉ Thầy có.** Bộ này không nằm trong `SK` nên cửa hàng, giải Chuông Vàng và tủ đồ học sinh không thấy nó. Máy nào thấy người có cờ Thầy (`o:1`) thì tự mặc bộ 90 cho người đó; học sinh gửi số 90 thì bị đổi về bộ 0. Tin của Thầy vẫn gửi số bộ cũ trong `l[0]` cho máy chưa tải lại.
+- **Luôn mặc.** `look.skin` của Thầy bị giữ ở 90, tủ đồ của Thầy chỉ hiện bộ này; khuôn mặt, tóc, thú cưng vẫn đổi được.
+- **Hiện ra** (`SIG.TL.arrive`): cột sáng, Thầy giáng xuống, bung sáu cánh, màn hình lóe một lần. Trong 40 giây chỉ có một lần đầy đủ, các lần sau là bản ngắn. Máy bật giảm chuyển động thì lóe nhẹ.
+- **Bay** (`SIG.TL.fly`): giữ Space hoặc nút Bay lên, giữ C hoặc nút Bay xuống, thả tay thì lơ lửng. Độ cao gửi bằng `y` trong tin. Ngoài đảo cao nhất 11, trong phòng theo trần (`lim`). Đang mở bảng, ngồi hay thi thì không bay. Bay quá 1,4 thì không ai đấm tới. Qua mái nhà: `bound` trong `js/class3d-world.js`.
+- **Đừng cho bộ khác** dùng lại sáu cánh, cột sáng, lóe màn hình hay bay: Thầy muốn chỉ mình Thầy có.
