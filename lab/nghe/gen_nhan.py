@@ -3,7 +3,19 @@ import sys,os,re,json,time,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H+'/../arc',H+'/../kho/play/long']; AR=sys.argv[1:]; sys.argv=sys.argv[:1]
 import rec_long as r, bend
 from rec import SR,style,tts,trim,asr,wer
-import rec_sense as RS
+import rec_sense as RS, librosa
+sys.path.insert(0,H+'/../voice'); import vo
+# máy nghe lại: dùng mô hình đang có của lab/voice/vo.py thay cho Whisper, lấy luôn mốc giờ từng chữ
+def asr(a): return vo.hear(a,SR)
+def words(a):
+    if vo._R is None: vo.hear(np.zeros(8000,np.float32),SR)
+    x=np.concatenate([np.zeros(4000,np.float32),librosa.resample(np.asarray(a,np.float32),orig_sr=SR,target_sr=16000),np.zeros(6000,np.float32)]); q=vo._R.create_stream(); q.accept_waveform(16000,x); vo._R.decode_stream(q); W=[]
+    for k,t in zip(q.result.tokens,q.result.timestamps):
+        t-=.25
+        if k[:1] in ' ▁' or not W: W.append([k.strip(' ▁'),t,t])
+        else: W[-1][0]+=k; W[-1][2]=t if re.search(r'\w',k) else W[-1][2]
+    return [(w,s,min(W[i+1][1] if i+1<len(W) else len(a)/SR,e+.28)) for i,(w,s,e) in enumerate(W)]
+r.words=words
 O='/tmp/lis/nhan'; os.makedirs(O,exist_ok=True); VV=['uf1','um1','af1','uf2','am1','um2','uf3','af2','um3','uf4','am2']
 def focus(a,sp,hs):
     """nâng cao độ, độ to ở các chữ được nhấn; sau chữ nhấn cuối thì ép phẳng"""
@@ -42,7 +54,7 @@ def ask(v,s,w):
         if e2<=e+.02: a,e,en=y,e2,r.endt(r.contour(y))
     return a,e,en
 if __name__=='__main__':
-    D=[];t0=time.time();n=0
+    asr(np.zeros(SR//2,np.float32)); D=[];t0=time.time();n=0  # gọi một lần để nạp máy nghe trước
     for l in open(H+'/nhan.txt',encoding='utf8'):
         l=l.rstrip('\n')
         if not l or l[0]=='#': continue
