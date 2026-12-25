@@ -69,7 +69,7 @@ kbd{font:700 13px "Baloo 2",sans-serif;background:#2b2440;color:#fff;border-radi
 #fbar{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:20px;padding:6px 8px 6px 10px;box-shadow:0 4px 0 #2b244026}
 #fbar svg{width:46px;height:46px;transform:rotate(-90deg)}#fbar circle{fill:none;stroke:#2b244022;stroke-width:5}#fbar #arc{stroke:var(--teal);stroke-linecap:round;stroke-dasharray:100}
 #fbar b{display:block;font-size:23px;line-height:1;font-variant-numeric:tabular-nums}#fbar span{font-size:13px}
-#note{position:fixed;left:50%;top:92px;transform:translateX(-50%);background:#b3202c;color:#fff;border-radius:16px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 4px 0 #2b244040}#note button{min-height:38px;padding:2px 12px;color:var(--ink)}
+#note{position:fixed;left:50%;top:92px;height:fit-content;transform:translateX(-50%);background:#b3202c;color:#fff;border-radius:16px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 4px 0 #2b244040}#note button{min-height:38px;padding:2px 12px;color:var(--ink)}
 #chat{position:fixed;left:12px;bottom:162px;width:300px;height:min(330px,46vh);background:var(--paper);border-radius:20px;box-shadow:0 5px 0 #2b244030;display:flex;flex-direction:column;overflow:hidden}
 #chat header{display:flex;align-items:center;gap:8px;padding:4px 6px 0 14px}#chat header span{font-size:13px;color:#14695f;flex:1}#chat header button{background:none;box-shadow:none;font-size:14px;padding:4px 8px}
 #cl{flex:1;overflow-y:auto;padding:2px 14px 6px;font-size:15px;line-height:1.35;touch-action:pan-y;user-select:text;-webkit-user-select:text}
