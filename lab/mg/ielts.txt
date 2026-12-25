@@ -182,3 +182,108 @@ ln|4|uk6|Between nineteen eighty and two thousand and five, the figure fell from
 ln|4|co1|The speaker will be Doctor Whyte, spelt W, H, Y, T, E, rather than the colour.|Viết họ của diễn giả|Whyte|Viết với chữ y, không phải white.
 ln|4|uk2|The rent is six hundred and fifteen a month, and that doesn't include water, which is another thirty-five.|Tổng tiền mỗi tháng (số)|650|615 cộng 35 là 650.
 ln|4|us3|We've moved the deadline from the thirtieth to the thirteenth, so you've got less time than you thought.|Hạn mới là ngày mấy? (số)|13|From the thirtieth to the thirteenth.
+tf|2|The shop opens at nine and closes at six, except on Sundays.|The shop has the same hours every day.|F|Except on Sundays: Chủ nhật khác giờ.
+tf|2|Anna walks to work because her office is close to her flat.|Anna lives near her office.|T|Close to = near.
+tf|2|The new park has a playground, a lake and a small café.|The café in the park sells ice cream.|N|Có quán cà phê, không nói bán gì.
+tf|2|Children under five travel free on city buses.|A four-year-old does not need a ticket.|T|Bốn tuổi là dưới năm tuổi.
+tf|2|The tower was the tallest building in the country until 1990.|The tower is the tallest building in the country today.|F|Until 1990: sau năm đó không còn cao nhất.
+tf|3|Researchers followed 400 families for twelve years.|The study lasted for more than a decade.|T|Mười hai năm dài hơn một thập kỷ.
+tf|3|The town's economy relies almost entirely on fishing.|Tourism is the town's main source of income.|F|Gần như chỉ dựa vào đánh cá.
+tf|3|The painter's early work was largely ignored by critics.|The painter was disappointed by the critics.|N|Không nói họa sĩ cảm thấy thế nào.
+tf|3|The bridge was finished two years later than planned.|The bridge was completed behind schedule.|T|Later than planned = behind schedule.
+tf|3|Electric buses are quieter, but each one costs twice as much as a diesel bus.|Electric buses are cheaper to buy than diesel buses.|F|Giá gấp đôi nghĩa là đắt hơn.
+tf|4|The theory has been widely accepted, albeit with some reservations.|Everyone accepts the theory without question.|F|Albeit with some reservations: vẫn còn điểm e ngại.
+tf|4|Sales recovered only after the company had replaced its entire management team.|The new managers were paid more than the old ones.|N|Không nhắc gì tới lương.
+tf|4|The drug reduces pain, but does nothing to slow the disease itself.|The drug does not cure the disease.|T|Chỉ giảm đau, không làm bệnh chậm lại.
+tf|4|By the time the law was passed, most factories had already stopped using the chemical.|Most factories stopped using the chemical because of the law.|F|Họ dừng trước khi có luật.
+tf|4|The region is home to more than half of the world's known orchid species.|Most of these orchids grow only in this region.|N|Có ở đây không có nghĩa là chỉ mọc ở đây.
+pa|2|I prefer walking to cycling.|I like walking more than cycling.|I like cycling more than walking.|I walk when I can't cycle.|Prefer A to B: thích A hơn B.
+pa|2|Let's meet outside the cinema.|I suggest meeting outside the cinema.|I met you outside the cinema.|We can't meet at the cinema.|Let's = suggest V-ing.
+pa|2|There is only a little milk left.|We don't have much milk.|We have a lot of milk.|There isn't any milk.|A little: còn ít nhưng vẫn còn.
+pa|2|Lan is interested in history.|Lan finds history interesting.|Lan is an interesting person.|Lan is writing history.|Interested in = finds ... interesting.
+pa|2|The shop is open every day except Monday.|The shop is closed on Mondays.|The shop only opens on Mondays.|The shop is closed every day.|Except Monday: trừ thứ Hai.
+pa|3|He can't have finished already.|I'm sure he hasn't finished yet.|He wasn't able to finish.|He finished a long time ago.|Can't have V3: chắc chắn là chưa.
+pa|3|We ran out of time.|We had no time left.|We ran to be on time.|We had plenty of time.|Run out of = hết.
+pa|3|The meeting has been put off until Friday.|The meeting will now be held on Friday.|The meeting was cancelled on Friday.|The meeting ends on Friday.|Put off = hoãn lại.
+pa|3|Unless it rains, we will eat outside.|We will eat outside if it doesn't rain.|We will eat outside if it rains.|It always rains when we eat outside.|Unless = if not.
+pa|3|The new road will cut journey times by half.|Journeys will take half as long as before.|The road will be half as long.|Journeys will take half an hour.|Cut by half: còn một nửa.
+pa|4|The success of the plan hinges on public support.|Without public support, the plan will not succeed.|The public has supported the plan successfully.|The plan does not need the public.|Hinge on = phụ thuộc hoàn toàn vào.
+pa|4|No sooner had we sat down than the lights went out.|The lights went out just after we sat down.|We sat down because the lights went out.|The lights went out before we sat down.|No sooner ... than: vừa mới thì đã.
+pa|4|He is by no means the best candidate.|He is certainly not the best candidate.|He is probably the best candidate.|He has no means to become a candidate.|By no means = hoàn toàn không.
+pa|4|The findings call into question earlier research.|The findings make earlier research seem less reliable.|The findings support earlier research.|Earlier research asked the same question.|Call into question = làm người ta nghi ngờ.
+pa|4|She was reluctant to accept the award.|She accepted the award without much enthusiasm, if at all.|She was delighted to receive the award.|She refused to give anyone the award.|Reluctant: miễn cưỡng.
+he|2|Bananas are picked while they are still green. They travel in cool ships for about two weeks. When they reach the shop, they are kept in a warm room until they turn yellow.|From the tree to the shop|Why bananas are good for you|How to grow bananas at home|Đoạn kể từng chặng đường của quả chuối.
+he|2|Some people cannot sleep because they look at a bright screen in bed. The light tells the brain that it is still day. Reading a paper book for ten minutes is a better way to end the evening.|Why screens keep us awake|The best books to read|How the brain grows|Màn hình sáng làm khó ngủ.
+he|2|In this village, nobody owns a car. Children cycle to school, and old people use small electric carts. The air is clean, and visitors leave their cars outside the gate.|Life without cars|The price of electric cars|Dangerous roads for children|Cả làng sống không cần ô tô.
+he|3|When the factory closed, many expected the town to die. Instead, artists moved into the empty buildings, cafés followed, and house prices began to climb. Some of the former workers can no longer afford to live there.|A recovery with winners and losers|Why the factory closed|A town that nobody visits|Thị trấn sống lại nhưng không phải ai cũng được lợi.
+he|3|A cup of tea needs about thirty litres of water before it reaches the kitchen. Most of it falls on the fields as rain, but in dry regions farmers have to pump it from rivers that are already low.|The hidden water in a drink|How to make better tea|Why rain is good for tea|Lượng nước ta không nhìn thấy trong tách trà.
+he|3|Teachers asked one class to read a text twice and another to read it once and then write down what they remembered. A week later, the second group knew far more, although its members had felt less confident.|Testing yourself beats reading again|Why students lack confidence|How to choose a good text|Tự nhớ lại hiệu quả hơn đọc lại.
+he|4|The first weather forecasts were mocked, and not without reason: they were wrong about half the time. Yet sailors continued to buy the newspapers that printed them. An uncertain warning, it seems, was still worth more than none.|Imperfect but valued|The accuracy of modern forecasts|How newspapers helped sailors learn to read|Dự báo hay sai mà người ta vẫn cần.
+he|4|Give shoppers six kinds of jam and many will buy one. Give them twenty-four and they will taste more but purchase less. Later studies, however, have failed to find the same pattern with other goods.|A well-known result under question|The most popular kinds of jam|How to sell more products|Kết quả nổi tiếng nhưng nghiên cứu sau không lặp lại được.
+he|4|It is tempting to credit the discovery to a single afternoon and a dirty dish. In truth, ten years passed before anyone could produce the medicine in useful amounts, and the scientists who managed it are rarely named.|The forgotten half of a famous story|A discovery made by accident|Why medicines are expensive|Phần sau của câu chuyện và những người ít ai nhắc tên.
+co|2|The government should [provide|give up|offer to] free health care for the poor.|Provide something: cung cấp.
+co|2|Students can [gain|win|earn up] experience by doing part-time jobs.|Gain experience: có thêm kinh nghiệm.
+co|2|The number of cars rose [slightly|slight|a slight] in 2012.|Bổ nghĩa cho động từ rose cần trạng từ slightly.
+co|2|People need to [protect|protest|prevent] the environment.|Protect the environment. Protest là phản đối.
+co|2|Watching films is a good way to [improve|raise up|grow] your listening skills.|Improve skills.
+co|3|Coal was the [dominant|domination|dominate] source of energy in 1980.|Cần tính từ trước source: dominant.
+co|3|Young people face [fierce|heavy|thick] competition for jobs.|Fierce competition: cạnh tranh gay gắt.
+co|3|The figure [doubled|twiced|became two] between 2000 and 2010.|Double: tăng gấp đôi. Không có từ twiced.
+co|3|Schools should [raise|rise|arise] awareness of road safety.|Raise awareness: nâng cao nhận thức. Rise không có vật phía sau.
+co|3|This leads to a [lack|short|miss] of green space in cities.|A lack of: sự thiếu.
+co|4|There is a [strong|heavy|big size] correlation between income and health.|Strong correlation: mối liên hệ chặt.
+co|4|Spending on books [plummeted|plundered|plumbed] from $90 to $20.|Plummet: giảm mạnh.
+co|4|The two countries followed a broadly [similar|same|alike] pattern.|A similar pattern. Same phải đi với the, alike không đứng trước danh từ.
+co|4|Stricter laws may [deter|defer|refer] people from driving after drinking.|Deter somebody from: làm ai chùn lại.
+co|4|Fast fashion comes at a [cost|price tag|pay] to the environment.|Come at a cost: phải trả giá.
+er|2|She don't|like coffee|but she|likes tea.|1|She doesn't|She đi với doesn't.
+er|2|My brother|is more taller|than|my father.|2|is taller|Taller đã là so sánh hơn, không thêm more.
+er|2|Yesterday|we go|to the beach|with friends.|2|we went|Yesterday đi với quá khứ.
+er|2|There is|a lot of cars|on the road|in the morning.|1|There are|Cars số nhiều nên dùng there are.
+er|2|I look forward|to see you|at the party|on Saturday.|2|to seeing you|Look forward to + V-ing.
+er|3|The percentage of|women who works|full time|has risen.|2|women who work|Women số nhiều nên động từ không thêm s.
+er|3|Because the rent|is high, so|many people|live with their parents.|2|is high,|Đã có because thì không dùng so.
+er|3|This essay|will discuss about|both sides|of the argument.|2|will discuss|Discuss không đi với about.
+er|3|Every students|should learn|how to cook|a simple meal.|1|Every student|Every + danh từ số ít.
+er|3|The population|of the city|was increased|from 1990 to 2000.|3|increased|Dân số tự tăng nên không dùng bị động.
+er|4|Had I|knew about the traffic,|I would have|left earlier.|2|known about the traffic,|Had + chủ ngữ + V3.
+er|4|The city needs|cleaner streets,|better buses|and to build more parks.|4|and more parks|Liệt kê phải cùng dạng: danh từ với danh từ.
+er|4|What worries|many parents|are how much|their children spend online.|3|is how much|Chủ ngữ là mệnh đề What nên dùng is.
+er|4|Compared to 2005,|spending in 2015|was twice higher|in both countries.|3|was twice as high|Gấp đôi: twice as high.
+er|4|The evidence are|too weak|to support|such a strong claim.|1|The evidence is|Evidence không đếm được.
+re|2|The last time I ate pizza was in May.|I haven't eaten pizza since May.
+re|2|This is the cheapest phone in the shop.|No other phone in the shop is cheaper.
+re|2|"I am tired," said Lan.|Lan said that she was tired.
+re|2|It takes me an hour to get to school.|I spend an hour getting to school.
+re|3|You should see a doctor.|If I were you I would see a doctor.
+re|3|The coffee was so hot that I couldn't drink it.|It was such hot coffee that I couldn't drink it.
+re|3|More people live in cities now than in the past.|Fewer people lived in cities in the past.
+re|3|Somebody stole my wallet on the bus.|I had my wallet stolen on the bus.
+re|4|I only realised my mistake when I got home.|Only when I got home did I realise my mistake.
+re|4|It wasn't necessary for you to wait.|You needn't have waited.
+re|4|She didn't tell anyone about the plan.|Nobody was told about the plan.
+re|4|People believe that the painting was made in 1600.|The painting is believed to have been made in 1600.
+sp|2|What kind of music do you like?|Mostly pop. I listen to it on the bus because it puts me in a good mood.|Music is a sound.|I like listen music very like.|Tên loại nhạc, khi nào nghe, vì sao.
+sp|2|Do you have any pets?|Not at the moment. I used to have a cat, but she got old and died last year.|No pets.|A pet is an animal at home.|Trả lời không nhưng vẫn kể thêm.
+sp|2|What time do you get up?|Usually around six, but at weekends I sleep until nine if I can.|I get up six hour.|Getting up is good for health.|So sánh ngày thường với cuối tuần.
+sp|2|Do you like the weather in your country?|Not really, to be honest. It's too humid in summer, so I stay indoors a lot.|Weather is hot and cold and rain.|I like weather country.|Có ý kiến, lý do và kết quả.
+sp|3|Do people read less than they used to?|They read fewer books, certainly, but they probably read more words overall because of their phones.|Yes, people read.|Reading is my hobby since I was a child.|Tách ra hai mặt của câu hỏi.
+sp|3|Describe something you bought recently.|I'm going to talk about a second-hand bike I bought last month for getting to work.|I bought many thing in my life.|People often buy things in shops.|Nói ngay món đồ, mua khi nào, để làm gì.
+sp|3|Why do some people enjoy dangerous sports?|I guess it's the excitement. For someone who sits in an office all week, jumping off a bridge must feel amazing.|Because dangerous sport is dangerous.|I don't like dangerous sports. Next question.|Đoán lý do rồi đưa hình ảnh cụ thể.
+sp|3|Should parents limit screen time?|To some extent, yes. An hour or two is fine, but a child who never goes outside is missing a lot.|Screen time is time with screen.|Parents is limit it every day.|Đồng ý có mức độ.
+sp|4|Do you think cities should ban private cars?|In the centre, perhaps. But a total ban would only be fair if everyone could reach a bus or train easily.|Yes, ban, because cars are cars.|My father has a private car, and it is red.|Đồng ý có điều kiện và nghĩ tới sự công bằng.
+sp|4|Why do traditions disappear?|They tend to fade when nobody has a reason to pass them on. If young people move away, a festival can vanish within a generation.|Because they are old, and old things disappear.|Tet is a tradition in Vietnam.|Có nguyên nhân sâu và hình dung hậu quả.
+sp|4|Is success mostly a matter of luck?|I'd say luck opens the door, but you still have to walk through it. Plenty of lucky people waste their chances.|Success is luck and luck is success.|I was lucky last year.|Dùng hình ảnh để nói một ý trừu tượng.
+sp|4|How might schools be different in fifty years?|I imagine there'll be far less memorising, since facts will be a click away, and more time spent solving problems together.|Schools will be very modern and very good and very big.|My school has forty classrooms.|Dự đoán cụ thể và có căn cứ.
+or|2|What do you do?|I'm a student at the moment.|I'm in my second year, studying business.|After that, I'd like to open my own shop.
+or|2|How do you get to school?|I usually go by bike.|It only takes about ten minutes.|When it rains, though, my dad gives me a lift.
+or|2|Do you like reading?|Yes, especially detective stories.|I normally read for half an hour before bed.|Last week, I finished one in just two nights.
+or|2|What did you do last weekend?|On Saturday, I cleaned my room in the morning.|Then I met some friends for lunch.|On Sunday, I just stayed at home and rested.
+or|3|Is it better to buy or rent a home?|For most young people, I think renting makes more sense.|Firstly, it costs much less at the beginning.|On top of that, you can move easily if you change jobs.|Once they have a family, buying may be a better choice.
+or|3|Describe a skill you learned.|The skill I'd like to talk about is swimming.|I started when I was ten, in a pool near my school.|At first, I was so scared that I held on to the side.|Now I can swim a kilometre without stopping.
+or|3|Why do people keep pets?|I'd say the main reason is company.|This is especially true for people who live by themselves.|My grandmother, for example, talks to her dog all day.|Without him, her house would be very quiet.
+or|3|Do you think people should learn to cook?|Yes, I believe everyone should.|To begin with, eating out every day is expensive.|Besides that, food made at home usually has less salt and oil.|Even three or four simple dishes would make a difference.
+or|4|Should university be free?|I'm in two minds about this.|On the one hand, it would give poorer students a fair chance.|On the other hand, somebody still has to pay, and that means higher taxes.|On balance, I'd support free places for those who really need them.
+or|4|Is tourism always good for a place?|Not necessarily, no.|It certainly brings money and jobs, at least at first.|The trouble starts when there are more visitors than the place can handle.|Venice is often mentioned as a case where local people have moved away.
+or|4|Will robots replace teachers?|I'd be surprised if they did.|They may well take over tasks such as marking.|What they can't do is notice that a student is upset.|For that reason, I think teachers will be needed for a long time.
+or|4|Why do some languages die out?|It usually happens gradually.|Parents start speaking a bigger language to their children to help them find work.|A generation later, only the grandparents still use the old one.|When they die, the language goes with them.
