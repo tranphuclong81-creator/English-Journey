@@ -111,8 +111,8 @@ function sim(a,b){var A=words(a),B=words(b),n=0,C=B.slice();A.forEach(function(w
 /* st = {w: các từ đã nói được một phần ở lượt này, e: chỗ trống cần điền (f món, n số tiền, k mã món)} */
 function judge(raw,b,st){st=st||{};var W=words(raw),A=(st.w||[]).concat(W),e=st.e||null,n=W.join(' '),r={raw:String(raw).trim(),W:W,ok:false,got:[],no:-1,half:-1,soft:[],fix:null,star:0,vi:VN.test(raw)};
   if(!W.length)return r;
-  function one(p){if(p==='&any')return W.length>0;if(p==='&w3')return W.length>2;if(p==='&1'||p==='&2')return foods(A).length>=+p[1];if(p==='&*')return e&&e.k?alt1(A,'@'+(e.k==='friedrice'?'rice':e.k)):foods(A).length>0;if(p==='$')return e&&e.n?alt1(A,e.n):false;return hit(A,p)}
-  function pat(p){return p.split(' / ').some(function(x){x=x.trim();return x==='&any'||x==='&w3'||x==='&1'||x==='&2'||x==='&*'||x==='$'?one(x):alt(A,x)})}
+  function one(p){var m=/^&w(\d+)$/.exec(p);if(p==='&any')return W.length>0;if(p==='&w3')return W.length>2;if(m)return A.length>=+m[1];if(p==='&1'||p==='&2')return foods(A).length>=+p[1];if(p==='&*')return e&&e.k?alt1(A,'@'+(e.k==='friedrice'?'rice':e.k)):foods(A).length>0;if(p==='$')return e&&e.n?alt1(A,e.n):false;return hit(A,p)}
+  function pat(p){return p.split(' / ').some(function(x){x=x.trim();return x==='&any'||/^&w\d+$/.test(x)||x==='&1'||x==='&2'||x==='&*'||x==='$'?one(x):alt(A,x)})}
   (b.no||[]).forEach(function(q,i){if(r.no<0&&q.p!=='#'&&hit(W,q.p))r.no=i});if(r.no>=0)return r;
   r.got=b.need.map(pat);r.ok=r.got.every(Boolean);
   if(!r.ok){(b.no||[]).forEach(function(q,i){if(r.no<0&&q.p==='#'&&W.some(function(w){return NUMS[w]&&w!=='one'}))r.no=i});if(r.no<0)(b.half||[]).forEach(function(q,i){if(r.half<0&&(q.p==='#'?A.some(function(w){return NUMS[w]}):pat(q.p)))r.half=i});

@@ -14,7 +14,7 @@ const old5=n=>(n===5||n===3)&&RMOD[n]&&RMOD[n].z!==gz();""","""/* đảo và r�
 const trk=()=>A.world&&A.world.track?A.world.track():'',old5=n=>!!RMOD[n]&&((n===5||n===3)&&RMOD[n].z!==gz()||n===16&&RMOD[n].tk!==trk());
 /* các phòng nằm trong Trường học: ra khỏi phòng là về sảnh trường, không ra thẳng đảo */
 const INSCH=new Set([0,1,3,4,6,7,8,9,12,13,14,15]),up=()=>rm===4?8:INSCH.has(rm)?16:5;""")
-R("if(gz())n={1:15,4:5,8:5,9:5,11:5,12:5,13:5}[n]||n;else n={14:1,15:1}[n]||n;","if(gz())n={1:15,4:16,8:16,9:16,13:16}[n]||n;else n={14:1,15:1,12:16}[n]||n;")
+R("if(gz())n={1:15,4:5,8:5,9:5,11:5,12:5,13:5}[n]||n;else n={14:1,15:1}[n]||n;","if(gz())n={1:15,4:16,8:16,9:16,13:16}[n]||n;else n={15:1,12:16}[n]||n;")
 R("f.z=zAt;RMOD[n]=f;","f.z=zAt;f.tk=trk();RMOD[n]=f;")
 R("goRoom:(n,tx)=>goRoom(!n&&A.world?(rm===4?8:5):n,tx),go:goRoom,","goRoom:(n,tx)=>goRoom(A.world&&(!n||n===5)?up():n,tx),go:(n,tx)=>goRoom(A.world&&n===5?up():n,tx),to:goRoom,get cur(){return FD},")
 R("    if(f&&f.enter)f.enter();\n","    if(f&&f.enter)f.enter();if(A.world&&A.world.room)A.world.room(n);\n")
