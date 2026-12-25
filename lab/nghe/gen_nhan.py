@@ -32,6 +32,9 @@ def focus(a,sp,hs):
     q=np.interp(np.arange(len(F)),v,w[v]);q=np.convolve(np.pad(q,5,'edge'),np.ones(11)/11,'valid');y=bend.psola(a,np.clip(2**(q/12),.7,1.5),F);ts=np.arange(len(y))/SR;g=np.ones(len(y))
     for h in hs: s,e=sp[h];g+=.35*np.exp(-((ts-(s+e)/2)/max(.1,(e-s)/2))**2)
     return (y*(g-.3*np.clip((ts-last)/.1,0,1))).astype(np.float32)
+# mấy từ máy phiên âm chưa có (viết kiểu Anh)
+LX={0:{'denied':'dənˈId','organised':'ˈɔɹɡənˌIzd','recognise':'ɹˈɛkəɡnˌIz'},1:{'faster':'fˈɑːstə','organised':'ˈɔːɡənˌIzd','recognise':'ɹˈɛkəɡnˌIz'}}
+for _b,_d in LX.items(): r.g2p('hello',_b); r._g[_b].lexicon.golds.update(_d)
 def shot(v,s,hs):
     tb,pr,g,sp0,br=r.V[v];T=s.split();best=None
     mk=' '.join('[%s](%s)%s'%(re.sub(r'[.!?,]','',w),'+2' if i in hs else '-1',re.sub(r"[^.!?,]",'',w)) if re.match(r"^[A-Za-z']+[.!?,]?$",w) else w for i,w in enumerate(T))
