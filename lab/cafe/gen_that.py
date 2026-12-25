@@ -12,7 +12,7 @@ def lines(q,ci):
         a=DISH[k][0]; t=q['f'][i%len(q['f'])][0]; add('f_'+k,t.replace('{a}',a).replace('{A}',a[0].upper()+a[1:]))
         if 'f2' in q: t=q['f2'][i%2][0]; add('g_'+k,t.replace('{a}',a))
     for k,t in q['w'].items(): add('w_'+k,t[0])
-    for ri,(k,r) in enumerate(REQ.items()): add('q_'+k,r[0] if q['t']=='E' else r[2][(ci+ri)%3])
+    for ri,(k,r) in enumerate(REQ.items()): add('q_'+k,QX.get((q['id'],k)) or (r[0] if q['t']=='E' else r[2][(ci+ri)%3]))
     for k in q.get('ch',[]): add('c_'+k,CHG[0].replace('{a}',DISH[k][0]))
     for k in ('wok','wno','yes','no','half','sv','wd','dr','bill','bye','meh','late','gone'): add(k,q[k][0],'bình tĩnh nói' if k in CALM else 'gọi to' if k=='late' else 'mừng rỡ' if k in('sv','bye') else 'vui vẻ')
     for i,t in enumerate(PD[q['id']]): add(f'pd{i+1}',t[0],'bình tĩnh nói')

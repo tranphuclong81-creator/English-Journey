@@ -6,7 +6,7 @@ Z=[]
 for ci,q in enumerate(P):
     fi=lambda T,k,i:[T[i%len(T)][0].replace('{a}',DISH[k][0]).replace('{A}',up(DISH[k][0])),T[i%len(T)][1].replace('{v}',DISH[k][1])]
     o={'id':q['id'],'name':q.get('name') or q['id'].capitalize(),'t':q['t'],'like':q['like'],'d':[list(d) for d in q['d']],'f':{k:fi(q['f'],k,i) for i,k in enumerate(q['like'])},'w':{k:list(t) for k,t in q['w'].items()},
-       'q':{k:[r[0] if q['t']=='E' else r[2][(ci%6+ri)%3],r[1]] for ri,(k,r) in enumerate(REQ.items())},'L':{k:list(q[k]) for k in ('wok','wno','yes','no','half','sv','wd','dr','bill','bye','meh','late','gone')},'ev':[[v[0]]+[list(t) for t in v[1:]] for v in q['ev']]}
+       'q':{k:[QX.get((q['id'],k)) or (r[0] if q['t']=='E' else r[2][(ci%6+ri)%3]),r[1]] for ri,(k,r) in enumerate(REQ.items())},'L':{k:list(q[k]) for k in ('wok','wno','yes','no','half','sv','wd','dr','bill','bye','meh','late','gone')},'ev':[[v[0]]+[list(t) for t in v[1:]] for v in q['ev']]}
     if o['name']=='Green': o['name']='Mr Green'
     if q.get('p'): o['p']=q['p']; o['g']={k:fi(q['f2'],k,i) for i,k in enumerate(q['like'])}
     if q.get('ch'): o['c']={k:[CHG[0].replace('{a}',DISH[k][0]),CHG[1].replace('{v}',DISH[k][1])] for k in q['ch']}
