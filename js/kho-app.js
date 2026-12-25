@@ -257,7 +257,7 @@ function footer(){
 }
 function ansText(e, k){ const i = e.i[k], y = e.y; if(isTwo(y)) return i.a.map(j => 'ABCDE'[j]).join(' and '); if(FU[i.a] && (y === 'tfng' || y === 'ynng' || y === 'tfpair')) return FU[i.a]; if(typeof i.a === 'number') return i.o[i.a]; if(e.bank){ const b = e.bank.find(z => z[0] === i.a); return i.a + (b ? ' ' + b[1] : ''); } return String(i.a).split('|')[0]; }
 function check(){
-  const e = S.e, blank = e.i.length - answered();
+  if(!S || !S.e) return; const e = S.e, blank = e.i.length - answered();
   if(!S.n && blank === e.i.length){ const c = foot.querySelector('.kh-cnt'); if(c){ c.textContent = 'Answer at least one question first'; c.classList.add('warn'); } return; }
   if(!S.n && blank && !S.sure){ S.sure = 1; const c = foot.querySelector('.kh-cnt'); if(c){ c.textContent = e.y === 'shad' ? blank + (blank > 1 ? ' sentences' : ' sentence') + ' left' : blank + (blank > 1 ? ' answers are' : ' answer is') + ' empty'; c.classList.add('warn'); } foot.querySelector('.kh-go').textContent = e.y === 'shad' ? 'Finish anyway' : 'Check anyway'; return; }
   const first = !S.n; S.n++; S.fixing = false; side('q'); if(S.pk) S.pk.stop(); else if(e.id[0] !== 'L' || e.y === 'predict'){} else if(au) au.pause();

@@ -12,7 +12,14 @@
     if(track && g) g.set(track); if(location.hash !== '#room') location.hash = '#room';
     wait(inst).then(function(i){ return i.go ? i.go(room) : 0; }).then(function(){ if(then === 'pk') wait(function(){ return document.getElementById('c3dHost').shadowRoot.getElementById('bPk'); }, 9000).then(function(b){ b.click(); }); }).catch(function(){});
   }
-  var GO = [['Nhà hàng: phục vụ và đầu bếp', function(){ to('gt', 14); }], ['Đảo có bốn tòa nhà', function(){ to('ielts', 5); }], ['Trong Trường học', function(){ to('ielts', 16); }], ['Rạp phim: học sinh gửi phim', function(){ to('ielts', 3); }], ['Hải đăng: gặp thầy', function(){ to('ielts', 11); }], ['Phố nói chuyện: tự nói', function(){ to('gt', 12); }], ['Phòng Food: nói tự do', function(){ to('gt', 15); }], ['Thầy xem câu học sinh đã nói', function(){ if(hs){ try{ sessionStorage.setItem(K, 'thay'); sessionStorage.setItem('i8-gate', '1'); }catch(e){} location.hash = '#speakcheck'; location.reload(); } else location.hash = '#speakcheck'; }], ['Màn chọn khu học', function(){ if(window.I8_GATE && !I8_GATE.isOpen()) I8_GATE.open({ again: true }); }]];
+  /* đổi sang vai thầy hoặc học sinh rồi mở một trang */
+  function vai(v, h){ if(hs === (v === 'hs')){ location.hash = h; return true; } try{ sessionStorage.setItem(K, v); sessionStorage.setItem('i8-gate', '1'); }catch(e){} location.hash = h; location.reload(); return false; }
+  function kho(t){ wait(function(){ return window.I8_KHO; }, 20000).then(function(k){ k.list(t); }).catch(function(){}); }
+  var GO = [
+    ['Thống kê lớp (số liệu mẫu)', function(){ if(vai('thay', '#speakcheck') && window.I8_TKT) I8_TKT.open('tk'); }],
+    ['Bài nghe mới', function(){ kho('L'); }], ['Trò chơi vô tận', function(){ kho('G'); }],
+    ['Rung Chuông Vàng', function(){ to('ielts', 17); }], ['Nhà hàng', function(){ to('gt', 14); }], ['Đảo có bốn tòa nhà', function(){ to('ielts', 5); }], ['Trong Trường học', function(){ to('ielts', 16); }],
+    ['Lịch sử học sinh', function(){ if(vai('thay', '#speakcheck') && window.I8_TKT) I8_TKT.open('his'); }], ['Màn chọn khu học', function(){ if(window.I8_GATE && !I8_GATE.isOpen()) I8_GATE.open({ again: true }); }]];
   function ui(){
     var s = el('style'); s.textContent = '#xemthu{position:fixed;left:0;top:44%;z-index:2147483600;font:600 16px/1.35 "Baloo 2",system-ui,sans-serif;color:#2b2440;visibility:visible!important}#xemthu *{box-sizing:border-box;visibility:visible!important}#xemthu>button{writing-mode:vertical-rl;transform:rotate(180deg);border:0;border-radius:12px 0 0 12px;background:#2b2440;color:#ffd34a;font:800 14px/1 "Baloo 2",system-ui,sans-serif;padding:12px 7px;cursor:pointer}'
       + '#xemthu>div{position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(320px,calc(100vw - 16px));background:#fffaf0;border-radius:0 20px 20px 0;box-shadow:0 10px 40px #0007;padding:14px 16px 16px;display:grid;gap:7px;max-height:92vh;overflow:auto}#xemthu>div[hidden]{display:none}#xemthu b{font-size:20px;font-weight:800;line-height:1.2}#xemthu p{margin:0 0 4px;font-size:15px;color:#4d4663}'

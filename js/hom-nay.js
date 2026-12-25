@@ -124,7 +124,7 @@ function cheer(){ try{ window.I8_SND && I8_SND.sfx && I8_SND.sfx('unlock'); }cat
 function rm(){ try{ return C3D.inst.dbg.rm; }catch(e){ return null; } }
 function busy(){ return B.classList.contains('rv-focus') || H.classList.contains('kho-on') || document.querySelector('.gate,.wu-ov:not([hidden]),.exam-on,.w3-ov') || (window.I8_GATE && I8_GATE.isOpen && I8_GATE.isOpen()); }
 function place(){
-  var lt = H.classList.contains('w3-hubon'), in3 = !lt && H.classList.contains('w3') && !H.classList.contains('w3-scr'), r = rm(), hub = in3 && (r === 5 || r === 16), show = !busy() && (in3 ? hub && !!document.getElementById('c3dHost') : true); pill.hidden = !show; pill.classList.toggle('hub', in3); pill.classList.toggle('flat', !in3);
+  var lt = H.classList.contains('w3-hubon'), in3 = !lt && H.classList.contains('w3') && !H.classList.contains('w3-scr'), r = rm(), hub = in3 && (r === 5 || r === 16), show = !busy() && !(own && /^#(speakcheck|class)/.test(location.hash)) && (in3 ? hub && !!document.getElementById('c3dHost') : true); pill.hidden = !show; pill.classList.toggle('hub', in3); pill.classList.toggle('flat', !in3);
   var h = document.getElementById('c3dHost'), g = h && h.shadowRoot && h.shadowRoot.getElementById('goal'); if(g){ var v = hub ? 'none' : ''; if(g.style.display !== v) g.style.display = v; }
 }
 /* lần đầu mở web trong ngày: tự mở bảng cho học sinh thấy ngay */
