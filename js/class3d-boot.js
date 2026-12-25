@@ -139,7 +139,7 @@
     if(!window.I8_KHOQ || !window.I8_KHO) return null; var got = 0;
     window.addEventListener('i8:award', function(e){ if(I8_KHO.isOpen()) got += +e.detail.xp || 0; });
     window.addEventListener('i8:kho-close', function(){ var n = got; got = 0; if(n > 0 && inst && inst.cheer && in3d()) setTimeout(function(){ inst.cheer(n); }, 350); });
-    return { open: I8_KHOQ.open, did: I8_KHOQ.did, chip: I8_KHOQ.chip, board: I8_KHOQ.board, doing: I8_KHO.doing, cover: function(){ return I8_KHO.isOpen() || !!(window.I8_QS && I8_QS.on); },
+    return { open: I8_KHOQ.open, did: I8_KHOQ.did, chip: I8_KHOQ.chip, board: I8_KHOQ.board, doing: I8_KHO.doing, cover: function(){ return I8_KHO.isOpen() || !!(window.I8_QS && I8_QS.on) || !!(window.I8_MG && I8_MG.on); },
       on: function(f){ ['i8:khoq', 'i8:roomdata', 'i8:avt'].forEach(function(k){ window.addEventListener(k, f); }); }, onGoto: function(f){ window.addEventListener('i8:kq-goto', function(e){ f(e.detail); }); } };
   }
   /* trò chơi trong phòng 3D (lồng tiếng, xếp phòng): dữ liệu và XP dùng chung với js/kho-app.js */

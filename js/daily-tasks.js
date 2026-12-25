@@ -306,7 +306,9 @@
   }
   /* cổng cho js/kho-quests.js: đọc sổ XP và trao thưởng. ready() chỉ đúng khi đã tải đủ sổ, để việc thưởng một lần không bị thưởng lại */
   window.I8_LED = { ready: function(){ return !!(loaded && ledFull && db && me && !ownerMode); }, ver: function(){ return ledV; }, me: function(){ return me || ''; }, today: dkey, monday: vnWeekStart,
-    rows: function(){ return Object.keys(ledger).map(function(k){ return ledger[k]; }); }, award: award, bal: bal, all: xpAll, on: xpOn,
+    rows: function(){ return Object.keys(ledger).map(function(k){ return ledger[k]; }); }, award: award, bal: bal,
+    /* cộng dồn vào một dòng mỗi ngày (Lớp mất gốc): nhiều màn trong ngày vẫn chỉ là một mục trong kho dữ liệu. dem: các mục đếm thêm 1 */
+    add: function(code, xp, dem, label){ var day = dkey(), id = day + '_' + code, o = ledger[id] || {}; if(!(loaded && ledFull && db && me && !ownerMode) || !(xp > 0)) return false; var doc = Object.assign({}, o, { day: day, code: code, xp: (+o.xp || 0) + Math.round(xp), n: (+o.n || 0) + 1, at: new Date().toISOString() }); (dem || []).forEach(function(k){ doc[k] = (+o[k] || 0) + 1; }); ledger[id] = doc; ledV++; gucQ = gucQ.then(function(){ return db.collection('books/' + me + '/xp').doc(id).set(ledger[id]); }).catch(function(){}); popCard(); render(); try{ window.dispatchEvent(new CustomEvent('i8:award', { detail: { code: code, xp: xp, label: label || '' } })); window.dispatchEvent(new Event('i8:xp')); }catch(e){} return true; }, all: xpAll, on: xpOn,
     dayq: function(){ if(!loaded || ownerMode) return []; var day = dkey(); return quests(day).map(function(q){ q.key = 'q_' + q.id; return q; }).concat(sysQuests(day)); } };
   /* PK cược XP: mỗi trận là một dòng sổ pk_<mã trận>. xp luôn bằng 0 nên cấp độ và bảng xếp hạng không đổi; chỉ ví XP mua đồ thay đổi:
      cost dương là đã trừ (đang giữ cược hoặc thua), âm là được cộng (thắng), 0 là hòa hoặc trả lại. r: ? đang đấu, w thắng, l thua, d hòa */

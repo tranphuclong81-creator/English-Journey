@@ -41,7 +41,7 @@
   sw.appendChild(bI); if(window.I8_GT) sw.appendChild(bG);
   /* khu Lớp 9 (js/grade9-zone.js) */
   var bN = null;
-  if(window.I8_G9){ bN = el('button', 'zs-b', null); bN.type = 'button'; bN.setAttribute('role', 'tab'); bN.innerHTML = '<span class="zs-ic">📘</span><span class="zs-t"><b>Lớp 9</b></span>'; sw.appendChild(bN); bN.addEventListener('click', function(){ location.hash = '#g9'; setZone('g9'); }); } /* khu Foundation A2 đã ẩn: giữ mã và dữ liệu, chỉ bỏ nút */
+  if(window.I8_G9){ bN = el('button', 'zs-b', null); bN.type = 'button'; bN.setAttribute('role', 'tab'); bN.innerHTML = '<span class="zs-ic">📘</span><span class="zs-t"><b>Lớp mất gốc</b></span>'; sw.appendChild(bN); bN.addEventListener('click', function(){ location.hash = '#g9'; setZone('g9'); }); } /* khu Foundation A2 đã ẩn: giữ mã và dữ liệu, chỉ bỏ nút */
   tabsIelts.parentNode.insertBefore(sw, tabsIelts);
   var fdTabs = el('nav', 'tabs fd-tabs'); fdTabs.id = 'fdTabs'; fdTabs.setAttribute('aria-label', 'Chọn trang Foundation');
   var TAB_DEFS = [['road', '#fd', 'Lộ trình'], ['words', '#words', 'Sổ từ vựng'], ['grammar', '#grammar', 'Ngữ pháp'], ['room', '#room', 'Phòng học'], ['docs', '#fd/docs', 'Tài liệu'], ['class', '#fd/class', 'Lớp của thầy']];

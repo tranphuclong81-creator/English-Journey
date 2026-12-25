@@ -1,0 +1,472 @@
+# nha|1|🏠|Nhà của em
+house|n|haʊs|ngôi nhà|🏠
+room|n|ruːm|căn phòng|
+bed|n|bed|cái giường|🛏️
+chair|n|tʃeə|cái ghế|🪑
+table|n|ˈteɪbl|cái bàn|
+lamp|n|læmp|cái đèn|💡
+door|n|dɔː|cánh cửa|🚪
+window|n|ˈwɪndəʊ|cửa sổ|🪟
+kitchen|n|ˈkɪtʃɪn|nhà bếp|🍳
+bathroom|n|ˈbɑːθruːm|phòng tắm|🛁
+garden|n|ˈɡɑːdn|khu vườn|🏡
+sofa|n|ˈsəʊfə|ghế sofa|🛋️
+fridge|n|frɪdʒ|tủ lạnh|
+clock|n|klɒk|đồng hồ treo tường|🕰️
+mirror|n|ˈmɪrə|cái gương|🪞
+key|n|kiː|chìa khóa|🔑
+wall|n|wɔːl|bức tường|🧱
+floor|n|flɔː|sàn nhà|
+clean|adj|kliːn|sạch|🧹
+live|v|lɪv|sống, ở|
+# giadinh|1|👨‍👩‍👧|Gia đình, bạn bè
+family|n|ˈfæməli|gia đình|👨‍👩‍👧
+mother|n|ˈmʌðə|mẹ|👩
+father|n|ˈfɑːðə|bố|👨
+brother|n|ˈbrʌðə|anh, em trai|👦
+sister|n|ˈsɪstə|chị, em gái|👧
+baby|n|ˈbeɪbi|em bé|👶
+grandmother|n|ˈɡrænmʌðə|bà|👵
+grandfather|n|ˈɡrænfɑːðə|ông|👴
+friend|n|frend|bạn bè|🧑‍🤝‍🧑
+uncle|n|ˈʌŋkl|chú, bác, cậu|
+aunt|n|ɑːnt|cô, dì|
+cousin|n|ˈkʌzn|anh chị em họ|
+parents|n|ˈpeərənts|bố mẹ|
+kind|adj|kaɪnd|tốt bụng|
+funny|adj|ˈfʌni|vui tính|😂
+tall|adj|tɔːl|cao|🦒
+short|adj|ʃɔːt|thấp, ngắn|
+young|adj|jʌŋ|trẻ|
+old|adj|əʊld|già, cũ|
+love|v|lʌv|yêu|❤️
+# truong|1|🏫|Trường học
+school|n|skuːl|trường học|🏫
+teacher|n|ˈtiːtʃə|giáo viên|👩‍🏫
+student|n|ˈstjuːdnt|học sinh|🧑‍🎓
+book|n|bʊk|cuốn sách|📖
+notebook|n|ˈnəʊtbʊk|quyển vở|📓
+pen|n|pen|bút mực|🖊️
+pencil|n|ˈpensl|bút chì|✏️
+ruler|n|ˈruːlə|cái thước|📏
+bag|n|bæɡ|cái cặp|🎒
+desk|n|desk|bàn học|
+board|n|bɔːd|cái bảng|
+library|n|ˈlaɪbrəri|thư viện|📚
+lesson|n|ˈlesn|bài học|
+homework|n|ˈhəʊmwɜːk|bài tập về nhà|📝
+uniform|n|ˈjuːnɪfɔːm|đồng phục|
+subject|n|ˈsʌbdʒɪkt|môn học|
+maths|n|mæθs|môn toán|➗
+science|n|ˈsaɪəns|môn khoa học|🔬
+read|v|riːd|đọc|
+write|v|raɪt|viết|✍️
+# doan|1|🍎|Đồ ăn, thức uống
+apple|n|ˈæpl|quả táo|🍎
+banana|n|bəˈnɑːnə|quả chuối|🍌
+orange|n|ˈɒrɪndʒ|quả cam|🍊
+egg|n|eɡ|quả trứng|🥚
+bread|n|bred|bánh mì|🍞
+rice|n|raɪs|cơm, gạo|🍚
+noodles|n|ˈnuːdlz|mì, bún|🍜
+chicken|n|ˈtʃɪkɪn|thịt gà|🍗
+fish|n|fɪʃ|cá|🐟
+meat|n|miːt|thịt|🥩
+vegetable|n|ˈvedʒtəbl|rau củ|🥦
+milk|n|mɪlk|sữa|🥛
+water|n|ˈwɔːtə|nước|💧
+tea|n|tiː|trà|🍵
+coffee|n|ˈkɒfi|cà phê|☕
+cake|n|keɪk|bánh ngọt|🍰
+sugar|n|ˈʃʊɡə|đường|
+salt|n|sɔːlt|muối|🧂
+hungry|adj|ˈhʌŋɡri|đói|
+delicious|adj|dɪˈlɪʃəs|ngon|😋
+# convat|1|🐶|Con vật
+dog|n|dɒɡ|con chó|🐶
+cat|n|kæt|con mèo|🐱
+bird|n|bɜːd|con chim|🐦
+horse|n|hɔːs|con ngựa|🐴
+cow|n|kaʊ|con bò|🐮
+pig|n|pɪɡ|con heo|🐷
+duck|n|dʌk|con vịt|🦆
+rabbit|n|ˈræbɪt|con thỏ|🐰
+mouse|n|maʊs|con chuột|🐭
+monkey|n|ˈmʌŋki|con khỉ|🐵
+elephant|n|ˈelɪfənt|con voi|🐘
+lion|n|ˈlaɪən|sư tử|🦁
+tiger|n|ˈtaɪɡə|con hổ|🐯
+bear|n|beə|con gấu|🐻
+snake|n|sneɪk|con rắn|🐍
+frog|n|frɒɡ|con ếch|🐸
+bee|n|biː|con ong|🐝
+butterfly|n|ˈbʌtəflaɪ|con bướm|🦋
+turtle|n|ˈtɜːtl|con rùa|🐢
+fly|v|flaɪ|bay|
+# hangngay|1|⏰|Việc hằng ngày
+get up|v|ˌɡet ˈʌp|thức dậy|⏰
+wash|v|wɒʃ|rửa, giặt|🧼
+eat|v|iːt|ăn|🍽️
+drink|v|drɪŋk|uống|🥤
+go|v|ɡəʊ|đi|
+sleep|v|sliːp|ngủ|😴
+walk|v|wɔːk|đi bộ|🚶
+run|v|rʌn|chạy|🏃
+play|v|pleɪ|chơi|
+work|v|wɜːk|làm việc|💼
+study|v|ˈstʌdi|học|
+cook|v|kʊk|nấu ăn|👩‍🍳
+watch|v|wɒtʃ|xem|📺
+listen|v|ˈlɪsn|nghe|🎧
+speak|v|spiːk|nói|🗣️
+breakfast|n|ˈbrekfəst|bữa sáng|🥞
+morning|n|ˈmɔːnɪŋ|buổi sáng|🌅
+night|n|naɪt|ban đêm|🌙
+always|adv|ˈɔːlweɪz|luôn luôn|
+never|adv|ˈnevə|không bao giờ|
+# coithe|1|🙂|Cơ thể, cảm xúc
+head|n|hed|cái đầu|
+eye|n|aɪ|con mắt|👁️
+ear|n|ɪə|cái tai|👂
+nose|n|nəʊz|cái mũi|👃
+mouth|n|maʊθ|cái miệng|👄
+tooth|n|tuːθ|cái răng|🦷
+hand|n|hænd|bàn tay|✋
+foot|n|fʊt|bàn chân|🦶
+hair|n|heə|tóc|💇
+heart|n|hɑːt|trái tim|🫀
+happy|adj|ˈhæpi|vui|😀
+sad|adj|sæd|buồn|😢
+angry|adj|ˈæŋɡri|giận|😡
+tired|adj|ˈtaɪəd|mệt|🥱
+sick|adj|sɪk|ốm|🤒
+scared|adj|skeəd|sợ|😱
+hot|adj|hɒt|nóng|🥵
+cold|adj|kəʊld|lạnh|🥶
+strong|adj|strɒŋ|khỏe|💪
+smile|v|smaɪl|mỉm cười|😊
+# khuphong|2|🏘️|Khu phố của em
+street|n|striːt|con đường, phố|
+shop|n|ʃɒp|cửa hàng|🏪
+market|n|ˈmɑːkɪt|cái chợ|
+hospital|n|ˈhɒspɪtl|bệnh viện|🏥
+bank|n|bæŋk|ngân hàng|🏦
+post office|n|ˈpəʊst ɒfɪs|bưu điện|🏤
+park|n|pɑːk|công viên|🏞️
+cinema|n|ˈsɪnəmə|rạp chiếu phim|🎬
+station|n|ˈsteɪʃn|nhà ga|🚉
+bridge|n|brɪdʒ|cây cầu|🌉
+corner|n|ˈkɔːnə|góc đường|
+traffic lights|n|ˈtræfɪk laɪts|đèn giao thông|🚦
+square|n|skweə|quảng trường|
+neighbour|n|ˈneɪbə|hàng xóm|
+turn left|v|tɜːn ˈleft|rẽ trái|⬅️
+turn right|v|tɜːn ˈraɪt|rẽ phải|➡️
+go straight|v|ɡəʊ ˈstreɪt|đi thẳng|⬆️
+near|prep|nɪə|gần|
+far|adj|fɑː|xa|
+crowded|adj|ˈkraʊdɪd|đông đúc|
+noisy|adj|ˈnɔɪzi|ồn ào|📢
+quiet|adj|ˈkwaɪət|yên tĩnh|🤫
+# thethao|2|⚽|Thể thao, trò chơi
+football|n|ˈfʊtbɔːl|bóng đá|⚽
+basketball|n|ˈbɑːskɪtbɔːl|bóng rổ|🏀
+volleyball|n|ˈvɒlibɔːl|bóng chuyền|🏐
+tennis|n|ˈtenɪs|quần vợt|🎾
+badminton|n|ˈbædmɪntən|cầu lông|🏸
+table tennis|n|ˈteɪbl tenɪs|bóng bàn|🏓
+swimming|n|ˈswɪmɪŋ|bơi lội|🏊
+cycling|n|ˈsaɪklɪŋ|đạp xe|🚴
+boxing|n|ˈbɒksɪŋ|đấm bốc|🥊
+chess|n|tʃes|cờ vua|♟️
+team|n|tiːm|đội|
+match|n|mætʃ|trận đấu|
+player|n|ˈpleɪə|người chơi, cầu thủ|
+winner|n|ˈwɪnə|người thắng|🏆
+score|v|skɔː|ghi bàn|🥅
+win|v|wɪn|thắng|🥇
+lose|v|luːz|thua, làm mất|
+throw|v|θrəʊ|ném|
+catch|v|kætʃ|bắt lấy|
+kick|v|kɪk|đá|
+fit|adj|fɪt|khỏe khoắn, cân đối|
+practise|v|ˈpræktɪs|luyện tập|
+# sothich|2|🎨|Sở thích
+hobby|n|ˈhɒbi|sở thích|
+painting|n|ˈpeɪntɪŋ|vẽ tranh|🎨
+singing|n|ˈsɪŋɪŋ|ca hát|🎤
+dancing|n|ˈdɑːnsɪŋ|nhảy múa|💃
+gardening|n|ˈɡɑːdnɪŋ|làm vườn|🌱
+fishing|n|ˈfɪʃɪŋ|câu cá|🎣
+camping|n|ˈkæmpɪŋ|cắm trại|🏕️
+cooking|n|ˈkʊkɪŋ|nấu nướng|🍲
+photo|n|ˈfəʊtəʊ|bức ảnh|📷
+guitar|n|ɡɪˈtɑː|đàn ghi-ta|🎸
+piano|n|piˈænəʊ|đàn piano|🎹
+puzzle|n|ˈpʌzl|trò xếp hình, câu đố|🧩
+stamp|n|stæmp|con tem|
+doll|n|dɒl|búp bê|🪆
+collect|v|kəˈlekt|sưu tầm|
+build|v|bɪld|xây, lắp ráp|🏗️
+free time|n|ˌfriː ˈtaɪm|thời gian rảnh|
+relax|v|rɪˈlæks|thư giãn|🧘
+boring|adj|ˈbɔːrɪŋ|chán|
+exciting|adj|ɪkˈsaɪtɪŋ|hào hứng, thú vị|🤩
+creative|adj|kriˈeɪtɪv|sáng tạo|
+patient|adj|ˈpeɪʃnt|kiên nhẫn|
+# suckhoe|2|🩺|Sức khỏe
+health|n|helθ|sức khỏe|
+healthy|adj|ˈhelθi|khỏe mạnh, tốt cho sức khỏe|🥗
+doctor|n|ˈdɒktə|bác sĩ|👨‍⚕️
+medicine|n|ˈmedsn|thuốc|💊
+headache|n|ˈhedeɪk|đau đầu|🤕
+cough|n|kɒf|cơn ho|
+fever|n|ˈfiːvə|cơn sốt|🌡️
+flu|n|fluː|bệnh cúm|🤧
+toothache|n|ˈtuːθeɪk|đau răng|
+stomach ache|n|ˈstʌmək eɪk|đau bụng|
+sunburn|n|ˈsʌnbɜːn|cháy nắng|
+skin|n|skɪn|da|
+weight|n|weɪt|cân nặng|⚖️
+exercise|v|ˈeksəsaɪz|tập thể dục|🏋️
+rest|v|rest|nghỉ ngơi|
+hurt|v|hɜːt|đau, làm đau|
+fast food|n|ˌfɑːst ˈfuːd|đồ ăn nhanh|🍔
+fruit|n|fruːt|trái cây|🍇
+mask|n|mɑːsk|khẩu trang|😷
+advice|n|ədˈvaɪs|lời khuyên|
+avoid|v|əˈvɔɪd|tránh|🚫
+sleepy|adj|ˈsliːpi|buồn ngủ|
+# tet|2|🧧|Tết, lễ hội
+festival|n|ˈfestɪvl|lễ hội|🎪
+lucky money|n|ˌlʌki ˈmʌni|tiền lì xì|🧧
+fireworks|n|ˈfaɪəwɜːks|pháo hoa|🎆
+lantern|n|ˈlæntən|đèn lồng|🏮
+peach blossom|n|ˈpiːtʃ blɒsəm|hoa đào|🌸
+flower|n|ˈflaʊə|bông hoa|🌷
+gift|n|ɡɪft|món quà|🎁
+wish|n|wɪʃ|lời chúc, điều ước|🌠
+new year|n|ˌnjuː ˈjɪə|năm mới|
+holiday|n|ˈhɒlədeɪ|ngày nghỉ, kỳ nghỉ|
+party|n|ˈpɑːti|bữa tiệc|🎉
+candle|n|ˈkændl|cây nến|🕯️
+pumpkin|n|ˈpʌmpkɪn|quả bí ngô|🎃
+turkey|n|ˈtɜːki|gà tây|🦃
+costume|n|ˈkɒstjuːm|trang phục hóa trang|
+parade|n|pəˈreɪd|cuộc diễu hành|
+decorate|v|ˈdekəreɪt|trang trí|
+celebrate|v|ˈselɪbreɪt|ăn mừng, tổ chức|🥳
+visit|v|ˈvɪzɪt|thăm|
+gather|v|ˈɡæðə|tụ họp|
+traditional|adj|trəˈdɪʃənl|truyền thống|
+special|adj|ˈspeʃl|đặc biệt|
+# giaothong|2|🚗|Đi lại, du lịch
+car|n|kɑː|xe hơi|🚗
+bus|n|bʌs|xe buýt|🚌
+bicycle|n|ˈbaɪsɪkl|xe đạp|🚲
+motorbike|n|ˈməʊtəbaɪk|xe máy|🏍️
+train|n|treɪn|tàu hỏa|🚆
+plane|n|pleɪn|máy bay|✈️
+ship|n|ʃɪp|tàu thủy|🚢
+taxi|n|ˈtæksi|xe taxi|🚕
+helmet|n|ˈhelmɪt|mũ bảo hiểm|🪖
+seat belt|n|ˈsiːt belt|dây an toàn|
+road|n|rəʊd|con đường|🛣️
+pavement|n|ˈpeɪvmənt|vỉa hè|
+ticket|n|ˈtɪkɪt|vé|🎫
+passport|n|ˈpɑːspɔːt|hộ chiếu|🛂
+suitcase|n|ˈsuːtkeɪs|va li|🧳
+map|n|mæp|bản đồ|🗺️
+airport|n|ˈeəpɔːt|sân bay|🛫
+beach|n|biːtʃ|bãi biển|🏖️
+trip|n|trɪp|chuyến đi|
+traffic jam|n|ˈtræfɪk dʒæm|kẹt xe|
+safe|adj|seɪf|an toàn|
+dangerous|adj|ˈdeɪndʒərəs|nguy hiểm|⚠️
+# phim|3|🎬|Phim ảnh, truyền hình
+film|n|fɪlm|bộ phim|🎞️
+comedy|n|ˈkɒmədi|phim hài|🤣
+cartoon|n|kɑːˈtuːn|phim hoạt hình|
+horror film|n|ˈhɒrə fɪlm|phim kinh dị|👻
+actor|n|ˈæktə|diễn viên nam|🎭
+director|n|dəˈrektə|đạo diễn|
+character|n|ˈkærəktə|nhân vật|
+story|n|ˈstɔːri|câu chuyện|
+ending|n|ˈendɪŋ|kết thúc|
+channel|n|ˈtʃænl|kênh truyền hình|
+programme|n|ˈprəʊɡræm|chương trình|
+news|n|njuːz|tin tức|📰
+review|n|rɪˈvjuː|bài nhận xét|
+popcorn|n|ˈpɒpkɔːn|bỏng ngô|🍿
+frightening|adj|ˈfraɪtnɪŋ|đáng sợ|
+moving|adj|ˈmuːvɪŋ|cảm động|
+confusing|adj|kənˈfjuːzɪŋ|khó hiểu|🤔
+famous|adj|ˈfeɪməs|nổi tiếng|⭐
+educational|adj|ˌedʒuˈkeɪʃənl|có tính giáo dục|
+amazing|adj|əˈmeɪzɪŋ|tuyệt vời|
+laugh|v|lɑːf|cười to|
+recommend|v|ˌrekəˈmend|giới thiệu, khuyên dùng|👍
+# thiennhien|3|🏔️|Thiên nhiên
+mountain|n|ˈmaʊntən|ngọn núi|🏔️
+river|n|ˈrɪvə|con sông|
+island|n|ˈaɪlənd|hòn đảo|🏝️
+forest|n|ˈfɒrɪst|khu rừng|🌳
+desert|n|ˈdezət|sa mạc|🏜️
+cave|n|keɪv|hang động|
+waterfall|n|ˈwɔːtəfɔːl|thác nước|
+lake|n|leɪk|cái hồ|
+sea|n|siː|biển|🌊
+sun|n|sʌn|mặt trời|☀️
+moon|n|muːn|mặt trăng|🌕
+star|n|stɑː|ngôi sao|🌟
+cloud|n|klaʊd|đám mây|☁️
+rain|n|reɪn|mưa|🌧️
+snow|n|snəʊ|tuyết|❄️
+wind|n|wɪnd|gió|💨
+rainbow|n|ˈreɪnbəʊ|cầu vồng|🌈
+leaf|n|liːf|chiếc lá|🍃
+scenery|n|ˈsiːnəri|phong cảnh|
+natural wonder|n|ˌnætʃrəl ˈwʌndə|kỳ quan thiên nhiên|
+explore|v|ɪkˈsplɔː|khám phá|🧭
+wonderful|adj|ˈwʌndəfl|tuyệt vời|
+# moitruong|3|♻️|Môi trường
+environment|n|ɪnˈvaɪrənmənt|môi trường|🌍
+rubbish|n|ˈrʌbɪʃ|rác|🗑️
+recycle|v|ˌriːˈsaɪkl|tái chế|♻️
+reuse|v|ˌriːˈjuːz|dùng lại|
+reduce|v|rɪˈdjuːs|giảm bớt|📉
+plastic bag|n|ˌplæstɪk ˈbæɡ|túi ni lông|🛍️
+bottle|n|ˈbɒtl|cái chai|🍾
+pollution|n|pəˈluːʃn|sự ô nhiễm|🏭
+air|n|eə|không khí|
+energy|n|ˈenədʒi|năng lượng|⚡
+electricity|n|ɪˌlekˈtrɪsəti|điện|🔌
+solar panel|n|ˌsəʊlə ˈpænl|tấm pin mặt trời|
+wildlife|n|ˈwaɪldlaɪf|động vật hoang dã|🦓
+protect|v|prəˈtekt|bảo vệ|🛡️
+plant|v|plɑːnt|trồng cây|🪴
+save|v|seɪv|tiết kiệm, cứu|
+waste|v|weɪst|lãng phí|
+pick up|v|ˌpɪk ˈʌp|nhặt lên|
+flood|n|flʌd|lũ lụt|
+storm|n|stɔːm|cơn bão|🌀
+earthquake|n|ˈɜːθkweɪk|động đất|
+volunteer|n|ˌvɒlənˈtɪə|tình nguyện viên|🙋
+# nghenghiep|3|👷|Nghề nghiệp
+farmer|n|ˈfɑːmə|nông dân|👨‍🌾
+driver|n|ˈdraɪvə|tài xế|
+nurse|n|nɜːs|y tá|
+police officer|n|pəˈliːs ɒfɪsə|cảnh sát|👮
+firefighter|n|ˈfaɪəfaɪtə|lính cứu hỏa|🧑‍🚒
+engineer|n|ˌendʒɪˈnɪə|kỹ sư|👷
+pilot|n|ˈpaɪlət|phi công|🧑‍✈️
+chef|n|ʃef|đầu bếp|
+singer|n|ˈsɪŋə|ca sĩ|🧑‍🎤
+artist|n|ˈɑːtɪst|họa sĩ, nghệ sĩ|🧑‍🎨
+scientist|n|ˈsaɪəntɪst|nhà khoa học|🧑‍🔬
+worker|n|ˈwɜːkə|công nhân|
+journalist|n|ˈdʒɜːnəlɪst|nhà báo|
+waiter|n|ˈweɪtə|bồi bàn|
+job|n|dʒɒb|công việc|
+office|n|ˈɒfɪs|văn phòng|🏢
+company|n|ˈkʌmpəni|công ty|
+salary|n|ˈsæləri|tiền lương|💵
+experience|n|ɪkˈspɪəriəns|kinh nghiệm|
+skill|n|skɪl|kỹ năng|
+hard-working|adj|ˌhɑːd ˈwɜːkɪŋ|chăm chỉ|
+earn|v|ɜːn|kiếm tiền|
+# thanhpho|3|🌆|Thành phố, nông thôn
+city|n|ˈsɪti|thành phố|🌆
+village|n|ˈvɪlɪdʒ|ngôi làng|🛖
+countryside|n|ˈkʌntrisaɪd|vùng quê|
+building|n|ˈbɪldɪŋ|tòa nhà|
+field|n|fiːld|cánh đồng|🌾
+buffalo|n|ˈbʌfələʊ|con trâu|🐃
+harvest|n|ˈhɑːvɪst|vụ thu hoạch|
+kite|n|kaɪt|con diều|🪁
+fresh|adj|freʃ|tươi, trong lành|
+peaceful|adj|ˈpiːsfl|yên bình|🕊️
+modern|adj|ˈmɒdn|hiện đại|
+convenient|adj|kənˈviːniənt|tiện lợi|
+expensive|adj|ɪkˈspensɪv|đắt|💎
+cheap|adj|tʃiːp|rẻ|
+friendly|adj|ˈfrendli|thân thiện|
+busy|adj|ˈbɪzi|bận rộn|
+population|n|ˌpɒpjuˈleɪʃn|dân số|👥
+public transport|n|ˌpʌblɪk ˈtrænspɔːt|giao thông công cộng|🚇
+move|v|muːv|chuyển nhà, di chuyển|📦
+grow|v|ɡrəʊ|trồng, lớn lên|
+lifestyle|n|ˈlaɪfstaɪl|lối sống|
+hospitable|adj|hɒˈspɪtəbl|hiếu khách|
+# congnghe|4|📱|Công nghệ, tương lai
+smartphone|n|ˈsmɑːtfəʊn|điện thoại thông minh|📱
+computer|n|kəmˈpjuːtə|máy tính|💻
+robot|n|ˈrəʊbɒt|rô-bốt|🤖
+internet|n|ˈɪntənet|mạng internet|🌐
+app|n|æp|ứng dụng|
+password|n|ˈpɑːswɜːd|mật khẩu|🔒
+message|n|ˈmesɪdʒ|tin nhắn|💬
+email|n|ˈiːmeɪl|thư điện tử|📧
+screen|n|skriːn|màn hình|🖥️
+battery|n|ˈbætri|pin|🔋
+invention|n|ɪnˈvenʃn|phát minh|
+invent|v|ɪnˈvent|phát minh ra|
+spaceship|n|ˈspeɪsʃɪp|tàu vũ trụ|🚀
+planet|n|ˈplænɪt|hành tinh|🪐
+astronaut|n|ˈæstrənɔːt|phi hành gia|🧑‍🚀
+download|v|ˌdaʊnˈləʊd|tải xuống|📥
+search|v|sɜːtʃ|tìm kiếm|🔍
+share|v|ʃeə|chia sẻ|
+replace|v|rɪˈpleɪs|thay thế|
+online|adj|ˌɒnˈlaɪn|trực tuyến|
+useful|adj|ˈjuːsfl|hữu ích|
+technology|n|tekˈnɒlədʒi|công nghệ|
+artificial intelligence|n|ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns|trí tuệ nhân tạo|🧠
+# tuoiteen|4|🧑|Tuổi mới lớn
+teenager|n|ˈtiːneɪdʒə|thiếu niên|
+stress|n|stres|sự căng thẳng|😫
+exam|n|ɪɡˈzæm|kỳ thi|
+pressure|n|ˈpreʃə|áp lực|
+confident|adj|ˈkɒnfɪdənt|tự tin|😎
+shy|adj|ʃaɪ|nhút nhát|☺️
+worried|adj|ˈwʌrid|lo lắng|😟
+lonely|adj|ˈləʊnli|cô đơn|
+polite|adj|pəˈlaɪt|lịch sự|🙇
+honest|adj|ˈɒnɪst|thật thà|
+bully|v|ˈbʊli|bắt nạt|
+join|v|dʒɔɪn|tham gia|🤝
+club|n|klʌb|câu lạc bộ|
+goal|n|ɡəʊl|mục tiêu|🎯
+dream|n|driːm|ước mơ|💭
+habit|n|ˈhæbɪt|thói quen|
+mistake|n|mɪˈsteɪk|lỗi sai|❌
+improve|v|ɪmˈpruːv|cải thiện|📈
+decide|v|dɪˈsaɪd|quyết định|
+forget|v|fəˈɡet|quên|
+remember|v|rɪˈmembə|nhớ|
+give up|v|ˌɡɪv ˈʌp|bỏ cuộc|🏳️
+independent|adj|ˌɪndɪˈpendənt|tự lập|
+# vanhoa|4|🏛️|Văn hóa, cộng đồng
+culture|n|ˈkʌltʃə|văn hóa|🏛️
+custom|n|ˈkʌstəm|phong tục|
+community|n|kəˈmjuːnəti|cộng đồng|🏘️
+craft village|n|ˈkrɑːft vɪlɪdʒ|làng nghề|
+pottery|n|ˈpɒtəri|đồ gốm|🏺
+handicraft|n|ˈhændikrɑːft|đồ thủ công|🧺
+ancestor|n|ˈænsestə|tổ tiên|
+temple|n|ˈtempl|ngôi đền|🛕
+museum|n|mjuˈziːəm|bảo tàng|🖼️
+statue|n|ˈstætʃuː|bức tượng|🗽
+language|n|ˈlæŋɡwɪdʒ|ngôn ngữ|🔤
+country|n|ˈkʌntri|đất nước|🇻🇳
+foreigner|n|ˈfɒrənə|người nước ngoài|
+tourist|n|ˈtʊərɪst|khách du lịch|📸
+speciality|n|ˌspeʃiˈæləti|đặc sản|
+respect|v|rɪˈspekt|tôn trọng|🙏
+preserve|v|prɪˈzɜːv|gìn giữ|
+donate|v|dəʊˈneɪt|quyên góp|🎗️
+hand down|v|ˌhænd ˈdaʊn|truyền lại|
+ethnic group|n|ˈeθnɪk ɡruːp|dân tộc|
+ancient|adj|ˈeɪnʃənt|cổ xưa|📜
+local|adj|ˈləʊkl|thuộc địa phương|📍
+charity|n|ˈtʃærəti|tổ chức từ thiện|

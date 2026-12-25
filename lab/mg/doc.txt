@@ -1,0 +1,321 @@
+## 1|🐶|My dog Lucky|Con chó Lucky của em
+I have a dog. His name is Lucky. He is brown and white. He is two years old. Lucky likes chicken and milk. Every evening, we walk in the park. I love my dog.
+t|Lucky is a cat.|F|Câu đầu nói: I have a dog.
+t|Lucky is two years old.|T|He is two years old.
+m|What colour is Lucky?|brown and white|black|yellow and white|He is brown and white.
+m|Where do they walk every evening?|in the park|at school|at the market|We walk in the park.
+g|Lucky likes ___ and milk.|chicken|Lucky likes chicken and milk.
+## 1|🏠|My small house|Ngôi nhà nhỏ của em
+This is my house. It is small but clean. There are four rooms: a living room, a kitchen, a bathroom and a bedroom. My bed is near the window. There is a big tree in the garden. My cat sleeps under the tree.
+t|The house is big.|F|It is small but clean.
+m|How many rooms are there?|four|three|five|There are four rooms.
+m|Where is the bed?|near the window|near the door|in the kitchen|My bed is near the window.
+g|There is a big ___ in the garden.|tree|There is a big tree in the garden.
+t|The cat sleeps in the bedroom.|F|My cat sleeps under the tree.
+## 1|👨‍👩‍👧|Hoa's family|Gia đình của Hoa
+Hello! I am Hoa. I am twelve. There are four people in my family. My father is a farmer. My mother is a teacher. My brother, Tuan, is only five. He is very funny. On Sunday, we eat lunch at my grandparents' house.
+m|How old is Hoa?|twelve|five|ten|I am twelve.
+m|What does her father do?|He is a farmer.|He is a teacher.|He is a doctor.|My father is a farmer.
+t|Tuan is Hoa's father.|F|My brother, Tuan.
+t|They eat lunch at the grandparents' house on Sunday.|T|On Sunday, we eat lunch at my grandparents' house.
+g|My mother is a ___.|teacher|My mother is a teacher.
+## 1|🏫|My school day|Một ngày đi học
+I get up at six o'clock. I eat bread and drink milk. I go to school by bike. School starts at seven. My favourite subject is English. I have lunch at home at twelve. In the afternoon, I do my homework.
+m|What time does he get up?|at six|at seven|at twelve|I get up at six o'clock.
+m|How does he go to school?|by bike|by bus|on foot|I go to school by bike.
+t|School starts at seven.|T|School starts at seven.
+g|His favourite subject is ___.|English|My favourite subject is English.
+t|He has lunch at school.|F|I have lunch at home.
+## 1|🍜|At the market|Ở chợ
+My mum and I are at the market. It is busy and noisy. We buy fish, eggs and vegetables. The oranges are cheap today, so we buy ten oranges. Mum is tired. I carry the bag for her. Then we go home and cook soup.
+m|Who is at the market?|Mum and I|Dad and I|my friends|My mum and I are at the market.
+t|The market is quiet.|F|It is busy and noisy.
+m|How many oranges do they buy?|ten|two|six|We buy ten oranges.
+g|They go home and cook ___.|soup|We go home and cook soup.
+t|They buy chicken.|F|They buy fish, eggs and vegetables.
+## 1|☀️|A hot day|Một ngày nóng
+It is very hot today. Nam and his sister are at the beach. Nam is swimming in the sea. His sister is eating ice cream. Their dog is sleeping under a chair. Their mother is taking photos. Everyone is happy.
+m|Where are they?|at the beach|at school|at the zoo|They are at the beach.
+m|What is Nam doing?|swimming|eating|sleeping|Nam is swimming in the sea.
+t|The dog is running.|F|The dog is sleeping under a chair.
+g|His sister is eating ice ___.|cream|His sister is eating ice cream.
+m|Who is taking photos?|their mother|Nam|his sister|Their mother is taking photos.
+## 1|🎒|My new bag|Cái cặp mới
+Look at my new bag! It is blue. It is a present from my aunt. In my bag, there are three books, two notebooks and a pencil case. There is also a sandwich. My bag is heavy, but I like it very much.
+m|What colour is the bag?|blue|red|green|It is blue.
+m|Who gave the bag?|her aunt|her mother|her teacher|It is a present from my aunt.
+g|There are three ___ in the bag.|books|There are three books.
+t|There is a sandwich in the bag.|T|There is also a sandwich.
+t|The bag is not heavy.|F|My bag is heavy.
+## 1|🐘|At the zoo|Ở sở thú
+Today we are at the zoo. There are many animals here. The elephants are big and grey. The monkeys can climb trees. They are eating bananas. I like the lions, but my little brother is scared of them. He likes the birds.
+m|What can the monkeys do?|climb trees|swim|sing|The monkeys can climb trees.
+m|What are the monkeys eating?|bananas|bread|fish|They are eating bananas.
+t|The elephants are small.|F|The elephants are big and grey.
+t|The brother is scared of the lions.|T|My little brother is scared of them.
+g|My brother likes the ___.|birds|He likes the birds.
+## 1|👩‍🏫|My English teacher|Thầy giáo tiếng Anh
+My English teacher is Mr Long. He is tall and funny. He always smiles. His lessons are never boring. We sing songs and play games in class. When I am sad, he tells me a joke. I want to be a teacher too.
+t|Mr Long is a maths teacher.|F|My English teacher is Mr Long.
+m|What is he like?|tall and funny|short and quiet|old and angry|He is tall and funny.
+m|What do they do in class?|sing and play games|sleep|cook|We sing songs and play games in class.
+g|His lessons are never ___.|boring|His lessons are never boring.
+t|The writer wants to be a doctor.|F|I want to be a teacher too.
+## 1|🌧️|A rainy Sunday|Chủ nhật trời mưa
+It is raining, so we are at home. My father is reading a newspaper. My mother is making a cake. My sister is drawing a cat. I am playing chess with my grandfather. He is very good at chess. I never win!
+m|Why are they at home?|It is raining.|They are ill.|It is cold.|It is raining, so we are at home.
+m|What is the mother doing?|making a cake|reading|drawing|My mother is making a cake.
+g|My sister is drawing a ___.|cat|My sister is drawing a cat.
+t|The writer often wins.|F|I never win!
+m|Who is good at chess?|the grandfather|the sister|the father|He (my grandfather) is very good at chess.
+## 2|🚲|How I go to school|Em đi học bằng gì
+My name is Minh and I live two kilometres from my school. I usually cycle to school with my friend Nam. It takes us fifteen minutes. We like cycling because it is cheap and good for our health. When it rains, my father drives me to school. Yesterday my bike was broken, so I walked. I was twenty minutes late and my teacher wasn't happy.
+m|How far is Minh's house from school?|two kilometres|fifteen kilometres|twenty kilometres|I live two kilometres from my school.
+t|Minh usually goes to school alone.|F|He cycles with his friend Nam.
+m|Why do they like cycling?|It is cheap and healthy.|It is fast.|Their school is near the park.|It is cheap and good for our health.
+m|What happens when it rains?|His father drives him.|He walks.|He stays at home.|When it rains, my father drives me to school.
+g|Yesterday his bike was ___.|broken|Yesterday my bike was broken.
+t|He was late yesterday.|T|I was twenty minutes late.
+## 2|🧧|Tet in my family|Tết ở nhà em
+Tet is the biggest festival in Vietnam. Before Tet, my family cleans the house and buys flowers. My mother cooks many traditional dishes, and my grandmother teaches me to make chung cakes. On the first day of Tet, we visit our relatives and say "Happy New Year". Children get lucky money in red envelopes. Last year I got a lot of lucky money, and I bought a new pair of shoes.
+m|What do they do before Tet?|clean the house and buy flowers|visit the beach|get lucky money|My family cleans the house and buys flowers.
+m|Who teaches the writer to make chung cakes?|the grandmother|the mother|the aunt|My grandmother teaches me to make chung cakes.
+g|Children get lucky money in ___ envelopes.|red|Lucky money in red envelopes.
+t|They visit relatives on the first day.|T|On the first day of Tet, we visit our relatives.
+m|What did the writer buy last year?|shoes|a phone|flowers|I bought a new pair of shoes.
+## 2|🎸|Lan's hobby|Sở thích của Lan
+Lan is in grade seven. Her hobby is playing the guitar. She started two years ago, when her uncle gave her an old guitar. At first, it was difficult and her fingers hurt. She practised for thirty minutes every day. Now she can play more than twenty songs. She sometimes plays for her friends at break time. Next month she is going to play at the school music festival.
+m|When did Lan start?|two years ago|last month|seven years ago|She started two years ago.
+m|Who gave her the guitar?|her uncle|her father|her friend|Her uncle gave her an old guitar.
+t|It was easy at first.|F|At first, it was difficult.
+g|She practised for ___ minutes every day.|thirty|She practised for thirty minutes every day.
+m|What is she going to do next month?|play at a festival|buy a guitar|teach her friends|She is going to play at the school music festival.
+## 2|🤒|A sick day|Một ngày bị ốm
+Dear Ms Thu, I am sorry, but I can't come to school today. I have a bad headache and a fever. Last night I went to bed at one o'clock because I played computer games. My mother took me to the doctor this morning. He told me to drink a lot of water and rest for two days. I will be back on Thursday. Can you send me the homework, please? Best wishes, Phong.
+m|Why did Phong write this?|He is ill.|He lost his homework.|He is on holiday.|I have a bad headache and a fever.
+t|He went to bed early last night.|F|He went to bed at one o'clock.
+m|What did the doctor say?|Drink water and rest.|Play games.|Go to school.|Drink a lot of water and rest for two days.
+g|He will be back on ___.|Thursday|I will be back on Thursday.
+m|What does he want?|the homework|a new book|some medicine|Can you send me the homework, please?
+## 2|⚽|The match|Trận bóng
+Last Saturday our class played football against class 7B. The match started at four o'clock. After ten minutes, 7B scored a goal. We were sad, but we didn't give up. In the second half, Tuan scored two goals. We won 2 to 1! Our teacher bought us ice cream after the match. My legs hurt, but I was very happy.
+m|What time did the match start?|at four|at ten|at two|The match started at four o'clock.
+m|Who scored first?|class 7B|Tuan|the teacher|7B scored a goal after ten minutes.
+g|Tuan scored two ___.|goals|Tuan scored two goals.
+t|The writer's class won.|T|We won 2 to 1!
+m|What did the teacher buy?|ice cream|a ball|water|Our teacher bought us ice cream.
+## 2|🏘️|My neighbourhood|Khu phố của em
+I live in a quiet neighbourhood near a river. There is a small market, a post office and a park. The people here are very friendly. Everyone knows my grandfather because he has lived here for sixty years. In the evening, children play in the park and old people drink tea and talk. There is one problem: there isn't a cinema. We have to go to the city centre to watch a film.
+m|What is near the neighbourhood?|a river|a beach|a mountain|A quiet neighbourhood near a river.
+t|The neighbourhood is noisy.|F|A quiet neighbourhood.
+m|How long has the grandfather lived there?|sixty years|sixteen years|six years|He has lived here for sixty years.
+g|In the evening, children play in the ___.|park|Children play in the park.
+m|What is the problem?|There isn't a cinema.|There isn't a market.|People aren't friendly.|There isn't a cinema.
+## 2|📱|My new phone|Điện thoại mới
+For my birthday, my parents gave me a smartphone. I was so excited! I can listen to music, take photos and learn English with it. But there are some rules in my house. I can't use my phone at meals, and I must turn it off at nine in the evening. At first I was angry. Now I think my parents are right, because I sleep better and I get better marks.
+m|Who gave the phone?|his parents|his friends|his teacher|My parents gave me a smartphone.
+m|When must he turn off his phone?|at nine|at seven|at ten|I must turn it off at nine in the evening.
+t|He can use the phone at meals.|F|I can't use my phone at meals.
+t|Now he agrees with the rules.|T|Now I think my parents are right.
+g|Now he gets better ___.|marks|I get better marks.
+## 2|🎂|A surprise party|Bữa tiệc bất ngờ
+Yesterday was my sister's birthday, but nobody said anything in the morning. She was sad. After school, she came home and the house was dark. She opened the door, and we all shouted "Surprise!" There were balloons, a big chocolate cake and fifteen candles. Her best friend sang a song. My sister cried, but she was happy. It was the best birthday of her life.
+m|Why was the sister sad in the morning?|Nobody said happy birthday.|She was ill.|She was late.|Nobody said anything in the morning.
+m|How old is she now?|fifteen|five|fifty|Fifteen candles.
+g|There was a big chocolate ___.|cake|A big chocolate cake.
+t|Her best friend danced.|F|Her best friend sang a song.
+t|She cried because she was happy.|T|My sister cried, but she was happy.
+## 2|🏖️|Our trip to Nha Trang|Chuyến đi Nha Trang
+Last summer my family went to Nha Trang for four days. We travelled by train because my mother doesn't like planes. Our hotel was small, but it was only five minutes from the beach. We swam every morning and ate seafood every evening. On the last day it rained, so we visited a museum. I bought some postcards for my friends. I want to go back next year.
+m|How did they travel?|by train|by plane|by car|We travelled by train.
+m|How long did they stay?|four days|five days|a week|For four days.
+t|The hotel was far from the beach.|F|Only five minutes from the beach.
+m|What did they do on the last day?|visited a museum|swam in the sea|went home early|It rained, so we visited a museum.
+g|He bought some ___ for his friends.|postcards|I bought some postcards for my friends.
+## 2|🌱|The school garden|Vườn trường
+There is a small garden behind our school. In the past it was full of rubbish. Last year, students from our club cleaned it and planted vegetables. Now we grow tomatoes, carrots and flowers. Each class looks after the garden for one week. We water the plants before school and pick up rubbish after school. We sell the vegetables to the teachers and use the money to buy books for the library.
+m|What was the garden like in the past?|full of rubbish|full of flowers|very big|It was full of rubbish.
+m|Who cleaned the garden?|students from the club|the teachers|the parents|Students from our club cleaned it.
+g|Each class looks after the garden for one ___.|week|For one week.
+t|They water the plants after school.|F|They water the plants before school.
+m|What do they buy with the money?|books|vegetables|flowers|Buy books for the library.
+## 3|🍔|Fast food or home food|Đồ ăn nhanh hay cơm nhà
+Many teenagers love fast food. It is quick, tasty and easy to buy. However, doctors say that we should not eat it more than once a week. Fast food often has too much salt, sugar and fat, so people who eat it every day may put on weight and feel tired.
+Tung, a fifteen-year-old student, used to have a burger and a soft drink every afternoon. Last year he became ill and had to stay in hospital for a week. After that, he decided to change his habits. He started to cook simple meals with his mother and took fruit to school. "It was hard at first," he says, "but now I have more energy, and I have lost five kilos."
+m|Why do teenagers love fast food?|It is quick and tasty.|It is healthy.|It is made at home.|It is quick, tasty and easy to buy.
+m|How often can we eat fast food?|once a week at most|every day|three times a week|Not more than once a week.
+t|Tung is fifteen years old.|T|A fifteen-year-old student.
+g|He had to stay in ___ for a week.|hospital|Stay in hospital for a week.
+m|Who helped him cook?|his mother|a doctor|his friend|He cooked with his mother.
+t|It was easy for him to change.|F|It was hard at first.
+## 3|♻️|Plastic everywhere|Rác nhựa khắp nơi
+Every year people throw away millions of plastic bags. We use a bag for about twenty minutes, but it can stay in the ground for hundreds of years. Many bags go into rivers and then into the sea, where fish and turtles eat them and die.
+What can we do? First, take a cloth bag when you go shopping. Second, bring your own bottle to school instead of buying water. Third, reuse things before you throw them away. At Green School in Da Nang, students collect old bottles and turn them into flower pots. They have used more than two thousand bottles so far. Small actions can make a big difference.
+m|How long do we usually use a plastic bag?|about twenty minutes|twenty days|hundreds of years|We use a bag for about twenty minutes.
+m|Why are bags bad for turtles?|Turtles eat them and die.|Turtles can't swim.|The water is hot.|Fish and turtles eat them and die.
+g|Take a ___ bag when you go shopping.|cloth|Take a cloth bag.
+m|What do students make from old bottles?|flower pots|bags|toys|Turn them into flower pots.
+t|They have used about two hundred bottles.|F|More than two thousand bottles.
+t|The writer thinks small actions are useful.|T|Small actions can make a big difference.
+## 3|🏺|A village of pots|Làng gốm
+Bat Trang is a famous pottery village about thirteen kilometres from the centre of Hanoi. People have made pots, bowls and vases there for more than five hundred years. In the past, almost every family worked with clay. Today, some young people have moved to the city to find other jobs, but many still learn the craft from their parents.
+Visitors to the village can watch the workers and make their own cup. It costs about sixty thousand dong. You have to wait a few hours for your cup to dry, so bring some food and take a walk by the river. It is a great place for a day trip.
+m|What is Bat Trang famous for?|pottery|silk|cakes|A famous pottery village.
+g|It is about ___ kilometres from the centre of Hanoi.|thirteen|About thirteen kilometres.
+t|People started making pots there fifty years ago.|F|For more than five hundred years.
+m|Why have some young people left?|to find other jobs|to buy clay|to study pottery|Moved to the city to find other jobs.
+m|What can visitors make?|a cup|a vase|a shirt|Make their own cup.
+t|Your cup is ready at once.|F|You have to wait a few hours.
+## 3|🎬|A film review|Bài nhận xét phim
+Last weekend I watched "The Lost Robot". It is an animated film about a small robot called Pip. Pip works in a factory, but one day he falls off a truck and gets lost in a forest. There he meets a young fox who teaches him about friendship.
+The pictures are beautiful, and the music is wonderful. The fox is very funny, and the whole cinema laughed. However, the film is quite long, and my little brother fell asleep before the end. The ending is sad, so you may need some tissues. I would give it four stars out of five. I recommend it to anyone who loves animals.
+m|What is Pip?|a robot|a fox|a driver|A small robot called Pip.
+m|Where does Pip get lost?|in a forest|in a factory|in a city|Gets lost in a forest.
+t|The writer did not like the music.|F|The music is wonderful.
+m|What is the problem with the film?|It is too long.|It is too noisy.|It is not funny.|The film is quite long.
+g|The writer gives it ___ stars.|four|Four stars out of five.
+t|The ending is happy.|F|The ending is sad.
+## 3|🌋|The earthquake|Trận động đất
+Mrs Hana, a teacher in Japan, will never forget the eleventh of March 2011. She was teaching maths when the floor began to move. "Books were falling from the shelves, and some children were screaming," she says. The students quickly hid under their desks. They had practised this many times, so they knew what to do.
+After two minutes the shaking stopped, and everyone walked outside. Nobody in the school was hurt. Mrs Hana believes that practice saved them. Now she visits schools and tells students three rules: get under a table, stay away from windows, and never use a lift.
+m|What was Mrs Hana doing when the earthquake started?|teaching maths|reading a book|having lunch|She was teaching maths.
+m|Where did the students hide?|under their desks|outside|in the lift|Hid under their desks.
+t|The students knew what to do.|T|They had practised this many times.
+g|The shaking stopped after ___ minutes.|two|After two minutes the shaking stopped.
+t|Many students were hurt.|F|Nobody in the school was hurt.
+m|Which is one of her rules?|Stay away from windows.|Use the lift.|Run fast.|Stay away from windows.
+## 3|🧑‍🚒|My brave aunt|Người dì dũng cảm
+When people hear the word "firefighter", they usually think of a man. My aunt Thao wants to change that. She has been a firefighter for eight years. There are forty people in her team, and only three of them are women.
+Her job is dangerous and tiring. She has to carry heavy equipment and be ready at any time of the day. Last month she saved a baby from a burning flat. The baby's parents came to thank her with flowers. My grandmother is always worried about her, but my aunt says, "I love my job because I can help people." I am very proud of her.
+m|How long has she been a firefighter?|eight years|three years|forty years|For eight years.
+g|Only ___ people in her team are women.|three|Only three of them are women.
+t|Her job is easy.|F|Her job is dangerous and tiring.
+m|What did she do last month?|saved a baby|bought flowers|moved to a flat|She saved a baby from a burning flat.
+m|Who is worried about her?|the grandmother|the parents of the baby|her team|My grandmother is always worried about her.
+t|The writer is proud of the aunt.|T|I am very proud of her.
+## 3|🏙️|City or countryside|Thành phố hay nông thôn
+Linh and Quang are cousins. Linh lives in Ho Chi Minh City, and Quang lives in a village in Long An. Every summer they spend two weeks together.
+Quang likes visiting the city because there are cinemas, big shops and modern buildings. "But I can't sleep there," he says. "The traffic is too noisy, and the air is dirtier than in my village." Linh loves the village. She can fly kites, ride a buffalo and swim in the canal. The food is fresher, and the people are more friendly. The only thing she doesn't like is the internet. It is slower than in the city. They both agree that each place has good and bad points.
+m|How are Linh and Quang related?|They are cousins.|They are brother and sister.|They are classmates.|Linh and Quang are cousins.
+m|Why can't Quang sleep in the city?|It is too noisy.|It is too hot.|He misses his bed.|The traffic is too noisy.
+t|Linh can swim in the village.|T|She can swim in the canal.
+g|The food in the village is ___.|fresher|The food is fresher.
+m|What doesn't Linh like?|the slow internet|the people|the food|The internet is slower than in the city.
+t|They think the city is better in every way.|F|Each place has good and bad points.
+## 3|💤|Sleep well|Ngủ cho đủ
+Scientists say that teenagers need eight to ten hours of sleep every night, but most of them only get six or seven. When we sleep, our brain keeps the things we learned during the day. If you do not sleep enough, you will forget more, get angry easily and become ill more often.
+Here is some advice. Go to bed at the same time every day, even at weekends. Do not drink tea or coffee after four in the afternoon. Most importantly, put your phone in another room one hour before bed, because the light from the screen keeps you awake. Try it for two weeks and you will feel the difference.
+m|How much sleep do teenagers need?|eight to ten hours|six hours|twelve hours|Eight to ten hours of sleep.
+t|Most teenagers get enough sleep.|F|Most of them only get six or seven.
+m|What does the brain do when we sleep?|keeps what we learned|stops working|makes us angry|Our brain keeps the things we learned.
+g|Do not drink coffee after ___ in the afternoon.|four|After four in the afternoon.
+m|Why should we put the phone in another room?|The light keeps us awake.|It is expensive.|It is noisy.|The light from the screen keeps you awake.
+t|We should go to bed late at weekends.|F|The same time every day, even at weekends.
+## 3|🐢|Saving the turtles|Cứu rùa biển
+On Con Dao island, volunteers have a very special job. Every summer, hundreds of sea turtles come to the beach at night to lay their eggs. The volunteers wait quietly in the dark. They must not use bright lights, because the turtles are easily frightened.
+When a turtle goes back to the sea, the volunteers carry her eggs to a safe place. After about fifty days the babies come out. Then the volunteers take them to the water. Only one in a thousand baby turtles will grow up, so every egg is important. "When I see the babies run to the sea, I forget that I am tired," says Hai, a student from Can Tho.
+m|When do the turtles come to the beach?|at night|in the morning|at noon|Come to the beach at night.
+m|Why can't they use bright lights?|Turtles are easily frightened.|Lights are expensive.|It is not dark.|The turtles are easily frightened.
+g|The babies come out after about ___ days.|fifty|After about fifty days.
+t|Most baby turtles grow up.|F|Only one in a thousand.
+m|What do volunteers do with the eggs?|carry them to a safe place|sell them|eat them|Carry her eggs to a safe place.
+t|Hai is a student.|T|Hai, a student from Can Tho.
+## 3|🚌|A kind driver|Bác tài tốt bụng
+Last Monday I left my bag on the number 12 bus. My laptop and all my notes for the science exam were in it. I was so worried that I couldn't eat dinner. I called the bus station, but they hadn't found anything.
+The next morning somebody knocked on our door. It was Mr Dung, the driver. He had found the bag under a seat and seen my address in my notebook. He lives on the other side of the city, but he had driven for an hour to give it back to me. My father wanted to give him some money, but he said no. "I have a daughter too," he smiled. I passed the exam, and I will never forget him.
+m|What did the writer leave on the bus?|a bag|a phone|a coat|I left my bag on the number 12 bus.
+t|The bus station found the bag.|F|They hadn't found anything.
+m|How did Mr Dung know the address?|It was in the notebook.|The station told him.|He knew the family.|Seen my address in my notebook.
+g|He had driven for an ___ to give it back.|hour|He had driven for an hour.
+t|Mr Dung took the money.|F|He said no.
+m|What happened in the end?|The writer passed the exam.|The writer lost the laptop.|The writer missed the exam.|I passed the exam.
+## 4|🤖|Robots at home|Robot trong nhà
+Twenty years ago, robots only appeared in factories and films. Today they are becoming part of our daily lives. Some robots clean the floor while the owner is at work. Others remind old people to take their medicine or simply talk to them when they feel lonely.
+Not everyone is happy about this. Some workers are afraid that machines will take their jobs. Parents worry that children who spend too much time with robots will not learn how to make real friends. Dr Mai Anh, who has studied robots for ten years, disagrees. "Robots are good at boring and dangerous work," she explains, "but they cannot love, laugh or understand why you are crying. We should see them as tools, not as people." She believes that schools should teach students how to use robots wisely instead of telling them to stay away.
+m|Where did robots appear twenty years ago?|in factories and films|in most homes|in schools|Only appeared in factories and films.
+m|What do some robots do for old people?|remind them to take medicine|cook dinner|drive them to hospital|Remind old people to take their medicine.
+t|Some workers are afraid of losing their jobs.|T|Afraid that machines will take their jobs.
+m|What does Dr Mai Anh think?|Robots are useful tools.|Robots are dangerous.|Robots can be real friends.|We should see them as tools.
+g|She has studied robots for ___ years.|ten|Who has studied robots for ten years.
+t|She thinks schools should keep students away from robots.|F|Teach students how to use robots wisely instead.
+## 4|🏞️|A cave discovered by accident|Hang động tìm thấy nhờ trú mưa
+In 1990, a farmer called Ho Khanh was walking in the forest of Quang Binh when a storm suddenly started. He looked for a place to hide and found the entrance of a huge cave. A strong wind was blowing out of it, and he could hear a river inside. He was too frightened to go in, and later he forgot the way.
+Almost twenty years later, British scientists asked him for help. After several difficult trips, he found the entrance again in 2008. The next year the team explored the cave and measured it. Son Doong turned out to be the largest cave in the world. It is so big that it has its own river, forest and even clouds. Only about a thousand visitors are allowed to enter each year, because too many people would damage it. Ho Khanh now works as a guide and carpenter in his village.
+m|Why did Ho Khanh find the cave?|He was looking for shelter from a storm.|He was working for scientists.|He was following a river.|He looked for a place to hide.
+t|He went into the cave in 1990.|F|He was too frightened to go in.
+m|When did he find the entrance again?|in 2008|in 1990|in 2020|He found the entrance again in 2008.
+g|Son Doong is the ___ cave in the world.|largest|The largest cave in the world.
+m|Why is the number of visitors small?|to protect the cave|because it is far|because it is closed|Too many people would damage it.
+t|The cave has a forest inside.|T|It has its own river, forest and even clouds.
+## 4|📚|Learning from mistakes|Học từ lỗi sai
+When Huy was in grade eight, he hated English. He was so afraid of making mistakes that he never spoke in class. His marks were the lowest in the school, and he thought he was not clever enough.
+Everything changed when a new teacher arrived. She gave each student a small notebook and said, "This is for your mistakes. The person with the most mistakes at the end of the month will win a prize." Everyone laughed, but Huy started to write. Every time he made a mistake, he wrote the correct sentence next to it and read it aloud before going to bed. After three months, he had filled four notebooks and could speak without stopping to worry. Two years later he won a scholarship to study abroad. "If I met my old self," he says, "I would tell him that mistakes are not the opposite of learning. They are how we learn."
+m|Why didn't Huy speak in class?|He was afraid of mistakes.|He didn't like the teacher.|He was ill.|He was so afraid of making mistakes.
+m|What was the notebook for?|writing mistakes|drawing|homework|This is for your mistakes.
+t|Huy read the correct sentences before bed.|T|Read it aloud before going to bed.
+g|After three months he had filled ___ notebooks.|four|He had filled four notebooks.
+m|What happened two years later?|He won a scholarship.|He became a teacher.|He stopped learning English.|He won a scholarship to study abroad.
+t|Huy now thinks mistakes are bad for learning.|F|They are how we learn.
+## 4|🍲|A meal that brings people together|Bữa cơm gắn kết
+In many Vietnamese families, dinner used to be the most important time of the day. Everyone sat around one tray, shared the same dishes and talked about their day. Today, however, a survey of five hundred families in big cities shows that only four in ten eat together every evening. Parents finish work late, and children have extra classes or prefer to eat in front of a screen.
+Does it matter? Researchers believe it does. According to them, teenagers who often have dinner with their families feel less stressed and get better results at school. The food itself is not the secret. What matters is the conversation. Families who cannot meet every day are advised to choose at least two evenings a week, put all phones in a box and cook together. It may be difficult at first, but most families who have tried it say they do not want to go back.
+m|What did families do at dinner in the past?|shared dishes and talked|watched TV|ate at different times|Shared the same dishes and talked.
+g|Only ___ in ten families eat together every evening.|four|Only four in ten.
+m|Why do fewer families eat together now?|They are busy.|Food is expensive.|They don't like cooking.|Parents finish work late, children have extra classes.
+t|Teenagers who eat with their families feel more stressed.|F|They feel less stressed.
+m|What is most important, according to researchers?|the conversation|the food|the tray|What matters is the conversation.
+t|Families are advised to eat together at least twice a week.|T|At least two evenings a week.
+## 4|🏫|A school without exams|Ngôi trường không thi cử
+Imagine a school where there are no exams and no homework, and where students call their teachers by their first names. Such a school exists. It was opened in Denmark in the 1970s, and more than two hundred students study there today.
+Instead of following a fixed timetable, students choose projects that interest them. One group, for example, built a small boat. To do this they had to learn maths, science and teamwork. Teachers do not give marks. They sit down with each student every month and discuss what has gone well and what should be improved. Critics say that such students will find it hard to pass university exams. The head teacher admits that the first year of university is difficult for some of them. However, he points out that very few of his former students give up, because they have learned how to manage their own time.
+m|What is special about this school?|There are no exams.|There are no teachers.|It is free.|No exams and no homework.
+m|What did one group build?|a small boat|a house|a robot|Built a small boat.
+g|Teachers talk with each student every ___.|month|Every month.
+t|Teachers give marks for projects.|F|Teachers do not give marks.
+m|What do critics worry about?|university exams|the timetable|the boat|Hard to pass university exams.
+t|Few former students give up university.|T|Very few of his former students give up.
+## 4|🌾|Young farmers|Nông dân trẻ
+Most young people in the countryside dream of moving to the city. Nguyen Thi Hien did the opposite. After finishing university, she worked for a bank in Hanoi for three years. She had a good salary, but she was always tired, and she missed the green fields of her village.
+In 2019 she returned home and used her savings to start a vegetable farm. At first her neighbours laughed at her because she refused to use chemicals, and insects ate most of her first harvest. She did not give up. She read books, watched videos and asked older farmers for advice. Now her farm sells fresh vegetables to twelve schools and gives jobs to nine people from the village. She earns a little less than before. "If you asked me to go back to the bank," she laughs, "I would say no before you finished the question."
+m|What was Hien's first job?|She worked for a bank.|She was a teacher.|She was a farmer.|She worked for a bank in Hanoi.
+m|Why did her neighbours laugh?|She didn't use chemicals.|She was from the city.|She was young.|She refused to use chemicals.
+g|Insects ate most of her first ___.|harvest|Insects ate most of her first harvest.
+t|She sells vegetables to schools.|T|To twelve schools.
+t|She earns more money than before.|F|She earns a little less than before.
+m|How does she feel about the bank job?|She would never go back.|She misses it.|She is not sure.|I would say no before you finished the question.
+## 4|👂|The language that nearly disappeared|Ngôn ngữ suýt biến mất
+There are about seven thousand languages in the world, but one of them disappears every few weeks. When a language dies, songs, stories and knowledge die with it. Languages usually disappear because parents stop speaking them to their children. They believe that a bigger language will bring better jobs.
+Maori, the language of the first people of New Zealand, was almost lost in the 1970s. Very few children could speak it. Then some grandparents had a simple idea. They opened small nursery schools called "language nests", where they talked, sang and played with children only in Maori. The idea spread quickly. Today there are hundreds of these nests, a Maori television channel, and even Maori versions of famous films. Other countries have started to copy the idea. It shows that a language can be saved if people begin early and enjoy using it.
+g|There are about seven ___ languages in the world.|thousand|About seven thousand languages.
+m|Why do languages usually disappear?|Parents stop using them with children.|They are difficult.|They have no songs.|Parents stop speaking them to their children.
+m|Who opened the language nests?|grandparents|teachers|the government|Some grandparents had a simple idea.
+t|Children speak English in the nests.|F|Only in Maori.
+t|Other countries have copied the idea.|T|Other countries have started to copy the idea.
+m|What is the main message?|A language can be saved.|English is the best language.|Old people should rest.|A language can be saved if people begin early.
+## 4|🚲|The city that chose bicycles|Thành phố chọn xe đạp
+In the 1970s, the streets of Amsterdam were full of cars, and hundreds of people were killed in accidents every year. Many of them were children. Angry parents went into the streets with signs that said "Stop killing our children". They lay down on the roads and refused to move.
+The government finally listened. Speed limits were reduced, car parks were closed and safe paths were built for cyclists. The changes were not popular with everyone. Shop owners were afraid that they would lose customers. In fact, the opposite happened: people who arrive by bike visit shops more often than people who arrive by car. Today there are more bicycles than people in the city. Visitors from all over the world come to learn from it. "Our city was not born like this," says a local guide. "We decided to change it."
+m|Why were parents angry?|Children were killed by cars.|Bikes were expensive.|Shops were closed.|Many of them were children.
+g|They ___ down on the roads and refused to move.|lay|They lay down on the roads.
+t|Shop owners were happy with the idea at first.|F|Shop owners were afraid.
+m|What happened to the shops?|People came more often.|They lost customers.|They moved away.|People who arrive by bike visit shops more often.
+t|There are more bicycles than people in Amsterdam.|T|More bicycles than people.
+m|What does the guide mean?|People made the change happen.|The city was always like this.|Visitors should buy bikes.|We decided to change it.
+## 4|💧|Water from the air|Nước từ không khí
+In a dry village in Peru, it almost never rains, yet every morning thick fog covers the hills. For years, families had to buy water from trucks. It cost ten times more than water in the city, and it was not always clean.
+In 2005 an engineer named Abel Cruz had an idea. When he was a boy, he had noticed drops of water on the leaves of banana trees. He hung large nets on the hills. When fog passes through a net, tiny drops stick to it, join together and run down into a tank. One net can collect up to three hundred litres in a night. The water is used for washing, growing vegetables and keeping animals. It must be cleaned before people drink it. So far more than two thousand nets have been put up. The idea is cheap, needs no electricity and can be built by the villagers themselves.
+m|What covers the hills every morning?|fog|snow|rain|Thick fog covers the hills.
+t|Water from trucks was cheap.|F|It cost ten times more.
+m|Where did the idea come from?|leaves of banana trees|a book|a truck driver|Drops of water on the leaves of banana trees.
+g|One net can collect up to three hundred ___ in a night.|litres|Up to three hundred litres.
+t|People can drink the water straight from the net.|F|It must be cleaned before people drink it.
+m|Which is true about the nets?|They need no electricity.|They are expensive.|Only engineers can build them.|Needs no electricity.
+## 4|🎧|Music and studying|Vừa học vừa nghe nhạc
+Do you listen to music while you study? You are not alone. In a recent survey, seven out of ten teenagers said they did. But does it really help?
+The answer depends on the task and the music. Scientists asked three groups of students to read a text and answer questions. The first group worked in silence, the second listened to music without words, and the third listened to pop songs. The first two groups had similar results, but the third group remembered much less. The reason is simple: our brain cannot read one set of words while it is listening to another. For tasks such as drawing or cleaning your room, however, songs can make you work faster and feel happier. So if you have to learn vocabulary tonight, choose silence or soft piano music, and save your favourite songs for the washing-up.
+g|Seven out of ___ teenagers listen to music while studying.|ten|Seven out of ten teenagers.
+m|How many groups were there?|three|two|ten|Three groups of students.
+m|Which group had the worst results?|the group with pop songs|the silent group|the group with music without words|The third group remembered much less.
+t|Songs are useful when you clean your room.|T|Songs can make you work faster.
+m|Why are songs bad for reading?|The brain can't follow two sets of words.|They are too loud.|They are too long.|Our brain cannot read one set of words while listening to another.
+t|The writer says you should never listen to music.|F|Save your favourite songs for the washing-up.

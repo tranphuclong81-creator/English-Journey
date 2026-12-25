@@ -9,7 +9,7 @@
 (function(){
   'use strict';
   if(!window.CLS_AUTH) return;
-  var own = false, db = null, box = null, w = '', tab = 'lop', who = '', X = {}, PK = {}, at = 0, busy = 0, DG = {}, DU = null, T = 0, hoi = 0;
+  var MG = {}, own = false, db = null, box = null, w = '', tab = 'lop', who = '', X = {}, PK = {}, at = 0, busy = 0, DG = {}, DU = null, T = 0, hoi = 0;
   var C1 = '#257de0', MAU = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#6a4ce2', '#9aa3b2'];
   function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -29,6 +29,7 @@
   /* ================= Đọc số ================= */
   function doc(u){
     var tu = new Date(Date.now() - 62 * 864e5).toISOString();
+    var s9 = (window.I8_CLS_ALL ? I8_CLS_ALL().s : {})[u]; if(s9 && s9.zone === 'g9' || DG[u] && DG[u].z === 'g9') Promise.resolve(db.collection('books/' + u + '/mg').doc('state').get()).then(function(s){ var h = s && (typeof s.exists === 'function' ? s.exists() : s.exists); if(h) MG[u] = s.data() || {}; }, function(){});
     return Promise.resolve(db.collection('books/' + u + '/xp').where('at', '>=', tu).orderBy('at', 'desc').limit(1000).get()).then(function(s){ X[u] = s.docs.map(function(d){ return d.data() || {}; }); }, function(){ X[u] = X[u] || null; });
   }
   function tai(ep){
@@ -51,28 +52,30 @@
     return r;
   }
   var NH = [['bt', 'Bài tuần'], ['rl', 'Luyện Reading, Listening'], ['tv', 'Từ vựng'], ['np', 'Ngữ pháp'], ['tro', 'Trò chơi học'], ['pk', 'Đấu PK, Chuông Vàng'], ['kh', 'Việc khác']];
-  var PH = { wk_r: 'bt', wk_l: 'bt', wk_w: 'bt', wk_s: 'bt', wk_v: 'bt', wk_x: 'bt', wk: 'bt', exam: 'bt', gt: 'bt', g9: 'bt', voc: 'tv', word: 'tv', game: 'tv', k_r: 'rl', k_l: 'rl', pr_r: 'rl', pr_l: 'rl', arc: 'tro', film: 'tro', food: 'tro', cafe: 'tro', pho: 'tro', gr: 'np', mg_g: 'np', mg_r: 'rl', mg_l: 'rl', pk: 'pk', see: 'pk', bell: 'pk' };
+  var PH = { wk_r: 'bt', wk_l: 'bt', wk_w: 'bt', wk_s: 'bt', wk_v: 'bt', wk_x: 'bt', wk: 'bt', exam: 'bt', gt: 'bt', g9: 'bt', voc: 'tv', word: 'tv', game: 'tv', k_r: 'rl', k_l: 'rl', pr_r: 'rl', pr_l: 'rl', arc: 'tro', film: 'tro', food: 'tro', cafe: 'tro', pho: 'tro', gr: 'np', mg_g: 'np', mg_r: 'rl', mg_l: 'rl', mg_v: 'tv', mg: 'np', pk: 'pk', see: 'pk', bell: 'pk' };
   /* những việc đã làm trong [a, b): theo nhóm và theo ngày */
   function viec(u, s, a, b){
     var r = { bt: 0, rl: 0, tv: 0, np: 0, tro: 0, pk: 0, n: 0 }, ng = {};
     function c(k, d, n){ if(!(d >= a && d < b)) return; n = n || 1; r[k] += n; r.n += n; ng[d] = (ng[d] || 0) + n; }
     ['attempts', 'essays', 'vocabex', 'spsub', 'exams'].forEach(function(k){ (s[k] || []).forEach(function(x){ if(x.at) c('bt', dayOf(x.at)); }); });
-    (X[u] || []).forEach(function(e){ var k = String(e.code || ''), d = e.day; if(/^k_[RL]\d/.test(k) || /^m9_[RL]/.test(k)) c('rl', d); else if(/^k_[A-Za-z]/.test(k)) c('tro', d); else if(/^(pgram_|body_|m9_G)/.test(k)) c('np', d); else if(/^(q_vocab|q_s_rv|q_s_vt|q_s_vx)$/.test(k)) c('tv', d); else if(/^bell_/.test(k)) c('pk', d); });
+    (X[u] || []).forEach(function(e){ var k = String(e.code || ''), d = e.day; if(/^k_[RL]\d/.test(k) || 0) c('rl', d); else if(k === 'mg'){ if(e.g) c('np', d, +e.g); if((+e.r || 0) + (+e.l || 0)) c('rl', d, (+e.r || 0) + (+e.l || 0)); if(e.v) c('tv', d, +e.v); } else if(/^k_[A-Za-z]/.test(k)) c('tro', d); else if(/^(pgram_|body_)/.test(k)) c('np', d); else if(/^(q_vocab|q_s_rv|q_s_vt|q_s_vx)$/.test(k)) c('tv', d); else if(/^bell_/.test(k)) c('pk', d); });
     var P = demPK(u, a, b); Object.keys(P.ng).forEach(function(d){ c('pk', d, P.ng[d]); }); r.ng = ng; r.P = P; return r;
   }
   function phan(g, a, b){ var o = {}, z = 0, D = g && g.d || {}; Object.keys(D).forEach(function(k){ if(!(k >= a && k < b)) return; Object.keys(D[k]).forEach(function(f){ var n = +D[k][f][1] || 0, q = PH[f] || 'kh'; o[q] = (o[q] || 0) + n; z += n; }); }); o.z = z; return o; }
 
   /* ================= Điểm mạnh yếu ================= */
   var DANG = { skim: 'ý chính của đoạn', tfng: 'True / False / Not given', ynng: 'Yes / No / Not given', short: 'trả lời ngắn', note: 'điền ghi chú', diag: 'gắn nhãn hình', scan: 'tìm nhanh thông tin', flow: 'điền sơ đồ', info: 'tìm đoạn chứa ý', sent: 'điền câu', bank: 'điền từ cho sẵn', mcq: 'chọn đáp án', head: 'nối tiêu đề', ends: 'nối vế câu', two: 'chọn 2 đáp án', feat: 'nối tên người', summ: 'điền tóm tắt', lform: 'nghe điền mẫu đơn', trap: 'nghe câu bẫy', dict: 'chép chính tả', map: 'nghe bản đồ', lmatch: 'nghe nối ý', para: 'nghe câu nói lại', lmcq: 'nghe chọn đáp án', ltwo: 'nghe chọn 2 đáp án', lnote: 'nghe điền ghi chú', lflow: 'nghe điền sơ đồ', who: 'nghe ai nói gì', num: 'nghe số', spell: 'nghe đánh vần' }, YX = null;
-  function suc(s, tu){
-    var o = { R: [0, 0], L: [0, 0], V: [0, 0], N: [0, 0] }, y = {}; if(!YX){ YX = {}; ((window.I8_KHO || {}).ex || []).forEach(function(e){ YX[e.id] = e.y; }); }
+  function suc(s, tu, mg){
+    var o = { R: [0, 0], L: [0, 0], V: [0, 0], N: [0, 0], G: [0, 0] }, y = {}; if(!YX){ YX = {}; ((window.I8_KHO || {}).ex || []).forEach(function(e){ YX[e.id] = e.y; }); }
     function c(k, a, b){ if(b > 0 && a >= 0){ o[k][0] += Math.min(a, b); o[k][1] += b; } }
     (s.attempts || []).forEach(function(a){ if(dayOf(a.at) < tu) return; var q = String(a.section || ''); c(/dict/.test(q) ? 'N' : /listen/.test(q) ? 'L' : 'R', +a.score, +a.total); });
     (s.vocabex || []).forEach(function(x){ if(dayOf(x.at) >= tu) c('V', x.score1, x.total1); }); (s.exams || []).forEach(function(x){ if(dayOf(x.at) >= tu) c(x.sk === 'l' ? 'L' : 'R', x.score, x.total); });
     var K = s.kho || {}; Object.keys(K).forEach(function(id){ var z = K[id], f = +z.f, n = +z.n; if(!(n > 0) || !(f >= 0) || !/^[RL]\d/.test(id) || String(z.d || '') < tu) return; c(id[0], f, n); var t = YX[id]; if(t && DANG[t]){ var q = y[t] || (y[t] = [0, 0]); q[0] += f; q[1] += n; } });
+    /* Lớp mất gốc: tỉ lệ đúng ngay lần đầu, và chủ đề ngữ pháp còn yếu */ var ma = mg && mg.a || {}; [['r', 'R'], ['l', 'L'], ['v', 'V'], ['g', 'G']].forEach(function(z){ if(ma[z[0]]) c(z[1], +ma[z[0]][0], +ma[z[0]][1]); }); Object.keys(ma).forEach(function(k){ if(NG[k] && ma[k][1] >= 10){ DANG['g:' + k] = 'ngữ pháp ' + NG[k]; y['g:' + k] = ma[k].slice(); } });
     var r = { y: y }; Object.keys(o).forEach(function(k){ r[k] = o[k][1] >= 8 ? o[k][0] / o[k][1] : null; }); r.yeu = Object.keys(y).filter(function(k){ return y[k][1] >= 4 && y[k][0] / y[k][1] < .65; }).sort(function(a, b){ return y[a][0] / y[a][1] - y[b][0] / y[b][1]; }).slice(0, 3).map(function(k){ return [DANG[k], y[k][0] / y[k][1]]; }); return r;
   }
-  var KN = [['R', 'Reading'], ['L', 'Listening'], ['N', 'Chép chính tả'], ['V', 'Từ vựng']];
+  var KN = [['R', 'Reading'], ['L', 'Listening'], ['N', 'Chép chính tả'], ['V', 'Từ vựng'], ['G', 'Ngữ pháp']];
+  var NG = { tobe: 'to be', sohuu: 'my, your, his', aan: 'a, an, số nhiều', there: 'there is, there are', this: 'this, that', htd1: 'hiện tại đơn', htd2: 'don\'t, doesn\'t', can: 'can', httd: 'hiện tại tiếp diễn', sosanhthi: 'chọn thì hiện tại', gioitu: 'in, on, at', someany: 'some, any', qkd1: 'quá khứ đơn', qkd2: 'động từ bất quy tắc', ving: 'V-ing, to V', wh: 'câu hỏi Wh', tuonglai: 'tương lai', sosanhhon: 'so sánh hơn', sosanhnhat: 'so sánh nhất', shouldmust: 'should, must', qktd: 'quá khứ tiếp diễn', htht: 'hiện tại hoàn thành', trangtu: 'trạng từ', noicau: 'nối câu', hthtqkd: 'hoàn thành hay quá khứ', dk1: 'điều kiện 1', dk2: 'điều kiện 2', bidong: 'bị động', quanhe: 'mệnh đề quan hệ', tuongthuat: 'tường thuật', usedto: 'used to' };
 
   /* ================= Gom một lần cho cả trang ================= */
   function gom(){
@@ -81,7 +84,7 @@
       var s = C.s[u], h = N[u] || { log: {}, khu: 'ielts' }, log = h.log || {}, g = DG[u] || h.dung, a = 0, b = 0, d7 = [], cuoi = ''; for(var i = 0; i < 7; i++){ var x = +log[cg(W, i)] || 0; d7.push(x); a += x; b += +log[cg(A, i)] || 0; }
       Object.keys(log).forEach(function(k){ if(log[k] >= 60 && k > cuoi) cuoi = k; }); (X[u] || []).forEach(function(e){ if(e.day > cuoi && !/^(gift_|buy_|pk_sum)/.test(e.code)) cuoi = e.day; }); (s.days || []).forEach(function(k){ if(String(k) > cuoi && /^\d{4}-/.test(k)) cuoi = String(k).slice(0, 10); });
       var due = 0, tt = nay(); (s.words || []).forEach(function(q){ if(q.due && q.due <= tt && q.stage < 6) due++; });
-      var ten = C.name(u); if(!ten || /^u_/.test(ten)) ten = String(g && g.n || '').trim() || 'Chưa ghi tên'; return { u: u, ten: ten, khu: h.khu, log: log, gio: a, gioT: b, d7: d7, v: viec(u, s, W, B), vT: viec(u, s, A, W), ph: phan(g, W, B), suc: suc(s, cg(H, -42)), cuoi: cuoi, due: due, tu: (s.words || []).length, bt: h.bt, s: s, xp: (X[u] || []).reduce(function(z, e){ return e.day >= W && e.day < B && !/^gift_/.test(e.code) ? z + (+e.xp || 0) : z; }, 0), co: X[u] != null };
+      var ten = C.name(u); if(!ten || /^u_/.test(ten)) ten = String(g && g.n || '').trim() || 'Chưa ghi tên'; return { u: u, ten: ten, khu: h.khu, log: log, gio: a, gioT: b, d7: d7, v: viec(u, s, W, B), vT: viec(u, s, A, W), ph: phan(g, W, B), suc: suc(s, cg(H, -42), MG[u]), cuoi: cuoi, due: due, tu: (s.words || []).length, bt: h.bt, s: s, xp: (X[u] || []).reduce(function(z, e){ return e.day >= W && e.day < B && !/^gift_/.test(e.code) ? z + (+e.xp || 0) : z; }, 0), co: X[u] != null };
     }).filter(function(x){ return x.ten; });
     L.forEach(function(x){ x.can = can(x, H, W); }); return { L: L, w: W, nay: H, het: B <= H, busy: busy || C.busy };
   }

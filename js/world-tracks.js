@@ -1,4 +1,4 @@
-/* ---------- Bài của khu Communication và Lớp 9 trong thế giới 3D ----------
+/* ---------- Bài của khu Communication và Lớp mất gốc trong thế giới 3D ----------
    Ba khu chung sảnh và chung các phòng vui chơi. IELTS lấy bài ngay trong js/world-boot.js; hai khu còn lại trả lời cùng bộ câu hỏi ở đây:
    có mấy tuần, đang ở tuần nào, tuần đó có phần gì, đã làm tới đâu, mở phần đó ra sao, và góc luyện riêng của khu có những gì.
    Số liệu lấy thẳng từ js/communication-zone.js (I8_GTZ) và js/grade9-zone.js (I8_G9Z), không lưu thêm gì. */
@@ -18,16 +18,12 @@ window.I8_TRACKS = (function(){
     },
     open: function(n, k){ if(window.I8_GTZ) I8_GTZ.open(n, k); }, home: 'gt', mine: 'gt/class'
   });
-  /* tên ngắn để viết vừa tấm thẻ trước mỗi bục */
-  var SHORT = { 'wh-to': ['Wh + to V', 'writing'], 'in-on-at': ['In, On, At', 'writing'], ed: ['Đuôi -ed', 'speaking'], stress: ['Dấu nhấn', 'speaking'], cond1: ['Điều kiện 1', 'writing'] };
+  /* Lớp mất gốc: "tuần" ở đây là mức (1 Dễ, 2 Vừa, 3 Khó, 4 Siêu khó). Số lấy từ js/mg-app.js */
   var g9 = make({
-    id: 'g9', name: 'Lớp 9', room: 13, corner: 'Góc Lớp 9',
-    max: function(){ var Z = window.I8_G9Z; return Z ? Z.weeks.length : 0; },
-    skills: function(n){
-      var Z = window.I8_G9Z; if(!Z) return [];
-      return Z.topics(n).map(function(t){ var s = SHORT[t.id] || [t.t.replace(/\s*\(.*$/, ''), 'writing']; return { k: s[1], n: s[0], s: t.vi, p: { d: t.done, n: t.n }, ok: t.ok, el: t.id, sc: t.best }; });
-    },
-    open: function(n, id){ location.hash = '#g9/week-' + n + '/' + id; }, home: 'g9', mine: 'g9/class'
+    id: 'g9', name: 'Lớp mất gốc', room: 13, corner: 'Phòng Lớp mất gốc', max: function(){ return 4; },
+    skills: function(n){ var M = window.I8_MG; return M ? M.tien(n).map(function(t){ return { k: { g: 'writing', r: 'reading', l: 'listening' }[t[0]], n: t[1], s: 'Mức ' + n, p: { d: Math.min(t[2], t[3]), n: t[3] }, ok: t[2] >= t[3], el: t[0] }; }) : []; },
+    open: function(n, k){ if(window.I8_MG) I8_MG.moMuc(n, k); }, home: 'g9', mine: 'g9/class'
   });
+  g9.week = function(){ return window.I8_MG ? I8_MG.muc() : 1; };
   return { gt: gt, g9: g9, kho: kho };
 })();

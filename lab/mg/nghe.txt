@@ -1,0 +1,321 @@
+## 2|👋|A new friend|Bạn mới|A=uk1 Mai;B=uk5 Tom
+A: Hello! I'm Mai. What's your name?
+B: Hi, Mai. I'm Tom.
+A: Where are you from, Tom?
+B: I'm from Canada. I'm twelve.
+A: Me too! Do you like Vietnam?
+B: Yes, I love the food, but it's very hot.
+m|Where is Tom from?|Canada|Vietnam|England|I'm from Canada.
+m|How old is Tom?|twelve|ten|thirteen|I'm twelve.
+g|He loves the food, but it's very ___.|hot|It's very hot.
+t|Mai and Tom are the same age.|T|Me too!
+## 2|🛒|How much is it?|Bao nhiêu tiền|A=us1 Lan;B=uk6 Seller
+A: Excuse me. How much is this blue hat?
+B: It's fifty thousand dong.
+A: And how much are those socks?
+B: They're twenty thousand.
+A: OK. I'll take the hat and two pairs of socks, please.
+B: That's ninety thousand dong. Thank you.
+m|How much is the hat?|50,000|20,000|90,000|It's fifty thousand dong.
+m|What colour is the hat?|blue|black|red|This blue hat.
+g|She buys the hat and two pairs of ___.|socks|Two pairs of socks.
+m|How much does she pay?|90,000|70,000|50,000|That's ninety thousand dong.
+## 2|⏰|What time is it?|Mấy giờ rồi|A=uk2 Mum;B=e7 Nam
+A: Nam! Wake up! It's half past six.
+B: Mum, it's Sunday. There's no school.
+A: No, it isn't. It's Monday!
+B: Oh no! My maths test is at seven fifteen.
+A: Your breakfast is on the table. Hurry up!
+m|What time is it?|half past six|seven fifteen|half past seven|It's half past six.
+m|What day is it?|Monday|Sunday|Saturday|It's Monday!
+g|He has a ___ test.|maths|My maths test.
+t|His breakfast is ready.|T|Your breakfast is on the table.
+## 2|🗺️|Where is the bank?|Hỏi đường|A=e6 Man;B=uk3 Woman
+A: Excuse me, where is the bank?
+B: Go straight and turn left at the traffic lights.
+A: Is it far?
+B: No, it's about five minutes. It's next to the post office.
+A: Thank you very much.
+B: You're welcome.
+m|Where does the man want to go?|the bank|the post office|the school|Where is the bank?
+m|Where does he turn left?|at the traffic lights|at the park|at the school|Turn left at the traffic lights.
+g|It takes about ___ minutes.|five|About five minutes.
+m|What is next to the bank?|the post office|the market|the cinema|It's next to the post office.
+## 2|🍕|At the restaurant|Ở quán ăn|A=us2 Waiter;B=uk7 Ben
+A: Good evening. What would you like?
+B: Can I have a chicken pizza, please?
+A: Sure. And to drink?
+B: An orange juice. Oh, and a small salad.
+A: That's one pizza, one salad and one orange juice.
+B: Yes, thank you. I'm very hungry!
+m|What pizza does he want?|chicken|fish|cheese|A chicken pizza.
+m|What does he drink?|orange juice|water|tea|An orange juice.
+g|He also wants a small ___.|salad|A small salad.
+t|Ben is not hungry.|F|I'm very hungry!
+## 2|🎉|Come to my party|Mời dự sinh nhật|A=e2 Hoa;B=us4 Jack
+A: Hi, Jack. My birthday party is on Saturday. Can you come?
+B: Yes! What time?
+A: At four o'clock in the afternoon.
+B: Where is it?
+A: At my house, 26 River Street.
+B: Great. Can I bring my sister?
+A: Of course!
+m|What day is the party?|Saturday|Sunday|Friday|On Saturday.
+m|What time does it start?|four|five|two|At four o'clock.
+m|What number is the house?|26|36|62|26 River Street.
+t|Jack can bring his sister.|T|Of course!
+## 2|🐱|A lost cat|Mèo đi lạc|A=uk4 Mrs Green;B=uk5 Tom
+A: Tom, have you seen my cat?
+B: No, Mrs Green. What does she look like?
+A: She's small and white, and she has one black ear.
+B: Is she in the garden?
+A: No. Oh, look! What's that on the car?
+B: It's your cat! She's sleeping.
+m|What colour is the cat?|white|black|brown|Small and white.
+m|What is special about the cat?|one black ear|a long tail|blue eyes|She has one black ear.
+m|Where is the cat?|on the car|in the garden|in the house|On the car.
+g|The cat is ___.|sleeping|She's sleeping.
+## 2|☎️|What's your number?|Số điện thoại|A=us1 Amy;B=e8 Leo
+A: Leo, what's your phone number?
+B: It's 0 9 1 2, 3 4 5, 6 7 8.
+A: Thanks. I'll call you tonight.
+B: Call me after eight, please. I have a piano lesson at seven.
+A: OK. Do you have the English homework?
+B: Yes, it's on page thirty.
+m|What are the last three numbers?|678|876|687|6 7 8.
+m|When should Amy call?|after eight|before seven|at seven|Call me after eight.
+m|What lesson does Leo have?|piano|English|guitar|A piano lesson at seven.
+g|The homework is on page ___.|thirty|On page thirty.
+## 3|🌤️|Plans for the weekend|Kế hoạch cuối tuần|A=uk1 Emma;B=uk6 Dan
+A: What are you going to do this weekend, Dan?
+B: I was going to go camping, but the weather forecast says it will rain on Saturday.
+A: That's a pity. Why don't we go to the new science museum instead?
+B: Good idea. How much is the ticket?
+A: It's free for students, but you have to bring your student card.
+B: Great. Shall we meet at nine?
+A: The museum opens at ten. Let's meet at a quarter to ten at the bus stop.
+B: OK. See you then!
+m|Why can't Dan go camping?|It will rain.|He is ill.|He has a test.|It will rain on Saturday.
+m|Where will they go?|a museum|a cinema|a park|The new science museum.
+g|They have to bring their student ___.|card|You have to bring your student card.
+m|What time will they meet?|9.45|10.00|9.00|A quarter to ten.
+t|The ticket is free for students.|T|It's free for students.
+## 3|🩺|At the doctor's|Đi khám bệnh|A=uk7 Doctor;B=e3 Nga
+A: Good morning, Nga. What's the matter?
+B: I have a terrible stomach ache, and I didn't sleep last night.
+A: What did you eat yesterday?
+B: I had noodles for lunch and some seafood from a street stall in the evening.
+A: I see. I think it was the seafood. Do you have a fever?
+B: No, I don't.
+A: Good. Take this medicine three times a day after meals, and drink a lot of water.
+B: Can I go to school tomorrow?
+A: No, you should rest for two days.
+m|What is wrong with Nga?|She has a stomach ache.|She has a cough.|She has a fever.|A terrible stomach ache.
+m|What made her ill?|the seafood|the noodles|the water|I think it was the seafood.
+g|She must take the medicine ___ times a day.|three|Three times a day.
+t|She can go to school tomorrow.|F|No, you should rest for two days.
+m|When should she take the medicine?|after meals|before meals|at night|After meals.
+## 3|🎒|Lost on the bus|Mất đồ trên xe buýt|A=e6 Officer;B=uk2 Kate
+A: Lost property office. How can I help you?
+B: Hello. I left my backpack on a bus this morning.
+A: Which bus was it?
+B: Number 17. I got off near the library at about eight thirty.
+A: What does your backpack look like?
+B: It's green, and it has a small teddy bear on it.
+A: What was inside?
+B: Two books, my glasses and a lunch box.
+A: You're lucky. The driver brought it here an hour ago. We close at six.
+B: Thank you so much! I'll come at five.
+m|Which bus was she on?|17|70|7|Number 17.
+m|What colour is the backpack?|green|grey|blue|It's green.
+m|What was NOT in the backpack?|a phone|glasses|books|Two books, my glasses and a lunch box.
+g|The office closes at ___.|six|We close at six.
+t|Kate will come at five.|T|I'll come at five.
+## 3|🧑‍🌾|Life on a farm|Cuộc sống ở nông trại|A=us2 Reporter;B=no1 Mr Hill
+A: Mr Hill, what time do you start work?
+B: I usually get up at four thirty. The cows don't like to wait!
+A: That's very early. What do you do first?
+B: I milk the cows. I have forty cows and about two hundred chickens.
+A: Is it a hard job?
+B: Yes, especially in winter. But I love being outside, and the air is fresh.
+A: Do your children help you?
+B: My daughter does. My son has moved to the city. He wants to be a musician.
+m|What time does Mr Hill get up?|4.30|5.30|4.00|I usually get up at four thirty.
+g|He has ___ cows.|forty|I have forty cows.
+m|When is the job hardest?|in winter|in summer|in autumn|Especially in winter.
+m|What does his son want to be?|a musician|a farmer|a doctor|He wants to be a musician.
+t|His daughter helps him.|T|My daughter does.
+## 3|🎬|Which film?|Chọn phim|A=e9 Ryan;B=us1 Sara
+A: There are three films on tonight. Do you want to see the comedy?
+B: I saw it last week. It wasn't very funny.
+A: How about the horror film?
+B: No way! I can't sleep after horror films.
+A: Then let's see the cartoon. It's about a family of bears.
+B: Sounds good. What time does it start?
+A: At seven forty. It lasts two hours.
+B: OK. I'll buy the tickets, and you can buy the popcorn.
+m|Why won't Sara see the comedy?|She has seen it.|It is too long.|It starts late.|I saw it last week.
+m|What is the cartoon about?|a family of bears|a robot|a ghost|A family of bears.
+m|What time does the film start?|7.40|7.14|2.00|At seven forty.
+g|Ryan will buy the ___.|popcorn|You can buy the popcorn.
+t|Sara likes horror films.|F|No way! I can't sleep after horror films.
+## 3|🏫|My old school|Trường ngày xưa|A=uk3 Lily;B=no1 Grandpa
+A: Grandpa, what was your school like?
+B: It was very small. There was only one classroom for all the children.
+A: Really? How did you get there?
+B: I used to walk for an hour, with no shoes!
+A: Did you have computers?
+B: Ha! We didn't even have electricity. We wrote on small boards.
+A: Was your teacher nice?
+B: She was strict, but she was kind. She used to give us sweets on Fridays.
+m|How many classrooms were there?|one|two|ten|Only one classroom.
+m|How did he go to school?|on foot|by bike|by bus|I used to walk for an hour.
+g|They didn't have ___.|electricity|We didn't even have electricity.
+m|When did they get sweets?|on Fridays|on Mondays|every day|Sweets on Fridays.
+t|The teacher was strict but kind.|T|She was strict, but she was kind.
+## 3|🏀|Joining a club|Vào câu lạc bộ|A=uk5 Coach;B=e4 Vy
+A: So, you want to join the basketball club. Have you played before?
+B: Yes, I played for my primary school for two years.
+A: Excellent. We practise on Tuesdays and Thursdays after school.
+B: I have a music class on Tuesdays. Is that a problem?
+A: Well, you must come at least once a week, so Thursday is fine.
+B: Do I have to buy a uniform?
+A: Yes. It's a hundred and fifty thousand dong. You can pay next week.
+B: Thank you. I can't wait to start!
+m|How long did Vy play before?|two years|a year|five years|For two years.
+m|Why can't she come on Tuesdays?|She has a music class.|She works.|She has a test.|I have a music class on Tuesdays.
+g|The uniform is a hundred and ___ thousand dong.|fifty|A hundred and fifty thousand.
+t|She has to pay today.|F|You can pay next week.
+m|How often must she come?|once a week|twice a week|every day|At least once a week.
+## 3|🏝️|A postcard from Phu Quoc|Đi Phú Quốc|A=us3 Max;B=uk1 Chloe
+A: Hi, Chloe! How was your holiday?
+B: Amazing! We spent five days in Phu Quoc.
+A: Lucky you! How did you get there?
+B: We flew. It only took an hour.
+A: What did you do?
+B: We went diving and saw hundreds of colourful fish. My brother was afraid, so he stayed on the boat.
+A: Was the weather good?
+B: It was sunny every day except the last day. I got sunburnt!
+A: Ouch! Next time, wear a hat.
+m|How long did she stay?|five days|an hour|a week|We spent five days.
+m|How did they travel?|by plane|by boat|by car|We flew.
+m|What did the brother do?|stayed on the boat|went diving|stayed at the hotel|He stayed on the boat.
+g|Chloe got ___.|sunburnt|I got sunburnt!
+t|It was sunny on the last day.|F|Except the last day.
+## 4|📻|Radio talk: the night market|Chợ đêm|A=uk2 Presenter
+A: Good morning, listeners. Are you looking for something different this weekend? Then come to the River Night Market.
+A: It opens every Friday and Saturday from six in the evening until midnight. There are more than eighty stalls, and most of them are run by students.
+A: You can try food from ten different countries, but the most popular stall sells coconut ice cream, so be ready to wait.
+A: If you come by motorbike, park at the primary school, because the streets around the market are closed to traffic.
+A: One last piece of advice. Many stalls don't take cards, so bring some cash. And don't bring plastic bags. The market has been plastic-free since last year.
+m|Which nights is the market open?|Friday and Saturday|Saturday and Sunday|every night|Every Friday and Saturday.
+m|Who runs most of the stalls?|students|tourists|farmers|Most of them are run by students.
+g|The most popular stall sells coconut ___.|ice cream|Coconut ice cream.
+m|Where should you park?|at the primary school|by the river|in the market|Park at the primary school.
+m|What should you bring?|cash|a card|plastic bags|Bring some cash.
+t|The market stopped using plastic last year.|T|Plastic-free since last year.
+## 4|💼|A job interview|Phỏng vấn việc hè|A=uk6 Manager;B=e5 Trang
+A: Come in, Trang. So you'd like to work in our bookshop this summer. Why?
+B: Well, I love reading, and I'd like to improve my English by talking to foreign customers.
+A: Have you had a job before?
+B: Not a real one, but I helped in my school library for a year. I organised the books and helped younger students find what they needed.
+A: That's useful. What would you do if a customer was angry?
+B: I'd listen first and say sorry. If I couldn't solve the problem, I would ask you for help.
+A: Good answer. The job is four hours a day, from Monday to Friday. Can you start on the first of June?
+B: My exams finish on the third. Could I start on the fifth?
+A: That's fine. See you then.
+m|Why does Trang want the job?|She likes reading.|She needs money.|Her friend works there.|I love reading.
+m|Where did she help before?|in the school library|in a café|in a bookshop|I helped in my school library for a year.
+m|What would she do first with an angry customer?|listen and say sorry|call the police|ask the manager|I'd listen first and say sorry.
+g|The job is ___ hours a day.|four|Four hours a day.
+m|When will she start?|5 June|1 June|3 June|Could I start on the fifth? That's fine.
+t|She has to work at weekends.|F|From Monday to Friday.
+## 4|🌍|A school project|Bài thuyết trình nhóm|A=uk7 Oliver;B=us2 Grace
+A: Grace, have you thought about our project on the environment?
+B: Yes. I was going to suggest air pollution, but two other groups have already chosen it.
+A: What about food waste? I read that people throw away about a third of all the food in the world.
+B: That's shocking! And we could look at our own school canteen. If we weighed the food that students leave, we would have real numbers.
+A: Brilliant. I'll ask the canteen manager for permission.
+B: And I'll make the slides. How long is the presentation?
+A: Ten minutes, plus five minutes for questions. We have to give it next Wednesday.
+B: Then let's weigh the food on Friday so that we have time to make the charts.
+m|Why don't they choose air pollution?|Other groups have chosen it.|It is too difficult.|The teacher said no.|Two other groups have already chosen it.
+m|What is their topic?|food waste|plastic bags|water|What about food waste?
+g|People throw away about a ___ of all food.|third|About a third of all the food.
+m|Who will make the slides?|Grace|Oliver|the manager|I'll make the slides (Grace).
+m|When is the presentation?|next Wednesday|on Friday|tomorrow|Next Wednesday.
+t|The presentation is fifteen minutes without questions.|F|Ten minutes, plus five minutes for questions.
+## 4|🚉|Station announcement|Loa thông báo nhà ga|A=co1 Announcer
+A: Attention, please. The eight fifteen train to Hue will leave forty minutes late because of heavy rain. We are sorry for the delay.
+A: Passengers for Hue should wait on platform four, not platform two.
+A: The café on the first floor is open, and passengers with tickets for this train can get a free hot drink there.
+A: If you need to change your ticket, please go to window six before eight o'clock.
+A: Please keep your bags with you at all times. Thank you.
+m|Why is the train late?|heavy rain|an accident|a broken engine|Because of heavy rain.
+m|What time will the train leave?|8.55|8.15|8.40|8.15 cộng 40 phút là 8.55.
+m|Which platform should passengers go to?|four|two|six|Platform four, not platform two.
+g|Passengers can get a free hot ___.|drink|A free hot drink.
+m|Where can people change tickets?|window six|the café|platform four|Go to window six.
+t|The café is closed.|F|The café on the first floor is open.
+## 4|🧑‍🚀|Talking to an astronaut|Trò chuyện với phi hành gia|A=uk3 Student;B=us4 Astronaut
+A: What's the hardest thing about living in space?
+B: Many people think it's the food, but for me it was being away from my children for six months.
+A: What did you do in your free time?
+B: I looked out of the window. We went around the Earth sixteen times a day, so I saw a sunrise every ninety minutes.
+A: Wow! How did you sleep?
+B: In a sleeping bag tied to the wall. If you don't tie it, you'll float away!
+A: What advice would you give to students who want to be astronauts?
+B: Study science, stay healthy and learn to work in a team. You can't leave the room when you're angry with someone up there.
+m|What was hardest for him?|being away from his children|the food|sleeping|Being away from my children.
+m|How long was he in space?|six months|sixteen days|ninety days|For six months.
+g|They went around the Earth ___ times a day.|sixteen|Sixteen times a day.
+m|Why was the sleeping bag tied?|so it didn't float away|to keep it warm|to keep it clean|If you don't tie it, you'll float away.
+m|Which advice did he give?|learn to work in a team|learn to cook|live alone|Learn to work in a team.
+t|He says students should study science.|T|Study science.
+## 4|📱|Too much screen time|Dùng điện thoại quá nhiều|A=uk4 Mum;B=e7 Khang
+A: Khang, we need to talk about your phone. Your teacher called me today.
+B: What did she say?
+A: She said you had fallen asleep in class twice this week.
+B: I'm sorry, Mum. I've been chatting with my friends until one in the morning.
+A: I'm not going to take your phone away, but we need some rules. What do you think is fair?
+B: I could leave it in the living room at ten.
+A: I was thinking of nine thirty, but let's try ten for a month. If your marks don't get better, we'll change it.
+B: Deal. Could you buy me an alarm clock? I use my phone to wake up.
+A: Of course.
+m|Who called Khang's mother?|his teacher|his friend|the doctor|Your teacher called me today.
+m|What happened in class?|He fell asleep.|He used his phone.|He was late.|You had fallen asleep in class twice.
+g|He will leave the phone in the living ___ at ten.|room|In the living room at ten.
+m|How long will they try the rule?|a month|a week|a year|Let's try ten for a month.
+m|What does he ask his mother to buy?|an alarm clock|a new phone|a bed|Could you buy me an alarm clock?
+t|His mother takes the phone away.|F|I'm not going to take your phone away.
+## 4|🥁|The lion dance team|Đội múa lân|A=us1 Reporter;B=uk5 Bao
+A: Bao, your team won the national lion dance competition last month. Congratulations! How did you start?
+B: When I was seven, I saw a lion dance at Tet and followed the team around the whole village. My mother was really worried!
+A: How often do you train?
+B: Five evenings a week. Before a competition, we train every day.
+A: It looks dangerous.
+B: It is. We jump between poles that are two and a half metres high. I broke my arm two years ago.
+A: Why didn't you stop?
+B: Because my team needed me. And my grandfather, who used to be a lion dancer too, told me that falling is part of the dance.
+A: What's next for the team?
+B: We've been invited to perform in Singapore in September.
+m|How old was Bao when he first saw a lion dance?|seven|two|eleven|When I was seven.
+m|How often do they usually train?|five evenings a week|every day|twice a week|Five evenings a week.
+g|He broke his ___ two years ago.|arm|I broke my arm two years ago.
+m|Who used to be a lion dancer?|his grandfather|his mother|his teacher|My grandfather, who used to be a lion dancer too.
+m|Where will they perform in September?|Singapore|Hanoi|China|Perform in Singapore in September.
+t|Bao stopped dancing after the accident.|F|My team needed me.
+## 4|🌱|How chocolate is made|Sô-cô-la được làm thế nào|A=no2 Guide
+A: Welcome to our chocolate factory in Ben Tre. Before we start, please put on a hat and wash your hands.
+A: Chocolate comes from the cacao tree. The fruit is cut by hand, because machines can damage the tree.
+A: The beans are taken out and left in wooden boxes for six days. This is when the chocolate taste begins.
+A: Then they are dried in the sun for about a week and sent here.
+A: In this room the beans are roasted. Can you smell it? After that, they are mixed with sugar and milk for up to two days.
+A: White chocolate is different. It has no cacao powder at all, only cacao butter.
+A: At the end of the tour, everyone can make a small bar to take home.
+m|What must visitors wear?|a hat|gloves|a mask|Please put on a hat.
+m|Why is the fruit cut by hand?|Machines can damage the tree.|It is faster.|It is cheaper.|Machines can damage the tree.
+g|The beans stay in wooden boxes for ___ days.|six|For six days.
+m|How are the beans dried?|in the sun|in an oven|with a machine|Dried in the sun.
+t|White chocolate has a lot of cacao powder.|F|It has no cacao powder at all.
+m|What can visitors do at the end?|make a small bar|buy a tree|eat lunch|Make a small bar to take home.

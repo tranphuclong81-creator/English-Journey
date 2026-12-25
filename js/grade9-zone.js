@@ -82,7 +82,7 @@
   /* ===== lộ trình ===== */
   function drawRoad(){
     view.textContent = '';
-    view.appendChild(head(null, 'Lớp 9', 'Mỗi tuần có vài chủ đề. Mỗi chủ đề: đọc Khái niệm, rồi làm Bài tập, máy chấm ngay.'));
+    view.appendChild(head(null, 'Lớp mất gốc', 'Mỗi tuần có vài chủ đề. Mỗi chủ đề: đọc Khái niệm, rồi làm Bài tập, máy chấm ngay.'));
     var list = el('div', 'g9-weeks');
     WN.forEach(function(n){
       var w = W[n], done = 0; w.topics.forEach(function(t){ if(lastAtt(key(n, t.id))) done++; });
@@ -274,7 +274,7 @@
     Promise.resolve(db.collection('books').get()).then(function(snap){
       var rows = []; snap.docs.forEach(function(d){ var b = d.data() || {}; if(b.zone === 'g9' || b.g9at) rows.push({ uid: d.id, name: b.alias || b.name || ('Học sinh ' + d.id.slice(2, 6)), last: b.g9at || '' }); });
       host.textContent = '';
-      if(!rows.length){ host.appendChild(el('div', 'g9-empty', 'Chưa có học sinh nào vào khu Lớp 9.')); return; }
+      if(!rows.length){ host.appendChild(el('div', 'g9-empty', 'Chưa có học sinh nào vào khu Lớp mất gốc.')); return; }
       return Promise.all(rows.map(function(r){
         return Promise.resolve(db.collection('books/' + r.uid + '/g9').get()).then(function(sn){
           r.att = []; r.dr = {};
@@ -299,7 +299,7 @@
 
   /* ===== thanh tab + điều hướng ===== */
   var tabsIelts = document.querySelector('nav.tabs');
-  var nav = el('nav', 'tabs g9-tabs'); nav.id = 'g9Tabs'; nav.setAttribute('aria-label', 'Chọn trang Lớp 9');
+  var nav = el('nav', 'tabs g9-tabs'); nav.id = 'g9Tabs'; nav.setAttribute('aria-label', 'Chọn trang Lớp mất gốc');
   var TAB = {};
   [['road', '#g9', 'Lộ trình'], ['class', '#g9/class', 'Bài của học sinh']].forEach(function(d){ var a = A(d[1], 'tab'); a.appendChild(el('span', null, d[2])); TAB[d[0]] = a; nav.appendChild(a); }); TAB['class'].hidden = true; /* chỉ Thầy thấy */
   var after = document.getElementById('gtTabs') || document.getElementById('fdTabs') || tabsIelts;
