@@ -145,3 +145,10 @@ Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/cla
 - **Bảng ghép ba nguồn** (`everyone()` trong `js/class3d-roll.js`): tin có mặt; máy có trong phòng chung nhưng chưa gửi tin; và sổ giờ học `room/{id}` (`I8_ROOMLIST`), nơi máy em tự ghi mỗi phút. Em nào có ở một nguồn là phải hiện. Ngày 25/12 bảng chỉ dùng nguồn đầu nên báo không có ai trong khi ba em đang học.
 - **Tự khám bệnh**: máy nào cũng ghi `w3` vào `room/{id}` (`I8_WHERE` ở `js/class3d-boot.js`): `s` là tình trạng nối phòng chung (`on`, `wait`, `off`, `dead`), `n` số máy nó thấy, `e` mã lỗi. Không có `w3` nghĩa là máy đó còn giữ bản cũ. Muốn biết vì sao hai người không thấy nhau thì đọc sổ này trước.
 - Khi thử phải thử cả lúc đứng ở cổng chọn khu (`on9.py cong`), đừng để `seed.js` bỏ qua cổng.
+
+## Nhà hàng: 27 món và danh sách kéo (25/12/2026, chiều)
+
+- **Thêm món**: `lab/cafe/mon.py` (tên, giá, câu kể, nguyên liệu, khách nào thích) → `gen_that.py thu`, `gen_that.py dong`, `build_that.py`. Hình món nằm ở khối `NEWF`, cách nấu ở `R2` trong `js/class3d-that.js`. Bảng thực đơn treo tường: `BOARD` trong `js/cafe-data.js`.
+- **Chọn đồ** bằng `shelf()`: danh sách kéo lên kéo xuống, chia nhóm. Dùng cho tủ lạnh, tủ, kệ, đồ dùng, quầy nước.
+- **Điện thoại**: `eye()` đặt máy quay bao quát khi đứng trong bếp và quầy nước; `quick()` là hàng nút đi thẳng tới chỗ có việc.
+- **Gộp tệp** để không quá 512 tệp: `hom-nay` nằm trong `js/theo-doi.js`; `thong-ke-trang` nằm trong `js/lich-su.js`; `arc-app2` nằm trong `js/arc-app.js`; `arc-draw`, `arc-app4` nằm trong `js/arc-app3.js`. Web đang có 510 tệp, 251 MB (giới hạn 512 tệp, 256 MB).
