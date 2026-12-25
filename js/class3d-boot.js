@@ -34,27 +34,81 @@
     week: function(){ var s = 0, dm = window.I8_FOCUS ? I8_FOCUS.days() : {}, d = new Date(monday(new Date()) + 'T12:00:00'); for(var i = 0; i < 7; i++){ s += +dm[d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())] || 0; d.setDate(d.getDate() + 1); } return s; }
   };
   /* ---- đường dây tới phòng chung của lớp ----
-     Phòng chung của nền tảng có thể trả lời chậm cả phút. Mọi nơi trong web dùng LINE thay cho phòng thật: nói gì trước khi nối thì LINE giữ lại, nối được là gửi ngay, nên không máy nào bị bỏ rơi.
-     Luật của phòng thật: presence(patch) trộn từng trường, trường nào null thì xoá, cả gói tối đa 4 KiB, presence(null) bị từ chối. state(): 'wait' đang nối, 'on', 'off' rớt mạng, 'dead' máy này không vào được phòng chung */
+     Mọi nơi trong web dùng LINE thay cho phòng thật: nói gì trước khi nối thì LINE giữ lại, nối được là gửi ngay.
+     Luật của phòng thật: presence(patch) trộn từng trường, trường nào null thì xoá, cả gói tối đa 4 KiB, presence(null) bị từ chối, use('room') có thể trả lời chậm cả phút.
+     25/12/2026: nền tảng KHÔNG cấp phòng chung cho một số học sinh (use('room') trả về null) dù các em vẫn đọc ghi sổ dữ liệu được. Nên LINE có đường thứ hai qua sổ 'here/{id}':
+       máy nào không có phòng chung (nr:1) thì ghi vào sổ; máy khác thấy có người như vậy thì cũng ghi, hết thì thôi. Mỗi lần ghi kèm các bước chân từ lần trước (tr), máy xem phát lại nên vẫn đi mượt, chậm khoảng một giây rưỡi.
+     state(): 'wait' đang nối, 'on' (nối bằng đường nào cũng được), 'off' rớt mạng, 'dead' không đường nào vào được */
   var LINE = window.I8_LINE = (function(){
     if(!window.claude || !claude.use) return null;
-    var real = null, dead = false, hot = false, mine = {}, F = [], C = [], none = function(){}, why = '', cnt = 0; /* why, cnt: mã lỗi gần nhất và số máy đang thấy, để máy Thầy biết vì sao một em không hiện */
-    function bad(e){ if(e) why = String(e.code || e.message || e).slice(0, 40); if(e && /^(revoked|not_granted|capability_|transform_)/.test(String(e.code || ''))){ dead = true; tell(false); } }
-    function tell(v){ hot = v; C.slice().forEach(function(f){ try{ f(v); }catch(e){ console.error(e); } }); }
-    function send(q){ var t; return Promise.race([Promise.resolve(real.presence(q)), new Promise(function(ok){ t = setTimeout(ok, 4000); })]).then(function(){ clearTimeout(t); }, function(e){ clearTimeout(t); bad(e); throw e; }); }
-    function hook(f){ real.onPeers(function(r){ try{ f(r); }catch(e){ console.error(e); } }, bad); }
+    var real = null, dead = false, hot = false, coldAt = Date.now(), mine = {}, full = {}, F = [], C = [], none = function(){}, why = '', cnt = 0, was = null, realP = [], myReal = '';
+    var col = null, uid = '', tab = Math.random().toString(36).slice(2, 8), P2 = {}, got2 = false, TR = [], busy2 = false, wrote = false, lastW = 0, lastJ = '', lastP = '', gap = 1000, hold = 0, fT = 0;
+    function err(e){ if(e) why = String(e.code || e.message || e).slice(0, 40); if(e && /^(revoked|not_granted|capability_|transform_)/.test(String(e.code || ''))){ dead = true; hot = false; coldAt = 0; tell(); } }
+    function bad(){ return dead || !hot && Date.now() - coldAt > 5000; }
+    function linked(){ return hot && !dead || bad() && got2; }
+    function tell(){ var v = linked(); if(v === was) return; was = v; C.slice().forEach(function(f){ try{ f(v); }catch(e){ console.error(e); } }); }
+    function conn(v){ if(hot && !v) coldAt = Date.now(); hot = v; tell(); fire(); }
+    function send(q){ var t; return Promise.race([Promise.resolve(real.presence(q)), new Promise(function(ok){ t = setTimeout(ok, 4000); })]).then(function(){ clearTimeout(t); }, function(e){ clearTimeout(t); err(e); throw e; }); }
+    function pid(){ return myReal || 'db:' + uid + ':' + tab; }
+    function fresh(r){ return r.x.v === 1 && r.s && Date.now() - r.t < (r.s.aw ? 150000 : 70000); }
+    /* mọi người đang có mặt, gộp hai đường; ai có ở phòng chung thì lấy tin phòng chung vì nhanh hơn */
+    function people(){
+      var cut = bad(), out = [], ids = {}, me = false, k, r;
+      realP.forEach(function(p){ if(p.sameTab) me = true; if(!p.sameTab && cut) return; ids[p.peer] = out.push(p); });
+      if(!me && uid) out.push({ peer: pid(), by: uid, isMe: true, sameTab: true, kind: 'viewer', presence: full, updatedAt: Date.now() });
+      for(k in P2){ r = P2[k]; if(!fresh(r) || !r.o || r.o.peer === pid()) continue; var i = ids[r.o.peer]; if(i){ if((out[i - 1].presence || {}).v !== 1) out[i - 1] = r.o; } else out.push(r.o); }
+      cnt = out.length; return out;
+    }
+    function deliver(){ fT = 0; var L = people(); F.slice().forEach(function(f){ try{ f({ peers: L, joined: [], left: [], updated: [] }); }catch(e){ console.error(e); } }); }
+    function fire(){ if(!fT) fT = setTimeout(deliver, 12); }
     Promise.resolve(claude.use('room')).then(function(r){
-      if(!r){ why = 'khong-co-phong'; dead = true; tell(false); return; } real = r; hook(function(c){ cnt = (c && c.peers || []).length; }); F.forEach(hook); if(Object.keys(mine).length) send(mine).catch(none);
-      if(r.onConnection) r.onConnection(tell, bad); else tell(true);
-    }, function(e){ why = String(e && (e.code || e.message) || 'loi').slice(0, 40); dead = true; tell(false); });
+      if(!r){ why = 'khong-co-phong'; dead = true; tell(); return; } real = r;
+      real.onPeers(function(c){ realP = c && c.peers || []; if(!myReal) realP.forEach(function(p){ if(p.sameTab) myReal = p.peer; }); clearTimeout(fT); deliver(); }, err);
+      if(Object.keys(full).length) send(full).then(function(){ mine = full; }, none);
+      if(r.onConnection) r.onConnection(conn, err); else conn(true);
+    }, function(e){ why = String(e && (e.code || e.message) || 'loi').slice(0, 40); dead = true; tell(); });
+
+    /* ---- đường thứ hai ---- */
+    function mk(r){ var s = r.s, q = r.at; r.o = { peer: String(r.x.pid || 'db:' + r.id), by: r.id, isMe: r.id === uid, sameTab: false, kind: 'viewer', updatedAt: Date.now(), presence: q ? Object.assign({}, s, { c: q[0], p: [q[1], q[2], q[3]], w: q[4] }, q[5] ? { y: q[5] } : s.y ? { y: 0 } : null) : s }; }
+    function hear(snap){
+      var now = Date.now(), ch = false; got2 = true; if(!uid) return;
+      snap.docs.forEach(function(d){
+        var x = d.data() || {}, r = P2[d.id], v = x.t + '|' + x.tab, old = r && r.s; if(d.id === uid && x.tab === tab) return;
+        if(!r) r = P2[d.id] = { id: d.id, t: Math.min(now, +x.t || 0), Q: [], D: 1100 }; else if(r.v === v) return; else r.t = now;
+        r.v = v; r.x = x; r.s = x.s && typeof x.s === 'object' ? x.s : null; ch = true; if(!r.s){ r.o = null; return; }
+        var L = Array.isArray(x.tr) ? x.tr.filter(function(q){ return Array.isArray(q) && isFinite(q[0]); }).slice(-60) : [];
+        if(!old || old.r !== r.s.r || old.z !== r.s.z || r.pid !== x.pid || !L.length){ r.Q = []; r.at = null; if(old && old.r !== r.s.r || r.pid !== x.pid) r.off = undefined; }
+        else { var e = L[L.length - 1][0], f = now - e; if(r.off === undefined || f < r.off || f - r.off > 6000) r.off = f; r.D = Math.min(3500, Math.max(r.D * .97, now - r.off - L[0][0] + 90)); r.Q = r.Q.concat(L).slice(-90); if(!r.at) r.at = r.Q[0]; }
+        r.pid = x.pid; mk(r);
+      });
+      tell(); if(ch) fire();
+    }
+    setInterval(function(){ var k, r, n, ch = false, now = Date.now(); for(k in P2){ r = P2[k]; n = null; while(r.Q.length && r.Q[0][0] + r.off + r.D <= now) n = r.Q.shift(); if(n){ r.at = n; mk(r); ch = true; } if(r.live !== (r.live = fresh(r))) ch = true; } if(ch) fire(); }, 90);
+    function put2(x){ wrote = x.v === 1; lastW = Date.now(); busy2 = true; return Promise.resolve(col.doc(uid).set(x)).then(function(){ busy2 = false; gap = Math.max(1000, gap * .9); }, function(e){ var c = String(e && e.code || 'loi'); busy2 = false; gap = Math.min(8000, gap * 2); if(/exhausted|quota/.test(c)) hold = Date.now() + 20000; why = 'so:' + c.slice(0, 30); lastJ = lastP = ''; }); }
+    /* chỉ ghi dày khi có người cần xem đang ở cùng phòng; càng đông càng thưa, để không giành hạn mức ghi của việc nộp bài và lưu điểm */
+    function pace(b){ var n = 0, k, r; for(k in P2){ r = P2[k]; if(k !== uid && fresh(r) && !r.s.aw && r.s.r === full.r && (r.s.z | 0) === (full.z | 0) && (b || r.x.nr === 1)) n++; } if(!n && b) people().forEach(function(p){ var s = p.presence; if(!p.isMe && s && s.v === 1 && s.r === full.r) n++; }); return n ? Math.max(gap, n * 170) : Math.max(gap, 4000); }
+    function helps(){ for(var k in P2) if(k !== uid && P2[k].x.nr === 1 && fresh(P2[k])) return true; return false; }
+    setInterval(function(){
+      tell(); if(!col || !uid || busy2 || full.v === undefined || Date.now() < hold) return; var b = bad(), now = Date.now(), el = now - lastW, o = P2[uid];
+      if(!b && !helps() || full.v !== 1){ if(wrote) put2({ v: 0, pid: pid(), tab: tab, t: now }); lastJ = ''; TR = []; return; }
+      var s = JSON.parse(JSON.stringify(full)), p = JSON.stringify([s.p, s.y]), j; delete s.c; j = JSON.stringify(Object.assign({}, s, { p: 0, w: 0, y: 0 }));
+      /* cùng tài khoản đang mở ở máy khác và máy kia vừa ghi: máy đứng yên thì nhường */
+      if(j === lastJ && p === lastP && (el < 25000 || o && now - o.t < 30000)) return; if(el < (j !== lastJ ? Math.max(600, gap * .6) : pace(b))) return;
+      lastJ = j; lastP = p; put2({ v: 1, pid: pid(), tab: tab, nr: b && !document.hidden ? 1 : 0, t: now, s: s, tr: TR.splice(0) });
+    }, 200);
+    if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
+      if(!a || !a.db || !a.myId) return; uid = String(a.myId); try{ col = a.db.collection('here'); col.onSnapshot(hear, function(e){ why = 'so:' + String(e && e.code || 'loi').slice(0, 30); got2 = false; col = null; tell(); }); }catch(e){ col = null; }
+    }, none);
     return {
-      diag: function(){ return { s: this.state(), n: cnt, e: why }; },
+      diag: function(){ return { s: dead ? 'dead' : !real ? 'wait' : hot ? 'on' : 'off', m: got2 ? 1 : 0, n: cnt, e: why }; },
       presence: function(q){
-        if(!q){ q = { v: 0 }; } var k, m = {}; for(k in mine) m[k] = mine[k]; for(k in q) if(q[k] === null) delete m[k]; else if(q[k] !== undefined) m[k] = q[k]; else delete q[k];
-        if(dead) return Promise.resolve(); if(!real){ mine = m; return Promise.resolve(); } return send(q).then(function(){ mine = m; });
+        if(!q) q = { v: 0 }; var k, m = {}; for(k in full) m[k] = full[k]; for(k in q) if(q[k] === null) delete m[k]; else if(q[k] !== undefined) m[k] = q[k]; else delete q[k]; full = m;
+        if(m.v === 1){ if(Array.isArray(m.p) && col && (wrote || bad())){ TR.push([m.c || Math.round(performance.now()), m.p[0], m.p[1], m.p[2], m.w | 0, m.y || 0]); if(TR.length > 60) TR.shift(); } }
+        else if(wrote && col && uid) put2({ v: 0, pid: pid(), tab: tab, t: Date.now() });
+        if(dead || !real) return Promise.resolve(); return send(q).then(function(){ mine = m; });
       },
-      onPeers: function(f){ F.push(f); if(real) hook(f); }, onConnection: function(f){ C.push(f); setTimeout(function(){ f(hot); }, 0); },
-      connected: function(){ return !!real && hot; }, state: function(){ return dead ? 'dead' : !real ? 'wait' : hot ? 'on' : 'off'; }, peers: function(){ return real && real.peers ? real.peers() : []; }
+      onPeers: function(f){ F.push(f); setTimeout(function(){ try{ f({ peers: people(), joined: [], left: [], updated: [] }); }catch(e){ console.error(e); } }, 0); }, onConnection: function(f){ C.push(f); setTimeout(function(){ f(linked()); }, 0); },
+      connected: linked, state: function(){ return linked() ? 'on' : dead ? 'dead' : !real ? 'wait' : 'off'; }, peers: people
     };
   })();
   var inst = null, busy = false, O = null, own = false;
@@ -170,7 +224,7 @@
   /* em đang ở đâu, và máy em có nối được phòng chung không: js/room-desks.js ghi kèm giờ học. Nhờ vậy máy nào không vào được phòng chung thì Thầy vẫn thấy */
   window.I8_WHERE = function(){
     var s = null, l = LINE && LINE.diag ? LINE.diag() : { s: 'dead', n: 0, e: 'khong-co-claude' }; try{ s = inst && inst.here && inst.here() || rest(); }catch(e){} s = s || {};
-    return { v: 2, r: s.r | 0, z: s.z ? 1 : 0, g: s.g ? 1 : 0, d: String(s.d || ''), k: String(s.k || ''), aw: document.hidden ? 1 : 0, s: l.s, n: l.n, e: l.e, t: Date.now() };
+    return { v: 3, r: s.r | 0, z: s.z ? 1 : 0, g: s.g ? 1 : 0, d: String(s.d || ''), k: String(s.k || ''), aw: document.hidden ? 1 : 0, s: l.s, m: l.m, n: l.n, e: l.e, t: Date.now() };
   };
   function beat(force){
     if(!RM || in3d() || off) return; var s = rest(), j = JSON.stringify(s); if(!s || j === restS && force !== true) return; restS = j;

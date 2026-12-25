@@ -21,3 +21,4 @@ hash_=lambda k: sum(ord(c)*(i*7+3) for i,c in enumerate(k))
 def done(*a):
     for p in a: p.close()
     R.kill()
+later=lambda P: P.js("for(const e of document.querySelectorAll('.nm-modal')){const b=[...e.querySelectorAll('button')].find(b=>/Later/.test(b.textContent));b?b.click():e.remove()}document.activeElement&&document.activeElement.blur();return 1")
