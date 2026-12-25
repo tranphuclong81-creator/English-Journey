@@ -918,7 +918,8 @@
   }
   function mapAct(snap, s){ var d = snap.docs.filter(function(x){ return x.id === 'total'; })[0], k = snap.docs.filter(function(x){ return x.id === 'kho'; })[0]; s.act = d ? (d.data() || null) : null; s.kho = k && (k.data() || {}).p || {}; }
   function mapSub(snap, s){ s.spsub = snap.docs.map(function(d){ var x = d.data() || {}; return { week: +x.week || 1, at: String(x.at || ''), sec: +x.sec || 0 }; }); }
-  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['plog', 100, mapPL], ['vlog', 10, mapVL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 6, mapAct]];
+  function mapEx(snap, s){ s.exams = snap.docs.map(function(d){ var x = d.data() || {}; return { week: +x.wk || +x.week || 1, sk: String(x.sk || 'r'), score: +x.score || 0, total: +x.total || 0, band: +x.band || 0, at: String(x.at || '') }; }); }
+  var PULLS = [['words', 500, mapW, 'loadedW'], ['attempts', 100, mapA, 'loadedA'], ['essays', 60, mapE, 'loadedE'], ['returns', 60, mapR], ['trans', 60, mapT], ['vocabex', 60, mapV], ['grammar', 100, mapG], ['wlog', 40, mapWL], ['plog', 100, mapPL], ['vlog', 10, mapVL], ['spfb', 30, mapS], ['spsub', 30, mapSub], ['act', 6, mapAct], ['exams', 20, mapEx]];
   var lastPull = 0, pullFail = 0;
   /* đọc hết một bộ sưu tập theo từng đợt 1000 (sổ từ > 1000 từ vẫn đủ) */
   function allDocs(ref){
@@ -984,6 +985,7 @@
         s.joined = String(bx.joined || '');
         s.name = typeof bx.name === 'string' ? bx.name.slice(0, 40) : '';
         s.alias = typeof bx.alias === 'string' ? bx.alias.slice(0, 40) : '';
+        s.zone = typeof bx.zone === 'string' ? bx.zone.slice(0, 12) : '';
         s.days = Array.isArray(bx.days) ? bx.days : [];
         s.ach = (bx.ach && typeof bx.ach === 'object') ? Object.keys(bx.ach).length : 0;
       });

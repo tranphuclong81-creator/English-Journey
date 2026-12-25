@@ -37,6 +37,8 @@
     if(k === 'vocab') return S.hasV ? { d: S.vSub ? 1 : 0, n: 1 } : null;
     var n = S.tk.filter(hit).length; if(n) return { d: S.done.filter(hit).length, n: n };
     var any = W.D[k === 'writing' ? 'essays' : k === 'speaking' ? 'spsub' : 'attempts'].concat(k === 'speaking' ? W.D.spfb : []).some(function(x){ return (+x.week || 1) === w && (k === 'writing' || k === 'speaking' || (k === 'listening') === /listen|dict/i.test(x.section || '')); });
+    /* tuần 5 trở đi bài Reading là đề thi thử 60 phút: thi xong (có điểm) là xong phần đó */
+    if(!any && (k === 'reading' || k === 'listening')) any = (W.D.exams || []).some(function(x){ return (+x.week || 1) === w && (x.sk === 'l') === (k === 'listening') && +x.score > 0; });
     return { d: any ? 1 : 0, n: 1 };
   }
   function due(){ var t = new Date(), k = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); return (window.I8_WORDS || []).filter(function(d){ return d.stage < 5 && d.due && d.due <= k; }).length; }

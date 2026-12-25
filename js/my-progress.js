@@ -3,7 +3,7 @@
 (function(){
   var host = document.getElementById('myScores'); if(!host) return;
   var START = new Date(2026, 10, 16), READY = 4;
-  var D = { attempts: [], essays: [], vocabex: [], spfb: [], spsub: [], returns: [] }, wk = 0;
+  var D = { attempts: [], essays: [], vocabex: [], spfb: [], spsub: [], returns: [], exams: [] }, wk = 0;
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
   function p2(n){ return String(n).padStart(2, '0'); }
   function dk(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
@@ -202,7 +202,7 @@
     var base = 'books/' + a.myId + '/';
     Object.keys(D).forEach(function(name){
       var q = a.db.collection(base + name); if(name !== 'spsub') q = q.orderBy('at', 'desc').limit(200);
-      q.onSnapshot(function(snap){ if(name === 'attempts' && !loaded){ loaded = true; setTimeout(maybeModal, 1500); } D[name] = snap.docs.map(function(d){ var x = Object.assign({}, d.data() || {}); x._id = d.id; if(name === 'spsub' || name === 'spfb'){ var m = /^w(\d+)$/.exec(d.id); if(!x.week && m) x.week = +m[1]; } return x; }); render(); }, function(){});
+      q.onSnapshot(function(snap){ if(name === 'attempts' && !loaded){ loaded = true; setTimeout(maybeModal, 1500); } D[name] = snap.docs.map(function(d){ var x = Object.assign({}, d.data() || {}); x._id = d.id; if(name === 'spsub' || name === 'spfb'){ var m = /^w(\d+)$/.exec(d.id); if(!x.week && m) x.week = +m[1]; } if(name === 'exams' && !x.week) x.week = +x.wk || 1; return x; }); render(); }, function(){});
     });
   });
 })();

@@ -152,9 +152,9 @@
       : [week, voc, id === 'g9' ? { k: 'nine', n: 'Góc Lớp 9', rm: 13, c: '#2fae7c', s: 'Luyện thi vào 10' } : { k: 'prac', n: 'Luyện thêm', rm: 8, c: '#f08a2c', s: '100 bài và Arcade' }, { k: 'lib', n: 'Thư viện', rm: 9, c: '#b9834a', s: 'Sách, video, PDF' }];
     var out = { id: id, places: [
       { k: 'school', n: 'Trường học', d: 'Vào đây để học', rm: 16, c: '#2f9f88', t1: { n: gt ? 'Tầng 1: Học nói' : 'Tầng 1: Học', l: t1 }, t2: { n: gt ? 'Tầng 2: Chơi mà nói' : 'Tầng 2: Chơi mà học', l: [film, { k: 'food', n: 'Phòng Food', rm: gt ? 15 : 1, c: '#e6a012', s: 'Nấu ăn, học từ' }, pk, cls] } },
-      { k: 'sea', n: 'Hải đăng', d: 'Nói với Thầy', rm: 11, c: '#f0705a', l: [{ k: 'letter', n: owner ? 'Thư của học sinh' : 'Viết thư cho Thầy' }, owner ? { k: 'his', n: 'Lịch sử học sinh', f: function(){ W.page('speakcheck'); } } : { k: 'fix', n: 'Lời Thầy nhắn' }] },
+      { k: 'sea', n: 'Hải đăng', d: 'Nói với Thầy', rm: 11, c: '#f0705a', l: [{ k: 'letter', n: owner ? 'Thư của học sinh' : 'Viết thư cho Thầy' }, owner ? { k: 'his', n: 'Lịch sử học sinh', f: function(){ if(window.I8_TKT) I8_TKT.open('his'); else W.page('speakcheck'); } } : { k: 'fix', n: 'Lời Thầy nhắn' }] },
       { k: 'shop', n: 'Cửa hàng', d: 'Mua và thay đồ', rm: 2, c: '#3f9fdc', l: [{ k: 'skin', n: 'Mua skin và đồ' }, { k: 'pet', n: 'Thú cưng' }, { k: 'home', n: 'Tủ đồ của em' }] },
-      { k: 'home', n: owner ? 'Phòng của Thầy' : 'Phòng của em', d: owner ? 'Bài và điểm của lớp' : 'Xem mình tới đâu', rm: owner ? -1 : 10, f: owner ? function(){ W.page('class'); } : null, c: '#ef7d8f', l: owner ? [{ k: 'score', n: 'Lớp của Thầy' }] : [{ k: 'score', n: 'Điểm và tiến độ' }, { k: 'badge', n: 'Huy hiệu, chuỗi ngày' }, { k: 'fame', n: 'Bảng vinh danh' }] }] };
+      { k: 'home', n: owner ? 'Phòng của Thầy' : 'Phòng của em', d: owner ? 'Bài và điểm của lớp' : 'Xem mình tới đâu', rm: owner ? -1 : 10, f: owner ? function(){ W.page('class'); } : null, c: '#ef7d8f', l: owner ? [{ k: 'score', n: 'Lớp của Thầy' }, { k: 'fame', n: 'Thống kê lớp', f: function(){ I8_TKT.open('tk'); } }] : [{ k: 'score', n: 'Điểm và tiến độ' }, { k: 'badge', n: 'Huy hiệu, chuỗi ngày' }, { k: 'fame', n: 'Bảng vinh danh' }] }] };
     out.places.forEach(function(p){ p.ic = IC[p.k]; (p.l || p.t1.l.concat(p.t2.l)).forEach(function(q){ q.ic = IC[q.k]; if(q.rm == null && !q.f){ q.rm = p.rm; q.f = p.f; } }); }); return out;
   }
   /* ================= Hôm nay em học: ba việc, xong việc nào đánh dấu việc đó =================
@@ -177,6 +177,7 @@
     /* khu đang học: mã, tên, góc luyện riêng; đổi khu thì mở lại cổng */
     track: function(){ return GATE ? GATE.id() : 'ielts'; }, trackName: function(){ return GATE ? GATE.name() : 'IELTS'; }, corner: function(){ var t = trk(); return t ? t.room : 8; }, T: trk, kho: TRK.kho,
     gate: GATE ? function(){ GATE.open({ again: 1 }); } : null, gated: function(){ return !!(GATE && GATE.isOpen()); }, landed: function(){ var L = land || []; land = null; L.forEach(function(f){ f(); }); },
+    wkBox: function(n){ return WK[n] || null; },
     docs: docs, me: me, hm: hm, task: function(t){ if(t.kind === 'trk'){ var q = trk(); if(q) q.open(t.w, t.key); return; } I8_WEEKMSG.go(t); },
     cur: function(){ var t = trk(); return t ? t.max() : window.CLS_CUR_WEEK || 1; }, skills: function(n){ var t = trk(); return t ? t.skills(n) : skills(n); }, open: function(n, d){ var t = trk(); if(t) t.open(n, d); else openSkill(n, d); }, books: books, book: book, write: write, prac: prac,
     name: 'Lớp của thầy Long', at: 5, on: [], lite: lite, setLite: setLite, owner: function(){ return owner; },

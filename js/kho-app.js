@@ -299,6 +299,7 @@ function finish(first, reveal){
     const B = $c('div', 'kh-bt'); const bad = S.st.filter(z => z === 1).length;
     if(bad && !reveal){ B.appendChild(btn('kh-go', 'Try ' + (bad > 1 ? 'them' : 'it') + ' again', fix)); B.appendChild(btn('kh-2', 'Show answers', () => { S.n++; e.i.forEach((i, k) => paint(k, S.st[k] === 2, true)); if(isL(e) && track(e) && e.y !== 'dict') script(); lsSet(DK(id), null); reveal = true; draw(); })); }
     else { const n = nextAfter(id), again = btn(ok ? 'kh-2' : 'kh-go', 'Do it again', () => { lsSet(DK(id), null); play(id); }), g = n && btn(ok ? 'kh-go' : 'kh-2', 'Next: ' + (n.v ? n.nm : n.id), () => open(n.id)); B.append(...(ok ? [g, again] : [again, g]).filter(Boolean)); }
+    const tm = window.I8_TIM && I8_TIM(id); if(tm) B.appendChild(tm);
     foot.appendChild(B); }
   draw(); if(ok && first){ try{ window.I8_SND && I8_SND.sfx && I8_SND.sfx('coin'); }catch(x){} } emit('i8:kho', { id: id, ok: ok, n: count() });
   const bf = S.row.find((z, k) => S.st[k] === 1); if(bf && !reveal) setTimeout(() => { side('q'); bf.r.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60);

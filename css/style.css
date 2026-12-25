@@ -2001,7 +2001,7 @@ mark.g-hl{background:rgba(245,176,65,.32);color:inherit;border-radius:3px;paddin
 .cls-tog{font:inherit; font-size:14px; font-weight:800; border:1px solid var(--line); border-radius:99px; padding:7px 14px; background:var(--surface-2); color:var(--primary-ink); cursor:pointer; white-space:nowrap}
 .cls-tog:hover{border-color:var(--primary)}
 .cls-panel:not(.shut) .cls-tog{background:var(--primary); color:var(--on-primary); border-color:var(--primary)}
-.cls-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cls-tiles{grid-template-columns:repeat(auto-fit,minmax(176px,1fr))}
 @media (max-width:560px){
   .cls-tile{padding:10px 10px}
   .cls-tile .l{font-size:12.5px}
