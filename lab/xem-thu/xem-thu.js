@@ -18,7 +18,7 @@
   var GO = [
     ['Thống kê lớp (số liệu mẫu)', function(){ if(vai('thay', '#speakcheck') && window.I8_TKT) I8_TKT.open('tk'); }],
     ['Bài nghe mới', function(){ kho('L'); }], ['Trò chơi vô tận', function(){ kho('G'); }],
-    ['Rung Chuông Vàng', function(){ to('ielts', 17); }], ['Nhà hàng', function(){ to('gt', 14); }], ['Đảo có bốn tòa nhà', function(){ to('ielts', 5); }], ['Trong Trường học', function(){ to('ielts', 16); }],
+    ['Rung Chuông Vàng', function(){ to('ielts', 17); }], ['Nhà hàng kiểu mới', function(){ to('', 14); }], ['Đảo có bốn tòa nhà', function(){ to('ielts', 5); }], ['Trong Trường học', function(){ to('ielts', 16); }],
     ['Lịch sử học sinh', function(){ if(vai('thay', '#speakcheck') && window.I8_TKT) I8_TKT.open('his'); }], ['Màn chọn khu học', function(){ if(window.I8_GATE && !I8_GATE.isOpen()) I8_GATE.open({ again: true }); }]];
   function ui(){
     var s = el('style'); s.textContent = '#xemthu{position:fixed;left:0;top:44%;z-index:2147483600;font:600 16px/1.35 "Baloo 2",system-ui,sans-serif;color:#2b2440;visibility:visible!important}#xemthu *{box-sizing:border-box;visibility:visible!important}#xemthu>button{writing-mode:vertical-rl;transform:rotate(180deg);border:0;border-radius:12px 0 0 12px;background:#2b2440;color:#ffd34a;font:800 14px/1 "Baloo 2",system-ui,sans-serif;padding:12px 7px;cursor:pointer}'
