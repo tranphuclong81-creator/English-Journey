@@ -14,7 +14,7 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 | 11 | Hải đăng (gửi thư, tâm sự cho thầy) | `js/class3d-beacon.js`, `js/letters.js` |
 | 12 | Phố nói chuyện (khu Communication) | `js/class3d-street.js`, `js/talk-data.js` |
 | 13 | Góc Lớp 9 | `js/class3d-nine.js` |
-| 14 | Nhà hàng (chỉ ở thế giới Communication) | `js/class3d-cafe.js` (phục vụ), `js/class3d-cook.js` (đầu bếp), `js/class3d-guest.js` (khách), `js/cafe-data.js`, `js/*-talk.js` |
+| 14 | Nhà hàng (mọi khu, vào bằng cửa Đóng vai đời thật ở sảnh trường) | `js/class3d-cafe.js` (phục vụ), `js/class3d-cook.js` (đầu bếp), `js/class3d-guest.js` (khách), `js/class3d-that.js` (ca thật, nhiều vai, chơi chung), `js/cafe-data.js`, `js/*-talk.js` |
 | 15 | Phòng Food mức A2 (chỉ ở thế giới Communication) | `js/class3d-food-a2.js` |
 | 18 | Phòng khám (chỉ ở thế giới Communication) | `js/class3d-clinic.js`, `js/clinic-talk.js`, `audio/clinic/` |
 
@@ -102,3 +102,14 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - **Đấm Thầy**: trúng Thầy cú nào là dính đòn cú đó. Máy của người đấm bốc một trong sáu đòn rồi báo bằng tin `{k:'hon',c:số đòn}`: 0 văng 3 thước, 1 xỉu liền, 2 sét đánh, 3 sách IELTS rơi, 4 thành gà 10 giây, 5 bong bóng. Văng và xỉu ra nhiều hơn, không ra hai lần liền cùng một đòn. Xong đòn thì Thầy nói "Sao con dám hỗn với Thầy!". Thầy không bao giờ gục, không bị xoay hay văng. `me.lk` là 1 trong lúc bị phạt: không đi, máy quay nhìn từ bên hông.
 - Dựng lại lõi thì `go.sh` đã gọi `lab/chuong/khu_patch.py`, `lab/dam/patch.py`, `lab/chuong/build.py` ở cuối.
 - **Khung nói** (`js/speak.js`): ô nói chỉ đúng phím micro của từng máy. Trên Mac, lần đầu nhấn F5 máy hỏi bật Dictation và lấy mất con trỏ; khung nói báo bấm Enable rồi nhấn lại. Nút micro chỉ xanh khi chữ thật sự đang vào.
+
+## Khu Đóng vai đời thật và nhà hàng bản 2 (25/12/2026)
+
+- **Khu**: danh sách nơi nằm trong `vai.l` ở `js/world-boot.js` (Nhà hàng 14, Phòng khám 18, Phòng Food, Siêu thị sắp mở). Dựng xong nơi mới thì bỏ `soon`, thêm `rm`. Thẻ có hình vẽ ở `PICV` trong `js/class3d-school.js`.
+- **Ca thật** `js/class3d-that.js`, sửa thẳng tệp này. Ba vai: phục vụ, đầu bếp, quầy nước. Vai trống thì máy đóng: Thầy Dài đứng bếp, Mia chạy bàn (`mWait`) và pha nước. Bốn mức ở bảng `LV`.
+- **Chơi chung** không cần máy chủ: mỗi máy gửi cả bảng khách qua `K.mesh` (thẻ `h`, `k:'nh'`, dưới 1 KB). Mỗi khách một dòng, đổi gì thì tăng số `r` của dòng đó, máy khác thấy số lớn hơn thì chép (`merge`, `dec`, `look`). Người vào sớm nhất còn ở lại lo đồng hồ (`T.boss`). Bạn rời đi giữa chừng thì `crew()` trả việc dở cho người khác hoặc cho máy. Tối đa 2 phục vụ, 1 bếp, 1 quầy nước.
+- **Lời và tiếng**: `lab/cafe/that.py` → `gen_that.py thu`, `gen_that.py dong` → `build_that.py` → `js/shift-talk.js` và `audio/cafe/that1..3.mp3`. Ba tệp này gom gần 1.000 câu; web cắt đúng câu cần đọc theo khung mp3 (120 byte một khung 24 ms, `clip` trong `lab/cafe/cafe.js`). Đừng giải mã cả gói: 10 phút tiếng tốn 100 MB bộ nhớ, điện thoại im luôn.
+- **Câu mẫu trên màn hình phải trùng từng chữ với tiếng đã thu** (`sayT` ghép từ `D.SAY`).
+- **Bếp trưởng máy tên Thầy Dài** (Thầy Long đặt). Cách xưng hô thầy và em ở `lab/cafe/xung.py`, chỉ đổi phần nghĩa tiếng Việt.
+- **Nghe tự động** (`AU` trong `js/speak.js`): dùng `SpeechRecognition` của trình duyệt, cần khai báo quyền `speech` và `window.I8_SPEECH=1`. Hiện chỉ bật ở bản xem thử. Trong app Claude không có quyền này. Muốn bật ở web lớp phải thử trước với một học sinh được mời từ ngoài.
+- **Giới hạn của trang**: 512 tệp và 256 MB. Nhớ đếm trước khi thêm tệp tiếng mới.
