@@ -4,9 +4,9 @@ import subprocess,urllib.request,os
 RP=int(os.environ.get('RP','8771'))
 R=subprocess.Popen(['python3',T+'phong_relay.py',str(RP)]); time.sleep(.5)
 PJ=open(T+'phong.js').read(); P0=Page.go
-def mk(port,me,name,kind='laptop',by=None,own=0,wait_=0,none=0,lag=40,jit=60,track='ielts',slow=0,q='',h=''):
-    o=json.dumps(dict(port=RP,me=me,by=by or 'u-'+me+'-0123456789abcdef0123456789',name=name,own=own,wait=wait_,none=none,lag=lag,jit=jit,track=track),ensure_ascii=False)
-    def go(P,u): P.cmd('Page.addScriptToEvaluateOnNewDocument',source='window.PHONG=%s;\n%s'%(o,PJ)); return P0(P,u)
+def mk(port,me,name,kind='laptop',by=None,own=0,wait_=0,none=0,lag=40,jit=60,track='ielts',slow=0,q='',h='',pre='',db=0):
+    o=json.dumps(dict(port=RP,me=me,by=by or 'u-'+me+'-0123456789abcdef0123456789',name=name,own=own,wait=wait_,none=none,lag=lag,jit=jit,track=track,gat=1,db=db),ensure_ascii=False)
+    def go(P,u): P.cmd('Page.addScriptToEvaluateOnNewDocument',source='%s\nwindow.PHONG=%s;\n%s'%(pre,o,PJ)); return P0(P,u)
     Page.go=go
     try: return start(kind,port,q=q,h=h,slow=slow)
     finally: Page.go=P0

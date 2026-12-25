@@ -182,7 +182,7 @@
     lastPush = Date.now(); AU.dirty = false;
     var doc = { name: (myName || (isOwner ? 'Thầy Long' : '')).slice(0, 40), alias: myAlias, status: status(), end: st.running ? Date.now() + Math.round(remaining() * 1000) : 0, left: st.running ? 0 : Math.round(st.left),
                 since: st.since || '', at: new Date().toISOString(), lk: isoLook(), act: actNow(), ou: outfitNow(), hc: hoodNow(), pt: petNow() };
-    Object.assign(doc, pubNow());
+    Object.assign(doc, pubNow()); var w3 = where3(); if(w3){ doc.w3 = w3; w3At = Date.now(); }
     var tt = totals(), keep = {}, keepS = {};
     Object.keys(log).forEach(function(k){ keep[k] = Math.round(log[k]); }); // giữ toàn bộ lịch sử, không cắt bớt
     Object.keys(ses).forEach(function(k){ keepS[k] = ses[k]; });
@@ -191,6 +191,14 @@
     Promise.resolve(db.collection('room').doc(me).set(doc)).catch(function(){});
     saveBook(false, keep, keepS, tt);
   }
+  /* em đang ở đâu trong thế giới 3D (I8_WHERE ở js/class3d-boot.js). Nối được phòng chung thì chỉ ghi kèm giờ học; không nối được thì ghi riêng mỗi phút và mỗi lần đổi chỗ, để bảng của Thầy vẫn thấy em */
+  var w3At = 0, w3K = '';
+  function where3(){ try{ return window.I8_WHERE ? window.I8_WHERE() : null; }catch(e){ return null; } }
+  setTimeout(function(){ setInterval(function(){
+    if(!db || !me || !others[me]) return; var w = where3(); if(!w) return; var k = [w.r, w.z, w.g, w.d, w.aw, w.s].join(), gap = Date.now() - w3At;
+    if(w.s === 'on' ? w3At : gap < 8000 || k === w3K && gap < 55000) return;
+    w3At = Date.now(); w3K = k; Promise.resolve(db.collection('room').doc(me).update({ w3: w })).catch(function(){});
+  }, 4000); }, 16000);
   setInterval(function(){ if(st.seated && Date.now() - lastPush > BEAT - 2000 || AU.dirty && Date.now() - lastPush > 2 * BEAT - 2000) push(); }, 15000);
   window.addEventListener('i8:name', function(){
     myName = String(window.I8_MYNAME || '').trim();
@@ -574,7 +582,7 @@
   // Trang của thầy: khi tải bài của từng em, ước tính luôn giờ học cũ và đưa lên bảng xếp hạng (kể cả em chưa mở trang lại)
   var bfSent = {}, bfWait = {};
   // Trang của thầy: giờ học từng ngày (giây) của một em, dùng cho tin nhắn nhận xét tuần
-  window.I8_ROOMLIST = function(){ return Object.keys(others).map(function(id){ var x = others[id]; return { id: id, mine: id === me, name: nameFor(id, x), t: x.t || 0, w: x.w || 0, status: x.status, inv: x.inv || null, at: x.at }; }); };
+  window.I8_ROOMLIST = function(){ return Object.keys(others).map(function(id){ var x = others[id]; return { id: id, mine: id === me, name: nameFor(id, x), t: x.t || 0, w: x.w || 0, status: x.status, inv: x.inv || null, at: x.at, own: !!x.own, demo: !!demo, w3: x.w3 || null }; }); };
   window.I8_ROOMJOIN = function(friendId){
     if(st.mode !== 'focus') setMode('focus');
     if(!st.seated || !st.running) start();
@@ -694,7 +702,7 @@
       snap.docs.forEach(function(d){
         var x = d.data() || {};
         others[d.id] = { name: String(x.name || '').slice(0, 40), alias: String(x.alias || '').slice(0, 40), status: String(x.status || 'off'), end: +x.end || 0, left: +x.left || 0, at: String(x.at || ''),
-                         d: String(x.d || ''), wk: String(x.wk || ''), t: +x.t || 0, w: +x.w || 0, a: +x.a || 0, bd: Array.isArray(x.bd) ? x.bd.slice(0, 12) : [], bf: (x.bf && typeof x.bf === 'object') ? x.bf : null, log: (x.log && typeof x.log === 'object') ? x.log : null, own: !!x.own,
+                         d: String(x.d || ''), wk: String(x.wk || ''), t: +x.t || 0, w: +x.w || 0, a: +x.a || 0, bd: Array.isArray(x.bd) ? x.bd.slice(0, 12) : [], bf: (x.bf && typeof x.bf === 'object') ? x.bf : null, log: (x.log && typeof x.log === 'object') ? x.log : null, own: !!x.own, w3: x.w3 && typeof x.w3 === 'object' ? x.w3 : null,
                          lk: (Array.isArray(x.lk) && x.lk.length === 7) ? x.lk.map(function(n){ return n | 0; }) : null, act: /^(read|write)$/.test(x.act) ? x.act : '', ou: (function(v){ v = v | 0; return v === 7 ? (x.own ? 7 : 6) : Math.max(0, Math.min(59, v)); })(+x.ou), hc: Math.max(0, Math.min(7, +x.hc | 0)), pt: Math.max(0, Math.min(60, +x.pt | 0)), xd: String(x.xd || '').slice(0, 10), xa: Math.max(0, +x.xa || 0), xw: Math.max(0, +x.xw || 0), xl: Math.max(0, +x.xl || 0), nw: Math.max(0, +x.nw || 0), xm: Math.max(0, +x.xm || 0), lv: Math.max(0, Math.min(20, +x.lv | 0)), kn: Math.max(0, Math.min(100, +x.kn | 0)), kd: String(x.kd || '').slice(0, 10), kc: Math.max(0, Math.min(100, +x.kc | 0)), ach: Array.isArray(x.ach) ? x.ach.slice(0, 120).map(function(v){ return String(v).slice(0, 8); }) : [], hr: Math.max(0, +x.a || 0), st: Math.max(0, +x.s || 0), pos: (x.pos && typeof x.pos === 'object') ? { x: +x.pos.x || 0, y: +x.pos.y || 0, d: /^(se|sw|ne|nw)$/.test(x.pos.d) ? x.pos.d : 'se', sx: x.pos.sx == null ? -1 : (x.pos.sx | 0), mp: x.pos.mp === 'hall' ? 'hall' : 'lounge', t: +x.pos.t || 0 } : null, inv: (x.inv && typeof x.inv === 'object') ? { to: String(x.inv.to || '').slice(0, 80), t: +x.inv.t || 0 } : null, em: (x.em && typeof x.em === 'object') ? { to: String(x.em.to || '').slice(0, 80), tx: String(x.em.tx || '').slice(0, 40), w: x.em.w ? 1 : 0, t: +x.em.t || 0 } : null };
         var o = others[d.id]; o.epOk = x.ep === EPOCH;
         if(x.ep !== EPOCH){ o.t = o.w = o.a = 0; o.bd = []; } // số liệu trước khi thầy reset: không tính

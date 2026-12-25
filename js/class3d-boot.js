@@ -38,18 +38,19 @@
      Luật của phòng thật: presence(patch) trộn từng trường, trường nào null thì xoá, cả gói tối đa 4 KiB, presence(null) bị từ chối. state(): 'wait' đang nối, 'on', 'off' rớt mạng, 'dead' máy này không vào được phòng chung */
   var LINE = window.I8_LINE = (function(){
     if(!window.claude || !claude.use) return null;
-    var real = null, dead = false, hot = false, mine = {}, F = [], C = [], none = function(){};
-    function bad(e){ if(e && /^(revoked|not_granted|capability_|transform_)/.test(String(e.code || ''))){ dead = true; tell(false); } }
+    var real = null, dead = false, hot = false, mine = {}, F = [], C = [], none = function(){}, why = '', cnt = 0; /* why, cnt: mã lỗi gần nhất và số máy đang thấy, để máy Thầy biết vì sao một em không hiện */
+    function bad(e){ if(e) why = String(e.code || e.message || e).slice(0, 40); if(e && /^(revoked|not_granted|capability_|transform_)/.test(String(e.code || ''))){ dead = true; tell(false); } }
     function tell(v){ hot = v; C.slice().forEach(function(f){ try{ f(v); }catch(e){ console.error(e); } }); }
     function send(q){ var t; return Promise.race([Promise.resolve(real.presence(q)), new Promise(function(ok){ t = setTimeout(ok, 4000); })]).then(function(){ clearTimeout(t); }, function(e){ clearTimeout(t); bad(e); throw e; }); }
     function hook(f){ real.onPeers(function(r){ try{ f(r); }catch(e){ console.error(e); } }, bad); }
     Promise.resolve(claude.use('room')).then(function(r){
-      if(!r){ dead = true; tell(false); return; } real = r; F.forEach(hook); if(Object.keys(mine).length) send(mine).catch(none);
+      if(!r){ why = 'khong-co-phong'; dead = true; tell(false); return; } real = r; hook(function(c){ cnt = (c && c.peers || []).length; }); F.forEach(hook); if(Object.keys(mine).length) send(mine).catch(none);
       if(r.onConnection) r.onConnection(tell, bad); else tell(true);
-    }, function(){ dead = true; tell(false); });
+    }, function(e){ why = String(e && (e.code || e.message) || 'loi').slice(0, 40); dead = true; tell(false); });
     return {
+      diag: function(){ return { s: this.state(), n: cnt, e: why }; },
       presence: function(q){
-        if(!q){ q = { v: 0 }; } var k, m = {}; for(k in mine) m[k] = mine[k]; for(k in q) if(q[k] === null) delete m[k]; else if(q[k] !== undefined) m[k] = q[k];
+        if(!q){ q = { v: 0 }; } var k, m = {}; for(k in mine) m[k] = mine[k]; for(k in q) if(q[k] === null) delete m[k]; else if(q[k] !== undefined) m[k] = q[k]; else delete q[k];
         if(dead) return Promise.resolve(); if(!real){ mine = m; return Promise.resolve(); } return send(q).then(function(){ mine = m; });
       },
       onPeers: function(f){ F.push(f); if(real) hook(f); }, onConnection: function(f){ C.push(f); setTimeout(function(){ f(hot); }, 0); },
@@ -163,9 +164,14 @@
     if(a) Object.keys(d).forEach(function(k){ d[k] = a[k] | 0; }); return d;
   }
   function rest(){
-    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } var boss = !!AU.isOwner; if(AU.isEditor && !boss) return null; var d = myFace(String(AU.myId)), f = focus.state();
-    return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: (String(window.I8_MYNAME || '').trim() || (boss ? 'Thầy Long' : '')).slice(0, 40), o: boss ? 1 : 0, z: window.I8_GATE && I8_GATE.id() === 'gt' ? 1 : 0, aw: document.hidden ? 1 : null, h: null, x: null, y: null, b: null, d: '', a: '', m: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
+    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } var boss = !!AU.isOwner; if(AU.isEditor && !boss) return null; var d = myFace(String(AU.myId)), f = focus.state(), dg = w && w.gated && w.gated() ? 'gate' : !inst && location.hash === '#room' ? 'load' : '';
+    return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: (String(window.I8_MYNAME || '').trim() || (boss ? 'Thầy Long' : '')).slice(0, 40), o: boss ? 1 : 0, z: window.I8_GATE && I8_GATE.id() === 'gt' ? 1 : 0, aw: document.hidden ? 1 : null, h: null, x: null, y: null, b: null, d: dg, a: '', m: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
+  /* em đang ở đâu, và máy em có nối được phòng chung không: js/room-desks.js ghi kèm giờ học. Nhờ vậy máy nào không vào được phòng chung thì Thầy vẫn thấy */
+  window.I8_WHERE = function(){
+    var s = null, l = LINE && LINE.diag ? LINE.diag() : { s: 'dead', n: 0, e: 'khong-co-claude' }; try{ s = inst && inst.here && inst.here() || rest(); }catch(e){} s = s || {};
+    return { v: 2, r: s.r | 0, z: s.z ? 1 : 0, g: s.g ? 1 : 0, d: String(s.d || ''), k: String(s.k || ''), aw: document.hidden ? 1 : 0, s: l.s, n: l.n, e: l.e, t: Date.now() };
+  };
   function beat(force){
     if(!RM || in3d() || off) return; var s = rest(), j = JSON.stringify(s); if(!s || j === restS && force !== true) return; restS = j;
     Promise.resolve(RM.presence(s)).catch(function(){ restS = ''; });
