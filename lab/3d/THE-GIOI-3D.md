@@ -131,3 +131,13 @@ Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/cla
 - `C.veil` (js/class3d-cafe.js): hàm cho biết ai phải tạm giấu vì đứng chắn trước mắt khi nhìn gần. Thầy Dài đứng chờ ở x = 2, không che tủ nào.
 - Trong bếp máy quay lùi ra ngoài quầy (`lim`, `KTOP`) để thấy cả dãy tủ.
 - Thầy Long đang làm việc trong quán: trên máy của Thầy vành sáng tắt, cánh khép nhỏ (`lam` trong `lab/long/long.js`); người khác vẫn thấy đủ.
+
+## Có mặt theo thời gian thực và bảng học sinh của Thầy (25/12/2026)
+
+- **Một đường nối duy nhất**: `window.I8_LINE` trong `js/class3d-boot.js` bọc quanh `claude.use('room')`. Phòng chung trả lời chậm bao lâu cũng đợi, chưa nối thì giữ tin mới nhất rồi gửi khi nối được. Đừng gọi thẳng `claude.use('room')` ở chỗ khác.
+- **Luật của phòng chung thật**: tin gửi được **gộp** vào tin cũ theo từng mục, muốn xóa mục nào phải gửi `null` cho mục đó (`y`, `x`, `b`, `h`); gửi `null` cả gói bị từ chối, rời lớp thì gửi `{v:0}`. Gói đã gộp tối đa 4 KB: đi lại khoảng 0,25 KB, đấu trường đủ 16 người khoảng 2,6 KB.
+- **Mở cửa sổ khác không bị coi là rời lớp**: gửi `aw:1`, mọi người vẫn thấy và có chữ "đang mở cửa sổ khác".
+- **Cùng tài khoản ở hai máy** (`twins`): thấy máy kia với tên kèm "(máy khác)", không đấm, không đấu.
+- **Đi lại mượt**: `pin()` xếp vị trí theo giờ của máy gửi (`c`), `track()` vẽ chậm lại 140 đến 420 ms tùy mạng. Đừng đặt thẳng `p.x` của bạn khác.
+- **Bảng "em đang online"**: `js/class3d-roll.js`, chỉ tải khi `A.me.owner`. Máy học sinh không tải tệp này và `folk` ở máy học sinh luôn rỗng. Bảng thấy cả hai khu và mọi phòng; bấm tên thì `visit()` đưa Thầy tới cạnh em. Em ở phòng riêng (`r:10`) hoặc trang kiểu cũ (`g:1`) thì chỉ báo, không tới được.
+- **Thử**: `lab/on/` (phòng giả lập đúng luật ở `phong.js` và `phong_relay.py`; `on2.py` năm trường hợp hay mất nhau, `on4.py` bảng của Thầy, `on5.py` độ mượt, `on6.py` đông người). Tệp `phong*.js` không đưa lên web lớp.
