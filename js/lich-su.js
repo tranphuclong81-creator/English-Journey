@@ -128,17 +128,17 @@
     var C = window.I8_CLS_ALL ? I8_CLS_ALL() : { s: {} }, L = [], H = new Date(), old = DG && DG._lop || {};
     Object.keys(C.s).forEach(function(u){
       var s = C.s[u], g = DG && DG[u] || null; if(u === C.me) return; var khu = g && g.z || s.zone || 'ielts'; if(!/^(ielts|gt|g9)$/.test(khu)) khu = 'ielts';
-      L.push({ u: u, ten: C.name(u), khu: khu, dung: g, log: window.I8_ROOM_SECS ? I8_ROOM_SECS(u) : {}, bt: khu === 'ielts' && s.pulled ? baiTuan(s) : g && g.bt || old.bt && old.bt[u] || null });
+      L.push({ u: u, ten: C.name(u), khu: khu, dung: g, log: window.I8_ROOM_SECS ? I8_ROOM_SECS(u) : {}, bt: khu === 'ielts' && s.pulled ? baiTuan(s) : g && g.bt || old.bt && old.bt[u] || null, pkn: window.I8_QS && I8_QS.co ? I8_QS.pk(u) : null });
     });
     return { nay: nay(), gio: p2(H.getHours()) + ':' + p2(H.getMinutes()), hs: L, busy: C.busy };
   }
   /* bản danh sách lớp cho báo cáo cuối tuần: chỉ ghi khi đã tải đủ, nhiều nhất mỗi giờ một lần */
   function luuLop(D){
-    if(!db || D.mau || !D.hs.length || D.busy || Date.now() - luu < 36e5) return; luu = Date.now(); var o = { v: 1, at: new Date().toISOString(), ten: {}, khu: {}, bt: {} };
-    D.hs.forEach(function(s){ o.ten[s.u] = String(s.ten).slice(0, 60); o.khu[s.u] = s.khu; if(s.bt) o.bt[s.u] = s.bt; });
+    if(!db || D.mau || !D.hs.length || D.busy || window.I8_QS && !I8_QS.co || Date.now() - luu < 36e5) return; luu = Date.now(); var o = { v: 1, at: new Date().toISOString(), ten: {}, khu: {}, bt: {}, pk: {} };
+    D.hs.forEach(function(s){ o.ten[s.u] = String(s.ten).slice(0, 60); o.khu[s.u] = s.khu; if(s.bt) o.bt[s.u] = s.bt; if(s.pkn) o.pk[s.u] = s.pkn; });
     Promise.resolve(db.collection('dung').doc('_lop').set(o)).catch(function(){ luu = 0; });
   }
-  function tai(){ if(!db) return; Promise.resolve(db.collection('dung').get()).then(function(s){ DG = {}; err = false; s.docs.forEach(function(d){ DG[d.id] = d.data() || {}; }); ve(); }, function(){ err = true; DG = DG || {}; ve(); }); }
+  function tai(){ if(!db) return; if(window.I8_QS) I8_QS.tai(); Promise.resolve(db.collection('dung').get()).then(function(s){ DG = {}; err = false; s.docs.forEach(function(d){ DG[d.id] = d.data() || {}; }); ve(); }, function(){ err = true; DG = DG || {}; ve(); }); }
 
   function dung(){
     if(box) return; var b = el('div', 'tk-tab'); b.setAttribute('role', 'tablist');
@@ -178,6 +178,6 @@
   window.addEventListener('hashchange', route); window.addEventListener('i8:clsdata', function(){ if(location.hash !== '#speakcheck' || tab !== 'tk') return; clearTimeout(T); T = setTimeout(ve, 700); });
   /* ô "Thống kê" ở trang Lớp của Thầy và trong thế giới 3D */
   document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('#clsTkBtn,#clsHisBtn'); if(a) chon(a.id === 'clsTkBtn' ? 'tk' : 'his'); });
-  window.I8_TKT = { open: function(t){ chon(t || 'tk'); if(location.hash !== '#speakcheck') location.hash = '#speakcheck'; else route(); }, get R(){ return R; }, ve: ve };
+  window.I8_TKT = { open: function(t){ chon(t || 'tk'); if(location.hash !== '#speakcheck') location.hash = '#speakcheck'; else route(); }, get R(){ return R; }, ve: ve, gop: gop };
   window.CLS_AUTH.then(function(a){ own = !!a.isOwner; db = a.db || null; if(own) route(); });
 })();

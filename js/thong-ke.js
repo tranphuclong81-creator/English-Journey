@@ -104,8 +104,9 @@
   /* D = {nay: 'YYYY-MM-DD', gio: 'giờ phút lúc lấy số', hs: [{u, ten, khu, dung: tài liệu dung/{u} hoặc null, log: {ngày: giây học}, bt: {tuần: [xong, tổng]}}]}, w = thứ Hai của tuần cần xem */
   function tinh(D, w){
     w = hai(w || D.nay); var H = D.hs, N7 = [0, 1, 2, 3, 4, 5, 6], tuW = null, WS = {}; /* WS: những tuần đã có số của bộ ghi */
-    H.forEach(function(s){ Object.keys(s.dung && s.dung.d || {}).forEach(function(k){ WS[hai(k)] = 1; }); }); Object.keys(WS).sort().forEach(function(k){ if(!tuW) tuW = k; });
-    function gom(s, m){ var o = {}; N7.forEach(function(i){ var x = s.dung && s.dung.d && s.dung.d[cg(m, i)]; if(x) Object.keys(x).forEach(function(f){ var q = o[f] || (o[f] = [0, 0, 0]); for(var j = 0; j < 3; j++) q[j] += +x[f][j] || 0; }); }); return o; }
+    H.forEach(function(s){ Object.keys(s.dung && s.dung.d || {}).concat(Object.keys(s.pkn || {})).forEach(function(k){ WS[hai(k)] = 1; }); }); Object.keys(WS).sort().forEach(function(k){ if(!tuW) tuW = k; });
+    function gom(s, m){ var o = {}; N7.forEach(function(i){ var x = s.dung && s.dung.d && s.dung.d[cg(m, i)]; if(x) Object.keys(x).forEach(function(f){ var q = o[f] || (o[f] = [0, 0, 0]); for(var j = 0; j < 3; j++) q[j] += +x[f][j] || 0; }); });
+      /* số trận PK đếm từ sổ XP (js/quan-sat.js), vì bộ ghi mới có từ 25/12 */ if(s.pkn){ var n = 0; N7.forEach(function(i){ n += +s.pkn[cg(m, i)] || 0; }); if(n){ var k = o.pk || (o.pk = [0, 0, 0]); k[0] = Math.max(k[0], n); k[2] = Math.max(k[2], n); } } return o; }
     function giay(s, m){ var L = s.log || {}, z = 0; N7.forEach(function(i){ z += +L[cg(m, i)] || 0; }); if(!z && s.dung && s.dung.g) z = +s.dung.g[m] || 0; return z; }
     function co(q){ return !!q && (q[0] > 0 || q[1] >= 60 || q[2] > 0); }
     var U = H.map(function(s){ return { s: s, a: gom(s, w), b: gom(s, cg(w, -7)), g: giay(s, w), gt: giay(s, cg(w, -7)) }; }), cu = tuW && cg(w, -7) >= tuW, moiD = D.moi || {};

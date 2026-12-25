@@ -13,7 +13,7 @@ def main():
     ten=lop.get('ten') or {}; bo={u for u,d in P.items() if d.get('own')}
     for u in sorted(set(ten)|{u for u in G if u.startswith('u_')}):
         if u in bo: continue
-        g=G.get(u); r=P.get(u) or {}; hs.append(dict(u=u,ten=ten.get(u) or r.get('alias') or r.get('name') or (g or {}).get('n') or '(chưa ghi tên)',khu=(lop.get('khu') or {}).get(u) or (g or {}).get('z') or 'ielts',dung=g,log=r.get('log') or {},bt=(g or {}).get('bt') or (lop.get('bt') or {}).get(u)))
+        g=G.get(u); r=P.get(u) or {}; hs.append(dict(u=u,ten=ten.get(u) or r.get('alias') or r.get('name') or (g or {}).get('n') or '(chưa ghi tên)',khu=(lop.get('khu') or {}).get(u) or (g or {}).get('z') or 'ielts',dung=g,log=r.get('log') or {},bt=(g or {}).get('bt') or (lop.get('bt') or {}).get(u),pkn=(lop.get('pk') or {}).get(u)))
     if not hs: sys.exit('Chưa có số liệu nào trong dung.txt')
     D=dict(nay=vn.strftime('%Y-%m-%d'),gio=vn.strftime('%H:%M'),hs=hs,moi={'k_r':'2026-12-23','k_l':'2026-12-23','arc':'2026-12-23','pk':'2026-12-24','td':'2026-12-25','bell':'2026-12-25'})
     from playwright.sync_api import sync_playwright
