@@ -15,6 +15,7 @@
   var room = document.getElementById('tabRoom'), view = document.getElementById('viewRoom'); if(!room || !view) return;
   var base = (document.currentScript && document.currentScript.src || 'js/class3d-boot.js').replace(/class3d-boot\.js.*$/, '');
   function load(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function(){ s.remove(); no(new Error('tải ' + src)); }; document.head.appendChild(s); }); }
+  setTimeout(function(){ load(base + 'chuong.js').catch(function(){ setTimeout(function(){ load(base + 'chuong.js').catch(function(){}); }, 6000); }); }, 1200); /* Rung Chuông Vàng bản nhẹ */
   function pad(n){ return String(n).padStart(2, '0'); }
   function monday(d, n){ d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + (n || 0) * 7); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function wait(f, ms){ return new Promise(function(ok){ var t0 = Date.now(); (function go(){ if(f() || Date.now() - t0 > ms) return ok(); setTimeout(go, 200); })(); }); }

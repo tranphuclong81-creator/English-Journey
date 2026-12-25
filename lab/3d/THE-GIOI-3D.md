@@ -104,6 +104,16 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - Dựng lại lõi thì `go.sh` đã gọi `lab/chuong/khu_patch.py`, `lab/dam/patch.py`, `lab/chuong/build.py` ở cuối.
 - **Khung nói** (`js/speak.js`): ô nói chỉ đúng phím micro của từng máy. Trên Mac, lần đầu nhấn F5 máy hỏi bật Dictation và lấy mất con trỏ; khung nói báo bấm Enable rồi nhấn lại. Nút micro chỉ xanh khi chữ thật sự đang vào.
 
+## Rung Chuông Vàng bản nhẹ (đêm 25/12/2026)
+
+- Cửa phòng 17 giờ mở `js/chuong.js` (dựng từ `lab/chuong/nhanh`, chạy `build.py`), không dựng sân 3D nữa. Sân 3D cũ (`js/class3d-bell.js`) vẫn còn, chỉ dùng khi tệp mới không tải được.
+- Vì sao: 6 trong 13 máy của lớp không được cấp phòng chung nên tin đi đường sổ `here` rất chậm; mỗi máy lại tự đếm giờ và dựng hơn 300 nghìn tam giác.
+- Máy Thầy là màn TV và là máy duy nhất ghi `c3d/bell` (khoảng 20 lần một trận). Học sinh chỉ nghe dòng đó và ghi `chuong/<id>` của mình (khoảng 12 lần).
+- Lịch cả trận tính sẵn (`plan`), mọi máy tự biết đang ở câu nào từ giờ chung. Cho nhanh, dừng, chạy tiếp là thêm một dòng vào `K`.
+- Giờ chung: `acquire()` trên `chuonggio/<id>` trả giờ của máy chủ. Không có thì so với giờ trong tin của Thầy.
+- Máy không nghe được tin trực tiếp thì tự hỏi lại. Vào trễ, rớt mạng, tải lại trang đều về đúng câu đang chạy.
+- Luật điểm, hộp bí ẩn, phần thưởng giữ như bản 3D.
+
 ## Chiêu chọc nhau (25/12/2026)
 
 - Nằm trong `lab/ko/ko.js` (chép sang `js/class3d-ko.js`), từ chỗ `const SK=[`. Không đụng `js/class3d.js`. Mọi lời gọi đi qua `safe()`: lỗi thì chỉ phần Chiêu tự tắt, Đấm và phần còn lại chạy như cũ.
