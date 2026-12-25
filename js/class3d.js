@@ -1579,11 +1579,11 @@ const kd=e=>{if(!shown||rm&&FD&&FD.own||A.busy&&A.busy()||e.ctrlKey||e.metaKey||
   if(talking&&/^Digit[1-4]$/.test(k)){const b=$('talk').querySelectorAll('.op button')[+k[5]-1];if(b&&!b.disabled)b.click();return}
   if(k==='KeyE')use();if(k==='KeyF')damGo();if(k==='Space')jump();if(k==='Digit1')emo('hand');if(k==='Digit2')emo('wave');if(k==='Digit3')emo('dance');if(k==='KeyQ')shine();if(k==='KeyT'||k==='Enter'&&!talking){e.preventDefault();openChat(1)}};
 addEventListener('keydown',kd,true);addEventListener('keyup',e=>key[e.code]=0,true);addEventListener('blur',()=>{for(const k in key)key[k]=0});
-function emo(a){if(me.ko)return;me.act=a;me.actT=a==='dance'?5:2.6;if(a==='wave')say(me,'Hello!',1);event(a)}
+function emo(a){if(me.ko||me.lk)return;me.act=a;me.actT=a==='dance'?5:2.6;if(a==='wave')say(me,'Hello!',1);event(a)}
 let fmOld='';function fmOpen(){const k=[...FKEY.map(q=>look[q]|0)].join(),w=$('fmo');if(k!==fmOld){fmOld=k;const J=[];w.replaceChildren(...MKEY.map((m,i)=>{const b=el('button'),c=el('canvas');b.type='button';b.dataset.m=m;c.width=c.height=132;b.append(c,el('span','',EMO[m||'binh'].n));b.onclick=()=>{setMood(me,m);push(1);fmMark()};J.push(()=>snapF(look,c,m||'binh'));return b}));(function go(){if(fmOld!==k||!J.length)return;J.shift()();requestAnimationFrame(go)})()}fmMark()}
 const fmMark=()=>$('fmo').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(me.moodT>0?me.mood:'')===b.dataset.m));
-function shine(){if(me.ko||me.shine>0)return;doShine(me);event('shine')}
-function jump(){if(me.ko||FD&&FD.focus)return;if(!seat&&me.y===0){me.vy=4.3;event('jump')}}
+function shine(){if(me.ko||me.hn||me.shine>0)return;doShine(me);event('shine')}
+function jump(){if(me.ko||me.lk||FD&&FD.focus)return;if(!seat&&me.y===0){me.vy=4.3;event('jump')}}
 $('aH').onclick=()=>emo('hand');$('aW').onclick=()=>emo('wave');$('aD').onclick=()=>emo('dance');$('aQ').onclick=shine;$('aJ').onclick=jump;$('use').onclick=use;$('aP').onclick=()=>damGo();
 $('bSnd').onclick=()=>{snd=!snd;$('bSnd').lastChild.textContent='Giọng đọc: '+(snd?'bật':'tắt');if(!snd)hush()};
 {const s=$('stick'),k=$('knob');let id=null;const mv=e=>{const r=s.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy.x=x;joy.y=y;k.style.transform=`translate(${x*34}px,${y*34}px)`};
@@ -1591,7 +1591,7 @@ $('bSnd').onclick=()=>{snd=!snd;$('bSnd').lastChild.textContent='Giọng đọc:
 {const p=new Map(),RC0=new T.Raycaster();let pd=0,dn=null;cv.addEventListener('pointerdown',e=>{dn=p.size?null:[e.clientX,e.clientY,performance.now()];p.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);pd=0});
  cv.addEventListener('pointermove',e=>{const o=p.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];p.set(e.pointerId,[e.clientX,e.clientY]);if(p.size===1){yaw-=dx*.0065;pitch=clamp(pitch+dy*.005,.02,1.15)}else{const[a,b]=[...p.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)dist=clamp(dist*pd/d,2.4,8);pd=d}});
  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{p.delete(e.pointerId);pd=0;if(n==='pointerup'&&dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<7&&performance.now()-dn[2]<400&&rm&&FD&&!talking&&$('pan').hidden&&$('ward').hidden){RC0.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);if(!(KO&&KO.tap(RC0))&&!damTap(RC0))FD.click(RC0)}});cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist*(1+e.deltaY*.001),2.4,8)},{passive:false})}
-function use(){if(!near||me.ko||talking||!$('ward').hidden||!$('pan').hidden)return;near.f()}
+function use(){if(!near||me.ko||me.lk||talking||!$('ward').hidden||!$('pan').hidden)return;near.f()}
 function findNear(){let best=null,bd=9;const t=(x,z,r,n,f)=>{if(A.world&&rm&&n==='Về phòng học')n=up()===16?'Về sảnh trường':'Ra đảo';const d=Math.hypot(me.x-x,me.z-z);if(d<r&&d/r<bd){bd=d/r;best={n,f}}};
   if(rm){if(FD){for(const p of peers.values())if(p.rm===rm)pkNear(t,p);if(PAL&&!FD.focus)PAL.near(t);if(!FD.focus)FD.near(t);else best=null}}else if(!seat){t(-.9,ZF+1.9,2.4,'Học bài trên bảng',lesson);t(-6.1,5.7,1.6,'Câu đố Giáng sinh',santaTalk);pals.forEach(p=>p.off||t(p.x,p.z,1.45,'Nói chuyện với '+p.name,()=>chat(p)));
     for(const p of peers.values())if(!p.rm)t(p.x,p.z,1.6,'Tương tác với '+p.name,()=>meet(p));if(PAL)PAL.near(t);
@@ -1602,7 +1602,7 @@ function walkable(a){const r=.27;if(rm&&FD&&FD.bound)FD.bound(a,r);else{a.x=clam
   for(const[x0,x1,z0,z1]of rm&&FD?FD.solid:solid){const cx=clamp(a.x,x0,x1),cz=clamp(a.z,z0,z1),dx=a.x-cx,dz=a.z-cz,d=Math.hypot(dx,dz);
     if(d>=r)continue;if(d>1e-4){a.x=cx+dx/d*r;a.z=cz+dz/d*r}else{const m=[a.x-x0,x1-a.x,a.z-z0,z1-a.z],i=m.indexOf(Math.min(...m));if(i===0)a.x=x0-r;if(i===1)a.x=x1+r;if(i===2)a.z=z0-r;if(i===3)a.z=z1+r}}
   for(const p of rm?actors.filter(a=>a.rm===rm&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;const dx=a.x-p.x,dz=a.z-p.z,d=Math.hypot(dx,dz);if(d<.55&&d>1e-4){a.x=p.x+dx/d*.55;a.z=p.z+dz/d*.55}}}
-function move(dt){if(rm&&FD&&FD.hold&&FD.hold(me,dt))return;let x=(key.KeyD||key.ArrowRight?1:0)-(key.KeyA||key.ArrowLeft?1:0)+joy.x,y=(key.KeyS||key.ArrowDown?1:0)-(key.KeyW||key.ArrowUp?1:0)+joy.y,l=me.ko?0:Math.hypot(x,y);
+function move(dt){if(rm&&FD&&FD.hold&&FD.hold(me,dt))return;let x=(key.KeyD||key.ArrowRight?1:0)-(key.KeyA||key.ArrowLeft?1:0)+joy.x,y=(key.KeyS||key.ArrowDown?1:0)-(key.KeyW||key.ArrowUp?1:0)+joy.y,l=me.ko||me.lk?0:Math.hypot(x,y);
   if(l>.12)walkIn=0;if(walkIn>0){walkIn-=dt;const s=Math.sin(yaw),c=Math.cos(yaw);x=c;y=s;l=.8;x*=.8;y*=.8;if(me.x>-4.6)walkIn=0}if(!$('ward').hidden||!$('pan').hidden)l=0;if(FD&&FD.focus){if(l>.3&&performance.now()-foT>500&&!joy.x&&!joy.y)FD.shut();else l=0}if(l>.12&&seat&&!talking)stand();let w=0;
   if(l>.12&&!seat){if(talking)endTalk();if(l>1){x/=l;y/=l;l=1}const s=Math.sin(yaw),c=Math.cos(yaw),dx=x*c+y*s,dz=-x*s+y*c,sp=(key.ShiftLeft?5.4:3.6)*dt;me.x+=dx*sp;me.z+=dz*sp;let a=Math.atan2(dx,dz)-me.ry;a=Math.atan2(Math.sin(a),Math.cos(a));me.ry+=a*Math.min(1,dt*13);w=l}
   me.walk+=(w-me.walk)*Math.min(1,dt*12);if(!seat)walkable(me);

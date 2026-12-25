@@ -27,11 +27,11 @@ function koLoad(){const s=document.createElement('script');s.src=C3D_BASE+'class
  ("const c=damAc();if(!c||c.state!=='running')return;","const c=damAc();if(!k||!c||c.state!=='running')return;"),
  ("  if(k==='go'){n(1500,","  if(typeof k==='function')k(o,n);else if(k==='go'){n(1500,"),
  # đang nằm thì không đi, không nhảy, không múa, không bấm gì trong phòng
- ("+joy.y,l=Math.hypot(x,y);","+joy.y,l=me.ko?0:Math.hypot(x,y);"),
- ("function jump(){if(FD&&FD.focus)return;","function jump(){if(me.ko||FD&&FD.focus)return;"),
- ("function shine(){if(me.shine>0)return;","function shine(){if(me.ko||me.shine>0)return;"),
- ("function emo(a){","function emo(a){if(me.ko)return;"),
- ("function use(){if(!near||","function use(){if(!near||me.ko||"),
+ ("+joy.y,l=Math.hypot(x,y);","+joy.y,l=me.ko||me.lk?0:Math.hypot(x,y);"),
+ ("function jump(){if(FD&&FD.focus)return;","function jump(){if(me.ko||me.lk||FD&&FD.focus)return;"),
+ ("function shine(){if(me.shine>0)return;","function shine(){if(me.ko||me.hn||me.shine>0)return;"),
+ ("function emo(a){","function emo(a){if(me.ko||me.lk)return;"),
+ ("function use(){if(!near||","function use(){if(!near||me.ko||me.lk||"),
  ("if(moving||n===rm&&!old5(n))return;","if(moving||n===rm&&!old5(n)||KO&&!old5(n)&&KO.hold(n))return;"),
  # dáng nằm và nhịp chạy
  ("damStep(a,dt,t);if(a.c.s.xp)","damStep(a,dt,t);if(KO)KO.pose(a,dt,t);if(a.c.s.xp)"),
