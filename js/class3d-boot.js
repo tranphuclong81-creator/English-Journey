@@ -33,6 +33,29 @@
     clock: function(){ return window.I8_FOCUS && I8_FOCUS.clock ? I8_FOCUS.clock() : null; }, days: function(){ return window.I8_FOCUS ? I8_FOCUS.days() : {}; }, rules: window.I8_FOCUS && I8_FOCUS.rules || [],
     week: function(){ var s = 0, dm = window.I8_FOCUS ? I8_FOCUS.days() : {}, d = new Date(monday(new Date()) + 'T12:00:00'); for(var i = 0; i < 7; i++){ s += +dm[d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())] || 0; d.setDate(d.getDate() + 1); } return s; }
   };
+  /* ---- đường dây tới phòng chung của lớp ----
+     Phòng chung của nền tảng có thể trả lời chậm cả phút. Mọi nơi trong web dùng LINE thay cho phòng thật: nói gì trước khi nối thì LINE giữ lại, nối được là gửi ngay, nên không máy nào bị bỏ rơi.
+     Luật của phòng thật: presence(patch) trộn từng trường, trường nào null thì xoá, cả gói tối đa 4 KiB, presence(null) bị từ chối. state(): 'wait' đang nối, 'on', 'off' rớt mạng, 'dead' máy này không vào được phòng chung */
+  var LINE = window.I8_LINE = (function(){
+    if(!window.claude || !claude.use) return null;
+    var real = null, dead = false, hot = false, mine = {}, F = [], C = [], none = function(){};
+    function bad(e){ if(e && /^(revoked|not_granted|capability_|transform_)/.test(String(e.code || ''))){ dead = true; tell(false); } }
+    function tell(v){ hot = v; C.slice().forEach(function(f){ try{ f(v); }catch(e){ console.error(e); } }); }
+    function send(q){ var t; return Promise.race([Promise.resolve(real.presence(q)), new Promise(function(ok){ t = setTimeout(ok, 4000); })]).then(function(){ clearTimeout(t); }, function(e){ clearTimeout(t); bad(e); throw e; }); }
+    function hook(f){ real.onPeers(function(r){ try{ f(r); }catch(e){ console.error(e); } }, bad); }
+    Promise.resolve(claude.use('room')).then(function(r){
+      if(!r){ dead = true; tell(false); return; } real = r; F.forEach(hook); if(Object.keys(mine).length) send(mine).catch(none);
+      if(r.onConnection) r.onConnection(tell, bad); else tell(true);
+    }, function(){ dead = true; tell(false); });
+    return {
+      presence: function(q){
+        if(!q){ q = { v: 0 }; } var k, m = {}; for(k in mine) m[k] = mine[k]; for(k in q) if(q[k] === null) delete m[k]; else if(q[k] !== undefined) m[k] = q[k];
+        if(dead) return Promise.resolve(); if(!real){ mine = m; return Promise.resolve(); } return send(q).then(function(){ mine = m; });
+      },
+      onPeers: function(f){ F.push(f); if(real) hook(f); }, onConnection: function(f){ C.push(f); setTimeout(function(){ f(hot); }, 0); },
+      connected: function(){ return !!real && hot; }, state: function(){ return dead ? 'dead' : !real ? 'wait' : hot ? 'on' : 'off'; }, peers: function(){ return real && real.peers ? real.peers() : []; }
+    };
+  })();
   var inst = null, busy = false, O = null, own = false;
   /* cửa vào phòng ở trang Phòng học, thay cho khung phòng pixel */
   var door = document.createElement('button'); door.type = 'button'; door.className = 'c3d-door';
@@ -106,9 +129,8 @@
     if(location.hash !== '#room'){ location.hash = '#room'; return; }
     if(inst){ document.documentElement.classList.add('c3d-on'); inst.show(); go3d(); return; }
     if(busy) return; busy = true; wait0.hidden = false;
-    var use = function(n){ return window.claude && claude.use ? Promise.race([Promise.resolve(claude.use(n)).catch(function(){ return null; }), new Promise(function(r){ setTimeout(r, 6000, null); })]) : Promise.resolve(null); };
     if(!document.getElementById('c3dFont')){ var l = document.createElement('link'); l.id = 'c3dFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap'; document.head.appendChild(l); }
-    Promise.all([ window.THREE ? 0 : load('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'), window.C3D ? 0 : (window.C3D_LONG ? Promise.resolve() : Promise.resolve(load(base + 'class3d-long.js')).catch(function(){})).then(function(){ return load(base + 'class3d.js'); }), window.CLS_AUTH || Promise.resolve({}), use('room'), wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 6000) ]).then(function(r){
+    Promise.all([ window.THREE ? 0 : load('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'), window.C3D ? 0 : (window.C3D_LONG ? Promise.resolve() : Promise.resolve(load(base + 'class3d-long.js')).catch(function(){})).then(function(){ return load(base + 'class3d.js'); }), window.CLS_AUTH || Promise.resolve({}), LINE, wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 6000) ]).then(function(r){
       if(location.hash !== '#room') return; /* em đã sang trang khác trong lúc chờ */
       var au = r[2] || {}; own = !!au.isOwner; O = window.I8_OUTFIT; var mine = players().filter(function(p){ return p.mine; })[0], name = String(window.I8_MYNAME || '').trim() || (own ? 'Thầy Long' : mine && mine.name) || 'Em';
       document.documentElement.classList.add('c3d-on');
@@ -130,8 +152,8 @@
   }
   /* ---- em nào mở web là có mặt trong lớp ----
      Mỗi em gửi tên, trang phục, gương mặt và giờ tự học lên phòng chung ngay khi mở web (g: 1 = đang ở trang khác, chưa vào phòng 3D).
-     Tắt web, hoặc để tab ẩn quá 90 giây mà không bấm giờ tự học, thì nhân vật rời lớp. Thầy chỉ có mặt khi tự vào phòng. */
-  var RM = null, AU = null, restS = '', offT = 0, off = false, myPeer = null, evs = {}, hiT = 0;
+     Còn mở web là còn có mặt; đang mở cửa sổ khác thì gửi aw: 1 để máy khác ghi chú. Đóng web mới rời lớp. Thầy ở trang phẳng cũng có mặt (o: 1, g: 1) nhưng không ngồi vào bàn. */
+  var RM = null, AU = null, restS = '', off = false, myPeer = null, evs = {}, hiT = 0;
   function in3d(){ return !!inst && document.documentElement.classList.contains('c3d-on'); }
   function myFace(id){
     var h = 7, i, d, a = null; for(i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
@@ -141,20 +163,16 @@
     if(a) Object.keys(d).forEach(function(k){ d[k] = a[k] | 0; }); return d;
   }
   function rest(){
-    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } if(AU.isOwner || AU.isEditor) return null; var d = myFace(String(AU.myId)), f = focus.state();
-    return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: String(window.I8_MYNAME || '').trim().slice(0, 40), o: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
+    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } var boss = !!AU.isOwner; if(AU.isEditor && !boss) return null; var d = myFace(String(AU.myId)), f = focus.state();
+    return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: (String(window.I8_MYNAME || '').trim() || (boss ? 'Thầy Long' : '')).slice(0, 40), o: boss ? 1 : 0, z: window.I8_GATE && I8_GATE.id() === 'gt' ? 1 : 0, aw: document.hidden ? 1 : null, h: null, x: null, y: null, b: null, d: '', a: '', m: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
   function beat(force){
     if(!RM || in3d() || off) return; var s = rest(), j = JSON.stringify(s); if(!s || j === restS && force !== true) return; restS = j;
     Promise.resolve(RM.presence(s)).catch(function(){ restS = ''; });
   }
   function soon(){ setTimeout(beat, 300); }
-  function gone(){ off = true; restS = ''; if(RM) Promise.resolve(RM.presence(null)).catch(function(){}); }
-  function seen(){
-    clearTimeout(offT);
-    if(document.hidden) offT = setTimeout(function(){ if(document.hidden && !in3d() && !focus.state().running) gone(); }, 90000);
-    else { off = false; restS = ''; beat(); }
-  }
+  function gone(){ off = true; restS = ''; if(RM) Promise.resolve(RM.presence({ v: 0 })).catch(function(){}); }
+  function seen(){ off = false; restS = ''; beat(); }
   /* bạn trong phòng 3D vẫy hoặc rủ: báo cho em đang ở trang khác. Đang làm bài thi thì không làm phiền */
   function hello(name, invite){
     if(Date.now() - hiT < 20000 || document.hidden || document.querySelector('.xm')) return; hiT = Date.now();
@@ -175,14 +193,16 @@
   }
   if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
     if(!a || !window.claude || !claude.use) return; AU = a; own = !!a.isOwner;
-    return Promise.all([Promise.resolve(claude.use('room')).catch(function(){ return null; }), wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 15000)]).then(function(r){
-      O = O || window.I8_OUTFIT || null; RM = r[0]; if(!RM) return;
+    /* có mặt ngay khi biết tên; trang phục tải xong thì gửi lại */
+    var fit = function(){ return !!(window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready()); }; wait(fit, 20000).then(function(){ O = O || window.I8_OUTFIT || null; soon(); });
+    return wait(fit, 1500).then(function(){
+      O = O || window.I8_OUTFIT || null; RM = LINE; if(!RM) return;
       if(window.I8_PKINV) I8_PKINV({ room: RM, open: pk3d, ding: function(){ try{ I8_SND.sfx('coin'); }catch(e){} },
         busy: function(){ if(document.querySelector('.xm')) return 'exam'; var k = inst && inst.pkBusy ? inst.pkBusy() : 0; return k === 2 ? 'pk' : k ? 'busy' : ''; },
         cap: function(){ var X = window.I8_PKX; return !own && X && X.ready() ? Math.min(50, X.bal()) : 0; },
         why: function(){ var X = window.I8_PKX; return own ? 'Thầy đấu thì không tính XP.' : !X || !X.ready() ? '' : 'Em còn ' + X.bal() + ' XP nên chưa cược được mức này.'; } });
       if(RM.onPeers) RM.onPeers(peersIn); if(RM.onConnection) RM.onConnection(function(c){ if(c) beat(true); });
-      beat(); setInterval(beat, 15000); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close', 'hashchange'].forEach(function(k){ window.addEventListener(k, soon); }); if(window.I8_GATE) I8_GATE.on(soon);
+      beat(); setInterval(beat, 4000); window.addEventListener('i8:name', function(){ var n = String(window.I8_MYNAME || '').trim(); if(n && inst && inst.rename) inst.rename(n); }); ['i8:outfit', 'i8:av', 'i8:name', 'i8:roomdata', 'i8:kho-ex', 'i8:kho-close', 'hashchange'].forEach(function(k){ window.addEventListener(k, soon); }); if(window.I8_GATE) I8_GATE.on(soon);
       document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', gone); window.addEventListener('pageshow', function(){ if(off && !document.hidden){ off = false; beat(true); } });
     });
   }).catch(function(){});
