@@ -56,7 +56,7 @@
         top.addEventListener('click', go); top.addEventListener('keydown', function(e){ if(v.file && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); go(); } }); } }
       if(!open){
         H.textContent = 'Video chữa bài đang chờ con';
-        Sx.textContent = 'Nộp bài ' + v.label.split('· ').pop() + ' xong, video sẽ mở ra ở đây nhé.';
+        Sx.textContent = 'Làm ' + v.label.split('· ').pop() + ' xong, video sẽ mở ra ở đây nhé.';
         CTA.textContent = ''; return;
       }
       H.textContent = ''; Sx.textContent = ''; /* bỏ câu "Con ơi, con học xong rồi hả?" (cô Esther, 04/12) */

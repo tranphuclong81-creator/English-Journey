@@ -1,0 +1,83 @@
+# Burger Answers chơi mãi: mức|phần|câu hỏi|trả lời thẳng|lý do|ví dụ
+1|Part 1|Do you like cooking?|Yes, I love it.|It helps me relax after a long day at school.|Last Sunday, I made noodle soup for my whole family.
+1|Part 1|What do you do at weekends?|I usually play badminton with my cousin.|We live on the same street, so it is easy to meet.|Last Saturday, we played for two hours and I lost every game.
+1|Part 1|Do you prefer tea or coffee?|I prefer tea.|Coffee is too strong for me, and I can't sleep.|I tried one small cup last month and I was awake until three.
+1|Part 1|Where do you live?|I live in a small flat near the river.|My parents chose it because it is close to their shop.|From my window, I can see the boats every morning.
+1|Part 1|Who do you live with?|I live with my mum and my grandmother.|My dad works in another city, so he comes home once a month.|My grandmother cooks for us, and her fish is the best in the world.
+1|Part 1|Do you like your hometown?|Yes, I'm very happy there.|It is quiet, and everybody knows everybody.|When I was sick last year, three neighbours brought me soup.
+1|Part 1|What time do you get up?|I get up at about six.|My school is far away, so I have to catch the early bus.|Yesterday, I got up at half past six and I missed it.
+1|Part 1|Do you often use your phone?|Yes, I use it all day.|I need it for messages, maps and music.|This morning, I used it to find the way here.
+1|Part 1|What is your favourite food?|I love fried rice.|It is cheap, and I can make it in ten minutes.|My brother and I make it when our parents come home late.
+1|Part 1|Do you like rainy days?|Not really.|I go to school by motorbike, so I always get wet.|Last week, my books were wet and I had to dry them with a fan.
+1|Part 1|How do you go to school?|I go by bike.|It takes only fifteen minutes, and it is good for me.|In summer, I stop for a cold drink on the way.
+1|Part 1|Do you like shopping?|I do, but only for books.|Shops with clothes are too crowded for me.|There is a small bookshop near my house, and the owner knows my name.
+1|Part 1|What sport do you play?|I play football.|It is easy to find a team in my area.|We play behind the market every Friday evening.
+1|Part 1|Do you have a pet?|Yes, I have an old cat.|My sister found him in the street, and we couldn't say no.|He sleeps on my homework every night.
+1|Part 1|Did you enjoy your last holiday?|Yes, it was wonderful.|It was the first time I saw the sea.|I found a tiny crab, and it walked across my foot.
+1|Part 1|Do you like listening to music?|Yes, especially when I study.|Music without words helps me to think.|I passed my maths test after a week of piano music.
+1|Part 1|What do you want to be in the future?|I want to be a nurse.|I like helping people, and I am not afraid of blood.|When my friend fell off his bike, I cleaned his knee.
+1|Part 1|Do you like swimming?|Yes, but I am a slow swimmer.|I learned only two years ago.|Last summer, a boy of six swam faster than me.
+1|Part 1|Do you help at home?|Yes, I wash the dishes every day.|My mother works late, so she is tired in the evening.|On Sundays, my brother and I clean the whole kitchen.
+1|Part 1|Do you like taking photos?|Yes, mostly of food.|I want to remember the places I visit.|I have more than two hundred pictures of noodles on my phone.
+1|Part 1|What is your best friend like?|She is funny and very honest.|She always tells me the truth, even when I don't like it.|Last month, she told me that my new haircut was terrible.
+1|Part 1|Do you like cold weather?|Yes, I do.|I can wear my favourite jacket and drink hot chocolate.|In Da Lat last December, I wore it every single day.
+2|Part 1|Do you work or study?|I'm a student at the moment.|I'm in my last year, so I have a lot of deadlines.|This month, for example, I have to finish three projects.
+2|Part 1|Is your neighbourhood a good place to live?|On the whole, yes.|There are plenty of facilities within walking distance.|The library is two minutes away, so I often study there after dinner.
+2|Part 1|How often do you exercise?|About three times a week.|I sit at a desk all day, so my back hurts if I don't move.|I usually go jogging around the lake with a colleague.
+2|Part 1|Do you prefer reading paper books or e-books?|I'd choose paper books any day.|I spend enough time looking at a screen as it is.|On the train last week, I finished a whole novel without checking my phone.
+2|Part 1|What kind of music do you dislike?|I'm not keen on loud dance music.|It gives me a headache, especially late at night.|My neighbour plays it every Saturday, and the whole building complains.
+2|Part 1|Have you ever learned to play an instrument?|I tried the guitar, but I gave up.|I didn't have enough time to practise.|After three months, I could play only one song, and rather badly.
+2|Part 1|Do you like trying new food?|Definitely.|I think food is the easiest way to learn about a culture.|When I visited Hue, I tried a different kind of cake every day.
+2|Part 1|What did you enjoy most at primary school?|The science lessons.|Our teacher let us do experiments instead of just reading.|Once, we built a small volcano and it ruined her shirt.
+2|Part 1|Do you usually plan your day?|I do, but I rarely follow the plan.|Something unexpected always comes up.|Yesterday, I planned to study, and I spent the morning at the dentist's.
+2|Part 1|Are you a morning person?|Not at all.|My brain doesn't really work before ten o'clock.|I once put orange juice in my coffee by mistake.
+2|Part 3|Why do people like living in big cities?|Mainly because of the opportunities.|There are more jobs, and the salaries are usually higher.|My cousin, for instance, earns twice as much since she moved.
+2|Part 3|Should children learn to cook at school?|Yes, I believe they should.|It is a skill that they will use for the rest of their lives.|Many students in my class can solve equations but can't boil an egg.
+2|Part 3|Why do some people avoid public transport?|I think it's a question of comfort.|Buses are often late and crowded during rush hour.|In my city, a journey of five kilometres can take an hour.
+2|Part 3|Is it important to know your neighbours?|Yes, it makes life much easier.|You can help each other in an emergency.|When our flat was flooded, the family next door took care of my sister.
+2|Part 3|What makes a good teacher?|Patience, more than anything else.|Every student learns at a different speed.|My old English teacher explained the same rule five times without getting angry.
+2|Part 3|Do you think homework is useful?|To some extent, yes.|It helps students to remember what they have learned.|However, when I had four hours of it a night, I simply copied my friend's.
+2|Part 3|Why do people collect things?|Because it reminds them of their past.|An object can bring back a memory better than a photo.|My father still keeps every train ticket from his student days.
+2|Part 3|Should museums be free?|I think so.|Otherwise, families with a low income can't afford to go.|In my town, visits doubled after they removed the entrance fee.
+2|Part 3|How has shopping changed recently?|It has moved online.|People can compare prices without leaving the house.|Even my grandfather orders his medicine on a phone now.
+2|Part 3|Is it better to travel alone or in a group?|It depends on the destination.|In a group you feel safer, but alone you meet more people.|When I travelled alone, a family in the mountains invited me to dinner.
+2|Part 1|Do you spend much time online?|More than I should.|Most of my work is on a computer.|Last week, my phone told me I'd spent thirty hours looking at it.
+2|Part 1|What would you change about your home?|I'd make the kitchen bigger.|Two people can't cook in it at the same time.|Whenever my sister visits, one of us has to stand in the corridor.
+3|Part 1|How do you deal with stress?|I tend to go for a long walk without my phone.|Being away from a screen helps me to put things into perspective.|Before my last exam, I walked for two hours and came back with a clear plan.
+3|Part 1|Has your taste in music changed over the years?|Considerably, yes.|I used to follow whatever was popular, whereas now I choose for myself.|As a teenager I was obsessed with one band, and today I can barely listen to them.
+3|Part 3|Why are so many young people moving abroad?|Largely because of better career prospects.|Salaries in some fields are significantly higher overseas.|A former classmate of mine now earns five times what she made here as an engineer.
+3|Part 3|Should governments invest in space research?|On balance, I'd say they should.|The technology often has unexpected benefits back on Earth.|Satellites that were built for science now warn fishermen about approaching storms.
+3|Part 3|What are the drawbacks of working from home?|The biggest one, I'd argue, is isolation.|Casual conversations are where a lot of ideas come from.|My brother realised after a month that he had not spoken to anyone but his cat.
+3|Part 3|Do you think advertising influences our choices?|Without a doubt.|Repetition makes a brand feel familiar, and we trust what is familiar.|I recently bought a toothpaste simply because I knew its song by heart.
+3|Part 3|Why do some traditions disappear?|Because they no longer fit the way people live.|Families are smaller now, and fewer people have the time.|In my village, the boat race ended when most of the young men left for the city.
+3|Part 3|Is competition good for children?|In moderation, yes.|It motivates them, provided that losing isn't treated as a disaster.|My niece hated chess until her club introduced prizes for the best mistake.
+3|Part 3|How could cities reduce traffic?|By making public transport the easier option.|People respond to convenience far more than to advice.|After a bus lane opened on my road, half of my office stopped driving.
+3|Part 3|Are celebrities good role models?|Some of them are, but it's a risky choice.|We only see a carefully edited version of their lives.|A singer whom my cousin admired was later accused of not paying his staff.
+3|Part 3|Why do people find it hard to save money?|Because spending gives an immediate reward.|The benefits of saving seem distant and rather abstract.|I only managed it when my bank began to move the money automatically.
+3|Part 3|Should zoos exist in the modern world?|Only if their main purpose is conservation.|Keeping animals purely for entertainment is difficult to justify.|Several species that had vanished in the wild were saved by breeding programmes.
+3|Part 3|What skills will matter most in the future?|The ability to adapt, above all.|Many of today's jobs will probably be automated.|My uncle has retrained twice, first as a printer and then as a web designer.
+3|Part 3|Does technology make us less creative?|Not necessarily.|It removes some challenges, but it introduces new ones.|A friend with no training composes music on her phone and has thousands of listeners.
+3|Part 3|Why do people take risks for fun?|I suspect it makes them feel alive.|Daily life is so predictable that a little fear is refreshing.|After my first parachute jump, even traffic seemed beautiful.
+3|Part 3|Is it the government's job to keep people healthy?|To a certain extent, it is.|Prevention is far cheaper than treatment.|When smoking was banned in restaurants, heart attacks declined in several countries.
+3|Part 3|Why are some people reluctant to change jobs?|They value security over excitement.|A new position means proving yourself all over again.|My father stayed in the same office for thirty years and never regretted it.
+3|Part 3|Do you think reading for pleasure is declining?|It appears to be, at least in its traditional form.|Books now compete with devices designed to hold our attention.|Then again, my sister reads far more since she discovered audiobooks.
+3|Part 1|Are you good at making decisions?|Not particularly.|I tend to weigh up every possibility until it's too late.|Last year, I spent so long comparing flights that the price doubled.
+3|Part 3|How does tourism affect local communities?|It's a mixed blessing.|It generates income, but it also pushes up the cost of living.|In one coastal town I know, most of the waiters can't afford to live there.
+4|Part 3|Do you think people are becoming more selfish?|I'm sceptical of that claim, to be honest.|Selfishness is simply more conspicuous now that everything is filmed.|During the floods in my province, strangers drove all night to deliver food, and nobody filmed that.
+4|Part 3|Should the wealthy pay higher taxes?|In principle, yes, though the details are contentious.|A society with glaring disparities is rarely a stable one.|Where rates are exorbitant, however, the affluent tend to move their money elsewhere.
+4|Part 3|Is it ever acceptable for a government to lie?|Only in the most exceptional circumstances, I'd argue.|Trust takes decades to build and moments to squander.|A city that conceals a water problem may prevent panic for a day and forfeit its credibility for a generation.
+4|Part 3|Will printed newspapers survive?|As a niche product, quite possibly.|What they offer is a finite read in an age of incessant updates.|My grandfather still irons his paper flat, and he finishes it, which I can't say of any website.
+4|Part 3|Why do some people resist scientific evidence?|Often because it threatens their identity rather than their intelligence.|Facts seldom dislodge a belief that holds a community together.|An uncle of mine dismissed the evidence on smoking until his own doctor quit.
+4|Part 3|Is globalisation eroding local cultures?|It's altering them, which is not quite the same thing.|Cultures have always borrowed, and the borrowing is frequently ingenious.|The baguette came from France, but nobody would mistake a banh mi for French food.
+4|Part 3|Should art be funded by the state?|Yes, albeit with minimal interference.|The market rewards what is already popular, not what is audacious.|Many of the painters we now venerate died penniless.
+4|Part 3|Do exams measure ability accurately?|Only a rather narrow slice of it.|They reward composure under pressure, which is not synonymous with understanding.|The most astute engineer I know failed his finals twice.
+4|Part 3|What is the main obstacle to protecting the environment?|The gap between those who benefit and those who bear the cost.|Restraint feels futile when nobody else appears to be exercising any.|Fishermen near my hometown kept overfishing precisely because they expected their rivals to.
+4|Part 3|Has social media made people lonelier?|It's plausible, but the evidence is far from unequivocal.|A substitute for company can be a comfort or a trap, depending on what it replaces.|My grandmother found her childhood friends online, whereas my flatmate stopped leaving his room.
+4|Part 3|Is ambition always a good quality?|Not invariably.|Unchecked, it can blind people to everything that isn't a target.|A colleague of mine was so tenacious that she missed her own wedding rehearsal.
+4|Part 3|Why do people feel nostalgic?|Because memory is a flattering editor.|It discards the tedious parts and embellishes the rest.|I remember my first flat fondly, despite the fact that it had no hot water.
+4|Part 3|Can money motivate people in the long run?|Up to a point, and then its effect dwindles.|Once we feel secure, autonomy and recognition carry more weight.|A nurse I met turned down a lucrative offer because her present team felt like family.
+4|Part 3|Should history lessons include shameful events?|They're indispensable, I would say.|A sanitised account leaves people ill-equipped to recognise the same mistakes.|Visiting a prison museum as a teenager taught me more than any glorious battle did.
+4|Part 3|Are people less patient than they used to be?|I'd be wary of idealising the past.|What has changed is the number of things that respond instantly.|My mother, who once waited a month for a letter, now sighs at a slow lift.
+4|Part 3|Is it possible to be completely impartial?|I doubt it, though it's an ideal worth pursuing.|Our upbringing shapes even the questions that occur to us.|Two judges given the same case will often fix on entirely different details.
+4|Part 3|What makes a law effective?|Being perceived as fair matters more than being stringent.|People circumvent rules that strike them as arbitrary.|When a town near mine explained why it was limiting water, consumption plummeted without a single fine.
+4|Part 3|Do we rely too heavily on experts?|If anything, I'd say we consult them too selectively.|People seek out whichever authority corroborates what they already think.|My neighbour visited four doctors before he found one who approved of his diet.

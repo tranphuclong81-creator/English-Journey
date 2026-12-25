@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 const IX = window.I8_KHO_IX; if(!IX) return;
-const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3] })), BY = {}, GX = (IX.g || []).map(a => ({ id: a[0], y: a[1], on: '', lv: a[3], g: 1 })); EX.concat(GX).forEach(e => BY[e.id] = e);
+const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3], tr: a[7] || 0 })), BY = {}, GX = (IX.g || []).map(a => ({ id: a[0], y: a[1], on: '', lv: a[3], g: 1 })); EX.concat(GX).forEach(e => BY[e.id] = e);
 /* trò chơi: trò nghe tính là Listening, trò đọc và từ vựng tính là Reading, trò viết và nói thì không tính vào hai kỹ năng này */
 const sk = i => BY[i] && BY[i].g ? ((IX.gs || []).find(g => g[3].includes(i[0])) || [0, 0, 'l'])[2] === 'r' ? 'R' : /[NBWOTYMZDJ]/.test(i[0]) ? 'L' : '' : i[0] === 'R' ? 'R' : 'L', GN = Object.fromEntries(Object.keys(IX.gm).map(k => [k, ({ N: '6 cuộc gọi từ chỗ ồn', B: '6 căn phòng', D: '12 phim lồng tiếng' })[k] || 'Xong cả ' + GX.filter(e => e.id[0] === k).length + ' màn']));
 const ids = f => EX.filter(f).map(e => e.id), SETXP = 30, MINIXP = 60, ROOMXP = 5;
@@ -14,7 +14,9 @@ const SETS = Object.keys(IX.s).map(s => ({ k: s, n: IX.s[s][0], d: (s[0] === 'P'
   .concat(Object.keys(GN).filter(k => GX.some(e => e.id[0] === k)).map(k => ({ k: 'g' + k, n: IX.gm[k][1], d: GN[k], xp: MINIXP, ids: GX.filter(e => e.id[0] === k && !(k === 'D' && +e.id.slice(1) > 12)).map(e => e.id) })))
   /* 8 phim 2 phút là một bộ riêng: bộ 12 phim giữ nguyên đích cũ cho em đang làm dở */
   .concat([{ k: 'gD2', n: 'Phim 2 phút', d: '8 phim lồng tiếng dài 2 phút', xp: MINIXP, ids: GX.filter(e => e.id[0] === 'D' && +e.id.slice(1) > 12).map(e => e.id) }]).filter(a => a.ids.length);
-const SKILL = IX.skill.map(a => ({ k: a[0], n: a[1], d: a[2], ys: a[3], xp: a[4], ids: ids(e => a[3].includes(e.y)) }));
+const SKILL = IX.skill.map(a => ({ k: a[0], n: a[1], d: a[2], ys: a[3], xp: a[4], ids: ids(e => !e.tr && a[3].includes(e.y)) })); /* bài mức Khó, Siêu khó thêm sau không làm đổi đích của huy hiệu cũ */
+/* bài khó có thêm XP: Khó +5, Siêu khó +10 */
+const exXp = id => IX.xp.ex + (BY[id] && BY[id].tr > 2 ? (BY[id].tr - 2) * 5 : 0);
 /* việc làm ngay trong phòng 3D: mỗi việc một lần mỗi ngày */
 const ROOM = [['c1', 'Bài trên bảng', 'Trả lời hết các câu của bài trên bảng', 'les'], ['c2', 'Câu đố ở cây thông', 'Trả lời đúng 1 câu đố Giáng sinh', 'san'], ['c3', 'Nấu một món', 'Phòng Food: nấu xong 1 món với bếp trưởng', 'cook'], ['c4', 'Nói một câu', 'Phòng Food: trả lời 1 câu Speaking', 'speak'], ['c5', 'Đi chợ', 'Phòng Food: tìm đủ 5 món bếp trưởng nhờ', 'find']];
 const LED = () => window.I8_LED, KHO = () => window.I8_KHO;
@@ -29,7 +31,7 @@ function st(){
   const L = LED(); if(!L || !L.ready()) return null; const today = L.today(), v = L.ver() + today; if(v === mv && memo) return memo;
   const mon = L.monday(today), codes = new Set(), now = new Set(), first = {}, per = {};
   L.rows().forEach(r => { const c = String(r.code || ''); if(c[0] !== 'k') return; codes.add(c); if(r.day === today) now.add(c); const m = /^(kx?)_([A-Za-z]\d\d)$/.exec(c); if(!m || !BY[m[2]]) return; const o = m[1] === 'k' ? first : per; if(!o[m[2]] || r.day < o[m[2]]) o[m[2]] = r.day; });
-  const all = Object.keys(first), T = all.filter(i => first[i] === today), W = all.filter(i => first[i] >= mon), S = { today, mon, codes, first, all, T, W, n: all.filter(i => !BY[i].g).length };
+  const all = Object.keys(first), T = all.filter(i => first[i] === today), W = all.filter(i => first[i] >= mon), S = { today, mon, codes, first, all, T, W, n: all.filter(i => !BY[i].g).length, vt: [...now].filter(c => /^kd_v\d+$/.test(c)).length };
   const q = (code, id, t, d, cur, max, xp, got) => ({ code, id, t, d, max, xp, got, cur: got ? max : Math.min(max, cur) });
   const dn = { k1: T.length, k2: (T.some(i => sk(i) === 'R') ? 1 : 0) + (T.some(i => sk(i) === 'L') ? 1 : 0), k3: T.length, k5: T.length, kf: 0, ks: 0 };
   S.day = IX.day.map(a => q('kd_' + a[0], a[0], a[1], a[2], dn[a[0]], a[3], a[4], now.has('kd_' + a[0])));
@@ -44,9 +46,11 @@ function st(){
 
 /* ---- trao thưởng ---- */
 let wait = [];
+/* màn chơi mãi: 10 màn mới đầu tiên trong ngày có XP, càng khó càng nhiều. Sau đó vẫn chơi, vẫn có sao */
+const VMAX = 10, VXP = [0, 4, 6, 8, 10];
 function take(d){
-  const L = LED(), S = st(); if(!S){ if(wait.length < 20) wait.push(d); return; } const kx = d.first && d.t === 1 && d.all;
-  if(d.pass && !S.codes.has('k_' + d.id)) L.award('k_' + d.id, IX.xp.ex, {}, d.id);
+  const L = LED(), S = st(); if(!S){ if(wait.length < 20) wait.push(d); return; } if(d.v){ if(d.pass && !d.had && S.vt < VMAX) L.award('kd_v' + (S.vt + 1), VXP[d.t] || 4, {}, 'Màn ' + (KHO().TI[d.t] || ['', 'mới'])[1]); return; } const kx = d.first && d.t === 1 && d.all;
+  if(d.pass && !S.codes.has('k_' + d.id)) L.award('k_' + d.id, exXp(d.id), {}, d.id);
   if(kx && !S.codes.has('kx_' + d.id)) L.award('kx_' + d.id, IX.xp.perfect, {}, 'Trọn điểm');
   if(d.y === 'phone' && d.pass && d.s === 3 && !S.codes.has('kn_' + d.id)) L.award('kn_' + d.id, IX.xp.perfect, {}, 'Tai thính');
   const D = k => IX.day.find(a => a[0] === k);
@@ -57,13 +61,13 @@ function check(){
   const S = st(), L = LED(); if(!S) return;
   if(wait.length){ const w = wait; wait = []; w.forEach(take); }
   /* bài đã đạt mà chưa vào sổ (mất mạng lúc nộp): ghi bù */
-  const P = KHO() && KHO().progress ? KHO().progress() : {}; Object.keys(P).forEach(i => { if(BY[i] && P[i].ok && !S.first[i]) L.award('k_' + i, IX.xp.ex, {}, i); });
+  const P = KHO() && KHO().progress ? KHO().progress() : {}; Object.keys(P).forEach(i => { if(BY[i] && P[i].ok && !S.first[i]) L.award('k_' + i, exXp(i), {}, i); });
   [S.day, S.week, S.camp, S.sets, S.skill].forEach(A => A.forEach(q => { if(!q.got && q.cur >= q.max) L.award(q.code, q.xp, {}, q.t); }));
 }
 /* việc trong phòng 3D báo về */
 function did(k){ const a = ROOM.find(r => r[3] === k), L = LED(); if(a && L && L.ready()) L.award('kd_' + a[0], ROOMXP, {}, a[1]); }
 let pt = 0; function pulse(){ clearTimeout(pt); pt = setTimeout(() => { check(); draw(); try{ window.dispatchEvent(new Event('i8:khoq')); }catch(e){} }, 90); }
-window.addEventListener('i8:sysact', e => { const d = e.detail || {}; if(d.k === 'kho' && BY[d.id]) take(d); });
+window.addEventListener('i8:sysact', e => { const d = e.detail || {}; if(d.k === 'kho' && (BY[d.id] || d.v)) take(d); });
 ['i8:xp', 'i8:award', 'i8:kho', 'i8:quests', 'i8:roomdata'].forEach(k => window.addEventListener(k, pulse));
 
 /* ---- chọn bài cho từng nhiệm vụ ---- */

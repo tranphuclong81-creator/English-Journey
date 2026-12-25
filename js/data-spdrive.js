@@ -58,7 +58,7 @@ window.I8_STATS = {};
 window.addEventListener('i8:stats', function(ev){ var d = ev.detail || {}; Object.keys(d).forEach(function(k){ window.I8_STATS[k] = d[k]; }); });
 
 /* ---------- điểm quá trình: dùng chung cho bảng của thầy và của em ---------- */
-window.I8_SCORE = function(week, attempts, essays, trans){
+window.I8_SCORE = function(week, attempts, essays){
   var SN = { reading: 'P1', reading2: 'P2', reading3: 'P3', w2r1: 'P1', w2r2: 'P2', w2r3: 'P3', w3r1: 'P1', w3r2: 'P2', w3r3: 'P3', w4r1: 'P1', w4r2: 'P2', w4r3: 'P3' };
   var best = {};
   (attempts || []).forEach(function(a){
@@ -71,23 +71,15 @@ window.I8_SCORE = function(week, attempts, essays, trans){
   var wr = {};
   (essays || []).forEach(function(e){
     if((+e.week || 1) !== week) return;
-    var k = 'Task ' + (+e.task || 2);
-    if(!wr[k]) wr[k] = (e.band || e.comment || e.link) ? (e.band ? e.band : 'đã chữa') : 'chờ chấm';
+    var k = e.self ? 'Google Docs' : 'Task ' + (+e.task || 2);
+    if(!wr[k]) wr[k] = (e.band || e.comment || e.link) ? (e.band ? e.band : 'đã chữa') : 'đã viết';
   });
   var wk = Object.keys(wr).sort();
-  var writing = wk.length ? { main: wk.map(function(k){ return wr[k]; }).join(' · '), sub: wk.join(' · ') } : null;
-  var tr = {};
-  (trans || []).forEach(function(t){
-    if((+t.week || 1) !== week) return;
-    var k = SN[t.section] || t.section;
-    if(!tr[k]) tr[k] = (t.score || t.comment) ? (t.score || 'đã chấm') : 'chờ chấm';
-  });
-  var tk = Object.keys(tr).sort();
-  var dich = tk.length ? { main: tk.map(function(k){ return tr[k]; }).join(' · '), sub: tk.join(' · ') } : null;
+  var writing = wk.length ? { main: wk.map(function(k){ return wr[k]; }).filter(function(v, i, L){ return L.indexOf(v) === i; }).join(' · '), sub: wk.join(' · ') } : null;
   var LW = { 1: ['listening', 'dictation', 'dictation3', 'dictation4', 'Cam 20 T1', 'dictation2'], 2: ['w2listening', 'w2dict1', 'w2dict3', 'w2dict4', 'Cam 20 T2', 'w2dict2'], 3: ['w3listening', 'w3dict1', 'w3dict3', 'w3dict4', 'Cam 21 T3', 'w3dict2'], 4: ['w4listening', 'w4dict1', 'w4dict3', 'w4dict4', 'Cam 17 T2', 'w4dict2'] }[week] || [];
   var lis = best[LW[0]], dk = [[LW[1], 'P1'], [LW[5], 'P2'], [LW[2], 'P3'], [LW[3], 'P4']].filter(function(x){ return x[0] && best[x[0]]; });
   var listening = (lis || dk.length) ? { main: lis ? lis.score + '/' + lis.total + (typeof lis.score2 === 'number' && lis.score2 > lis.score ? ' → ' + lis.score2 : '') : '—', sub: [lis ? LW[4] + (typeof lis.score2 === 'number' && lis.score2 > lis.score ? ' · tự sửa lên ' + lis.score2 : '') : ''].concat(dk.map(function(x){ return 'Chép CT ' + x[1] + ' ' + best[x[0]].score + '/' + best[x[0]].total; })).filter(Boolean).join(' · ') } : null;
-  return { reading: reading, listening: listening, writing: writing, dich: dich };
+  return { reading: reading, listening: listening, writing: writing };
 };
 
 /* ---------- đăng nhập dùng chung: tra một lần cho mọi phần của trang ---------- */

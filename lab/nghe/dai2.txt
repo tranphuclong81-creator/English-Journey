@@ -1,0 +1,65 @@
+# câu hỏi thêm cho từng đoạn ở dai.txt: số thứ tự đoạn|câu hỏi|đúng|sai|sai|vì sao
+1|What should you take in the morning?|A coat|An umbrella|Sunglasses|Take a coat with you. Tới Chủ nhật mới mưa.
+1|What will the afternoon be like?|Warm|Cold|Rainy|By lunchtime the sun will come out: chiều ấm.
+2|Which road should hospital visitors use?|Park Street|Station Road|Bridge Road|Please use Park Street. Station Road đang đóng.
+2|When will the road open again?|At eleven|At seven|This evening|The road will open again at eleven.
+3|How long do you cook each side?|Two minutes|One minute|Three minutes|Two minutes on each side.
+3|What do you mix with the banana?|Eggs|Milk|Flour|Mix the banana with the eggs. Không có sữa hay bột.
+4|When did Lucy lose her dog?|On Tuesday|On Thursday|This morning|In the park on Tuesday.
+4|What is the dog afraid of?|Loud noises|Children|Water|Afraid of loud noises.
+5|What was the score two minutes before the end?|One all|Two one|Nil nil|One all: mỗi đội một bàn. Two one là tỉ số cuối.
+5|How many times had they won the cup before?|Never|Once|Twice|For the first time: trước đó chưa lần nào.
+6|How often do most plants need water?|Once a week|Every day|Once a month|Only once a week.
+6|What do all plants need?|Light|Cold air|Warm water|They all need light.
+7|How much cheaper are the shoes?|Half price|Ten percent|Free|Half price: giảm một nửa.
+7|Where is the shop?|Next to the post office|Opposite the bank|Near the station|Next to the post office.
+8|What was the grandmother's problem?|Nobody could hear her|She lost her phone|The phone was broken|Nobody can hear me: vì nói vào cái điều khiển.
+8|Where was the new phone?|In its box|In the kitchen|In her hand|The phone was still in the box.
+9|How many stalls will the market have?|Forty|Fourteen|Fifty|FORty nhấn đầu, khác fourTEEN.
+9|What will be on the roof?|A cinema|A stage|A garden|A small cinema on the roof. Stage nằm bên trong.
+10|When should you turn off your phone?|An hour before bed|Right before bed|Eight hours before bed|Turning off your phone an hour earlier.
+10|How long can coffee stay in your body?|Up to eight hours|One hour|Up to eighteen hours|Up to eight hours.
+11|How do people travel on Marra?|By bike or on foot|By car|By bus|There are no cars at all.
+11|What is the best thing about the island?|The night sky|The beaches|The hotels|The highlight is the night sky. Beaches cũng đẹp nhưng không phải nhất.
+12|What kind of person does the zoo want?|Someone confident with children|Someone with experience|Someone who likes night work|No experience required: không cần kinh nghiệm.
+12|What does the farm need people for?|Picking strawberries|Feeding animals|Driving a tractor|Pick strawberries.
+13|What gives the bag its energy?|Walking|The sun|A wall plug|The movement of your steps.
+13|How many times did she fail?|Eleven|Seven|Twelve|Eleven failed attempts.
+14|How long does the winner need?|About eight minutes|About eighteen minutes|About an hour|About eight minutes.
+14|How old is the oldest runner?|74|47|64|Seventy-four.
+15|What does a paper bag cost?|Ten pence|Two pence|Nothing|A paper one for ten pence.
+15|What are three other shops going to do?|The same thing|Sell more plastic|Close down|Planning to copy the idea.
+16|What can you hear in the third song?|A kettle|A dog|A train|You can even hear a kettle.
+16|When does the tour start?|In March|In May|In six months|The tour begins in March.
+17|What was the old idea about yawning?|It brings oxygen to the brain|It cools the brain|It helps us to sleep|Once assumed: ngày xưa người ta tưởng.
+17|Who are you most likely to catch a yawn from?|A close friend|A stranger|A computer|Particularly among close friends.
+18|Why is bread baked near the entrance?|The smell makes you hungry|It is easier to deliver|It stays fresh|The smell stimulates your appetite.
+18|Where are the most profitable products?|At eye level|Near the floor|At the back|Items sit at eye level.
+19|Who supports the ban?|Doctors|Shop owners|Drivers|Doctors emphasise the benefits; shop owners thì lo.
+19|What has to happen before the decision?|Local people must be asked|Shops must close|Trade must recover|Once residents have been consulted.
+20|What were the first umbrellas used for?|Keeping off the sun|Keeping off the rain|Showing the way|Against the sun rather than the rain.
+20|How long did Hanway carry his umbrella?|Thirty years|Three years|Thirteen years|He persisted for thirty years.
+21|What do the fox's big ears do?|Let heat out|Hear prey|Collect water|Their enormous ears release heat.
+21|Where do the foxes get most of their water?|From their food|From rain|From rivers|They obtain most of their water from food.
+22|What does a good question show?|Real interest|Too much confidence|A lack of experience|Demonstrates genuine interest.
+22|What should you not ask about at first?|Holidays|The team|The company|Avoid asking about holidays straight away.
+23|What does the main character inherit?|A lighthouse|A boat|A bookshop|A widow who inherits a lighthouse.
+23|What does the reviewer say about the final storm?|It is hard to forget|It is too long|It is not believable|The final storm is unforgettable.
+24|What weakens our sense of smell on a plane?|Dry air and low pressure|Lazy cooking|Cold food|Dry air and low pressure diminish our sense of smell.
+24|Why might people order tomato juice on planes?|It still tastes the same|It is free|It helps them to sleep|Retains its taste: vẫn giữ nguyên vị.
+25|What do blind tests suggest about vinyl?|The sound is not really better|It sounds much warmer|It is cheaper to make|Blind tests rarely corroborate this: hiếm khi xác nhận.
+25|How does the speaker describe the comeback of vinyl?|As a contradiction|As a mistake|As a passing joke|Paradoxical: nghịch lý.
+26|What are we really avoiding when we put things off?|An unpleasant feeling|Hard work|Other people|We evade the task to evade the anxiety.
+26|What effect does criticising yourself have?|It makes things worse|It helps a little|It has no effect|Harsh self-criticism only exacerbates the cycle.
+27|How quickly did otters return?|Within eight years|Within twenty years|Within two years|Otters reappeared within eight years. Two decades là lúc sông chết.
+27|What still threatens the river?|Fertiliser from farms|Waste from factories|Too many otters|Farms continue to discharge fertiliser.
+28|How did the painter react to offers of exhibitions?|She refused them all|She accepted one|She never received any|She declined every exhibition.
+28|Where were the paintings kept?|In a barn|In a museum|In a church|Languished in a barn.
+29|What do critics say about the trials?|The firms were likely to do well anyway|They were too short|They cost too much|Self-selecting firms, already predisposed to succeed.
+29|What does the speaker say about the two sides?|Both are partly right|Both are wrong|Neither has evidence|Both camps have a point.
+30|How did the ruling class respond to the crisis?|They built expensive temples|They left the city|They dug new reservoirs|Commissioning ever more extravagant temples.
+30|What did the invaders find?|Very little|Great wealth|A strong army|Precious little left to conquer: gần như chẳng còn gì.
+31|Why do parents stop using their language at home?|They want better chances for their children|They have forgotten it|It is against the law|The dominant tongue offers better prospects.
+31|How does the speaker describe saving a language?|Hard, but it has been done|Impossible|Quick and simple|Arduous but not unprecedented.
+32|What is wrong with the captions?|They are hard to understand|They are too short|They contain mistakes|Captions so convoluted that visitors gave up.
+32|What does the critic think of the ticket price?|It is far too high|It is reasonable|It is surprisingly low|At thirty pounds, an exorbitant one.

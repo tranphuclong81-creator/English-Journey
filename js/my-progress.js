@@ -3,7 +3,7 @@
 (function(){
   var host = document.getElementById('myScores'); if(!host) return;
   var START = new Date(2026, 10, 16), READY = 4;
-  var D = { attempts: [], essays: [], trans: [], vocabex: [], spfb: [], spsub: [], returns: [] }, wk = 0;
+  var D = { attempts: [], essays: [], vocabex: [], spfb: [], spsub: [], returns: [], exams: [] }, wk = 0;
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
   function p2(n){ return String(n).padStart(2, '0'); }
   function dk(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
@@ -20,13 +20,13 @@
     return t;
   }
   function scores(w){
-    var sc = window.I8_SCORE ? window.I8_SCORE(w, D.attempts, D.essays, D.trans) : {};
+    var sc = window.I8_SCORE ? window.I8_SCORE(w, D.attempts, D.essays) : {};
     var sp = D.spfb.filter(function(x){ return wOf(x) === w; })[0], ss = D.spsub.filter(function(x){ return wOf(x) === w; })[0];
-    var speak = sp ? { main: sp.band || 'đã chữa' } : ss ? { main: 'chờ chấm' } : null;
+    var speak = sp ? { main: sp.band || 'đã chữa' } : ss ? { main: 'đã luyện' } : null;
     var vx = D.vocabex.filter(function(x){ return wOf(x) === w; }), vbest = null;
     vx.forEach(function(x){ var g = x.gap || {}; if(!vbest || (+g.score || 0) > (+vbest.gap.score || 0)) vbest = x; });
-    var vocab = vbest ? { main: (+vbest.gap.score || 0) + '/' + (+vbest.gap.total || 0), sub: vbest.score ? 'dịch ' + vbest.score : 'dịch: chờ chấm' } : null;
-    return [['Reading', sc.reading], ['Listening', sc.listening], ['Writing', sc.writing], ['Speaking', speak], ['Từ vựng', vocab], ['Dịch', sc.dich]];
+    var vocab = vbest ? { main: (+vbest.gap.score || 0) + '/' + (+vbest.gap.total || 0), sub: vbest.score ? 'dịch ' + vbest.score : '' } : null, kn = window.I8_KHO && I8_KHO.count ? I8_KHO.count() : 0;
+    return [['Reading', sc.reading], ['Listening', sc.listening], ['Writing', sc.writing], ['Speaking', speak], ['Từ vựng', vocab], ['Luyện thêm', kn ? { main: kn + '/100', sub: 'từ đầu đến giờ' } : null]];
   }
   function time(w){
     var secs = window.I8_DAYSECS ? window.I8_DAYSECS() : {}, tot = 0, days = [], max = 0;
@@ -67,11 +67,6 @@
   }
   function fixes(w){
     var out = files(w), box = el('div', 'pg-files');
-    if(!out.length){
-      var e = el('div', 'pg-fempty'); e.appendChild(el('span', 'pg-fic none', 'PDF'));
-      var tx = el('div'); tx.appendChild(el('b', null, 'Tuần ' + w + ': chưa có bài chữa')); tx.appendChild(el('small', null, 'Thầy gửi file là hiện ở đây.'));
-      e.appendChild(tx); box.appendChild(e); return box;
-    }
     out.forEach(function(x){
       var a = el('a', 'pg-file'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener';
       a.appendChild(el('span', 'pg-fic k-' + ({ 'PDF': 'pdf', 'ẢNH': 'img', 'AUDIO': 'aud' }[x.k] || 'file'), x.k));
@@ -99,8 +94,7 @@
     var WM = window.I8_WEEKMSG, tk = WM.tasks(w), done = [], left = [];
     tk.forEach(function(t){
       var hit = t.kind === 'read' ? D.attempts.some(function(a){ return wOf(a) === w && a.section === t.key; })
-              : t.kind === 'trans' ? D.trans.some(function(a){ return wOf(a) === w && a.section === t.key; })
-              : D.essays.some(function(a){ return wOf(a) === w && +a.task === t.key; });
+              : D.essays.some(function(a){ return wOf(a) === w; });
       (hit ? done : left).push(t);
     });
     var hasV = !!(window.I8_VEX && window.I8_VEX[w]), vSub = D.vocabex.some(function(x){ return wOf(x) === w; });
@@ -184,7 +178,8 @@
       b.addEventListener('click', function(){ wk = w; render(); }); pills.appendChild(b); })(w); }
     host.appendChild(pills);
     var wc = weeklyCard(wk); if(wc) host.appendChild(wc);
-    var fc = card('Bài thầy chữa', fixes(wk)); fc.classList.add('pg-fcard'); host.appendChild(fc);
+    /* file Thầy chữa từ trước 24/12/2026; Writing bây giờ sửa thẳng trên Google Docs nên không có thêm file mới */
+    if(files(wk).length){ var fc = card('Bài thầy chữa', fixes(wk)); fc.classList.add('pg-fcard'); host.appendChild(fc); }
     var g = el('div', 'pg-tiles'); scores(wk).forEach(function(x){ g.appendChild(tile(x[0], x[1])); });
     host.appendChild(card('Điểm', g));
     host.appendChild(card('Thời gian học', time(wk)));
@@ -207,7 +202,7 @@
     var base = 'books/' + a.myId + '/';
     Object.keys(D).forEach(function(name){
       var q = a.db.collection(base + name); if(name !== 'spsub') q = q.orderBy('at', 'desc').limit(200);
-      q.onSnapshot(function(snap){ if(name === 'attempts' && !loaded){ loaded = true; setTimeout(maybeModal, 1500); } D[name] = snap.docs.map(function(d){ var x = Object.assign({}, d.data() || {}); x._id = d.id; if(name === 'spsub' || name === 'spfb'){ var m = /^w(\d+)$/.exec(d.id); if(!x.week && m) x.week = +m[1]; } return x; }); render(); }, function(){});
+      q.onSnapshot(function(snap){ if(name === 'attempts' && !loaded){ loaded = true; setTimeout(maybeModal, 1500); } D[name] = snap.docs.map(function(d){ var x = Object.assign({}, d.data() || {}); x._id = d.id; if(name === 'spsub' || name === 'spfb'){ var m = /^w(\d+)$/.exec(d.id); if(!x.week && m) x.week = +m[1]; } if(name === 'exams' && !x.week) x.week = +x.wk || 1; return x; }); render(); }, function(){});
     });
   });
 })();

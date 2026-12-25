@@ -344,7 +344,7 @@
     var banks = (FD.bank || []).filter(function(b){ return !unitN || b.unit === unitN; });
     /* --- bài đọc --- */
     var rs = el('div', 'fd-pr'); rs.appendChild(el('h4', null, '📖 Bài đọc (' + reads.length + ' bài)'));
-    rs.appendChild(el('p', 'fd-d', 'Đọc đoạn văn rồi làm 5 câu trắc nghiệm và 4 câu Đúng/Sai, giống đề đọc vào lớp 10. Nộp bài để xem đáp án và chỗ tìm thông tin.'));
+    rs.appendChild(el('p', 'fd-d', 'Đọc đoạn văn rồi làm 5 câu trắc nghiệm và 4 câu Đúng/Sai, giống đề đọc vào lớp 10. Bấm Chấm bài để xem đáp án và chỗ tìm thông tin.'));
     var rl = el('div', 'fd-rlist'), rh = el('div', 'fd-rhost'); rs.appendChild(rl); rs.appendChild(rh);
     reads.forEach(function(r){
       var s = PROG.rd[r.id], b = el('button', 'fd-rbtn' + (s && s[0] / s[1] >= 0.8 ? ' ok' : ''));
@@ -387,7 +387,7 @@
       var og = el('div', 'fd-opts'); var opts = q.k === 'tf' ? ['True', 'False'] : shuf(q.o);
       opts.forEach(function(x){
         var b = el('button', 'fd-opt', x); b.type = 'button'; b.setAttribute('data-v', x);
-        b.addEventListener('click', function(){ if(locked) return; sel[i] = x; og.querySelectorAll('.fd-opt').forEach(function(y){ y.classList.toggle('sel', y === b); }); sub.disabled = Object.keys(sel).length < r.qs.length; sub.textContent = sub.disabled ? 'Còn ' + (r.qs.length - Object.keys(sel).length) + ' câu chưa chọn' : 'Nộp bài'; });
+        b.addEventListener('click', function(){ if(locked) return; sel[i] = x; og.querySelectorAll('.fd-opt').forEach(function(y){ y.classList.toggle('sel', y === b); }); sub.disabled = Object.keys(sel).length < r.qs.length; sub.textContent = sub.disabled ? 'Còn ' + (r.qs.length - Object.keys(sel).length) + ' câu chưa chọn' : 'Chấm bài'; });
         og.appendChild(b);
       });
       c.appendChild(og); c.appendChild(el('div', 'fd-fb-slot')); qbox.appendChild(c);

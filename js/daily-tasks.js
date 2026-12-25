@@ -1,7 +1,7 @@
 
 /* ---------- Nhiệm vụ ngày + XP + mốc Focus + thống kê (Phòng học) ----------
    Một sổ XP duy nhất: books/<id>/xp/<ngày>_<mã>. Id cố định theo ngày và mã nên một việc chỉ được thưởng một lần.
-   Tiến độ đọc từ dữ liệu sẵn có (attempts, essays, trans, sổ từ, phiên Focus); không tạo bản ghi hoạt động thứ hai. */
+   Tiến độ đọc từ dữ liệu sẵn có (attempts, essays, sổ từ, phiên Focus); không tạo bản ghi hoạt động thứ hai. */
 (function(){
   var root = document.getElementById('rmQuest'); if(!root || !window.CLS_AUTH) return;
   var $ = function(id){ return document.getElementById(id); };
@@ -10,14 +10,14 @@
   function dkey(d){ d = d || new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
   function dayOf(at){ try{ var d = at && at.toDate ? at.toDate() : new Date(at); return isNaN(d) ? '' : dkey(d); }catch(e){ return ''; } }
   var db = null, me = null, ledger = {}, loaded = false, ledFull = false, ledV = 0, inflight = {};
-  var att = [], ess = [], trs = [], pending = {};
+  var att = [], ess = [], pending = {};
   var XP_Q = { focus: 20, vocab: 20, task: 30 }, XP_BONUS = 20, FOCUS_CAP = 180, VALID_MIN = 25, MIN_ANY = 15;
   var MILE = [[25, 5, '25 phút tập trung hôm nay'], [60, 10, '1 giờ tập trung hôm nay'], [120, 15, '2 giờ tập trung hôm nay']];
   var CATS = {
-    reading: { n: 'Reading', t: 'Làm 1 bài Reading', d: 'Nộp 1 bài Reading (một passage)', ic: '📖', test: function(s){ return /^(reading\d?|w\dr\d)$/.test(s); } },
-    listening: { n: 'Listening', t: 'Làm 1 bài Listening', d: 'Nộp 1 bài Listening', ic: '🎧', test: function(s){ return /listening/.test(s); } },
-    dictation: { n: 'Dictation', t: 'Làm 1 bài chép chính tả', d: 'Nộp 1 bài Dictation', ic: '✍️', test: function(s){ return /dict/.test(s); } },
-    writing: { n: 'Writing', t: 'Nộp 1 bài viết', d: 'Nộp 1 bài Writing', ic: '📝', test: null }
+    reading: { n: 'Reading', t: 'Làm 1 bài Reading', d: 'Làm xong 1 bài Reading (một passage)', ic: '📖', test: function(s){ return /^(reading\d?|w\dr\d)$/.test(s); } },
+    listening: { n: 'Listening', t: 'Làm 1 bài Listening', d: 'Làm xong 1 bài Listening', ic: '🎧', test: function(s){ return /listening/.test(s); } },
+    dictation: { n: 'Dictation', t: 'Làm 1 bài chép chính tả', d: 'Làm xong 1 bài Dictation', ic: '✍️', test: function(s){ return /dict/.test(s); } },
+    writing: { n: 'Writing', t: 'Viết 1 bài', d: 'Viết bài của tuần trên Google Docs, hoặc viết và tự chấm 1 bài trong Luyện tập', ic: '📝', test: null }
   };
   /* ---- tủ trang phục: tích XP là mở khoá (XP không bị trừ), càng nhiều XP càng lộng lẫy ---- */
   var OUT = [[0, 'Áo cũ sờn vá', 'Điểm khởi đầu của mọi hành trình'], [100, 'Áo mới + khăn len đỏ', 'Bộ đồ lành lặn đầu tiên'], [300, 'Hoodie đổi màu', 'Tự chọn màu em thích'],
@@ -193,7 +193,7 @@
     return saved;
   }
   function taskCount(cat, day){
-    if(cat === 'writing') return ess.filter(function(e){ return dayOf(e.at) === day; }).length + (+sysGet(day).tk.writing | 0);
+    if(cat === 'writing') return ess.filter(function(e){ return dayOf(e.at) === day; }).length + (+sysGet(day).tk.writing | 0) + sysGet(day).ws.length;
     return att.filter(function(a){ return dayOf(a.at) === day && CATS[cat].test(String(a.section || '')); }).length + (+sysGet(day).tk[cat] | 0);
   }
   /* ---- nhiệm vụ hệ thống: tự tính từ hoạt động học thật (ôn từ, luyện tập, ngữ pháp) ---- */
@@ -316,7 +316,7 @@
   window.I8_PKX = {
     ready: function(){ return !!(loaded && ledFull && db && me && !ownerMode); }, bal: bal, me: function(){ return me || ''; },
     hold: function(id, st, op){ if(!this.ready() || !(st > 0) || bal() < st) return Promise.reject(new Error('xp')); var doc = { day: dkey(), code: 'pk_' + id, xp: 0, cost: st, st: st, r: '?', op: String(op && op.u || ''), on: String(op && op.n || '').slice(0, 40), at: new Date().toISOString() }; return pkSave(id, doc).catch(function(e){ delete ledger[doc.day + '_pk_' + id]; ledV++; throw e; }); },
-    done: function(id, r, x){ var e = pkMine[id] || pkRows().filter(function(q){ return q.code === 'pk_' + id; })[0]; if(!e) return bal(); var doc = Object.assign({}, e, { r: r, cost: r === 'w' ? -e.st : r === 'l' ? e.st : 0 }, x || {}); pkSave(id, doc).catch(function(){ setTimeout(function(){ pkSave(id, doc).catch(function(){}); }, 4000); }); return bal(); },
+    done: function(id, r, x){ var e = pkMine[id] || pkRows().filter(function(q){ return q.code === 'pk_' + id; })[0]; if(!e) return bal(); if(e.r === '?') try{ window.dispatchEvent(new CustomEvent('i8:pkend', { detail: { r: r, on: e.on, st: e.st } })); }catch(z){} var doc = Object.assign({}, e, { r: r, cost: r === 'w' ? -e.st : r === 'l' ? e.st : 0 }, x || {}); pkSave(id, doc).catch(function(){ setTimeout(function(){ pkSave(id, doc).catch(function(){}); }, 4000); }); return bal(); },
     stuck: function(){ return pkRows().filter(function(e){ return e.r === '?' && !pkMine[String(e.code).slice(3)] && Date.now() - new Date(e.at).getTime() > 12 * 60000; }); }
   };
   /* Đấu trường Chuông Vàng, trận có thưởng do Thầy mở. Hạng nhất nhận một phiếu chọn skin (dòng bell_<mã trận>, sk: 1), dùng phiếu thì bộ đó ghi vào sổ như đã mua với giá 0.
@@ -412,9 +412,9 @@
       row.appendChild(ic); row.appendChild(mid); row.appendChild(r); list.appendChild(row);
     });
     var rs = window.I8_ROOMSTAT ? window.I8_ROOMSTAT() : { verified: 0, streak: 0 };
-    var tasks = att.filter(function(a){ return dayOf(a.at) === day; }).length + ess.filter(function(a){ return dayOf(a.at) === day; }).length + trs.filter(function(a){ return dayOf(a.at) === day; }).length;
+    var tasks = att.filter(function(a){ return dayOf(a.at) === day; }).length + ess.filter(function(a){ return dayOf(a.at) === day; }).length;
     var st = $('qStats'); st.textContent = '';
-    [[Math.floor(rs.verified / 60) + ' phút', 'Giờ học đã xác thực'], [tasks, 'Bài đã nộp'], [xpOn(day), 'XP hôm nay'], [rs.streak + ' ngày', 'Chuỗi ngày học'], [done + '/3', 'Nhiệm vụ']].forEach(function(s){
+    [[Math.floor(rs.verified / 60) + ' phút', 'Giờ học đã xác thực'], [tasks, 'Bài đã làm'], [xpOn(day), 'XP hôm nay'], [rs.streak + ' ngày', 'Chuỗi ngày học'], [done + '/3', 'Nhiệm vụ']].forEach(function(s){
       var c = el('div', 'qs-s'); c.appendChild(el('b', null, String(s[0]))); c.appendChild(el('span', null, s[1])); st.appendChild(c);
     });
     var sh = el('div', 'qs-sys-h', 'Nhiệm vụ hệ thống · tự tính khi em học'); list.appendChild(sh);
@@ -454,7 +454,7 @@
     if(!a || !a.db || !a.myId) return;
     db = a.db; me = a.myId; pdb = db; root.hidden = false; loadPrices(); setInterval(loadPrices, 90000);
     function live(name, n, set){ try{ db.collection('books/' + me + '/' + name).orderBy('at', 'desc').limit(n).onSnapshot(function(s){ set(s.docs.map(function(d){ return d.data() || {}; })); refresh(); }, function(){}); }catch(e){} }
-    live('attempts', 80, function(x){ att = x; }); live('essays', 40, function(x){ ess = x; }); live('trans', 40, function(x){ trs = x; });
+    live('attempts', 80, function(x){ att = x; }); live('essays', 40, function(x){ ess = x; });
     try{
       /* sổ XP: 1000 lượt mới nhất theo dõi trực tiếp, lượt cũ hơn tải thêm từng đợt (tổng XP không bị hụt khi quá 1000 lượt) */
       var xpOld = {}, xpCut = null, xpBusy = false;

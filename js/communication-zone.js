@@ -53,6 +53,8 @@
     var at = new Date().toISOString(), id = 'h_' + Date.now() + '_' + f + '_' + wk + '_' + String(lb || '0');
     var a = { id: id, f: f, wk: +wk, lb: String(lb || ''), ok: ok, tot: tot, rows: rows || [], at: at };
     hiAdd(a); hiStore();
+    /* một dòng trong Lịch sử học sinh, chỉ Thầy xem được (js/film-box.js, js/lich-su.js) */
+    if(!isOwner) try{ window.dispatchEvent(new CustomEvent('i8:his', { detail: { id: 'GT:' + (+wk) + ':' + f + (lb != null && lb !== '' ? ':' + lb : ''), ok: ok, n: tot } })); }catch(e){}
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc(id).set(JSON.parse(JSON.stringify(a)))).catch(function(){}); }catch(e){} }
   }
   function hiMergeSnap(snap){
@@ -495,7 +497,8 @@
       addPane('3 · EN → VI (' + SH.dlg.en.length + ')', pn3); addPane('4 · VI → EN (' + SH.dlg.vi.length + ')', pn4);
     }
     sec.appendChild(tbar); panes.forEach(function(pn){ sec.appendChild(pn); });
-    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Sent to teacher ✓ · send again' : 'Send to teacher'); done.type = 'button';
+    /* học sinh tự luyện, không gửi bài cho Thầy nữa (24/12/2026) */
+    var done = el('button', 'fd-btn', PROG.sp[n] ? 'Finished ✓' : 'I have finished speaking'); done.type = 'button';
     function spRows(){ return [].slice.call(sec.querySelectorAll('.sp-q')).map(function(q){ var ta = q.querySelector('.sp-idea'), qt = q.querySelector('.sp-qt'), u = q.querySelector('.sp-use b'); return { t: (qt ? qt.textContent.replace(/🔊/g, '').trim() : '') + (u ? '\n' + (COLL ? 'Phrase: ' : 'Idiom: ') + u.textContent : ''), ok: ta && ta.value.trim() ? 1 : 0, fb: ta && ta.value.trim() ? 'My answer: ' + ta.value.trim().slice(0, 400) : '' }; }); }
     /* bản nháp: tự lưu mọi ô, có thể dừng giữa chừng rồi quay lại làm tiếp (máy này hoặc máy khác) */
     var stat = el('span', 'gt-cnt'); stat.style.marginLeft = '10px';
@@ -504,8 +507,8 @@
     var stT = 0; sec.addEventListener('input', function(){ clearTimeout(stT); stat.textContent = 'Saving draft…'; stT = setTimeout(function(){ stamp('Draft saved ✓'); }, 900); });
     var dr = el('button', 'fd-btn ghost', 'Save draft'); dr.type = 'button';
     dr.addEventListener('click', function(){ dr.disabled = true; Promise.resolve(fmFlush()).then(function(ok){ dr.disabled = false; stamp(ok === false ? 'Saved on this device (will sync when online)' : 'Draft saved to your account ✓'); }); });
-    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); var rs = spRows(), filled = rs.filter(function(r){ return r.ok; }).length; hiSave('sp', n, '', filled, rs.length, rs); fmFlush(); done.textContent = 'Sent to teacher ✓ · send again'; stamp('Sent'); sysact(1, 1); });
-    var note = el('p', 'fd-note', 'Your answers save automatically as you type. You can stop at any time, do something else, and come back later to continue. Press Send to teacher when you want the teacher to see your work (you can send again after changing it).');
+    done.addEventListener('click', function(){ PROG.sp[n] = 1; saveProg(); var rs = spRows(), filled = rs.filter(function(r){ return r.ok; }).length; hiSave('sp', n, '', filled, rs.length, rs); fmFlush(); done.textContent = 'Finished ✓'; stamp('Well done! Saved'); sysact(1, 1); });
+    var note = el('p', 'fd-note', 'Your answers save automatically as you type. You can stop at any time and come back later to continue. Say every answer out loud first, then press I have finished speaking.');
     sec.insertBefore(note, sec.children[1]);
     var bar2 = el('div', 'gt-bar'); bar2.style.marginTop = '12px'; bar2.appendChild(dr); bar2.appendChild(done); bar2.appendChild(stat); sec.appendChild(bar2); host.appendChild(sec);
   }
@@ -519,7 +522,7 @@
       function upd(){ var c = (t.value.trim().match(/\S+/g) || []).length; cnt.textContent = c + ' words'; }
       var dst = el('span', 'gt-cnt'); t.addEventListener('input', function(){ upd(); try{ localStorage.setItem(key, t.value); }catch(e){} drSave('w' + n + '_' + i, t.value, dst); }); upd();
       var strictW = n >= 2, chkd = false, wc = null, chk = null;
-      var send = el('button', 'fd-btn', strictW ? 'Submit to teacher' : 'Send to teacher'); send.type = 'button';
+      var send = el('button', 'fd-btn', 'Save my writing'); send.type = 'button';
       if(strictW){
         send.disabled = true; wc = el('div', 'gt-wcheck'); wc.hidden = true; chk = el('button', 'fd-btn ghost', 'Check my writing'); chk.type = 'button';
         chk.addEventListener('click', function(){
@@ -536,15 +539,15 @@
           wc.textContent = ''; wc.hidden = false;
           rows.forEach(function(r){ wc.appendChild(el('div', r[0] ? 'gt-wc-ok' : 'gt-wc-no', (r[0] ? '✓ ' : '✗ ') + r[1])); });
           var allok = rows.every(function(r){ return r[0]; });
-          wc.appendChild(el('div', 'gt-note', allok ? 'Everything looks good. Read it once more, then press Submit to send it to your teacher.' : 'Fix what you can, press Check again, then Submit. You can still submit if you are happy with it.'));
+          wc.appendChild(el('div', 'gt-note', allok ? 'Everything looks good. Read it once more, then save it.' : 'Fix what you can, press Check again, then save it. You can still save it if you are happy with it.'));
           chkd = true; send.disabled = false;
         });
       }
       send.addEventListener('click', function(){
-        if(t.value.trim().length < 20){ msg.textContent = 'Please write a little more before sending.'; return; }
+        if(t.value.trim().length < 20){ msg.textContent = 'Please write a little more first.'; return; }
         var o = {}; o['w' + n + '_' + i] = { text: t.value, at: new Date().toISOString() };
         PROG.wr[n] = 1; saveProg(); subLocal('w' + n + '_' + i, o['w' + n + '_' + i]); hiSave('w', n, i, 0, 0, [{ t: w.title + ' (' + (t.value.trim().match(/\S+/g) || []).length + ' words)\n\n' + t.value, ok: 1, fb: '' }]);
-        if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('writing').set(o, { merge: true })).then(function(){ msg.textContent = 'Sent to your teacher ✓'; }, function(){ msg.textContent = 'Could not send. Please try again.'; }); }catch(e){ msg.textContent = 'Could not send. Please try again.'; } }
+        if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('writing').set(o, { merge: true })).then(function(){ msg.textContent = 'Saved ✓'; }, function(){ msg.textContent = 'Could not save. Please try again.'; }); }catch(e){ msg.textContent = 'Could not save. Please try again.'; } }
         else msg.textContent = 'Saved on this device ✓';
         sysact(1, 1); task('writing');
       });
@@ -597,91 +600,8 @@
     show(STEP);
   }
 
-  function drawMine(){
-    view.textContent = '';
-    view.appendChild(head('My Class', 'All the work you have done and sent. Open any week to look at it again and review.'));
-    var host = el('div'); view.appendChild(host);
-    function fmtD(x){ return x ? String(x).slice(0, 10) : ''; }
-    function render(sub, drafts){
-      host.textContent = '';
-      var nSub = Object.keys(sub).length, nDone = 0; WN.forEach(function(n){ if(weekProg(n).pct >= 100) nDone++; });
-      var sm = el('div', 'fd-chips'); sm.style.margin = '0 0 14px';
-            sm.appendChild(el('span', 'fd-chip' + (nDone ? ' ok' : ''), '✅ ' + nDone + '/' + WN.length + ' weeks complete'));
-      host.appendChild(sm);
-      WN.forEach(function(n){
-        var d = W[n], p = weekProg(n);
-        var rows = [['🎧 Listening', PROG.ls[n]]];
-        var any = ATT.some(function(h){ return +h.wk === n; }) || rows.some(function(r){ return r[1]; }) || PROG.sp[n] || (d.writing || []).some(function(w, i){ return sub['w' + n + '_' + i] || drafts['w' + n + '_' + i]; });
-        var sec = el('section', 'card fd-sec');
-        var top = el('div', 'fd-u-top'); top.appendChild(el('span', 'fd-u-n', 'Week ' + n)); top.appendChild(ring(p.pct, 40)); sec.appendChild(top);
-        sec.appendChild(el('h3', null, d.topic));
-        if(!any){ sec.appendChild(el('p', 'fd-note', 'Nothing here yet. ')); sec.appendChild(A('#gt/week-' + n, 'fd-go', 'Start Week ' + n + ' →')); host.appendChild(sec); return; }
-        var ch = el('div', 'fd-chips');
-        rows.forEach(function(r){ var v = r[1]; ch.appendChild(el('span', 'fd-chip' + (v && v[1] && v[0] / v[1] >= 0.8 ? ' ok' : ''), r[0] + ' ' + (v ? v[0] + '/' + v[1] : '–'))); });
-        ch.appendChild(el('span', 'fd-chip' + (PROG.sp[n] ? ' ok' : ''), '🗣️ Speaking ' + (PROG.sp[n] ? 'done' : '–')));
-        sec.appendChild(ch);
-        (d.writing || []).forEach(function(w, i){
-          var k = 'w' + n + '_' + i, r = sub[k], dr = drafts[k];
-          if(!r && !(dr && dr.text)) return;
-          var box = el('div', 'gt-sub'); box.style.cssText = 'margin-top:12px;border-top:1px solid rgba(128,128,128,.25);padding-top:10px';
-          var wcount = function(t){ return (String(t).trim().match(/\S+/g) || []).length; };
-          var line = el('div'); line.appendChild(el('b', null, '✍️ Writing ' + (i + 1) + ' · ' + w.title));
-          line.appendChild(el('span', 'fd-chip' + (r ? ' ok' : ''), r ? 'Sent ' + fmtD(r.at) : 'Draft · not sent')); line.lastChild.style.marginLeft = '8px'; box.appendChild(line);
-          var txt = (r || dr).text; box.appendChild(el('div', 'gt-note', w.prompt));
-          var body = el('div', 'gt-wrrow-text', txt); body.style.cssText = 'white-space:pre-wrap;margin:8px 0;padding:10px;border-radius:10px;background:rgba(128,128,128,.1)'; body.hidden = true;
-          var bar = el('div', 'gt-bar'), tg = el('button', 'fd-btn ghost', 'Show my writing'); tg.type = 'button';
-          tg.addEventListener('click', function(){ body.hidden = !body.hidden; tg.textContent = body.hidden ? 'Show my writing' : 'Hide'; });
-          var cp = el('button', 'fd-btn ghost', 'Copy'); cp.type = 'button';
-          cp.addEventListener('click', function(){ function ok(){ cp.textContent = 'Copied ✓'; setTimeout(function(){ cp.textContent = 'Copy'; }, 1500); } try{ navigator.clipboard.writeText(txt).then(ok, function(){}); }catch(e){} });
-          bar.appendChild(tg); bar.appendChild(cp); bar.appendChild(el('span', 'gt-cnt', wcount(txt) + ' words')); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Rewrite in Week ' + n));
-          box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
-        });
-        var NAMES = { gap: '🔤 Vocabulary · Fill in the gaps', tr: '🔤 Vocabulary · Translation', rp: '💬 Choose the best reply', dl: '💬 Complete the conversations', ak: '💬 Ask the right question', rd: '📖 Reading questions', ls: '🎧 Listening', lg: '🎧 Listening · Gap-fill', sp: '🗣️ Speaking', w: '✍️ Writing' };
-        var ORD = ['gap', 'tr', 'rp', 'dl', 'ak', 'rd', 'ls', 'lg', 'sp', 'w'], groups = {};
-        ATT.forEach(function(h){ if(+h.wk !== n) return; var g = h.f + '|' + h.lb; (groups[g] = groups[g] || []).push(h); });
-        Object.keys(groups).sort(function(x, y){ var a = x.split('|'), b = y.split('|'); return ORD.indexOf(a[0]) - ORD.indexOf(b[0]) || a[1].localeCompare(b[1]); }).forEach(function(g){
-          var list = groups[g].slice().sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); }), h0 = list[0];
-          var best = list.reduce(function(m, h){ return h.tot && (!m || h.ok / h.tot > m.ok / m.tot) ? h : m; }, null);
-          var box = el('div', 'gt-sub'); box.style.cssText = 'margin-top:12px;border-top:1px solid rgba(128,128,128,.25);padding-top:10px';
-          var line = el('div'); line.appendChild(el('b', null, (NAMES[h0.f] || h0.f) + (h0.f === 'ls' ? ' · Part ' + (+h0.lb + 1) : h0.f === 'w' ? ' ' + (+h0.lb + 1) : '')));
-          var sc = el('span', 'fd-chip' + (h0.f === 'sp' || h0.f === 'w' || (best && best.ok / best.tot >= 0.8) ? ' ok' : ''), (h0.f === 'sp' || h0.f === 'w' ? '' : 'Best ' + (best ? best.ok + '/' + best.tot + ' · ' : '')) + list.length + (list.length > 1 ? ' attempts' : ' attempt')); sc.style.marginLeft = '8px'; line.appendChild(sc); box.appendChild(line);
-          var body = el('div'); body.hidden = true; body.style.margin = '8px 0';
-          list.forEach(function(h, li){
-            var at = el('div'); at.style.cssText = 'margin:8px 0;padding:6px 0;border-bottom:1px dashed rgba(128,128,128,.25)';
-            var hd = el('div'); hd.appendChild(el('b', null, '#' + (list.length - li) + ' · ' + (function(d){ return isNaN(d) ? String(h.at).slice(0, 10) : d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); })(new Date(h.at))));
-            if(h.f !== 'sp' && h.f !== 'w') hd.appendChild(el('span', 'fd-chip' + (h.tot && h.ok / h.tot >= 0.8 ? ' ok' : ''), h.ok + '/' + h.tot)); hd.lastChild.style.marginLeft = '8px'; at.appendChild(hd);
-            var det = el('div'); det.hidden = true;
-            (h.rows || []).forEach(function(r, ri){
-              var q = el('div', 'gt-q ' + (h.f === 'sp' || h.f === 'w' ? '' : r.ok ? 'gt-ok' : 'gt-bad')); q.style.cssText = 'white-space:pre-wrap;margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(128,128,128,.1)';
-              q.appendChild(document.createTextNode(h.f === 'w' ? r.t : (ri + 1) + '. ' + r.t)); if(r.fb) q.appendChild(el('div', 'gt-fb', r.fb)); det.appendChild(q);
-            });
-            if(!(h.rows || []).length) det.appendChild(el('p', 'fd-note', 'No detail was saved for this one.'));
-            var tg2 = el('button', 'fd-btn ghost', 'Show my answers'); tg2.type = 'button'; tg2.style.marginTop = '6px';
-            tg2.addEventListener('click', function(){ det.hidden = !det.hidden; tg2.textContent = det.hidden ? 'Show my answers' : 'Hide'; });
-            at.appendChild(tg2); at.appendChild(det); body.appendChild(at);
-          });
-          var bar = el('div', 'gt-bar'), tg = el('button', 'fd-btn ghost', 'Show all attempts'); tg.type = 'button';
-          tg.addEventListener('click', function(){ body.hidden = !body.hidden; tg.textContent = body.hidden ? 'Show all attempts' : 'Hide'; });
-          bar.appendChild(tg); bar.appendChild(A('#gt/week-' + n, 'fd-btn ghost', 'Do it again')); box.appendChild(bar); box.appendChild(body); sec.appendChild(box);
-        });
-        var go = A('#gt/week-' + n, 'fd-go', 'Review Week ' + n + ' →'); go.style.display = 'inline-block'; go.style.marginTop = '12px'; sec.appendChild(go);
-        host.appendChild(sec);
-      });
-    }
-    hiLoad();
-    var sub = subLoad(), drafts = {};
-    try{ WN.forEach(function(n){ ((W[n].writing) || []).forEach(function(w, i){ var t = localStorage.getItem('i8-gt-wr-' + (me || 'anon') + '-' + n + '-' + i); if(t && t.trim()) drafts['w' + n + '_' + i] = { text: t, at: '' }; }); }); }catch(e){}
-    render(sub, drafts);
-    if(db && me && !isOwner){
-      try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('writing').get()).then(function(sn){
-        var o = sn && sn.data ? sn.data() || {} : {}, ch = false;
-        Object.keys(o).forEach(function(k){ if(/^w\d+_\d+$/.test(k) && o[k] && o[k].text){ if(!sub[k] || String(sub[k].at) < String(o[k].at)){ sub[k] = o[k]; ch = true; subLocal(k, o[k]); } } });
-        if(ch && /^gt\/class/.test((location.hash || '').replace(/^#/, ''))) render(sub, drafts);
-      }, function(){}); }catch(e){}
-    }
-  }
   function drawClass(){
-    view.textContent = ''; view.appendChild(head('Communication class', 'Only the teacher can see this page. Students\' submitted writing appears in the Writing column.'));
+    view.textContent = ''; view.appendChild(head('Communication class', 'Only the teacher can see this page. It shows how far each student has got in every week.'));
     var host = el('div'); view.appendChild(host); host.appendChild(el('p', 'fd-note', 'Loading…'));
     if(!db){ host.textContent = 'Not connected.'; return; }
     Promise.resolve(db.collection('books').get()).then(function(snap){
@@ -708,7 +628,7 @@
             wr.appendChild(b);
           });
           Object.keys(r.dr || {}).filter(function(k){ return /^w\d+_\d+$/.test(k) && !r.wr[k] && r.dr[k] && r.dr[k].text; }).sort().forEach(function(k){
-            var b = el('button', 'fd-chip', k.replace('w', 'T').replace('_', '·') + ' draft'); b.type = 'button'; b.title = 'Draft (not submitted) · click to read';
+            var b = el('button', 'fd-chip', k.replace('w', 'T').replace('_', '·') + ' draft'); b.type = 'button'; b.title = 'Draft · click to read';
             b.addEventListener('click', function(){ var box = tr.nextSibling && tr.nextSibling.className === 'gt-wrrow' ? tr.nextSibling : null; if(box){ box.remove(); return; } var row = el('tr', 'gt-wrrow'), cell = el('td'); cell.colSpan = 7; cell.appendChild(el('b', null, r.name + ' · ' + k + ' · DRAFT · ' + String(r.dr[k].at || '').slice(0, 16).replace('T', ' '))); cell.appendChild(el('p', 'gt-wrtext', r.dr[k].text)); row.appendChild(cell); tr.parentNode.insertBefore(row, tr.nextSibling); });
             wr.appendChild(b); keys.push(k);
           });
@@ -727,6 +647,8 @@
   [['road', '#gt', 'Roadmap'], ['words', '#words', 'My Vocabulary'], ['room', '#room', 'Study Room'], ['class', '#gt/class', 'My Class']].forEach(function(d){
     var a = A(d[1], 'tab'); a.appendChild(el('span', null, d[2])); TAB[d[0]] = a; gtTabs.appendChild(a);
   });
+  /* danh sách bài đã làm chỉ Thầy xem được */
+  TAB['class'].hidden = true;
   var fdt = document.getElementById('fdTabs'); (fdt || tabsIelts).parentNode.insertBefore(gtTabs, (fdt || tabsIelts).nextSibling);
   var last = '';
   function route(){
@@ -736,7 +658,7 @@
     if(!/^gt(\/|$)/.test(h)){ last = ''; return; }
     if(h === last) return; last = h;
     var m = /^gt\/week-(\d+)$/.exec(h);
-    if(h === 'gt/class') (isOwner ? drawClass : drawMine)();
+    if(h === 'gt/class'){ if(isOwner) drawClass(); else drawRoad(); }
     else if(m){ drawWeek(+m[1]); window.scrollTo(0, 0); }
     else drawRoad();
   }
@@ -745,7 +667,7 @@
   var rb = document.getElementById('rmBack');
   if(rb) rb.addEventListener('click', function(e){ if(document.body.classList.contains('zone-gt')){ e.preventDefault(); e.stopImmediatePropagation(); location.hash = '#gt'; } });
   window.CLS_AUTH.then(function(a){
-    me = a.myId; db = a.db; isOwner = !!a.isOwner; loadLocal(); loadSeedN();
+    me = a.myId; db = a.db; isOwner = !!a.isOwner; TAB['class'].hidden = !isOwner; loadLocal(); loadSeedN();
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('forms').get()).then(function(sn){ fmMerge(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('drafts').get()).then(function(sn){ drMerge(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }
     if(db && me && !isOwner){ try{ Promise.resolve(db.collection('books/' + me + '/gt').doc('progress').get()).then(function(sn){ mergeProg(sn && sn.data ? sn.data() : null); last = ''; route(); }, function(){}); }catch(e){} }

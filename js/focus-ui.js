@@ -33,10 +33,12 @@
   /* bài được mở từ chỗ khác (thông báo, tìm kiếm, lời nhắn tuần): hiện đúng phần đó */
   document.addEventListener('toggle', function(e){ var d = e.target; if(d.matches && d.matches('#content details.skill') && d.open && d !== cur && Date.now() - quiet > 60) sel(d, 1); }, true);
   function prog(w, k){
-    var W = window.I8_WEEKDATA && I8_WEEKDATA(w); if(!W) return null; var S = W.stat, hit = function(t){ return k === 'reading' ? /^Reading|^Dịch/.test(t.label) : k === 'listening' ? /^Listening|^Chép/.test(t.label) : k === 'writing' ? /^Writing/.test(t.label) : false; };
+    var W = window.I8_WEEKDATA && I8_WEEKDATA(w); if(!W) return null; var S = W.stat, hit = function(t){ return k === 'reading' ? /^Reading/.test(t.label) : k === 'listening' ? /^Listening|^Chép/.test(t.label) : k === 'writing' ? /^Writing/.test(t.label) : false; };
     if(k === 'vocab') return S.hasV ? { d: S.vSub ? 1 : 0, n: 1 } : null;
     var n = S.tk.filter(hit).length; if(n) return { d: S.done.filter(hit).length, n: n };
     var any = W.D[k === 'writing' ? 'essays' : k === 'speaking' ? 'spsub' : 'attempts'].concat(k === 'speaking' ? W.D.spfb : []).some(function(x){ return (+x.week || 1) === w && (k === 'writing' || k === 'speaking' || (k === 'listening') === /listen|dict/i.test(x.section || '')); });
+    /* tuần 5 trở đi bài Reading là đề thi thử 60 phút: thi xong (có điểm) là xong phần đó */
+    if(!any && (k === 'reading' || k === 'listening')) any = (W.D.exams || []).some(function(x){ return (+x.week || 1) === w && (x.sk === 'l') === (k === 'listening') && +x.score > 0; });
     return { d: any ? 1 : 0, n: 1 };
   }
   function due(){ var t = new Date(), k = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); return (window.I8_WORDS || []).filter(function(d){ return d.stage < 5 && d.due && d.due <= k; }).length; }
@@ -44,6 +46,8 @@
   function draw(){
     var m = document.querySelector('.station.selected'); week = m ? +m.dataset.week : 0;
     var L = skills().map(function(d){ var k = kind(d), p = prog(week, k), cam = d.querySelector('.sk-cam'); return { k: k, t: NAME[k], s: cam ? cam.textContent.trim() : '', p: p, ok: !!p && p.d >= p.n, go: function(){ sel(d); } }; }), w = due();
+    /* tuần chưa có bài trên web nhưng Thầy đã ghim link Writing: vẫn có ô để vào viết */
+    var gd = window.I8_GDOCS && I8_GDOCS.url(week); if(gd && !L.some(function(o){ return o.k === 'writing'; })) L.push({ k: 'writing', t: 'Writing', s: 'Google Docs', x: 1, go: function(){ window.open(gd, '_blank', 'noopener'); } });
     if(w) L.push({ k: 'words', t: w + (w > 1 ? ' words' : ' word'), s: 'Review', go: function(){ location.hash = 'words'; } });
     if(window.I8_KHO){ var kn = I8_KHO.count(), ks = window.I8_KHOQ && I8_KHOQ.state(), kx = I8_KHO.next(ks && ks.T.length ? (ks.T.some(function(z){ return z[0] === 'R'; }) ? 'L' : 'R') : null); if(kn < 100) L.push({ k: 'climb', t: 'Climb to 100', s: kn + '/100 · next: ' + kx.id, ok: !!(ks && ks.T.length), go: function(){ I8_KHO.open(kx.id); } }); }
     more().forEach(function(d){ var t = d.classList.contains('w4t-row'); L.push({ k: t ? 'test' : 'video', t: t ? 'Test' : 'Video', s: t ? '60 min' : 'Lesson', x: 1, go: function(){ sel(d); } }); });

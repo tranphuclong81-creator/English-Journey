@@ -1,0 +1,425 @@
+# Điện thoại ồn ào, chơi mãi: mỗi cuộc gọi có 8 chỗ trống, mỗi chỗ 5 câu trả lời khác nhau, bốc ngẫu nhiên. r = người trực (giọng sạch), c = khách gọi từ chỗ ồn
+=G1|1|N01|cafe|Amelia|Busy café|uk5|uk2|A table for dinner|Đặt bàn ăn tối|Luigi's Restaurant: table booking
+r:Good evening, Luigi's Restaurant.
+c:Hello, I'd like to book a table, please.
+?Surname: ___|Of course. What's your surname?
+It's Marsh. M, A, R, S, H.|Marsh|Khách đánh vần từng chữ.
+It's Cooper. C, double O, P, E, R.|Cooper|double O là hai chữ O.
+It's Bailey. B, A, I, L, E, Y.|Bailey|Nghe kỹ A, I và E, Y.
+It's Knight, with a K. K, N, I, G, H, T.|Knight|Chữ K câm, viết theo lời đánh vần.
+It's Potter. P, O, double T, E, R.|Potter|double T là hai chữ T.
+?Day: ___|And which day is it for?
+Friday, please. Not this Friday, the next one.|Friday|Vẫn là thứ Sáu, chỉ khác tuần.
+Is Saturday possible? No, wait, I'm working. Make it Sunday.|Sunday|Saturday bị bỏ vì phải đi làm.
+Tuesday, please. It's my wedding anniversary.|Tuesday|Nghe rõ Tuesday, đừng lẫn với Thursday.
+Thursday, please. Thursday the ninth.|Thursday|Khách nhắc lại hai lần: Thursday.
+It was going to be Monday, but you're closed then, so Wednesday.|Wednesday|Monday quán đóng cửa nên đổi Wednesday.
+?Time: ___|What time would you like?
+Seven o'clock would be perfect.|7|7.00|7:00|seven|seven o'clock~Giờ chẵn.
+Half past six, because of the children.|6.30|6:30|half past six|half past 6~half past six là 6 giờ 30.
+A quarter to eight, please.|7.45|7:45|quarter to eight|a quarter to eight~a quarter to eight là 8 giờ kém 15.
+Eight, please. Actually, can we say half past eight?|8.30|8:30|half past eight|half past 8~Actually báo khách đổi ý.
+A quarter past seven, if you can.|7.15|7:15|quarter past seven|a quarter past seven~a quarter past seven là 7 giờ 15.
+?Number of people: ___|How many people?
+There are six of us.|6|six~six of us: sáu người.
+Four adults and three children, so seven.|7|seven~Bốn cộng ba là bảy.
+Just two. A quiet dinner for once!|2|two~Just two: chỉ hai người.
+Nine. No, sorry, my cousin can't come. Eight.|8|eight~Bớt một người nên còn tám.
+We're a big family. Twelve, please.|12|twelve~Nghe twelve, đừng lẫn với twenty.
+?Table near the ___|Where would you like to sit?
+By the window, if possible. I love watching the street.|window~by the window: cạnh cửa sổ.
+Near the door, please. My father walks slowly.|door~Near the door vì bố đi chậm.
+In the garden, please, if it's warm.|garden~Ngồi ngoài vườn.
+Not next to the kitchen! Near the piano, please.|piano~Not next to the kitchen là không muốn gần bếp.
+Close to the fire, please. My aunt is always cold.|fire~Gần lò sưởi vì dì hay lạnh.
+?One guest can't eat ___|Does anyone have a food allergy?
+Yes, my son can't eat nuts.|nuts~can't eat nuts: dị ứng đậu hạt.
+My friend can't have eggs, I'm afraid.|eggs~can't have eggs.
+Yes, one of us can't eat fish. Meat is fine.|fish~Meat is fine: thịt thì ăn được.
+My sister can't have any milk, not even in sauces.|milk~not even in sauces: kể cả trong nước xốt.
+Only my uncle. He gets ill if he eats prawns.|prawns~gets ill if he eats prawns.
+?Bring a ___ for the birthday|Is it a special evening?
+It's my mum's birthday. Could you bring a cake with a candle?|cake~Mang ra một cái bánh.
+Yes, a birthday. Could you put a balloon on the table?|balloon~Đặt một quả bóng bay lên bàn.
+It's a birthday, but no cake, please. Just a big ice cream.|ice cream~No cake: không lấy bánh.
+Yes, my husband's birthday. A small flower on the table would be lovely.|flower~Một bông hoa trên bàn.
+It's my daughter's birthday. Do you have a hat for her? A paper one?|hat~Một cái nón giấy.
+?Phone ends in: ___|Lovely. And the last three digits of your phone number?
+Four, one, nine.|419~Viết đúng thứ tự: 4, 1, 9.
+Double seven, two.|772~double seven là 77.
+Six, oh, five.|605~oh là số 0.
+Three, double eight.|388~double eight là 88.
+Nine, one, four. No, sorry, nine, one, five.|915~No, sorry báo số trước sai.
+r:Wonderful. We look forward to seeing you.
+c:Thank you. Goodbye!
+=G2|1|N02|station|Daniel|Train station|uk1|e6|Hiring a bike|Thuê xe đạp|Happy Wheels: bike hire
+r:Happy Wheels, good morning.
+c:Hi there. I'd like to hire a bike, please.
+?Surname: ___|Sure. What's your surname?
+Hill. H, I, double L.|Hill~double L là hai chữ L.
+Turner. T, U, R, N, E, R.|Turner~Khách đánh vần từng chữ.
+Webb. W, E, double B.|Webb~double B là hai chữ B.
+Stone, like a small rock. S, T, O, N, E.|Stone~Stone: hòn đá.
+Ellis. E, double L, I, S.|Ellis~Bắt đầu bằng E, không phải I.
+?Type of bike: ___ bike|What kind of bike do you need?
+A mountain bike. I want to ride in the hills.|mountain~mountain bike: xe leo núi.
+A city bike, please, with a basket.|city~city bike: xe đi phố.
+An electric one. My legs are tired already!|electric~electric: xe điện.
+Not a racing bike. Just a folding one, for the train.|folding~folding bike: xe gấp.
+A child's bike, please. It's for my son.|child's|childs|child|children's~child's bike: xe trẻ em.
+?Colour: ___|Any colour you like?
+Red, please, so my friends can see me.|red~Red để bạn dễ thấy.
+I don't mind. Well, not pink. Do you have a blue one?|blue~not pink: không lấy hồng.
+Black is fine.|black~Black is fine.
+Something bright. Yellow?|yellow~Something bright: màu sáng.
+Green, please. It's my lucky colour.|green~lucky colour: màu may mắn.
+?Number of days: ___|How many days do you need it for?
+Three days, from today.|3|three~Three days.
+Just one day. I'm leaving tomorrow.|1|one~Just one day.
+A whole week, please. Seven days.|7|seven~A whole week là bảy ngày.
+Two days. Oh, let's say four. The weather is so nice.|4|four~let's say là chốt lại số mới.
+Five, please. Until Friday.|5|five~Five.
+?Pick up at: ___|What time will you pick it up?
+At ten o'clock.|10|10.00|10:00|ten|ten o'clock~Giờ chẵn.
+Half past nine, please.|9.30|9:30|half past nine|half past 9~9 giờ 30.
+My train gets in at eleven, so half past eleven.|11.30|11:30|half past eleven|half past 11~eleven là giờ tàu tới, không phải giờ lấy xe.
+A quarter past two.|2.15|2:15|quarter past two|a quarter past two~2 giờ 15.
+Is a quarter to one all right?|12.45|12:45|quarter to one|a quarter to one~1 giờ kém 15.
+?Also needs a ___|Do you need anything else?
+Yes, a helmet, please.|helmet~helmet: mũ bảo hiểm.
+Just a lock. I've got my own helmet.|lock~own helmet: đã có mũ riêng.
+Could I have a map of the area?|map~map of the area.
+A light, please. I'll be out late.|light~light: đèn, vì đi khuya.
+A small bag for the front, if you've got one.|bag~small bag for the front.
+?Hotel: The ___ Hotel|Where are you staying?
+At the Park Hotel.|Park~Park Hotel.
+At the Station Hotel, just over the road.|Station~Station Hotel.
+The Swan Hotel. You know, like the bird.|Swan~Swan: thiên nga.
+The Castle Hotel, up on the hill.|Castle~Castle: lâu đài.
+I was at the Rose Hotel, but I've moved to the Bridge Hotel.|Bridge~I was là chỗ cũ; I've moved là chỗ mới.
+?Total price: £___|Great. I'll just work out the price for you. Did you see it online?
+Yes. It said thirty pounds.|30|thirty~thirty nhấn đầu: 30.
+Yes, it was thirteen pounds.|13|thirteen~thirteen nhấn cuối: 13.
+I saw forty-five pounds on the website.|45|forty-five~forty-five.
+It said fifty, but I have a card that takes ten off.|40|forty~Năm mươi trừ mười còn bốn mươi.
+Twenty-two pounds, I think.|22|twenty-two~twenty-two.
+r:Perfect. See you soon, and ride safely!
+c:Will do. Thanks!
+=G3|2|N03|street|Hannah|Busy street|us3|za2|A lost bag|Mất túi trên xe buýt|City Buses: lost property form
+r:City Buses, lost property office.
+c:Oh, hello. I think I left my bag on one of your buses this morning.
+?Name: Hannah ___|I'm sorry to hear that. Could I have your full name?
+It's Hannah Whelan. W, H, E, L, A, N.|Whelan~Chú ý WH ở đầu.
+Hannah Prior. P, R, I, O, R.|Prior~Khách đánh vần từng chữ.
+Hannah Garvey. G, A, R, V, E, Y.|Garvey~V chứ không phải B.
+It's Hannah Jessop. J, E, double S, O, P.|Jessop~J chứ không phải G; double S.
+Hannah Myers. M, Y, E, R, S.|Myers~M, Y, E, R, S.
+?Bus number: ___|Which bus were you on?
+The number sixteen, towards the harbour.|16|sixteen~sixTEEN nhấn cuối.
+The sixty. It was packed.|60|sixty~SIXty nhấn đầu.
+I usually take the twenty-four, but today it was the forty-two.|42|forty-two~usually là thường ngày; today mới là hôm nay.
+The number eight, I'm fairly sure.|8|eight~number eight.
+It said one one five on the front.|115~Đọc rời: one one five.
+?Got off at the ___|And where did you get off?
+Outside the library.|library~Outside the library.
+At the stadium. There was a big match on.|stadium~stadium: sân vận động.
+By the museum, no, one stop later. The theatre.|theatre|theater~one stop later: xuống sau một trạm.
+At the hospital. I work there.|hospital~Khách làm ở đó.
+At the market, near the fish stalls.|market~market.
+?Material: ___|What's the bag made of?
+Leather. It was a present from my sister.|leather~leather: da.
+It's cotton, with a striped lining.|cotton~cotton: vải bông.
+Canvas, the sort they use for tents.|canvas~canvas: vải bố.
+People think it's leather, but it's plastic.|plastic~People think … but: tưởng da nhưng là nhựa.
+It's wool. My grandmother knitted it.|wool~wool: len.
+?Contents: keys, a purse and a ___|What was inside it?
+My keys, my purse, and a camera that isn't even mine.|camera~a camera isn't even mine: máy ảnh đi mượn.
+Keys, purse, and my passport, which is the worst part.|passport~passport: hộ chiếu.
+My purse, my keys and an umbrella.|umbrella~umbrella.
+Keys and a purse. Oh, and a notebook with all my recipes!|notebook~notebook: sổ tay.
+My keys, my purse and a pair of glasses. No, I'm wearing them! It was my phone charger.|charger~Kính đang đeo; món bị mất là cục sạc.
+?It has a ___ on the strap|Does it have anything unusual on it?
+There's a little bell on the strap.|bell~bell: cái chuông.
+Yes, a yellow ribbon on the strap.|ribbon~ribbon: dải ruy băng.
+There's a badge on the strap, with a cat on it.|badge~badge: huy hiệu.
+A label on the strap with my initials.|label~label: nhãn.
+A wooden button. The original one fell off.|button~Nút gỗ thay cho nút cũ.
+?Best time to call: after ___|When is a good time to call you?
+After five. I'm in meetings until then.|5|five|5.00|5:00~until then: tới giờ đó mới rảnh.
+Any time after half past three.|3.30|3:30|half past three~After half past three.
+Not before noon, please. After one would be ideal.|1|one|1.00|1:00~Not before noon rồi mới chốt After one.
+After a quarter to six.|5.45|5:45|quarter to six|a quarter to six~6 giờ kém 15.
+After seven in the evening.|7|seven|7.00|7:00~After seven.
+?Reward: £___|All right. I'll put a notice up. Are you offering a reward?
+Yes, twenty pounds.|20|twenty~twenty pounds.
+I'd pay fifty pounds to see it again.|50|fifty~FIFty nhấn đầu.
+Well, fifteen pounds is all I can afford.|15|fifteen~fifTEEN nhấn cuối.
+I said thirty to my friend, but let's make it forty.|40|forty~let's make it: chốt số mới.
+A hundred pounds. My whole life is in that bag!|100|hundred|a hundred~A hundred.
+r:Leave it with me. We'll ring you as soon as it turns up.
+c:You're very kind. Thank you.
+=G4|2|N04|airport|Patrick|Airport|e3|au1|Seeing a dentist|Đổi lịch nha sĩ|Smile Dental: appointment
+r:Smile Dental, how can I help?
+c:Hi. I've got an appointment this week, but I'm still at the airport, so I need to change it.
+?Name: Patrick ___|No problem. What name is it under?
+Patrick Doyle. D, O, Y, L, E.|Doyle~D, O, Y, L, E.
+Patrick Sweeney. S, W, double E, N, E, Y.|Sweeney~double E.
+It's Patrick Hobbs. H, O, double B, S.|Hobbs~double B.
+Patrick Ferris. F, E, double R, I, S.|Ferris~double R.
+Patrick Nolan. N, O, L, A, N.|Nolan~N ở đầu và cuối.
+?Old appointment: ___|And when was your appointment?
+Tomorrow, Wednesday, at nine.|Wednesday~Tomorrow, Wednesday.
+On Thursday. I'm afraid I won't be back.|Thursday~Thursday.
+It's this Friday, first thing in the morning.|Friday~this Friday.
+Tuesday. No, that was my last one. Monday.|Monday~Tuesday là lần trước.
+Saturday morning, if I remember rightly.|Saturday~Saturday.
+?New date: ___ May|We have several free slots in May. Which date suits you?
+The eleventh would be great.|11|11th|eleventh~the eleventh.
+The twelfth, if you've still got it.|12|12th|twelfth~the twelfth.
+How about the third? Oh, that's a holiday. The fourth.|4|4th|fourth~The third là ngày lễ nên đổi.
+The twentieth, please.|20|20th|twentieth~the twentieth.
+The thirtieth suits me best.|30|30th|thirtieth~THIRtieth, đừng lẫn với thirteenth.
+?New time: ___|Morning or afternoon?
+Morning. Ten to ten, if possible.|9.50|9:50|ten to ten~ten to ten: 10 giờ kém 10.
+Afternoon. Twenty past two would be ideal.|2.20|2:20|twenty past two~2 giờ 20.
+Afternoon, please. A quarter past four.|4.15|4:15|quarter past four|a quarter past four~4 giờ 15.
+Morning, as early as you can. Eight, or no, my bus only runs from eight, so twenty to nine.|8.40|8:40|twenty to nine~Tám giờ mới có xe nên đổi thành 9 giờ kém 20.
+After lunch. Say five past one.|1.05|1:05|five past one~1 giờ 5.
+?Problem: pain in the ___ tooth|And what seems to be the trouble?
+A tooth at the back really hurts.|back~a tooth at the back.
+My front tooth. I bit into an apple.|front~front tooth.
+It's on the left. I can only chew on the right.|left~chew on the right: nhai bên phải vì đau bên trái.
+A lower one. It started on the plane.|lower~lower: hàm dưới.
+One of the upper ones, on both sides, actually.|upper~upper: hàm trên.
+?It hurts when he drinks something ___|When does it hurt?
+Whenever I have something cold.|cold~something cold.
+It's fine with cold drinks. It's hot tea that kills me.|hot~cold thì không sao.
+When I drink anything sweet.|sweet~sweet: ngọt.
+Only with sour things, like lemon juice.|sour~sour: chua.
+When it's fizzy. Cola is agony.|fizzy~fizzy: có ga.
+?Allergic to: ___|Are you allergic to anything?
+Yes, penicillin.|penicillin~penicillin.
+Not to any medicine, but I am to latex, you know, the gloves.|latex~latex: cao su găng tay.
+Only cats! And aspirin, come to think of it.|aspirin~come to think of it: à nhớ ra; aspirin mới là thuốc cần ghi.
+Bee stings, and mint. I can't use normal toothpaste.|mint~Nha sĩ cần biết mint vì có trong kem đánh răng.
+Pollen, nothing else.|pollen~pollen: phấn hoa.
+?Payment: by ___|Will you pay by card or through your insurance?
+Insurance, please. My company covers it.|insurance~company covers it: công ty lo.
+My insurance ran out, so by card.|card~ran out: hết hạn.
+I'd rather pay cash.|cash~cash.
+By bank transfer, if that's allowed.|transfer|bank transfer~bank transfer: chuyển khoản.
+I've got a voucher from my wife, believe it or not.|voucher~voucher: phiếu tặng.
+r:That's all booked. Have a safe flight.
+c:Thanks for your help. Bye!
+=G5|3|N05|rain|Owen|Heavy rain|ie3|uk6|Storm damage|Báo thiệt hại sau bão|Harbour Insurance: damage claim
+r:Harbour Insurance, claims department.
+c:Good afternoon. I need to report some damage to my property, and I'm standing in the rain, so please bear with me.
+?Policy holder: Owen ___|Of course. Whose name is the policy in?
+Mine, Owen Thackeray. T, H, A, C, K, E, R, A, Y.|Thackeray~Khách đánh vần đủ.
+Owen Llewellyn. Double L, E, W, E, double L, Y, N.|Llewellyn~Hai lần double L.
+Owen Prewett. P, R, E, W, E, double T.|Prewett~double T ở cuối.
+Owen Quigley. Q, U, I, G, L, E, Y.|Quigley~Bắt đầu bằng Q, U.
+Owen Bromwich. B, R, O, M, W, I, C, H.|Bromwich~Chữ W đọc rất nhẹ khi nói tên.
+?Policy number: ___|And your policy number?
+Let me see. Seven, four, double two, nine, one.|742291~double two là 22.
+It's three, oh, eight, eight, six, five.|308865~oh là số 0.
+Five, one, six, treble three. That's three threes.|516333~treble three: ba số 3.
+Nine, double seven, oh, four, two.|977042~double seven là 77.
+Two, six, one, five, no, sorry, two, six, one, nine, eight, eight.|261988~no, sorry: đọc lại từ đầu.
+?Damaged part: the ___|Which part of the building was affected?
+The chimney has collapsed onto the conservatory.|chimney~chimney: ống khói; conservatory là chỗ bị nó rơi vào.
+The gutter, mainly. It's hanging off the wall.|gutter~gutter: máng xối.
+The basement. There's half a metre of water in it.|basement~basement: tầng hầm.
+We feared the roof had gone, but it's just the porch.|porch~We feared … but: tưởng mái, hóa ra hiên nhà.
+The garage. The door has buckled completely.|garage~garage.
+?Cause: a fallen ___|What exactly caused it?
+A branch came down in the night.|branch~branch: cành cây.
+A neighbour's fence was blown straight into it.|fence~fence: hàng rào.
+An aerial, of all things. It snapped in the wind.|aerial~aerial: ăng ten.
+Everyone assumed it was lightning, but a pole had toppled over.|pole~assumed … but: không phải sét mà là cột đổ.
+A crane from the building site next door, believe it or not.|crane~crane: cần cẩu.
+?Estimated cost: £___|Do you have an estimate for the repairs?
+The builder reckons around two thousand four hundred pounds.|2400|2,400~two thousand four hundred.
+Roughly eight hundred and fifty.|850~eight hundred and fifty.
+He quoted three thousand, then discovered more cracks, so three thousand six hundred.|3600|3,600~Phát hiện thêm vết nứt nên tăng giá.
+Somewhere in the region of nineteen hundred.|1900|1,900~nineteen hundred là 1900.
+It comes to four thousand and seventy, including labour.|4070|4,070~four thousand and seventy.
+?Temporary cover: a ___|Have you taken any measures to prevent further damage?
+We've fixed a tarpaulin over it.|tarpaulin~tarpaulin: tấm bạt.
+I've nailed a board across the gap.|board~board: tấm ván.
+We've hired a pump, and it's running round the clock.|pump~pump: máy bơm.
+Only a blanket so far, I'm ashamed to say.|blanket~blanket: cái chăn.
+We've put up a barrier so nobody goes near it.|barrier~barrier: rào chắn.
+?Inspector visits on the ___|Our inspector could come this month. Which date would suit?
+The sixteenth, provided it's in the afternoon.|16|16th|sixteenth~sixTEENTH nhấn cuối.
+I'm away until the twenty-first, so the twenty-second.|22|22nd|twenty-second~away until: vắng tới ngày 21.
+As soon as possible. The ninth?|9|9th|ninth~the ninth.
+The thirteenth. I'm not superstitious.|13|13th|thirteenth~superstitious: mê tín, vì số 13.
+Not the nineteenth, that's a funeral. The twentieth.|20|20th|twentieth~Not the nineteenth.
+?Leave the key with the ___|Will someone be there to let him in?
+I'm afraid not. The caretaker has a spare key.|caretaker~caretaker: người trông nhà.
+You could collect it from the florist opposite.|florist~florist: tiệm hoa.
+My tenant will be in. She's got one.|tenant~tenant: người thuê nhà.
+I normally leave it with the butcher, but he's retired. Ask the pharmacist.|pharmacist~he's retired: đã nghỉ, đổi sang pharmacist.
+The landlady downstairs will let him in.|landlady~landlady: bà chủ nhà.
+r:Thank you. You'll receive written confirmation within two working days.
+c:That's a relief. Now I'm going to find somewhere dry.
+=G6|3|N06|party|Megan|A noisy party|za1|us2|Catering for an event|Đặt tiệc cho sự kiện|Silver Spoon Catering: order
+r:Silver Spoon Catering, good evening.
+c:Hello! Sorry about the noise. I'm at a party, and your food is so good that I want to book you for mine.
+?Type of event: a ___|How flattering! What sort of event is it?
+A retirement party for my boss.|retirement~retirement: nghỉ hưu.
+It's a charity dinner for the animal shelter.|charity~charity: từ thiện.
+A graduation. My twins have finally finished university.|graduation~graduation: tốt nghiệp.
+Not a wedding, thank goodness. An engagement.|engagement~Not a wedding: đính hôn.
+A reunion. We were all at school together.|reunion~reunion: họp mặt lại.
+?Number of guests: ___|And how many guests are you expecting?
+Roughly a hundred and twenty.|120~a hundred and twenty.
+I invited ninety, but only seventy have confirmed.|70|seventy~confirmed: số đã chắc.
+Eighty-five, give or take.|85|eighty-five~give or take: xê dịch chút.
+Fifty to begin with, plus another fifteen in the evening, so sixty-five.|65|sixty-five~50 cộng 15.
+A hundred and forty, including the band.|140~including: tính cả ban nhạc.
+?Venue: the old ___|Where will it be held?
+In the old brewery by the canal.|brewery~brewery: xưởng bia.
+At the old mill, just outside town.|mill~mill: cối xay.
+In the old chapel. It's been beautifully restored.|chapel~chapel: nhà nguyện.
+We had our hearts set on the town hall, but we ended up with the old warehouse.|warehouse~ended up with: cuối cùng lại là.
+At the old lighthouse, weather permitting.|lighthouse~lighthouse: hải đăng.
+?Main course: mostly ___|Do you have a preference for the main course?
+Predominantly vegetarian, please.|vegetarian~Predominantly nghĩa là phần lớn.
+Seafood, since most of us grew up on the coast.|seafood~Seafood.
+We'd considered lamb, but it's too expensive, so chicken.|chicken~too expensive: đắt quá nên đổi.
+Something with mushrooms. Half the guests don't eat meat.|mushrooms|mushroom~mushrooms.
+Traditional dumplings, if your chef can manage it.|dumplings~dumplings: bánh bao, sủi cảo.
+?Avoid: ___|Are there any ingredients we should avoid?
+Garlic. The guest of honour can't tolerate it.|garlic~can't tolerate: không chịu được.
+Anything containing sesame, please.|sesame~sesame: mè.
+No shellfish. My brother's reaction is quite severe.|shellfish~shellfish: tôm cua sò.
+Peanuts, obviously, and I nearly forgot the serious one: celery.|celery~the serious one: món nguy hiểm hơn.
+Honey, because several of the guests are vegan.|honey~vegan không ăn mật ong.
+?Budget: £___ per person|May I ask what your budget is?
+No more than thirty-five pounds a head.|35|thirty-five~a head: mỗi người.
+We can stretch to forty-two pounds each.|42|forty-two~stretch to: ráng tới.
+Around twenty-eight pounds per person.|28|twenty-eight~per person.
+Fifty was the plan, but the venue cost a fortune, so thirty.|30|thirty~was the plan: dự tính cũ.
+Eighteen pounds each, if that's feasible.|18|eighteen~eighTEEN nhấn cuối.
+?Extra service: a ___|Would you like any extras?
+Yes, a bartender for the evening.|bartender~bartender: người pha đồ uống.
+Could you supply a photographer as well?|photographer~photographer.
+A chocolate fountain! The children would be thrilled.|fountain|chocolate fountain~fountain: tháp nước.
+We won't need waiters, but we could do with a cleaner afterwards.|cleaner~won't need: không cần phục vụ.
+A florist, if you know a reliable one.|florist~florist: người cắm hoa.
+?Deposit due by: ___|Excellent. We ask for a deposit in advance. When could you pay it?
+By the end of October.|October~October.
+Would early February be acceptable?|February~early February.
+My salary comes in December, so then.|December~salary comes in December.
+I was going to say March, but I might as well do it in January.|January~might as well: làm sớm luôn.
+Before August, certainly. Shall we say July?|July~Shall we say: chốt.
+r:Marvellous. I'll email you a sample menu tomorrow.
+c:I can't wait. Oh, they're cutting the cake! Bye!
+=G7|4|N04|airport|Guest speaker|Airport|sc3|in2|A guest speaker|Diễn giả của hội nghị|Conference desk: speaker arrangements
+r:Good morning, you've reached the conference desk.
+c:Good morning. I'm due to speak on Thursday, and I'm stranded at the airport, so I need to amend a few things.
+?Speaker: Doctor ___|I'm so sorry. Could you remind me of your name?
+Doctor Chaudhary. C, H, A, U, D, H, A, R, Y.|Chaudhary~Đánh vần nhanh, chú ý DH.
+Doctor Venkatesan. V, E, N, K, A, T, E, S, A, N.|Venkatesan~V chứ không phải B.
+Doctor Mukherjee. M, U, K, H, E, R, J, double E.|Mukherjee~KH, J và double E.
+Doctor Iyengar. I, Y, E, N, G, A, R.|Iyengar~I rồi Y.
+Doctor Raghavan. R, A, G, H, A, V, A, N.|Raghavan~GH ở giữa.
+?Topic: urban ___|And the title of your talk?
+It's on urban resilience, rather than urban planning, as the leaflet states.|resilience~rather than: chứ không phải; resilience là khả năng phục hồi.
+Urban migration. The brochure erroneously says mitigation.|migration~erroneously: ghi nhầm.
+Urban biodiversity, with an emphasis on insects.|biodiversity~biodiversity: đa dạng sinh học.
+Urban noise. Perhaps fittingly, given this line.|noise~fittingly: thật hợp, vì đường dây ồn.
+Urban deprivation, though I may broaden it slightly.|deprivation~deprivation: sự thiếu thốn.
+?New arrival: ___ (day)|Thank you. When do you now expect to arrive?
+They're now quoting Wednesday evening, which is cutting it fine.|Wednesday~cutting it fine: sát giờ.
+Realistically, not until Thursday itself, at dawn.|Thursday~not until: mãi tới.
+If Tuesday's connection holds, Tuesday; I'm cautiously optimistic.|Tuesday~connection holds: chuyến nối không trễ.
+Monday is out of the question. The earliest I can manage is Tuesday night.|Tuesday~out of the question: không thể.
+I'd been told Friday, but they've rerouted me, so Wednesday after all.|Wednesday~after all: rốt cuộc.
+?Room must be ___|And do you have any requirements for your accommodation?
+It needs to be ventilated. I'm prone to headaches.|ventilated~ventilated: thông thoáng.
+Somewhere secluded, if you'd be so kind. I'm a light sleeper.|secluded~secluded: tách biệt, yên tĩnh.
+An accessible room, please; I'm on crutches for the time being.|accessible~accessible: dễ đi lại, vì đang chống nạng.
+Nothing lavish. Just adjacent to the auditorium.|adjacent~adjacent to: sát bên.
+Furnished with a proper desk, or I shan't get anything done.|furnished~furnished with: có trang bị.
+?Equipment: a ___|Will you require any equipment?
+A lectern. I detest wandering about on stage.|lectern~lectern: bục đứng nói.
+Slides are superfluous. All I need is a whiteboard.|whiteboard~superfluous: không cần thiết.
+A projector, and a spare in case it's temperamental.|projector~temperamental: hay trở chứng.
+A microphone that clips on, since I tend to gesticulate.|microphone~gesticulate: khua tay khi nói.
+An interpreter would be more useful than any gadget.|interpreter~more useful than any gadget: cần người phiên dịch.
+?Session shortened to ___ minutes|We may need to shorten your session. How long would you be content with?
+I could condense it to thirty-five minutes.|35|thirty-five~condense: rút gọn.
+Anything under forty would be a disservice to the subject. Forty-five.|45|forty-five~under forty là không chịu.
+Fifty is what I'd prepared, though I dare say thirty would suffice.|30|thirty~suffice: đủ.
+A quarter of an hour, plus questions.|15|fifteen~A quarter of an hour: 15 phút.
+Twenty-five, if you dispense with the introduction.|25|twenty-five~dispense with: bỏ bớt.
+?Fee to be donated to a ___|And your fee, shall we transfer it as before?
+I'd like to waive it in favour of a hospice.|hospice~waive: từ chối nhận; hospice: nhà an dưỡng.
+Please forward it to an orphanage I support.|orphanage~orphanage: trại mồ côi.
+Donate it to the museum, or rather, the observatory.|observatory~or rather: nói lại cho đúng.
+Give it to a local sanctuary for owls, if there is one.|sanctuary~sanctuary: khu bảo tồn.
+Let it go towards a scholarship for a first-year student.|scholarship~scholarship: học bổng.
+?Contact the ___ if plans change|Finally, whom should we contact if anything changes?
+My publisher. She's far more organised than I am.|publisher~publisher: nhà xuất bản.
+My brother-in-law, though he's notoriously hard to reach. On second thoughts, my colleague.|colleague~On second thoughts: nghĩ lại.
+The dean of my faculty.|dean~dean: trưởng khoa.
+My assistant handles all correspondence.|assistant~correspondence: thư từ.
+My supervisor, ostensibly, but in practice my daughter.|daughter~ostensibly … in practice: trên danh nghĩa … thực ra.
+r:All noted. We'll do our utmost to accommodate you.
+c:I'm indebted to you. Goodbye.
+=G8|4|N03|street|Hannah|Busy street|sc1|ie2|Restoring an antique|Phục chế đồ cổ|Restoration workshop: enquiry
+r:Hargreaves Restoration, good afternoon.
+c:Good afternoon. I've inherited an antique in rather a deplorable state, and I'm told you work miracles.
+?Client: Hannah ___|We do our best. May I take your name?
+Hannah Featherstone. F, E, A, T, H, E, R, stone.|Featherstone~stone đọc cả chữ, không đánh vần.
+Hannah Schofield. S, C, H, O, field.|Schofield~SCH ở đầu.
+Hannah Beauchamp. It's spelt B, E, A, U, C, H, A, M, P.|Beauchamp~Đọc là Beecham nhưng viết khác hẳn.
+Hannah Vaughan. V, A, U, G, H, A, N.|Vaughan~Đọc là Vawn, viết có AUGH.
+Hannah Ainscough. A, I, N, S, C, O, U, G, H.|Ainscough~Đuôi OUGH.
+?Object: a ___|And what is the piece in question?
+A clock, or what remains of one.|clock~what remains of one: phần còn lại.
+It's a mirror, about a metre across.|mirror~mirror.
+A rocking chair, though it no longer rocks.|chair|rocking chair~rocking chair: ghế bập bênh.
+I took it for a coffin at first. It's a chest.|chest~took it for: tưởng nhầm là; chest: cái rương.
+A cradle that's been in the family for generations.|cradle~cradle: cái nôi.
+?Wood: ___|Do you happen to know what it's made of?
+Walnut, according to an old receipt.|walnut~walnut: gỗ óc chó.
+It has been painted to resemble oak, but it's pine underneath.|pine~resemble: trông giống; underneath mới là thật.
+Mahogany, unless I'm very much mistaken.|mahogany~mahogany: gỗ gụ.
+Cherry, with ivory inlay, regrettably.|cherry~cherry: gỗ anh đào.
+Oak throughout, and it weighs a ton.|oak~throughout: toàn bộ.
+?Made in: ___|How old would you say it is?
+There's a date carved on the back: seventeen eighty-four.|1784~seventeen eighty-four.
+A previous owner insisted it was Georgian, but the label says eighteen sixty-two.|1862~but the label says: tin vào nhãn.
+Eighteen thirteen, the year the family moved here.|1813~eighteen thirTEEN.
+Nineteen oh seven, so not as venerable as I'd hoped.|1907~oh là số 0.
+Seventeen ninety, give or take a decade.|1790~seventeen ninety.
+?Main damage: ___|And what is the extent of the damage?
+Woodworm, chiefly. It's riddled with tiny holes.|woodworm~woodworm: mọt gỗ.
+Scratches are the least of it. The real menace is damp.|damp~the least of it: chuyện nhỏ; damp: ẩm mốc.
+Fire. One side is badly scorched.|fire~scorched: cháy sém.
+Somebody attempted a repair with glue, and it's the glue that has ruined it.|glue~glue: keo dán.
+It's warped, owing to years beside a radiator. Heat, in short.|heat~in short: tóm lại.
+?Priority: keep the original ___|Is there anything you'd particularly like us to preserve?
+The varnish, if at all possible.|varnish~varnish: lớp vecni.
+The handles. They're quite irreplaceable.|handles|handle~irreplaceable: không thay được.
+I'm indifferent to the paintwork, but the carving must survive.|carving~indifferent to: không quan tâm; carving: chạm khắc.
+The hinges, squeaky though they are.|hinges|hinge~hinges: bản lề.
+The inscription. My great-grandfather wrote it.|inscription~inscription: dòng chữ khắc.
+?Finished within ___ weeks|There's quite a backlog, I'm afraid. How soon do you need it?
+There's no urgency. Within twelve weeks?|12|twelve~Within twelve weeks.
+Ideally inside a fortnight, though I appreciate that's optimistic. Six weeks, then.|6|six~fortnight là 2 tuần, sau đó chốt six.
+Eight weeks at the outside.|8|eight~at the outside: tối đa.
+Before my mother's birthday, which is nine weeks away.|9|nine~nine weeks away.
+You told a friend of mine four, and I'd be delighted with ten.|10|ten~four là của bạn; mình thì ten.
+?Deliver to the ___|And where shall we deliver it?
+To the vicarage, next to the church.|vicarage~vicarage: nhà mục sư.
+Not to my flat, the staircase is too narrow. To the studio.|studio~Not to my flat.
+Straight to the auction house.|auction house|auction~auction house: nhà đấu giá.
+To the embassy, believe it or not. My husband works there.|embassy~embassy: đại sứ quán.
+To my nephew's cottage on the estate.|cottage~cottage: căn nhà nhỏ ở quê.
+r:Splendid. Do bring it in, and we'll assess it free of charge.
+c:You've been most obliging. Goodbye.

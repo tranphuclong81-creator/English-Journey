@@ -63,7 +63,7 @@
       bar.classList.toggle('done', st.done);
       reset.hidden = !started();
       if(st.done){
-        stateEl.textContent = 'Đã nộp.';
+        stateEl.textContent = 'Xong.';
         subEl.textContent = ' Làm trong ' + fmt(e) + (e > LIMIT ? ' (quá giờ)' : '') + '.';
         go.hidden = true; setLocked(false);
       } else if(!started()){
@@ -82,10 +82,10 @@
         go.hidden = false; go.textContent = 'Tạm dừng';
         if(left > 0){
           stateEl.textContent = left <= 300 ? 'Còn dưới 5 phút!' : 'Đang làm bài.';
-          subEl.textContent = left <= 300 ? ' Kiểm tra lại rồi nộp nhé.' : ' Cố gắng lên!';
+          subEl.textContent = left <= 300 ? ' Kiểm tra lại rồi bấm chấm điểm nhé.' : ' Cố gắng lên!';
         } else {
           stateEl.textContent = 'Hết giờ!';
-          subEl.textContent = ' Nộp bài ngay nhé.';
+          subEl.textContent = ' Bấm chấm điểm ngay nhé.';
         }
         setLocked(false);
       }

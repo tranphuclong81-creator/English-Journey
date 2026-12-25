@@ -495,7 +495,7 @@
       '<div class="mp-box"><b>Questions 1–' + QS.length + '</b><br>Label the map below. Write the correct letter, <b>' + LETTERS[0] + '–' + LETTERS[LETTERS.length - 1] + '</b>, next to Questions 1–' + QS.length + '.<br><small>Em chỉ nghe <b>một lần</b>, không có phụ đề. Bấm Bắt đầu rồi vừa nghe vừa chọn chữ cái trên bản đồ.</small></div>' +
       '<div class="mp-map"><img alt="' + LSUB + '" src="' + MAP + '"></div>' +
       '<div class="mp-bar"><button type="button" class="mp-play" data-mp="xstart">Bắt đầu nghe</button><div class="mp-prog"><b id="mpXb"></b></div><span class="mp-tm" id="mpXt">0:00</span></div>' +
-      '<div class="mp-q">' + q + '</div><div class="pr-row"><button type="button" class="pr-start" data-mp="xsub">Nộp bài</button></div><div id="mpXr"></div></div>';
+      '<div class="mp-q">' + q + '</div><div class="pr-row"><button type="button" class="pr-start" data-mp="xsub">Chấm điểm</button></div><div id="mpXr"></div></div>';
   }
   function xTick(){
     if(stopAt && A && A.currentTime >= stopAt){ A.pause(); stopAt = null; }

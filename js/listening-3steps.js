@@ -68,7 +68,7 @@
     showP(1);
     steps[0].body.appendChild(pbar); steps[0].body.appendChild(host); steps[0].body.appendChild(wrap); steps[0].body.appendChild(box);
     if(ltl) ltl.remove();
-    var hd2 = el('details', 'lf-hist'); var hs = el('summary', null, 'Lịch sử nộp bài'); hd2.appendChild(hs);
+    var hd2 = el('details', 'lf-hist'); var hs = el('summary', null, 'Kết quả gần nhất'); hd2.appendChild(hs);
     if(hist){ hd2.appendChild(hist); box._hist = hd2; }
     holder.insertAdjacentElement('afterend', hd2);
     var s2 = el('div', 'lf2'), s4 = el('div', 'lf4');
@@ -127,8 +127,8 @@
     }
     function summaries(){
       var att = info && !info.redo ? info.att : null;
-      steps[0].sum.textContent = info && info.redo ? 'Em đang làm lại bài' : att ? 'Lần 1: ' + att.score + '/' + att.total + ' · nộp ' + when(att.at) : 'Nghe liền một mạch như thi thật, xong thì nộp bài';
-      if(!att){ steps[1].sum.textContent = 'Mở sau khi nộp bài'; steps[2].sum.textContent = 'Mở sau khi tự sửa'; return; }
+      steps[0].sum.textContent = info && info.redo ? 'Em đang làm lại bài' : att ? 'Lần 1: ' + att.score + '/' + att.total + ' · làm ' + when(att.at) : 'Nghe liền một mạch như thi thật, xong thì chấm điểm';
+      if(!att){ steps[1].sum.textContent = 'Mở sau khi chấm điểm'; steps[2].sum.textContent = 'Mở sau khi tự sửa'; return; }
       var wrong = attWrong(att);
       steps[1].sum.textContent = !wrong.length ? 'Không có câu sai 🎉' : att.fixAt ? 'Tự sửa: ' + att.score + ' → ' + (att.score2 != null ? att.score2 : att.score) + '/' + att.total : groups(att).length + ' câu sai cần nghe lại';
       var rem = att.fixAt || !wrong.length ? stillWrong(att) : [];
@@ -216,7 +216,7 @@
     function draw2(){
       s2.textContent = '';
       var att = info && info.att;
-      if(!att || info.redo){ s2.appendChild(el('p', 'lf-muted', 'Phần này mở sau khi em nộp bài.')); return; }
+      if(!att || info.redo){ s2.appendChild(el('p', 'lf-muted', 'Phần này mở sau khi em chấm điểm.')); return; }
       var gs = groups(att);
       var top = el('div', 'lf-score');
       top.appendChild(el('div', 'lf-big', att.score + '/' + att.total));

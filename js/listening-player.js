@@ -78,13 +78,13 @@
     review.hidden = !st.done; au.controls = st.done;
     if(st.done){
       go.hidden = true; setLocked(false);
-      note.textContent = msg || 'Đã nộp. Giờ em nghe lại thoải mái, tua tới đoạn nào cũng được để tự sửa câu sai.';
+      note.textContent = msg || 'Xong rồi. Giờ em nghe lại thoải mái, tua tới đoạn nào cũng được để tự sửa câu sai.';
     } else if(!st.started){
       go.hidden = false; go.textContent = 'Bắt đầu nghe'; setLocked(true);
       note.textContent = msg || 'Bấm Bắt đầu nghe mới mở được đề.';
     } else if(st.ended){
       go.hidden = true; setLocked(false);
-      note.textContent = 'Nghe xong rồi! Kiểm tra lại đáp án rồi bấm Nộp bài nhé.';
+      note.textContent = 'Nghe xong rồi! Kiểm tra lại đáp án rồi bấm Chấm điểm nhé.';
     } else if(au.paused){
       go.hidden = false; go.textContent = st.pos > 1 ? 'Nghe tiếp từ ' + fmt(st.pos) : 'Bắt đầu nghe'; setLocked(false);
       note.textContent = msg || 'Audio đang dừng. Bấm nghe tiếp nhé.';

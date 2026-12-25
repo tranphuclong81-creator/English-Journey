@@ -19,7 +19,8 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 | 18 | Phòng khám (chỉ ở thế giới Communication) | `js/class3d-clinic.js`, `js/clinic-talk.js`, `audio/clinic/` |
 
 - `js/world-boot.js` nối thế giới với dữ liệu thật của trang. Các trang có sẵn mở ra thành màn hình phẳng trước cảnh 3D.
-- Trang chạy như cũ khi: đang ở khu Lớp 9 hoặc Communication, máy không có WebGL, địa chỉ có `?web`, hoặc em đã chọn "Trang web kiểu cũ" (nhớ ở `localStorage` `i8-flat`). Quay lại bằng tab "3D world".
+- Trang web kiểu cũ (thanh bên, hàng tab) thôi dùng từ 25/12/2026 theo ý Thầy: không còn nút hay địa chỉ nào dẫn vào, máy từng chọn "Trang web kiểu cũ" cũng vào thẳng 3D. Mã vẫn để trong kho, chưa xóa, vì các trang bài tập mở từ thế giới 3D dùng chung với nó.
+- Máy không có WebGL, 3D hỏng giữa chừng hoặc chờ quá 12 giây thì dùng **bản nhẹ**: một màn hình các tòa nhà (`hub` trong `js/world-boot.js`), bấm là mở đúng trang bài. Thử trên máy có 3D: thêm `?nhe` vào địa chỉ.
 - Muốn tắt hẳn cho cả lớp: bỏ dòng `<script src="js/world-boot.js"></script>` trong `index.html`.
 - Dựng lại `js/class3d.js` từ `gen.py` thì chạy thêm `python3 lab/3d/src/world_patch.py js/class3d.js`. Các chỗ nối trong `class3d-boot.js`, `my-progress.js`, `focus-ui.js`, `index.html` nằm ở `lab/3d/src/world_site_patch.py` (chạy từ thư mục gốc). Cả hai chạy nhiều lần không sao.
 - **Đã tắt bạn máy (24/12, thầy chốt: chỉ để người vào web thật)**: `index.html` không nạp `js/class3d-pals.js` nữa. Tệp giữ lại; muốn bật thì thêm lại dòng `<script src="js/class3d-pals.js"></script>` trước `pk-invite.js`.

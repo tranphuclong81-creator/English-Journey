@@ -406,7 +406,7 @@
     try{ t.det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
   };
   window.I8_EXAM_OPEN = function(id){ var c = EX.filter(function(x){ return x.id === id; })[0]; if(!c || cur) return; var sv = c.sk === 'r' ? loadSt(c.id) : null; startExam(c, !!(sv && sv.t0)); /* bài dở dang mà đã hết giờ thì mở ra là tự nộp luôn bằng phần đã làm, không cho thi lại từ đầu */ };
-  /* Review: xem lại bài đã nộp (đáp án em chọn, đúng/sai, đáp án đúng); lấy từ máy, nếu thiếu thì tìm bản đã gửi cho thầy */
+  /* Review: xem lại bài đã nộp (đáp án em chọn, đúng/sai, đáp án đúng); lấy từ máy, nếu thiếu thì tìm bản đã lưu trên web */
   function hasAns(r){ return !!(r && r.items && r.items.some(function(x){ return String(x.given || '').trim(); })); }
   /* bài làm thật = bản gần nhất có em trả lời (lần vào lại bị tự nộp trắng không được che mất bài đã làm) */
   function pickRec(arr){ var good = arr.filter(hasAns); if(good.length) return good[good.length - 1]; var wi = arr.filter(function(x){ return x && x.items; }); return wi.length ? wi[wi.length - 1] : (arr.length ? arr[arr.length - 1] : null); }
@@ -419,7 +419,7 @@
     if(hasAns(loc)){ cb(loc); return; }
     dbExams(c.id, function(arr){ var r = arr && arr.length ? pickRec(arr) : null; cb(hasAns(r) ? r : (loc || r)); });
   }
-  /* Bài đã nộp từ trước khi sửa lỗi "guest" nằm trong máy em dưới tên guest, chưa lên hệ thống: nhập lại vào tên em và gửi cho thầy */
+  /* Bài đã nộp từ trước khi sửa lỗi "guest" nằm trong máy em dưới tên guest, chưa lên hệ thống: nhập lại vào tên em và lưu lên web */
   function guestHist(id){ if(uid === 'guest') return []; try{ return (JSON.parse(localStorage.getItem('i8_exam_hist_guest') || '[]') || []).filter(function(x){ return !id || x.id === id; }); }catch(e){ return []; } }
   var dbHas = {};
   function syncOld(){
