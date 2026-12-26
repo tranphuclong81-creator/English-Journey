@@ -196,3 +196,11 @@ Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ 
 - Bốn bài nghe tuần (`audio/cam*.mp3`) chỉ có trên web, không để trong kho (kho công khai). Bản hiện tại: 48 kbps, 24 kHz, một kênh, không có thẻ Xing.
 - Nghe chép chính tả cả 4 tuần phát từ chính bản đó; `data-t0`, `data-t1` là giây của bản gốc. Đừng cắt tệp riêng nữa.
 - `js/gop-*.js` là các tệp nhỏ gộp lại, sửa thẳng trong đó.
+
+## Chống giật khi đông người, nhiều skin, nhiều chiêu (26/12/2026)
+- Giật không phải do hiệu ứng nặng (10 skin nặng nhất cùng ra chiêu: khoảng 1 ms tính toán một khung) mà do lần đầu một skin hay chiêu hiện ra máy phải dựng mẫu tô màu ngay giữa lúc vẽ.
+- `prep`, `veil` (`js/class3d.js`): bạn mới hay skin mới thì dựng mẫu ở nền, chờ card đồ họa báo xong mới hiện (chậm nhất 2,5 giây). Mẫu đã dựng thì giữ luôn.
+- `prepIdle` + `warm` (`lab/ko/ko.js`): đồ của mọi chiêu dựng sẵn lúc rảnh. Thêm chiêu mới có vật liệu mới thì thêm vào `warm`.
+- `onPeers`: nhiều bạn vào cùng lúc thì mỗi lượt chỉ dựng một bạn.
+- Máy yếu (`fpsK`, `LOD.lv`): dưới 30 khung một giây kéo dài thì giảm dần hiệu ứng, độ nét, số bạn vẽ 3D thật, bóng đổ vẽ ba khung một lần.
+- Thử: `lab/thu/tai3.py` (đếm mẫu bị dựng lúc đang vẽ), `ben.py` (vào cùng lúc, chơi lâu, máy yếu), `yeu.py` (hình ở mức nhẹ).
