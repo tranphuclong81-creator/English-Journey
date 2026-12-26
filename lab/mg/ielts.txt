@@ -1,4 +1,4 @@
-# IELTS chớp nhoáng: tf đúng sai không nói, pa cùng nghĩa, he tiêu đề, co từ đi với nhau, er tìm lỗi, re viết lại, sp câu trả lời Speaking, or xếp câu trả lời, li nghe bẫy, ln nghe điền. Số sau mã là mức: 2 Vừa, 3 Khó, 4 Siêu khó
+# Bài ngắn của Luyện thêm (số câu mỗi dạng khai trong XB ở js/kho-app.js): tf đúng sai không nói, pa cùng nghĩa, he tiêu đề, co từ đi với nhau, er tìm lỗi, re viết lại, sp câu trả lời Speaking, or xếp câu trả lời, li nghe bẫy, ln nghe điền. Số sau mã là mức: 2 Vừa, 3 Khó, 4 Siêu khó
 tf|2|Most visitors come to the island by boat.|All visitors arrive by boat.|F|Most là phần lớn, All là tất cả.
 tf|2|The museum was built in 1902 and repaired in 1998.|The museum is more than a hundred years old.|T|Xây năm 1902 nên đã hơn một trăm năm.
 tf|2|The course costs $200, including books.|Students have to pay extra for books.|F|Including books: giá đã gồm sách.
