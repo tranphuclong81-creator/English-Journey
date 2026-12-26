@@ -116,3 +116,5 @@ html.dk .kho-ov{--kR:#4fd1c0;--kL:#f0a06f;--ok:#5fd08e;--okb:#152a1f;--no:#f9706
 .kho-ov{font-size:17.500px}.kh-t0{font-size:18.500px}.kh-ins{font-size:18.500px}.kh-main.two>.kh-p,.kh-main.two>.kh-q{padding:28px 38px 48px}.kh-p h2{font-size:30px}.kh-lv2,.kh-c{font-size:16px}.kh-sh strong{font-size:19px}.kh-sh span{font-size:15.500px}.kh-f{font-size:16.500px}.lv-x.hai{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.lv-x.hai>.kh-set{margin:0}.lv-x.hai>:is(.mi,.fv,.fu){grid-column:1/-1}
 }
 @media(max-height:520px) and (min-width:560px){.kh-top{padding-top:5px;padding-bottom:5px}.kh-x{width:38px;height:38px}.kh-foot{padding-top:6px;padding-bottom:6px}.kho-ov .kh-go,.kh-2{min-height:42px}.kh-w{padding-top:10px}.kh-climb{display:none}}
+/* điện thoại: tên chủ điểm dài thì xuống dòng, không tràn khỏi thẻ */
+@media(max-width:699px){.kho-ov .gp-row>b{flex:0 1 auto;min-width:0}}
