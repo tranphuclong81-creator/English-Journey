@@ -24,8 +24,8 @@ function words(t){
 }
 const ACC = { uk: 'British', us: 'American', au: 'Australian', nz: 'New Zealand', ie: 'Irish', sc: 'Scottish', in: 'Indian', za: 'South African', ca: 'Canadian', wa: 'Welsh', no: 'Northern English', co: 'British', am: 'American', e: 'American' };
 const acc = v => ACC[String(v || '').replace(/\d+$/, '')] || '';
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), RX = w => new RegExp('(?<![\\w-])' + esc(w) + '(?![\\w-])');
-const swap = (s, a, b) => s.replace(RX(a), () => b);
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), RX = w => new RegExp('(^|[^\\w-])' + esc(w) + '(?![\\w-])'); /* không dùng regex nhìn lui: iPhone dưới iOS 16.4 báo lỗi */
+const swap = (s, a, b) => s.replace(RX(a), (m, t) => t + b);
 const why = w => w.er[4] + ' **' + w.w + '**: ' + w.vi + '.';
 const strip = x => x.replace(/^[^A-Za-z0-9À-ỹ']+|[^A-Za-z0-9À-ỹ']+$/g, '');
 const TOP = { travel: 'Du lịch, đi lại', life: 'Đời sống', health: 'Sức khoẻ', env: 'Môi trường', food: 'Ăn uống', work: 'Công việc', money: 'Tiền bạc', city: 'Thành phố', edu: 'Học hành', mind: 'Cảm xúc, suy nghĩ', soc: 'Xã hội', art: 'Nghệ thuật', tech: 'Công nghệ', crime: 'Pháp luật', sci: 'Khoa học' };
