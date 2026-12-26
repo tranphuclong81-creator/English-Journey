@@ -183,13 +183,14 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
     if(/^[RL]\d/.test(id)){ var e = null; try{ e = (K.ex || []).filter(function(x){ return x.id === id; })[0]; }catch(z){} return [id, (id[0] === 'R' ? 'Reading ' : 'Listening ') + id + (e ? ': ' + e.nm : '')]; }
     var m = K && K.gm && K.gm[id[0]]; if(m && /^[A-Za-z]\d/.test(id)) return ['tro-' + id[0], String(m[1])];
     if(/^GT:/.test(id)){ var q = id.split(':'), N = { gap: 'Điền từ', tr: 'Dịch câu', rp: 'Chọn câu đáp', dl: 'Điền hội thoại', ak: 'Đặt câu hỏi', rd: 'Bài đọc', ls: 'Listening', lg: 'Listening điền từ', sp: 'Speaking', w: 'Writing' }; return ['gt-' + q[1] + '-' + q[2], 'Communication tuần ' + q[1] + ': ' + (N[q[2]] || q[2])]; }
+    if(/^sp-/.test(id)) return [id, K && K.tenThe ? K.tenThe(id.slice(3)) : id];
     if(/^MG:/.test(id)) return ['mg-' + id.slice(3, 40), 'Lớp mất gốc: ' + id.split(':').slice(2).join(':')];
     if(/^G9:/.test(id)) return ['g9-' + id.slice(3, 40), 'Lớp mất gốc, bài tuần ' + id.split(':')[1] + ': ' + id.split(':').slice(2).join(':')];
     return [id.slice(0, 40), id];
   }
   function noi(){ /* [mã phần, mã bài] */
     var W = window.I8_WORLD, K = window.I8_KHO, c = window.C3D && window.C3D.inst, d = '', r = null;
-    try{ if(K && K.isOpen && K.isOpen()){ var id = K.doing && K.doing() || ''; return [/^R/.test(id) ? 'k_r' : /^L/.test(id) ? 'k_l' : id ? 'arc' : 'kho', id]; } }catch(e){}
+    try{ if(K && K.isOpen && K.isOpen()){ var pt = K.part && K.part(); if(pt) return pt; var id = K.doing && K.doing() || ''; return [/^R/.test(id) ? 'k_r' : /^L/.test(id) ? 'k_l' : id ? 'arc' : 'kho', id]; } }catch(e){}
     try{ if(document.querySelector('.xm .xm-clock')) return ['exam', '']; }catch(e){}
     try{ if(c && c.pkBusy && c.pkBusy() === 2) return ['pk', '']; }catch(e){}
     try{ d = W && W.doing ? W.doing() : ''; }catch(e){}
@@ -237,6 +238,8 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
   function don(o){ var c = lui(GIU), w = hai(c); Object.keys(o.d).forEach(function(k){ if(k < c) delete o.d[k]; }); ['b', 'nb', 'g'].forEach(function(x){ Object.keys(ob(o[x])).forEach(function(k){ if(k < w) delete o[x][k]; }); }); return o; }
   function doc(){ return db.collection('dung').doc(me); }
   function has(s){ return !!(s && (typeof s.exists === 'function' ? s.exists() : s.exists)); }
+  /* kho trả dữ liệu đã khoá, không cho sửa: chép ra bản riêng rồi mới cộng. Thiếu bước này thì lần gửi nào cũng hỏng (lỗi 25 đến 27/12/2026: cả lớp không ghi được lượt nào) */
+  function ban(s){ return has(s) ? JSON.parse(JSON.stringify(s.data() || {})) : {}; }
   /* ================= Độ mượt của máy, cho Đài quan sát =================
      m = {mã máy: {k loại máy, g card, w màn hình, c nhân, r RAM, l chế độ nhẹ, at, d: {ngày: [giây dưới 15 khung, dưới 24, dưới 40, dưới 55, từ 55, số lần khựng, khựng lâu nhất (ms), mức tự giảm, đông nhất]}}}
      Không ghi lượt riêng: đi kèm lần gửi có sẵn. Chỉ Thầy đọc được. */
@@ -254,7 +257,7 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
   function gui(){
     if(!on || !db || busy) return Promise.resolve(false); if(!S && !Object.keys(Q).length) return Promise.resolve(false); busy = true; sent = Date.now(); T = Object.assign({ k: Math.random().toString(36).slice(2, 10) }, Q); Q = {}; MT = MF; MF = {}; giu();
     return Promise.resolve(doc().get()).then(function(s){
-      var x = has(s) ? s.data() || {} : {}, o = cong(x, T); o.bt = x.bt; o.nb = x.nb; o.g = x.g; o = don(them(o)); try{ o.m = mayGop(x.m); }catch(e){ o.m = ob(x.m); } o.v = 1; o.n = String(window.I8_MYNAME || x.n || '').trim().slice(0, 60); o.z = window.I8_WORLD && I8_WORLD.track ? I8_WORLD.track() : 'ielts'; o.at = new Date().toISOString(); o.k = T.k; S = o;
+      var x = ban(s), o = cong(x, T); o.bt = x.bt; o.nb = x.nb; o.g = x.g; o = don(them(o)); try{ o.m = mayGop(x.m); }catch(e){ o.m = ob(x.m); } o.v = 1; o.n = String(window.I8_MYNAME || x.n || '').trim().slice(0, 60); o.z = window.I8_WORLD && I8_WORLD.track ? I8_WORLD.track() : 'ielts'; o.at = new Date().toISOString(); o.k = T.k; S = o;
       return doc().set(JSON.parse(JSON.stringify(o)));
     }).then(function(){ T = MT = null; busy = false; giu(); return true; }, function(){ Q = cong(T, Q); MF = cm(MT || {}, MF); T = MT = null; busy = false; giu(); return false; });
   }
@@ -273,6 +276,6 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
   window.I8_DUNG = { gui: gui, gon: gon, noi: noi, get on(){ return on; }, get so(){ return cong(cong(S ? JSON.parse(JSON.stringify(S)) : {}, T || {}), Q); }, hai: hai };
   if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
     if(!a || !a.db || !a.myId || a.isOwner || a.isEditor) return; db = a.db; me = a.myId;
-    Promise.resolve(doc().get()).then(function(s){ S = has(s) ? Object.assign({ d: {}, b: {}, h: {} }, s.data()) : { d: {}, b: {}, h: {} }; nhat(S.k); on = true; last = inter = Date.now(); setTimeout(gui, 25000); }, function(){});
+    Promise.resolve(doc().get()).then(function(s){ S = Object.assign({ d: {}, b: {}, h: {} }, ban(s)); nhat(S.k); on = true; last = inter = Date.now(); setTimeout(gui, 25000); }, function(){});
   });
 })();

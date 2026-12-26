@@ -37,7 +37,11 @@
   function home(){ var t = trk(); return '#' + (t ? t.home : 'week-' + W.week()); }
   function name(h){ var m = /^g[t9]\/week-(\d+)/.exec(h), t = TRK[h.slice(0, 2)]; if(t) return m ? t.name + ', tuần ' + m[1] : /class/.test(h) ? 'Bài của học sinh' : t.name; m = /^week-(\d+)/.exec(h); return m ? 'Tuần ' + m[1] : NAME[h.split('/')[0]] || 'Lộ trình'; }
   var was = false, w0 = document.querySelector('.c3d-wait'); function emit(k, x){ W.on.forEach(function(f){ f(k, x); }); }
+  /* trang Practice cũ đã bỏ (27/12/2026). Ai tới #practice từ nút hay đường dẫn cũ thì mở Luyện thêm ngay trên trang đang đứng */
+  var truoc = '', chay = false;
+  function boPractice(){ if((location.hash || '').slice(1) !== 'practice' || !window.I8_KHO) return false; var ve = '#' + (truoc || 'room'); try{ history.replaceState(null, '', ve); }catch(e){ location.hash = ve; } try{ window.dispatchEvent(new Event('hashchange')); }catch(e){} if(chay) I8_KHO.list(); return true; }
   function route(){
+    if(boPractice()) return; truoc = (location.hash || '').slice(1); chay = true;
     var h = (location.hash || '').slice(1), flat = h !== 'room'; if(was && !flat) setTimeout(emit, 60, 'back'); was = flat; H.classList.toggle('w3-scr', flat); clockAt(); if(flat) ttl.textContent = name(h); B.classList.remove('dsb-open');
     /* về lại sảnh thì trang trở về đúng khu em chọn ở cổng, dù vừa ghé trang của khu khác */
     if(!flat && GATE && window.I8_ZONE) I8_ZONE.set(GATE.id());
@@ -97,12 +101,12 @@
   var HOST = { r: 'practiceHost', l: 'practiceHostL', w: 'practiceHostW' };
   function books(sk){ return [].map.call(document.querySelectorAll('#' + HOST[sk] + ' .pr-card[data-act]'), function(c){ var b = c.querySelector('b'), d = c.dataset; return { act: d.act, bk: d.bk || '', n: (b ? b.firstChild.textContent : '').trim(), st: d.st || '' }; }).filter(function(b){ return /^(book|map|mcq|reflex)$/.test(b.act); }); }
   var LAST = {}; /* mở lại đúng bài đang làm dở thì giữ nguyên chỗ đang làm */
-  function prac(sk, pick, key){
+  function prac(sk, pick, key){ if(window.I8_KHO) return I8_KHO.list({ r: 'R', l: 'L', w: 'w' }[sk] || 'R');
     location.hash = '#practice'; until(function(){ return !$('viewPractice').hidden; }, function(){
       var t = document.querySelector('.pr-skill [data-sk="' + sk + '"]'), host = $(HOST[sk]), n = 0; if(!t || !host) return; if(host.hidden || !t.classList.contains('on')) t.click();
       setTimeout(function step(){ var c = pick && pick(host), b = [].filter.call(host.querySelectorAll('button'), function(x){ return /^\s*‹/.test(x.textContent); })[0]; if(b && !c && key && LAST[sk] === key){ c = b; n = 9; } else if(c) c.click(); else if(pick && b && n++ < 5){ b.click(); return setTimeout(step, 90); } if(key) LAST[sk] = key; setTimeout(function(){ (c && sk === 'w' || !c ? t : host).scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); }, 60); }, 160); });
   }
-  function book(sk, o){ prac(sk, function(h){ return h.querySelector('.pr-card[data-act="' + o.act + '"]' + (o.bk ? '[data-bk="' + o.bk + '"]' : '')); }, o.act + o.bk); }
+  function book(sk, o){ if(window.I8_KHO && I8_KHO.frame) return I8_KHO.frame(o.act === 'book' ? (sk === 'l' ? 'cL' : 'cR') : o.act, o.bk || ''); prac(sk, function(h){ return h.querySelector('.pr-card[data-act="' + o.act + '"]' + (o.bk ? '[data-bk="' + o.bk + '"]' : '')); }, o.act + o.bk); }
   function write(t){ prac('w', function(){ return [].filter.call(document.querySelectorAll('#viewPractice .gp-sub .gp-st'), function(b){ return b.textContent.indexOf(t) >= 0; })[0]; }); }
   window.addEventListener('i8:kho', function(){ setTimeout(emit, 50, 'kho'); }); window.addEventListener('i8:kho-close', function(){ setTimeout(emit, 50, 'kho'); });
 

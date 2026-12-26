@@ -1,8 +1,7 @@
 # js/word-bank.js: kho từ cho các màn chơi mãi. Mốc giờ của băng nằm ở moc.json
 import json,re,os,shutil
 from bank import load,H
-ROOT='/home/claude/english-journey'
-if os.path.exists('/tmp/lis/bank.json'): shutil.copy('/tmp/lis/bank.json',H+'/moc.json')
+ROOT=os.path.dirname(os.path.dirname(H))
 MK=json.load(open(H+'/moc.json')); IPA=json.load(open(H+'/ipa.json')); B=load(); WS={b['w'] for b in B}
 IR=dict(choose='chose chosen',throw='threw thrown',overcome='overcame',undergo='undergoing underwent',withdraw='withdrew',forget='forgot',weigh='weighs',tidy='tidied',dwindle='dwindling')
 GR={}

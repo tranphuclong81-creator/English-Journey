@@ -64,5 +64,6 @@ def say(v,t,sp=1.0,want=None,tries=4,ok=.0):
     a,e,x,sr=best; a=librosa.resample(a,orig_sr=sr,target_sr=SR) if sr!=SR else a; a=lvl(a); m={'v':v,'t':t,'e':round(float(e),3),'h':x,'d':round(len(a)/SR,3)}
     np.save(f+'.npy',a); json.dump(m,open(f+'.json','w'),ensure_ascii=False); return a,m
 gap=lambda s:np.zeros(int(s*SR),np.float32)
-def mp3(parts,out,q=5,sr=24000):
-    a=np.clip(np.concatenate(parts),-1,1); w=out+'.wav'; sf.write(w,a,SR); subprocess.run(['ffmpeg','-y','-loglevel','error','-i',w,'-af','highpass=f=70,alimiter=limit=.92','-ar',str(sr),'-ac','1','-c:a','libmp3lame','-q:a',str(q),'-write_xing','1','-id3v2_version','0','-map_metadata','-1',out],check=True); os.unlink(w); return len(a)/SR
+# phải nén đều (CBR). Nén biến đổi (-q:a) thì Chromium tua lệch tới một giây rưỡi, chữ và tiếng không khớp
+def mp3(parts,out,kb=48,sr=24000):
+    a=np.clip(np.concatenate(parts),-1,1); w=out+'.wav'; sf.write(w,a,SR); subprocess.run(['ffmpeg','-y','-loglevel','error','-i',w,'-af','highpass=f=70,alimiter=limit=.92','-ar',str(sr),'-ac','1','-c:a','libmp3lame','-b:a',str(kb)+'k','-write_xing','0','-id3v2_version','0','-map_metadata','-1',out],check=True); os.unlink(w); return len(a)/SR

@@ -1,2 +1,6 @@
 __pycache__/
 audio/cam*.mp3
+
+# Chữ bài mẫu của giám khảo và bài báo: chỉ nằm trên web lớp, không đưa lên kho mã công khai
+js/bai-doc.js
+lab/bai-doc/

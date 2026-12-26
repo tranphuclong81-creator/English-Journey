@@ -141,7 +141,7 @@ M.J = { y: 'reply', m: 3, nghe: 1, make(t, n, r, e){ const L = window.I8_NGHE.da
 const opt = (r, a, L) => { const o = mix(r, [a].concat([...new Set(L)].filter(z => z !== a).slice(0, 3))); return [o, o.indexOf(a)]; };
 M.v = { y: 'sprint', m: 5, make(t, n, r, e){
   const all = words(t).filter(w => w.src && w.h.length), d = deckT('v' + t, all, 8, n, w => w.src), at = {}; words(t).forEach((w, i) => at[w.w] = i); e.vi = 'Tám từ mới · ' + topics(d.L); e.tip = 'Đọc to theo loa ngay lúc xem thẻ. **Miệng nhớ giúp đầu**.';
-  e.i = d.L.map((w, k) => { const far = mix(r, words(t).filter(z => z !== w && !near(z, w))), sp = far.filter(z => z.p === w.p), base = w.sf.toLowerCase() === w.w, x = { i: at[w.w], w: w.w, p: w.p, vi: w.vi, d: cap(w.d), co: w.co, s: w.s, sv: w.sv, sf: w.sf, ipa: w.ipa, src: w.src, t: w.t, hs: 'w' + (t < 3 ? 1 : 3), h: w.h, word: w.word };
+  e.i = d.L.map((w, k) => { const far = mix(r, words(t).filter(z => z !== w && !near(z, w))), sp = far.filter(z => z.p === w.p), base = w.sf.toLowerCase() === w.w, x = { i: at[w.w], w: w.w, p: w.p, vi: w.vi, d: cap(w.d), co: w.co, s: w.s, sv: w.sv, sf: w.sf, ipa: w.ipa, src: w.src, t: w.t, hs: 'w' + t /* mỗi mức một băng từ riêng */, h: w.h, word: w.word };
     [x.oV, x.aV] = opt(r, w.vi, far.map(z => z.vi)); [x.oW, x.aW] = opt(r, w.w, sp.map(z => z.w)); [x.oS, x.aS] = opt(r, w.sf, sp.map(z => w.sf[0] === w.sf[0].toUpperCase() && w.sf !== w.w ? cap(z.w) : z.w)); x.q1 = (k + n) % 2 ? 'def' : 'hear'; x.q2 = base && (k + n) % 3 ? 'gap' : 'spell'; return x; }); } };
 
 /* ===== các trò nghe: đề ở js/nghe-data.js ===== */
