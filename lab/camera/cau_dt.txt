@@ -1,0 +1,140 @@
+sleep|He|on the sofa|anh ấy|ngủ trên ghế sofa
+wake|She|at six|cô ấy|thức giấc lúc sáu giờ
+get|He|a letter from his grandmother|anh ấy|nhận được thư của bà
+go|She|to school by bike|cô ấy|đi học bằng xe đạp
+come|He|to my house|anh ấy|đến nhà tôi
+eat|He|two bowls of noodles|anh ấy|ăn hai tô mì
+drink|She|a glass of milk|cô ấy|uống một ly sữa
+see|He|a big dog in the park|anh ấy|nhìn thấy một con chó to ở công viên|*
+look|She|at the sky|cô ấy|nhìn lên trời
+watch|He|a funny film|anh ấy|xem một bộ phim vui
+hear|She|a strange noise|cô ấy|nghe thấy tiếng động lạ|*
+listen|He|to music in bed|anh ấy|nghe nhạc trên giường
+speak|She|English with a tourist|cô ấy|nói tiếng Anh với một du khách
+say|He|hello to everyone|anh ấy|chào mọi người
+tell|She|a funny story|cô ấy|kể một câu chuyện vui
+talk|He|to his friend|anh ấy|nói chuyện với bạn
+ask|She|a difficult question|cô ấy|hỏi một câu khó
+answer|He|the phone|anh ấy|trả lời điện thoại
+read|She|a book about animals|cô ấy|đọc một cuốn sách về động vật
+write|He|a letter to his mother|anh ấy|viết thư cho mẹ
+learn|She|ten new words|cô ấy|học mười từ mới
+study|He|in the library|anh ấy|học bài ở thư viện
+teach|She|us a new song|cô ấy|dạy chúng tôi một bài hát mới
+think|He|about his exam|anh ấy|nghĩ về bài thi
+know|She|the answer|cô ấy|biết câu trả lời|*
+understand|He|the lesson|anh ấy|hiểu bài|*
+forget|She|her umbrella|cô ấy|quên cây dù
+remember|He|my name|anh ấy|nhớ ra tên tôi|*
+buy|She|a new bag|cô ấy|mua một cái cặp mới
+sell|He|his old bike|anh ấy|bán chiếc xe đạp cũ
+pay|She|for lunch|cô ấy|trả tiền bữa trưa
+give|He|me a flower|anh ấy|tặng tôi một bông hoa
+take|She|a photo of the cat|cô ấy|chụp ảnh con mèo
+bring|He|some cakes to class|anh ấy|mang bánh tới lớp
+send|She|me a message|cô ấy|gửi tôi một tin nhắn
+make|He|a paper plane|anh ấy|làm một chiếc máy bay giấy
+do|She|her homework|cô ấy|làm bài tập về nhà
+cook|He|dinner for his family|anh ấy|nấu bữa tối cho cả nhà
+bake|She|a chocolate cake|cô ấy|nướng một cái bánh sô-cô-la
+cut|He|the apple into two|anh ấy|cắt quả táo làm đôi
+wash|She|the dishes|cô ấy|rửa chén
+clean|He|his room|anh ấy|dọn phòng
+brush|She|her teeth|cô ấy|đánh răng
+wear|He|a red hat|anh ấy|đội một cái mũ đỏ
+sit|She|next to me|cô ấy|ngồi cạnh tôi
+stand|He|by the window|anh ấy|đứng cạnh cửa sổ
+walk|She|in the rain|cô ấy|đi bộ dưới mưa
+run|He|very fast|anh ấy|chạy rất nhanh
+jump|She|over the puddle|cô ấy|nhảy qua vũng nước
+swim|He|in the river|anh ấy|bơi ở sông
+fly|The bird|over our house|con chim|bay qua nhà chúng tôi
+drive|She|to work|cô ấy|lái xe đi làm
+ride|He|his bike to school|anh ấy|đạp xe đến trường
+climb|She|a tall tree|cô ấy|leo lên một cái cây cao
+dance|He|with his mother|anh ấy|nhảy múa với mẹ
+sing|She|in the shower|cô ấy|hát trong phòng tắm
+play|He|football after school|anh ấy|chơi bóng đá sau giờ học
+win|She|the race|cô ấy|thắng cuộc đua
+lose|He|his keys|anh ấy|làm mất chìa khóa
+find|She|some money on the road|cô ấy|tìm thấy ít tiền trên đường
+look for|He|his glasses|anh ấy|tìm cặp mắt kính
+open|She|the window|cô ấy|mở cửa sổ
+close|He|the door quietly|anh ấy|đóng cửa nhẹ nhàng
+break|She|a cup|cô ấy|làm vỡ một cái ly
+fix|He|the old fan|anh ấy|sửa cái quạt cũ
+build|She|a house for the dog|cô ấy|xây một ngôi nhà cho con chó
+draw|He|a picture of a horse|anh ấy|vẽ một con ngựa
+paint|She|the wall blue|cô ấy|sơn bức tường màu xanh
+grow|He|tomatoes in the garden|anh ấy|trồng cà chua trong vườn
+plant|She|a small tree|cô ấy|trồng một cái cây nhỏ
+cry|The baby|all night|em bé|khóc suốt đêm
+laugh|He|at the joke|anh ấy|cười to vì câu chuyện cười
+smile|She|at me|cô ấy|mỉm cười với tôi
+feel|He|very happy|anh ấy|cảm thấy rất vui
+love|She|this song|cô ấy|yêu bài hát này|*
+like|He|ice cream|anh ấy|thích kem|*
+hate|She|rainy days|cô ấy|ghét những ngày mưa|*
+want|He|a new phone|anh ấy|muốn một chiếc điện thoại mới|*
+need|She|some help|cô ấy|cần giúp đỡ|*
+help|He|an old man|anh ấy|giúp một ông cụ
+meet|She|her friends at the cinema|cô ấy|gặp bạn ở rạp chiếu phim
+visit|He|his grandparents|anh ấy|thăm ông bà
+call|She|her mother|cô ấy|gọi cho mẹ
+leave|He|home early|anh ấy|rời nhà sớm
+arrive|She|late|cô ấy|đến muộn
+wait|He|for the bus|anh ấy|chờ xe buýt
+start|She|a new job|cô ấy|bắt đầu một công việc mới
+begin|He|the lesson with a song|anh ấy|bắt đầu bài học bằng một bài hát
+finish|She|her homework early|cô ấy|làm xong bài tập sớm
+stop|The bus|near my house|xe buýt|dừng gần nhà tôi
+work|He|in a hospital|anh ấy|làm việc ở bệnh viện
+travel|She|by train|cô ấy|đi du lịch bằng tàu hỏa
+fall|He|off his bike|anh ấy|ngã xe đạp
+catch|She|the ball|cô ấy|bắt được quả bóng
+throw|He|the ball to me|anh ấy|ném bóng cho tôi
+kick|She|the ball very hard|cô ấy|đá quả bóng rất mạnh
+hit|He|the ball with a bat|anh ấy|đánh quả bóng bằng gậy
+push|She|the door open|cô ấy|đẩy cửa mở ra
+pull|He|the heavy box|anh ấy|kéo cái thùng nặng
+carry|She|two big bags|cô ấy|mang hai cái túi to
+hold|He|my hand|anh ấy|nắm tay tôi
+keep|She|my secret|cô ấy|giữ bí mật của tôi
+put|He|the book on the table|anh ấy|đặt cuốn sách lên bàn
+turn|She|left at the bank|cô ấy|rẽ trái ở ngân hàng
+cost|The bag|ten dollars|cái cặp|có giá mười đô-la|*
+spend|He|all his money on games|anh ấy|tiêu hết tiền vào trò chơi
+save|She|a little money|cô ấy|tiết kiệm một ít tiền
+steal|The monkey|my banana|con khỉ|ăn trộm quả chuối của tôi
+hide|He|under the bed|anh ấy|trốn dưới gầm giường
+fight|She|with her brother|cô ấy|đánh nhau với em trai
+choose|He|the blue shirt|anh ấy|chọn cái áo xanh
+change|She|her hairstyle|cô ấy|đổi kiểu tóc
+try|He|a new dish|anh ấy|thử một món mới
+use|She|my pen|cô ấy|dùng bút của tôi
+show|He|me his new phone|anh ấy|cho tôi xem điện thoại mới
+share|She|her lunch with me|cô ấy|chia bữa trưa với tôi
+join|He|the English club|anh ấy|tham gia câu lạc bộ tiếng Anh
+live|She|in a small village|cô ấy|sống ở một ngôi làng nhỏ
+stay|He|at home|anh ấy|ở nhà
+die|The flower|without water|bông hoa|chết vì thiếu nước
+bite|The dog|my shoe|con chó|cắn chiếc giày của tôi
+hurt|She|her knee|cô ấy|làm đau đầu gối
+shine|The sun|all day|mặt trời|chiếu sáng cả ngày
+rain|It|very hard|trời|mưa rất to
+snow|It|in the mountains|trời|đổ tuyết trên núi
+ring|The phone|three times|điện thoại|reo ba lần
+wish|She|for a puppy|cô ấy|ước có một chú cún
+celebrate|He|his birthday at school|anh ấy|ăn mừng sinh nhật ở trường
+relax|She|on the beach|cô ấy|thư giãn trên bãi biển
+exercise|He|in the park|anh ấy|tập thể dục ở công viên
+camp|She|by the lake|cô ấy|cắm trại bên hồ
+fish|He|with his father|anh ấy|câu cá với bố
+lie|She|on the grass|cô ấy|nằm trên cỏ
+blow|He|out the candles|anh ấy|thổi tắt nến
+freeze|The lake|in winter|mặt hồ|đóng băng vào mùa đông
+shake|She|the bottle|cô ấy|lắc cái chai
+have|He|a cat|anh ấy|có một con mèo|*
+be|She|late|cô ấy|bị trễ|*
+feed|He|the chickens|anh ấy|cho gà ăn
+marry|She|her best friend|cô ấy|cưới người bạn thân nhất

@@ -1,0 +1,250 @@
+house|My house has a red door.|Nhà tôi có cánh cửa đỏ.
+bed|The cat is on my bed.|Con mèo ở trên giường tôi.
+chair|This chair is broken.|Cái ghế này bị gãy.
+lamp|Turn on the lamp, please.|Bật đèn lên giúp mình.
+door|Someone is at the door.|Có ai đó ở ngoài cửa.
+window|Open the window. It's hot.|Mở cửa sổ đi. Nóng quá.
+kitchen|Mum is in the kitchen.|Mẹ ở trong bếp.
+bathroom|The bathroom is upstairs.|Phòng tắm ở trên lầu.
+garden|There are roses in the garden.|Trong vườn có hoa hồng.
+sofa|Dad sleeps on the sofa.|Bố ngủ trên ghế sofa.
+clock|The clock is ten minutes fast.|Đồng hồ chạy nhanh mười phút.
+mirror|Look in the mirror!|Nhìn vào gương đi!
+key|Where is my key?|Chìa khóa của tôi đâu?
+wall|There is a map on the wall.|Có tấm bản đồ trên tường.
+family|My family has five people.|Nhà tôi có năm người.
+mother|My mother cooks very well.|Mẹ tôi nấu ăn rất ngon.
+father|My father drives a truck.|Bố tôi lái xe tải.
+brother|My brother is taller than me.|Anh tôi cao hơn tôi.
+sister|My sister loves cats.|Chị tôi yêu mèo.
+baby|The baby is sleeping.|Em bé đang ngủ.
+grandmother|My grandmother tells good stories.|Bà tôi kể chuyện hay.
+grandfather|My grandfather plays chess.|Ông tôi chơi cờ.
+friend|You are my best friend.|Cậu là bạn thân nhất của tôi.
+funny|Our teacher is very funny.|Thầy của chúng tôi rất vui tính.
+tall|He is tall and thin.|Anh ấy cao và gầy.
+school|School starts at seven.|Trường vào học lúc bảy giờ.
+teacher|My teacher never shouts.|Giáo viên của tôi không bao giờ la.
+student|Every student has a book.|Học sinh nào cũng có sách.
+book|This book is really good.|Cuốn sách này hay thật.
+notebook|Write it in your notebook.|Viết vào vở đi.
+pen|Can I borrow your pen?|Cho tôi mượn bút được không?
+pencil|My pencil is too short.|Bút chì của tôi ngắn quá.
+ruler|Use a ruler to draw a line.|Dùng thước để kẻ một đường.
+bag|My bag is very heavy.|Cặp của tôi rất nặng.
+library|Be quiet in the library.|Giữ yên lặng trong thư viện.
+homework|I forgot my homework.|Tôi quên bài tập về nhà rồi.
+maths|Maths is my favourite subject.|Toán là môn tôi thích nhất.
+science|We have science on Monday.|Thứ Hai chúng tôi có môn khoa học.
+apple|An apple a day is good for you.|Mỗi ngày một quả táo thì tốt cho bạn.
+banana|The monkey wants a banana.|Con khỉ muốn một quả chuối.
+orange|This orange is so sweet.|Quả cam này ngọt quá.
+egg|I have an egg for breakfast.|Tôi ăn một quả trứng vào bữa sáng.
+bread|The bread is still warm.|Bánh mì vẫn còn ấm.
+rice|We eat rice every day.|Chúng tôi ăn cơm mỗi ngày.
+noodles|These noodles are too spicy.|Tô mì này cay quá.
+chicken|I love fried chicken.|Tôi mê gà rán.
+meat|She doesn't eat meat.|Cô ấy không ăn thịt.
+vegetable|Which vegetable do you like?|Bạn thích loại rau nào?
+milk|There is no milk in the fridge.|Trong tủ lạnh không có sữa.
+water|Drink more water.|Uống thêm nước đi.
+tea|Grandpa drinks tea every morning.|Sáng nào ông cũng uống trà.
+coffee|I can't wake up without coffee.|Không có cà phê thì tôi không tỉnh nổi.
+cake|Who ate my cake?|Ai ăn bánh của tôi rồi?
+salt|The soup needs more salt.|Món canh cần thêm muối.
+delicious|This is delicious!|Món này ngon quá!
+dog|My dog is afraid of cats.|Con chó của tôi sợ mèo.
+cat|The cat is under the table.|Con mèo ở dưới gầm bàn.
+bird|A bird is singing outside.|Một con chim đang hót ngoài kia.
+horse|The horse runs very fast.|Con ngựa chạy rất nhanh.
+cow|The cow eats grass all day.|Con bò ăn cỏ cả ngày.
+pig|The pig is having a bath.|Con heo đang tắm.
+duck|The duck is swimming.|Con vịt đang bơi.
+rabbit|The rabbit has long ears.|Con thỏ có đôi tai dài.
+mouse|There's a mouse in the kitchen!|Có con chuột trong bếp!
+monkey|The monkey took my hat.|Con khỉ lấy mũ của tôi.
+elephant|An elephant never forgets.|Voi không bao giờ quên.
+lion|The lion is sleeping.|Con sư tử đang ngủ.
+tiger|I saw a tiger at the zoo.|Tôi thấy một con hổ ở sở thú.
+bear|The bear likes honey.|Con gấu thích mật ong.
+snake|Is that a snake?|Đó có phải con rắn không?
+frog|A frog jumped on my foot.|Một con ếch nhảy lên chân tôi.
+bee|A bee is on the flower.|Có con ong trên bông hoa.
+butterfly|The butterfly is yellow.|Con bướm màu vàng.
+turtle|The turtle won the race.|Con rùa thắng cuộc đua.
+breakfast|I never skip breakfast.|Tôi không bao giờ bỏ bữa sáng.
+morning|I run in the morning.|Tôi chạy bộ vào buổi sáng.
+night|The city is beautiful at night.|Thành phố đẹp về đêm.
+eye|Close one eye.|Nhắm một mắt lại.
+ear|He whispered in my ear.|Anh ấy thì thầm vào tai tôi.
+nose|Your nose is red!|Mũi bạn đỏ kìa!
+mouth|Open your mouth, please.|Há miệng ra nào.
+tooth|I have a bad tooth.|Tôi có một cái răng sâu.
+hand|Put your hand up.|Giơ tay lên.
+foot|My foot hurts.|Chân tôi đau.
+hair|She has long black hair.|Cô ấy có mái tóc đen dài.
+heart|He has a kind heart.|Anh ấy có trái tim nhân hậu.
+happy|I am so happy today!|Hôm nay tôi vui quá!
+sad|Don't be sad.|Đừng buồn nhé.
+angry|Mum is angry with me.|Mẹ đang giận tôi.
+tired|I'm tired. I need a nap.|Tôi mệt. Tôi cần ngủ một chút.
+sick|He is sick today.|Hôm nay anh ấy ốm.
+scared|I'm scared of the dark.|Tôi sợ bóng tối.
+hot|It's too hot in here.|Ở đây nóng quá.
+cold|My hands are cold.|Tay tôi lạnh.
+strong|Ants are very strong.|Con kiến rất khỏe.
+shop|The shop closes at nine.|Cửa hàng đóng cửa lúc chín giờ.
+hospital|She works in a hospital.|Cô ấy làm ở bệnh viện.
+bank|The bank is on the corner.|Ngân hàng ở góc đường.
+post office|I need to go to the post office.|Tôi cần ra bưu điện.
+park|Let's meet in the park.|Gặp nhau ở công viên nhé.
+cinema|The cinema is full tonight.|Tối nay rạp phim kín chỗ.
+station|How far is the station?|Nhà ga cách đây bao xa?
+bridge|We walked across the bridge.|Chúng tôi đi bộ qua cầu.
+traffic lights|Turn left at the traffic lights.|Rẽ trái ở đèn giao thông.
+noisy|This street is very noisy.|Con đường này rất ồn.
+quiet|The house is too quiet.|Ngôi nhà yên tĩnh quá.
+football|We play football every Sunday.|Chủ nhật nào chúng tôi cũng đá bóng.
+basketball|He is good at basketball.|Anh ấy chơi bóng rổ giỏi.
+volleyball|Girls like volleyball too.|Con gái cũng thích bóng chuyền.
+tennis|Tennis is hard for me.|Quần vợt khó với tôi.
+badminton|Do you play badminton?|Bạn có chơi cầu lông không?
+table tennis|My uncle loves table tennis.|Chú tôi mê bóng bàn.
+swimming|Swimming keeps you fit.|Bơi lội giúp bạn khỏe.
+cycling|We go cycling at weekends.|Cuối tuần chúng tôi đi đạp xe.
+boxing|She is learning boxing.|Cô ấy đang học đấm bốc.
+chess|Chess makes me think.|Cờ vua làm tôi phải suy nghĩ.
+winner|And the winner is you!|Và người thắng là bạn!
+painting|Painting makes me calm.|Vẽ tranh làm tôi bình tĩnh.
+singing|Her singing is beautiful.|Giọng hát của cô ấy rất hay.
+dancing|Dancing is fun.|Nhảy múa thật vui.
+gardening|Grandma enjoys gardening.|Bà thích làm vườn.
+fishing|Dad goes fishing on Sundays.|Bố đi câu cá vào Chủ nhật.
+camping|We went camping last summer.|Hè rồi chúng tôi đi cắm trại.
+cooking|I'm not good at cooking.|Tôi nấu ăn không giỏi.
+photo|This is a photo of my dog.|Đây là ảnh con chó của tôi.
+guitar|He plays the guitar at night.|Anh ấy chơi ghi-ta vào buổi tối.
+piano|The piano is very old.|Cây đàn piano rất cũ.
+puzzle|I can't finish this puzzle.|Tôi không xếp xong hình này được.
+doll|Her doll has no shoes.|Búp bê của cô bé không có giày.
+exciting|The game was exciting!|Trận đấu thật hào hứng!
+healthy|Fish is healthy.|Cá tốt cho sức khỏe.
+doctor|You should see a doctor.|Bạn nên đi khám bác sĩ.
+medicine|This medicine tastes awful.|Thuốc này dở kinh khủng.
+headache|I have a headache.|Tôi bị đau đầu.
+fever|The baby has a fever.|Em bé bị sốt.
+flu|Half the class has the flu.|Nửa lớp bị cúm.
+weight|He lost some weight.|Anh ấy giảm được ít cân.
+fast food|Fast food is not good for you.|Đồ ăn nhanh không tốt cho bạn.
+fruit|Eat some fruit after dinner.|Ăn chút trái cây sau bữa tối.
+mask|Please wear a mask.|Vui lòng đeo khẩu trang.
+festival|The festival is in spring.|Lễ hội diễn ra vào mùa xuân.
+lucky money|Children love lucky money.|Trẻ con thích tiền lì xì.
+fireworks|The fireworks start at midnight.|Pháo hoa bắt đầu lúc nửa đêm.
+lantern|I made a star lantern.|Tôi làm một chiếc đèn ông sao.
+peach blossom|Peach blossom is pink.|Hoa đào màu hồng.
+flower|This flower smells good.|Bông hoa này thơm.
+gift|I have a gift for you.|Tôi có quà cho bạn.
+party|The party was great.|Bữa tiệc rất tuyệt.
+candle|Light the candle, please.|Thắp nến lên giúp tôi.
+pumpkin|We made pumpkin soup.|Chúng tôi nấu canh bí đỏ.
+turkey|The turkey is too big for the oven.|Con gà tây to quá so với lò nướng.
+car|His car is very old.|Xe hơi của anh ấy rất cũ.
+bus|The bus is late again.|Xe buýt lại trễ rồi.
+bicycle|My bicycle has a flat tyre.|Xe đạp của tôi bị xẹp lốp.
+motorbike|His motorbike is so loud.|Xe máy của anh ấy ồn quá.
+train|The train leaves at eight.|Tàu chạy lúc tám giờ.
+plane|The plane is landing.|Máy bay đang hạ cánh.
+ship|The ship is in the harbour.|Con tàu đang ở cảng.
+taxi|Let's take a taxi.|Đi taxi đi.
+helmet|Always wear a helmet.|Luôn đội mũ bảo hiểm.
+road|Look before you cross the road.|Nhìn trước khi qua đường.
+ticket|I lost my ticket.|Tôi làm mất vé rồi.
+passport|Don't forget your passport.|Đừng quên hộ chiếu.
+suitcase|My suitcase is full.|Va li của tôi đầy rồi.
+map|Can you read a map?|Bạn biết đọc bản đồ không?
+airport|We are at the airport.|Chúng tôi đang ở sân bay.
+beach|The beach is so clean.|Bãi biển sạch quá.
+dangerous|This road is dangerous.|Con đường này nguy hiểm.
+film|The film was too long.|Bộ phim dài quá.
+comedy|I want to watch a comedy.|Tôi muốn xem phim hài.
+horror film|I can't watch a horror film alone.|Tôi không dám xem phim kinh dị một mình.
+actor|He is a famous actor.|Anh ấy là diễn viên nổi tiếng.
+news|Did you hear the news?|Bạn nghe tin gì chưa?
+popcorn|Who wants popcorn?|Ai muốn ăn bỏng ngô?
+confusing|This map is confusing.|Tấm bản đồ này khó hiểu quá.
+famous|This dish is famous here.|Món này nổi tiếng ở đây.
+mountain|There is snow on the mountain.|Trên núi có tuyết.
+island|Nobody lives on that island.|Không ai sống trên hòn đảo đó.
+forest|The forest is dark at night.|Khu rừng tối om về đêm.
+desert|It almost never rains in the desert.|Sa mạc gần như không bao giờ mưa.
+sea|The sea is calm today.|Hôm nay biển lặng.
+sun|The sun is behind the clouds.|Mặt trời ở sau đám mây.
+moon|The moon is full tonight.|Đêm nay trăng tròn.
+star|I can see one star.|Tôi thấy một ngôi sao.
+cloud|That cloud looks like a rabbit.|Đám mây kia giống con thỏ.
+wind|The wind is very strong.|Gió rất mạnh.
+rainbow|Look! A rainbow!|Nhìn kìa! Cầu vồng!
+leaf|A leaf fell on my head.|Một chiếc lá rơi lên đầu tôi.
+environment|We must protect the environment.|Chúng ta phải bảo vệ môi trường.
+rubbish|Put the rubbish in the bin.|Bỏ rác vào thùng.
+plastic bag|I don't need a plastic bag.|Tôi không cần túi ni lông.
+bottle|The bottle is empty.|Cái chai rỗng rồi.
+pollution|Pollution is a big problem.|Ô nhiễm là một vấn đề lớn.
+energy|I have no energy today.|Hôm nay tôi không còn sức.
+electricity|There is no electricity tonight.|Tối nay mất điện.
+wildlife|The wildlife here is amazing.|Động vật hoang dã ở đây thật tuyệt.
+storm|A storm is coming.|Một cơn bão đang tới.
+volunteer|She is a volunteer at the zoo.|Cô ấy là tình nguyện viên ở sở thú.
+farmer|The farmer gets up at four.|Bác nông dân dậy lúc bốn giờ.
+police officer|Ask that police officer.|Hỏi chú cảnh sát kia đi.
+firefighter|The firefighter saved a cat.|Chú lính cứu hỏa cứu một con mèo.
+engineer|My aunt is an engineer.|Dì tôi là kỹ sư.
+pilot|The pilot said good morning.|Phi công chào buổi sáng.
+singer|The singer forgot the words.|Ca sĩ quên lời.
+artist|The artist paints at night.|Họa sĩ vẽ vào ban đêm.
+scientist|The scientist found a new fish.|Nhà khoa học tìm ra một loài cá mới.
+office|His office is on the tenth floor.|Văn phòng của anh ấy ở tầng mười.
+salary|Her salary is higher now.|Lương của cô ấy giờ cao hơn.
+city|This city never sleeps.|Thành phố này không bao giờ ngủ.
+village|Everyone in the village knows him.|Cả làng ai cũng biết anh ấy.
+field|The children play in the field.|Bọn trẻ chơi trên cánh đồng.
+buffalo|The buffalo is in the water.|Con trâu đang ở dưới nước.
+kite|My kite is higher than yours.|Diều của tôi cao hơn của bạn.
+peaceful|Life here is peaceful.|Cuộc sống ở đây yên bình.
+expensive|This phone is too expensive.|Điện thoại này đắt quá.
+population|The population is growing.|Dân số đang tăng.
+public transport|I use public transport every day.|Ngày nào tôi cũng đi phương tiện công cộng.
+smartphone|My smartphone is dead.|Điện thoại của tôi hết pin rồi.
+computer|The computer is very slow.|Máy tính chạy rất chậm.
+robot|The robot can dance.|Con rô-bốt biết nhảy.
+internet|The internet is slow today.|Hôm nay mạng chậm.
+password|I forgot my password.|Tôi quên mật khẩu rồi.
+message|You have a new message.|Bạn có tin nhắn mới.
+email|I sent you an email.|Tôi gửi thư điện tử cho bạn rồi.
+screen|Don't touch the screen.|Đừng chạm vào màn hình.
+battery|My battery is low.|Pin của tôi sắp hết.
+spaceship|The spaceship is ready.|Tàu vũ trụ đã sẵn sàng.
+planet|Which planet is the biggest?|Hành tinh nào lớn nhất?
+astronaut|She wants to be an astronaut.|Cô bé muốn làm phi hành gia.
+artificial intelligence|Artificial intelligence can write stories.|Trí tuệ nhân tạo viết được truyện.
+stress|Music helps with stress.|Âm nhạc giúp giảm căng thẳng.
+confident|Be confident! You can do it.|Tự tin lên! Bạn làm được.
+shy|He is shy with new people.|Cậu ấy nhút nhát với người lạ.
+worried|I'm worried about the test.|Tôi lo về bài kiểm tra.
+polite|She is always polite.|Cô ấy luôn lịch sự.
+goal|My goal is to speak English.|Mục tiêu của tôi là nói được tiếng Anh.
+dream|I had a strange dream.|Tôi mơ một giấc mơ lạ.
+mistake|Everyone makes a mistake sometimes.|Ai cũng có lúc mắc lỗi.
+culture|I love Vietnamese culture.|Tôi yêu văn hóa Việt Nam.
+community|We are a small community.|Chúng tôi là một cộng đồng nhỏ.
+pottery|This village makes pottery.|Ngôi làng này làm đồ gốm.
+handicraft|This handicraft is from Hoi An.|Món đồ thủ công này đến từ Hội An.
+temple|The temple is on a hill.|Ngôi đền ở trên đồi.
+museum|The museum is free today.|Hôm nay bảo tàng miễn phí.
+statue|The statue has no head.|Bức tượng không có đầu.
+language|English is a world language.|Tiếng Anh là ngôn ngữ toàn cầu.
+country|Vietnam is a beautiful country.|Việt Nam là một đất nước đẹp.
+tourist|A tourist asked me the way.|Một du khách hỏi đường tôi.
+ancient|This is an ancient city.|Đây là một thành phố cổ.
+local|Try the local food.|Hãy thử món ăn địa phương.

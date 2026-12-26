@@ -4,197 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Camera dạy từ vựng</title>
-<meta name="claude:search" content="Trang camera cho giáo viên tiếng Anh. Nói một từ hay một câu, màn hình hiện động từ, dạng quá khứ, nghĩa tiếng Việt và hình minh họa ngay trên hình camera. Có chủ đề quá khứ đơn, ba cột động từ, thêm ing, thêm s và từ vựng, có bảng ôn lại những từ vừa nói.">
+<meta name="claude:search" content="Trang camera cho giáo viên tiếng Anh. Thầy nói lẫn tiếng Việt và tiếng Anh, từ tiếng Anh tự viết lên hình camera bằng chữ mảnh, mỗi từ chuyển động theo nghĩa. Nắm tay rồi xòe ra thì từ đổi sang quá khứ, rồi thành câu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
-/* Sân khấu: hình camera phủ kín, thẻ từ to nằm một bên, thanh nút ở dưới. Một bảng màu cho cả sáng lẫn tối vì chữ luôn nằm trên hình camera */
-:root{color-scheme:light;--ink:#1b1736;--card:#fffdf7;--sun:#ffc21a;--red:#e5383b;--sea:#0b6e8f;--night:#1b1736}
+/* Chữ nhẹ viết thẳng lên hình camera: Fraunces mảnh cho tiếng Anh, Be Vietnam Pro cho tiếng Việt. Một bảng màu cho cả sáng và tối vì chữ luôn nằm trên hình */
+:root{color-scheme:dark;--ink:#fffaf0;--nhan:#ffcf87;--dem:#10272e;--phu:#ffffffd9;--chu:Fraunces,Georgia,serif;--viet:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--night);color:var(--ink);font:600 17px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+body{margin:0;background:var(--dem);color:var(--ink);font:500 16px/1.45 var(--viet);overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--nhan);outline-offset:3px}
 [hidden]{display:none!important}
-.pic{display:block;aspect-ratio:1;background-size:900% 800%;background-repeat:no-repeat}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
 </head>
 <body>
 <style>
-#san{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 72% 30%,#1f9bbf,#0b6e8f 45%,#0a3f5c)}
-#san video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#san video.g{transform:scaleX(-1)}
-#mau{position:absolute;right:4vw;bottom:0;height:78vh;opacity:.96;pointer-events:none}
-#mau .pic{height:100%}
-#the{position:absolute;left:max(3vw,env(safe-area-inset-left));top:50%;translate:0 -54%;width:min(47vw,820px);display:grid;gap:14px;transition:opacity .25s}
-body.phai #the{left:auto;right:max(3vw,env(safe-area-inset-right))}
-body.phai #mau{right:auto;left:4vw}
-.tt{background:var(--card);border-radius:34px;padding:22px 30px 24px;box-shadow:0 14px 0 #0003,0 26px 60px #0005;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center;animation:vao .34s cubic-bezier(.2,1.4,.4,1)}
-@keyframes vao{from{transform:scale(.72) translateY(40px);opacity:0}}
-.hinh{position:relative;width:clamp(120px,15vw,250px);aspect-ratio:1;grid-row:1/4}
-.hinh .pic{width:100%;animation:nhun 2.4s ease-in-out infinite alternate}
-.hinh i{position:absolute;width:36%;right:-10%;top:-8%;animation:nhun 1.7s .2s ease-in-out infinite alternate-reverse}
-.hinh i+i{right:auto;left:-10%;top:auto;bottom:-6%}
-.hinh i .pic{animation:none}
-@keyframes nhun{to{transform:translateY(-7%) rotate(2deg)}}
-.v1{font-weight:700;font-size:clamp(26px,3.6vw,58px);line-height:1.05;color:#5a5478}
-.v2{font-weight:800;font-size:clamp(44px,7.2vw,122px);line-height:.98;color:var(--red);overflow-wrap:anywhere}
-.v2.ba{font-size:clamp(32px,4.6vw,78px);display:flex;flex-wrap:wrap;gap:0 .45em}
-.v2.ba span:nth-child(2){color:var(--sea)}
-.ng{font-weight:700;font-size:clamp(20px,2.4vw,38px);line-height:1.2}
-.ng small{font-weight:600;font-size:.72em;color:#5a5478}
-.con{display:flex;flex-wrap:wrap;gap:12px}
-.con>span{background:var(--card);border-radius:22px;padding:8px 20px 8px 10px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(18px,2vw,32px);line-height:1.05;animation:vao .3s}
-.con>span .pic{padding:0;border-radius:0;background-color:transparent;box-shadow:none;animation:none;flex:none;width:clamp(44px,5vw,82px)}
-.con small{display:block;font-weight:600;font-size:.62em;color:#5a5478}
-#cau{position:absolute;left:50%;bottom:104px;translate:-50% 0;width:min(94vw,1300px);text-align:center;pointer-events:none;display:grid;gap:8px;justify-items:center}
-#cau p{margin:0;background:#1b1736e6;color:#fff;border-radius:18px;padding:7px 22px;font-weight:600;font-size:clamp(20px,2.5vw,40px);line-height:1.25;overflow-wrap:anywhere}
-#cau p:empty{display:none}
-#cau mark{background:var(--sun);color:var(--ink);border-radius:9px;padding:0 9px}
-#cau .qk{background:var(--sun);color:var(--ink)}
-#cau .qk mark{background:var(--red);color:#fff}
+#san{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#17424b,#2f6a6c 52%,#c98d62 88%,#e9b47c);touch-action:none}
+#v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:saturate(.88) brightness(.86)}
+#man{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08161bb8,#08161b66 38%,transparent 66%),linear-gradient(transparent 70%,#08161b9c)}
+body.phai #man{background:linear-gradient(270deg,#08161bb8,#08161b66 38%,transparent 66%),linear-gradient(transparent 70%,#08161b9c)}
+#bui{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* một từ trên màn hình: --x --y là chỗ đứng, --s là cỡ */
+.tu{position:absolute;left:0;top:0;translate:var(--x) var(--y);width:max-content;max-width:min(56vw,1100px);transition:translate 1.1s cubic-bezier(.2,.8,.2,1),opacity .8s,scale 1.1s cubic-bezier(.2,.8,.2,1);transform-origin:0 0;text-shadow:0 2px 22px #04101699,0 1px 3px #04101680;cursor:grab;user-select:none;-webkit-user-select:none}
+.tu .goc{font:italic 300 clamp(20px,2.6vw,42px)/1.1 var(--chu);opacity:.78;min-height:1.1em}
+.tu .to{font:300 clamp(58px,10vw,168px)/1.02 var(--chu);letter-spacing:-.018em;padding-bottom:.06em;white-space:nowrap;width:max-content}
+.tu.dai .to{font-size:clamp(44px,6.8vw,112px);white-space:normal;width:auto}
+.tu .ng{font:500 clamp(17px,1.9vw,30px)/1.35 var(--viet);color:var(--phu);margin-top:.35em}
+.tu .ng i{font-style:normal;opacity:.75;margin-left:.7em;font-weight:400}
+.tu .cau{font:300 clamp(32px,4.7vw,80px)/1.16 var(--chu);letter-spacing:-.01em;text-wrap:balance}
+.tu .cau span{display:inline-block;animation:suong .9s calc(var(--i)*.13s) both cubic-bezier(.2,.7,.2,1);white-space:pre}
+.tu .cau .n,.tu .n{color:var(--nhan)}
+.tu .cau .n{font-style:italic}
+.tu.nho{scale:.34;opacity:.72;cursor:pointer}
+.tu.nho .goc,.tu.nho .ng,.tu.nho .cau{display:none}
+.tu.nho .to{display:block!important}
+.tu.di{opacity:0;scale:.3}
+.tu.nhac{transition:none;cursor:grabbing}
+.tu.gom .k{animation:rung .16s calc(var(--i)*-.05s) infinite alternate!important}
+.k{display:inline-block;white-space:pre;animation:suong .8s calc(var(--i)*.075s) both cubic-bezier(.2,.7,.2,1)}
+.k.ra{position:absolute;animation:tan .6s calc(var(--i)*.05s) both}
+@keyframes suong{from{opacity:0;filter:blur(16px);transform:translate(.22em,.3em) rotate(5deg)}}
+@keyframes tan{to{opacity:0;filter:blur(14px);transform:translate(.15em,-.7em) rotate(-8deg)}}
+@keyframes rung{from{transform:translate(-1.5px,1px)}to{transform:translate(1.5px,-1px)}}
+/* chữ tự diễn nghĩa */
+.ngu .to{animation:ngu 5s 1.4s ease-in-out infinite alternate;transform-origin:0 100%}@keyframes ngu{to{transform:rotate(3deg) translateY(.05em);opacity:.62}}
+.chay .to{animation:chayvao 1s cubic-bezier(.1,.8,.2,1) both}@keyframes chayvao{from{transform:translateX(70vw) skewX(-28deg)}70%{transform:translateX(-.12em) skewX(9deg)}}.chay .k{animation:buoc .3s calc(var(--i)*.06s) 7 alternate}@keyframes buoc{to{transform:translateY(-.09em) skewX(-7deg)}}
+.nhay .k{animation:nhay .62s calc(var(--i)*.09s) 5 cubic-bezier(.3,0,.5,1) alternate both}@keyframes nhay{from{transform:scaleY(.86);transform-origin:50% 100%}to{transform:translateY(-.42em)}}
+.roi .k{animation:roi 1.1s calc(var(--i)*.13s) both cubic-bezier(.5,0,.7,1)}@keyframes roi{from{transform:translateY(-70vh) rotate(-30deg)}72%{transform:none}84%{transform:translateY(-.14em) rotate(4deg)}to{transform:rotate(calc((var(--i) - 2)*3deg))}}
+.bay .k{animation:bayvao 1.5s calc(var(--i)*.08s) both cubic-bezier(.2,.7,.2,1),luon 2.6s calc(1.6s + var(--i)*.14s) ease-in-out infinite alternate}@keyframes bayvao{from{opacity:0;transform:translate(-40vw,40vh) rotate(-24deg)}}@keyframes luon{to{transform:translateY(-.13em)}}
+.vo .k{animation:suong .5s both,vo 1s 1s both cubic-bezier(.2,1.5,.4,1)}@keyframes vo{to{transform:translate(calc((var(--i) - var(--g))*.07em),calc((var(--i) - var(--g))*(var(--i) - var(--g))*.012em)) rotate(calc((var(--i) - var(--g))*7deg))}}
+.lon .to{animation:lon 2.4s both steps(7,end);transform-origin:0 100%}@keyframes lon{from{transform:scale(.16)}}
+.lac .to{animation:lac .13s 1s 14 alternate}@keyframes lac{from{transform:translateX(-.035em) rotate(-1deg)}to{transform:translateX(.035em) rotate(1deg)}}
+.song .k{animation:suong .8s calc(var(--i)*.075s) both,luon 1.5s calc(.9s + var(--i)*.2s) ease-in-out infinite alternate}
+.viet .k{animation:none}.viet .to{animation:viet 1.9s both ease-in-out}@keyframes viet{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+.mo .to{animation:mo 1.8s .2s both cubic-bezier(.2,.8,.2,1)}@keyframes mo{from{letter-spacing:-.42em;opacity:.2}to{letter-spacing:.06em}}
+.dong .to{animation:dong 1.8s .4s both cubic-bezier(.6,0,.3,1)}@keyframes dong{from{letter-spacing:.24em}to{letter-spacing:-.045em}}
+.an .to{animation:an 4s .9s ease-in-out infinite}@keyframes an{45%,60%{opacity:.07;filter:blur(6px)}}
+.lanh .k{color:#d9f1ff;animation:suong .8s calc(var(--i)*.075s) both,rung .09s calc(1s + var(--i)*.02s) 34 alternate}
+.nong .k{color:#ffd9a8;animation:suong .8s calc(var(--i)*.075s) both,nong 1.1s calc(1s + var(--i)*.13s) ease-in-out infinite alternate}@keyframes nong{to{transform:skewX(-9deg) scaleY(1.06) translateY(-.03em)}}
+.sang .k{animation:suong .9s calc(var(--i)*.09s) both,sang 2.2s calc(1.2s + var(--i)*.16s) ease-in-out infinite alternate}@keyframes sang{to{color:#fff3cf;text-shadow:0 0 .32em #ffe2a0,0 0 .8em #ffcf87aa}}
+.xoay .k{animation:suong .8s calc(var(--i)*.075s) both,xoay 1.3s calc(1s + var(--i)*.1s) 2 ease-in-out}@keyframes xoay{to{transform:rotateY(360deg)}}
+.khoc .k{animation:suong .8s calc(var(--i)*.075s) both,khoc 2s calc(1s + var(--i)*.3s) infinite ease-in}@keyframes khoc{55%{transform:scaleY(1.13);transform-origin:50% 0}100%{transform:none}}
+.cuoi .k{animation:suong .6s calc(var(--i)*.06s) both,cuoi .24s calc(.8s + var(--i)*.05s) 12 alternate ease-in-out}@keyframes cuoi{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-.06em)}}
+.an2 .k{animation:suong .6s both,mat .5s calc(1s + (9 - var(--i))*.17s) both,suong .7s calc(3s + var(--i)*.06s) both}@keyframes mat{to{opacity:0;transform:scale(.3) translateY(.2em)}}
+.tim .to{animation:tim 1.1s 1s infinite;transform-origin:30% 60%}@keyframes tim{14%{transform:scale(1.045)}28%{transform:none}42%{transform:scale(1.03)}56%{transform:none}}
+.nem .to{animation:nem 1.1s both cubic-bezier(.2,.8,.3,1)}@keyframes nem{from{transform:translate(60vw,-46vh) rotate(260deg) scale(.4)}}
+.khe .to{animation:khe 3s both}@keyframes khe{from{opacity:0;letter-spacing:.1em}}
+/* lời Thầy đang nói: một dòng nhỏ, từ tiếng Anh sáng lên */
+#noi{position:absolute;left:5vw;right:5vw;bottom:92px;margin:0;text-align:center;font:400 clamp(17px,1.7vw,27px)/1.4 var(--viet);color:#fffc;text-shadow:0 1px 10px #041016;transition:opacity .8s,bottom .4s;pointer-events:none}
+#noi b{font:italic 400 1.22em/1 var(--chu);color:var(--nhan)}
+#noi u{text-decoration:none;color:#fff;border-bottom:1px solid var(--nhan)}
+body.an #noi{bottom:30px}
+@media(max-width:760px){.tu{max-width:88vw}.tu .to{font-size:clamp(52px,17vw,96px)}.tu.dai .to{font-size:clamp(38px,11vw,64px)}.tu .cau{font-size:clamp(30px,8.4vw,46px)}#noi{bottom:96px}}
+@media (prefers-reduced-motion:reduce){.tu,.tu *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
-<main id="san">
-  <video id="v" class="g" autoplay playsinline muted hidden></video>
-  <div id="mau"></div>
-  <section id="the" aria-live="polite"></section>
-  <div id="cau"><p id="noi"></p><p id="doi" class="qk"></p></div>
-</main>
+<main id="san"><video id="v" autoplay playsinline muted hidden></video><div id="man"></div><canvas id="bui"></canvas><div id="tus" aria-live="polite"></div><p id="noi"></p></main>
 <style>
-#bao{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));translate:-50% 0;background:var(--card);border-radius:20px;padding:13px 22px;max-width:min(760px,94vw);box-shadow:0 12px 40px #0006;z-index:5;display:flex;gap:16px;align-items:center}
-#thanh{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--night);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;z-index:4;transition:transform .3s}
-body.an #thanh{transform:translateY(110%)}
-body.an #cau{bottom:26px}
-#thanh button,#thanh select,#bao button,.bang button.d{min-height:50px;border:0;border-radius:16px;background:#373062;color:#fff;padding:0 18px;font-weight:700}
-#thanh select{appearance:none;padding-right:40px;background:#373062 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 14px center/18px}
-#thanh button.on{background:#fff;color:var(--ink)}
-#thanh #mic{background:var(--sun);color:var(--ink);font-weight:800;font-size:19px;padding:0 26px;display:flex;gap:10px;align-items:center}
-#thanh #mic.on{background:var(--red);color:#fff}
-#mic i{width:13px;height:13px;border-radius:50%;background:currentColor}
-#mic.on i{animation:nhay 1s infinite alternate}
-@keyframes nhay{to{transform:scale(1.7);opacity:.5}}
-@media(max-width:760px){#the{width:auto;left:12px!important;right:12px!important;top:12px;translate:0 0}.tt{padding:14px 18px;border-radius:26px;gap:2px 16px}.hinh{width:104px}#mau{right:50%;translate:50% 0;height:52vh;bottom:70px}#cau{bottom:96px}#thanh{gap:8px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}#thanh button,#thanh select{flex:none;padding:0 13px;font-size:15.5px}#thanh select{padding-right:34px}}
+#bao{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));translate:-50% 0;z-index:5;background:#fffaf0;color:#17323a;border-radius:14px;padding:12px 14px 12px 20px;width:max-content;max-width:min(700px,94vw);display:flex;gap:16px;align-items:center;box-shadow:0 10px 40px #0007}
+#bao button{border:0;background:#17323a;color:#fff;border-radius:10px;min-height:44px;padding:0 16px;flex:none}
+#thanh{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;gap:8px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;transition:transform .4s,opacity .4s}
+body.an #thanh{transform:translateY(110%);opacity:0}
+#thanh>*{flex:none;min-height:48px;border:1px solid #ffffff3d;border-radius:24px;background:#0c2229b8;padding:0 18px;white-space:nowrap}
+#thanh select{appearance:none;padding-right:38px;background:#0c2229b8 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 14px center/17px}
+#thanh option{background:#fff;color:#17323a}
+#mic{display:flex;align-items:center;gap:10px;background:#fffaf0!important;color:#17323a;font-weight:600}
+#mic i{width:11px;height:11px;border-radius:50%;background:#c2452f}
+#mic.on i{animation:tho 1s infinite alternate}@keyframes tho{to{transform:scale(1.7);opacity:.4}}
+#thanh .on{border-color:var(--nhan);color:var(--nhan)}
+.bang{position:fixed;inset:0;z-index:6;background:#f6efe2;color:#17323a;overflow:auto;padding:0 max(20px,5vw) 48px;color-scheme:light}
+.bang header{position:sticky;top:0;background:#f6efe2;padding:20px 0 14px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;z-index:1}
+.bang h1{margin:0;font:400 clamp(28px,4vw,44px)/1.1 var(--chu);flex:1 1 280px}
+.bang header button,.bang .hang button{min-height:46px;border:1px solid #17323a55;border-radius:23px;background:none;padding:0 18px}
+.bang input{flex:1 1 240px;min-height:48px;border:0;border-bottom:2px solid #17323a;background:none;font-size:19px;border-radius:0}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:0 26px}
+.o{border:0;border-bottom:1px solid #17323a2e;background:none;padding:11px 0 12px;text-align:left;display:grid;gap:1px}
+.o b{font:400 27px/1.15 var(--chu)}.o span{font-size:15px;color:#48636a}.o em{font:italic 400 24px/1.2 var(--chu);color:#a4401f}
+.o em.an{font:500 15px/1.6 var(--viet);color:#48636a;text-decoration:underline}
+.chieu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 44px;margin:8px 0 30px}
+.chieu h2{margin:10px 0 4px;font:400 26px/1.15 var(--chu)}.chieu p{margin:0;max-width:44ch}.chieu svg{width:100%;height:120px;stroke:#17323a;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hang{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid #17323a2e;padding-top:20px}.bang .hang button.on{background:#17323a;color:#fff}
 </style>
 <div id="bao" role="status" hidden><span></span><button type="button" id="baoX">Đã hiểu</button></div>
 <nav id="thanh" aria-label="Điều khiển">
   <button type="button" id="mic"><i></i><span>Bắt đầu nghe</span></button>
   <button type="button" id="cam">Bật camera</button>
-  <select id="cd" aria-label="Chủ đề đang dạy"><option value="qk">Quá khứ đơn: sleep, slept</option><option value="ba">Ba cột: go, went, gone</option><option value="ing">Thêm ing: sleep, sleeping</option><option value="s">Thêm s: sleep, sleeps</option><option value="tv">Từ vựng và hình</option></select>
-  <button type="button" id="nn" aria-pressed="false">Nghe: tiếng Anh</button>
-  <button type="button" id="tay">Bấm tay</button>
-  <button type="button" id="on">Ôn lại <b id="dem">0</b></button>
-  <button type="button" id="ben">Đổi bên</button>
-  <button type="button" id="full">Toàn màn hình</button>
+  <button type="button" id="chieu" title="Phím cách">Ra chiêu</button>
+  <select id="cd" aria-label="Chủ đề đang dạy"><option value="qk">Quá khứ đơn</option><option value="ba">Ba cột động từ</option><option value="ing">Thêm ing</option><option value="s">Thêm s</option><option value="tv">Chỉ từ và câu</option></select>
+  <button type="button" id="nn">Nghe: Việt và Anh</button>
+  <button type="button" id="tay">Chọn từ</button>
+  <button type="button" id="on">Ôn lại <span id="dem">0</span></button>
+  <button type="button" id="them">Các chiêu và cài đặt</button>
 </nav>
-<style>
-.bang{position:fixed;inset:0;z-index:6;background:#fff6dc;overflow:auto;padding:0 max(18px,3vw) 40px}
-.bang header{position:sticky;top:0;background:#fff6dc;padding:16px 0 12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;z-index:1}
-.bang h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;flex:1 1 260px}
-.bang input{flex:1 1 220px;min-height:50px;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:0 16px;font-size:18px}
-.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.o{border:0;border-radius:22px;background:#fff;padding:12px 10px 14px;display:grid;justify-items:center;gap:4px;line-height:1.15;text-align:center;box-shadow:0 5px 0 #e9d9a6}
-.o .pic{width:78px}
-.o b{font-size:21px;font-weight:800}
-.o span{font-size:16px;color:#5a5478}
-.o em{font-style:normal;font-weight:800;font-size:22px;color:var(--red)}
-.o em.an{color:#fff;background:var(--sea);border-radius:10px;padding:1px 14px;font-size:16px}
-</style>
-<section id="bTay" class="bang" role="dialog" aria-label="Chọn từ bằng tay" hidden><header><h1>Bấm một từ để hiện lên</h1><input id="tim" type="search" placeholder="Gõ từ hoặc cả câu, rồi Enter" autocomplete="off" aria-label="Tìm từ"><button type="button" class="d">Đóng</button></header><div class="luoi"></div></section>
-<section id="bOn" class="bang" role="dialog" aria-label="Ôn lại từ vừa dạy" hidden><header><h1>Từ vừa dạy: đố học sinh</h1><button type="button" class="d" id="mo">Mở hết</button><button type="button" class="d" id="xoa">Xóa danh sách</button><button type="button" class="d">Đóng</button></header><div class="luoi"></div></section>
+<section id="bTay" class="bang" role="dialog" aria-label="Chọn từ" hidden><header><h1>Chọn một từ để viết lên</h1><input id="tim" type="search" placeholder="Gõ từ hoặc cả câu rồi Enter" autocomplete="off" aria-label="Tìm từ"><button type="button" class="d">Đóng</button></header><div class="luoi"></div></section>
+<section id="bOn" class="bang" role="dialog" aria-label="Ôn lại" hidden><header><h1>Từ vừa dạy, đố học sinh</h1><button type="button" id="mo">Mở hết</button><button type="button" id="xoa">Xóa danh sách</button><button type="button" class="d">Đóng</button></header><div class="luoi"></div></section>
+<section id="bThem" class="bang" role="dialog" aria-label="Các chiêu và cài đặt" hidden><header><h1>Các chiêu của Thầy</h1><button type="button" class="d">Đóng</button></header>
+<div class="chieu">
+<div><svg viewBox="0 0 250 120" aria-hidden="true"><path d="M35 62c0-14 8-20 20-20h18c12 0 18 8 18 20v10c0 14-10 22-24 22H56c-14 0-21-9-21-20zM47 43v14M59 42v15M71 42v15M83 46v11"/><path d="M112 66h26m-8-8 8 8-8 8"/><path d="M172 98c-8-8-16-20-20-28 6-3 10 2 15 8V38c0-7 9-7 9 0v22-30c0-7 9-7 9 0v30-27c0-7 9-7 9 0v29-20c0-6 8-6 8 0v32c0 14-7 24-15 24z"/></svg><h2>Nắm tay rồi xòe ra</h2><p>Lần một: sleep đổi thành slept. Lần hai: thành cả câu. Vừa nói tiếng Việt xong mà làm chiêu này thì hiện từ tiếng Anh của nó. Cũng có thể hô "úm ba la", nhấn phím cách hoặc bấm bút trình chiếu.</p></div>
+<div><svg viewBox="0 0 250 120" aria-hidden="true"><path d="M100 96c-12-6-20-16-24-28 6-4 12 0 16 6l12 6c-10-12-4-26 8-26 9 0 13 7 11 15"/><path d="M118 58c6-12 12-26 16-32 5-5 11 0 8 6l-13 30M130 62l22-28c5-5 11 0 7 6l-20 30M139 71l20-18c5-4 10 2 6 7l-24 28c-8 8-24 14-41 8"/></svg><h2>Chụm ngón cái và ngón trỏ</h2><p>Nhấc một từ lên rồi kéo đi chỗ khác. Chụm vào từ cũ đang nhỏ thì nó lớn lại. Dùng chuột kéo cũng được.</p></div>
+<div><svg viewBox="0 0 250 120" aria-hidden="true"><path d="M168 98c-8-8-16-20-20-28 6-3 10 2 15 8V38c0-7 9-7 9 0v22-30c0-7 9-7 9 0v30-27c0-7 9-7 9 0v29-20c0-6 8-6 8 0v32c0 14-7 24-15 24z"/><path d="M130 44H44m14-10-14 10 14 10M130 66H70M130 88H54"/></svg><h2>Xòe tay gạt ngang thật nhanh</h2><p>Gió cuốn hết chữ đi, màn hình trống lại. Cũng có thể nói "xóa hết" hoặc nhấn phím mũi tên trái.</p></div>
+</div>
+<div class="hang"><button type="button" id="ben">Đổi chữ sang bên kia</button><button type="button" id="am">Tiếng chuông</button><button type="button" id="nhinTay">Nhìn bàn tay</button><button type="button" id="full">Toàn màn hình</button></div>
+</section>
 <script src="tu.js"></script>
-<script>
-{
-const $=i=>document.getElementById(i),D=window.CAM,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},im=t=>{const i=el('span','pic'),[s,n]=CAMH[t]||[0,0];i.style.cssText='background-image:url(h'+s+'.webp);background-position:'+(n%9)/8*100+'% '+Math.floor(n/9)/7*100+'%';return i};
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('cam-'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('cam-'+k,JSON.stringify(v))}catch(e){}};
-/* ===== Dạng của động từ ===== */
-const DOI='run swim sit get cut win stop hit put shop begin forget'.split(' ');
-const ing=v=>{const p=v.split(' '),w=p[0],r=p.slice(1).join(' ');let o;if(w==='be')o='being';else if(w==='lie'||w==='die')o=w[0]+'ying';else if(DOI.includes(w))o=w+w.at(-1)+'ing';else if(/[^e]e$/.test(w))o=w.slice(0,-1)+'ing';else if(w==='travel')o='travelling';else o=w+'ing';return r?o+' '+r:o};
-const thems=v=>{const p=v.split(' '),w=p[0],r=p.slice(1).join(' ');const o=w==='have'?'has':w==='be'?'is':/(s|x|ch|sh|o|z)$/.test(w)?w+'es':/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s';return r?o+' '+r:o};
-const ma=new Map,vb=new Map; /* ma: dạng nào thuộc động từ nào */
-for(const v of D.V){vb.set(v[0],v);const f=new Set([v[0],...v[1].split(' / '),v[2],ing(v[0]),thems(v[0])]);if(v[0]==='be')['am','is','are','was','were'].forEach(x=>f.add(x));for(const x of f)if(x&&!x.includes(' ')&&!ma.has(x))ma.set(x,v[0])}
-for(const v of D.V)ma.set(v[0],v[0]);
-for(const[a,b]of[['learned','learn'],['burned','burn'],['dreamed','dream'],['traveled','travel'],['traveling','travel'],['felt','feel'],['found','find'],['left','leave'],['lay','lie'],['fell','fall'],['saw','see']])if(vb.has(b))ma.set(a,b);
-const PHU=new Set(['be','do','have','want','need','like','get','go','come','try','start','begin','stop','love','hate']),nhac=t=>t.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' ]+/g,' ').split(/\s+/).filter(Boolean),SH=new Set(['my','your','his','her','our','their','the','a','an','some']);
-const goc=w=>SH.has(w)?'_':w==='tv'||w==='television'?'tv':w==='movie'?'film':ma.get(w)||w;
-const gon=L=>L.filter(w=>w!=='_');
-const CUM=D.C.map(c=>({c,k:gon(nhac(c[0]).map(goc))})).sort((a,b)=>b.k.length-a.k.length);
-const DT=new Map(D.W.map(w=>[w[0],w])),so=w=>DT.get(w)||DT.get(w.replace(/s$/,''))||DT.get(w.replace(/es$/,''))||DT.get(w.replace(/ies$/,'y'))||null;
-/* đọc câu tiếng Anh: tìm cụm hay động từ nằm sau cùng, thêm các danh từ có hình */
-function hieu(t){
-  const w=nhac(t),g=w.map((x,i)=>({x,g:goc(x),i})).filter(q=>q.g!=='_');let best=null;
-  for(const{c,k}of CUM)for(let i=g.length-k.length;i>=0;i--)if(k.every((z,j)=>g[i+j].g===z)){const e=i+k.length;if(!best||e>best.e||e===best.e&&k.length>best.n)best={e,n:k.length,c,v:vb.get(c[1]),a:g[i].i,b:g[e-1].i};break}
-  for(let i=g.length-1;i>=0;i--){const v=vb.get(g[i].g);if(!v)continue;if(best&&i<best.e)break;if(g[i].x==='left'&&i&&/^(turn|on|the|your|my|to)$/.test(g[i-1].x))continue;const phu=PHU.has(v[0]);if(phu&&g.slice(i+1).some(q=>vb.has(q.g)&&!PHU.has(q.g)))continue;if(v[0]==='be'&&w.length>1)continue;if(v[0]==='like'&&i&&/^(look|be|feel|sound)$/.test(g[i-1].g))continue;const nx=g[i+1],hai=nx&&vb.get(v[0]+' '+nx.x);best={e:i+1,n:1,v:hai||v,a:g[i].i,b:hai?nx.i:g[i].i};break}
-  const N=[];w.forEach((x,i)=>{if(best&&best.c&&i>=best.a&&i<=best.b)return;const hai=w[i+1]&&DT.get(x+' '+w[i+1]),n=hai||(!vb.has(goc(x))||x==='fish'&&best?so(x):null);if(n&&!N.includes(n))N.push(n)});
-  return{w,best,N}
-}
-/* tiếng Việt: cụm dài trước, lấy cụm nằm sau cùng trong câu */
-const VI=[...D.V.flatMap(v=>v[4].map(k=>({k,v}))),...D.C.map(c=>({k:c[2],c,v:vb.get(c[1])})),...D.W.flatMap(n=>n[2].split(', ').map(k=>({k:k.replace(/^(con|cái|quả|bức|chiếc|ngôi|cây|quyển|cuốn) /,''),n})))].filter(z=>z.k.length>1).sort((a,b)=>b.k.length-a.k.length);
-function hieuVi(t){const s=' '+t.toLowerCase().normalize('NFC').replace(/[^\p{L} ]+/gu,' ').replace(/\s+/g,' ')+' ';let b=null;const N=[];for(const z of VI){const i=s.lastIndexOf(' '+z.k+' ');if(i<0)continue;const e=i+z.k.length;if(z.v){if(!b||e>b.e+1)b={e,i,...z}}else if(!N.includes(z.n)&&N.length<3)N.push(z.n)}return{best:b&&{v:b.v,c:b.c},N:N.filter(n=>!b||!b.k.includes(n[2]))}}
-/* đổi cả câu sang quá khứ khi có chủ ngữ rõ ràng: I want to go to sleep thành I wanted to go to sleep */
-function quaKhu(t){
-  const w=t.trim().split(/\s+/),SB=/^(i|you|we|they|he|she|it)$/i,TR=/^(always|usually|often|sometimes|never|really|also|just|still)$/i;
-  for(let i=0;i<w.length-1;i++){if(!SB.test(w[i]))continue;if(i&&/^(do|does)$/i.test(w[i-1]))return{tr:w.slice(0,i-1).join(' '),y:i===1?'Did':'did',sau:w.slice(i).join(' ')};if(i&&/^(did|will|would|can|could|was|were|let|make|makes|help|if|to)$/i.test(w[i-1]))return null;let j=i+1;while(j<w.length-1&&TR.test(w[j]))j++;const x=w[j].toLowerCase().replace(/[.,!?]/g,'').replace('’',"'"),A={am:'was',is:'was',are:'were',"don't":"didn't","doesn't":"didn't","isn't":"wasn't","aren't":"weren't",can:'could',"can't":"couldn't",will:'would',"won't":"wouldn't",do:'did',does:'did',have:'had',has:'had'};let y=A[x];if(!y){const v=vb.get(ma.get(x));if(!v||x!==v[0]&&x!==thems(v[0])||v[1]===x&&v[0]===x&&!/^(put|cut|hit|cost|hurt|read)$/.test(x))return null;y=v[1].split(' / ')[0]}/* động từ nối bằng and, then cũng đổi theo */const S=w.slice(j+1);if(!/^(did|didn't|could|couldn't|would|wouldn't)$/.test(y))S.forEach((q,n)=>{const v=n&&/^(and|then)$/i.test(S[n-1])&&vb.get(ma.get(q.toLowerCase()));if(v&&(q.toLowerCase()===v[0]||q.toLowerCase()===thems(v[0])))S[n]=v[1].split(' / ')[0]});return{tr:w.slice(0,j).join(' '),y,sau:S.join(' ')}}
-  return null
-}
-/* ===== Hiện lên màn hình ===== */
-let cd=get('cd','qk'),nn=get('nn','en'),L=[],khoa='',tat=0;
-function dang(v){return cd==='qk'?[v[0],v[1]]:cd==='ing'?[v[0],ing(v[0])]:cd==='s'?[v[0],thems(v[0])]:cd==='tv'?['',v[0]]:null}
-function the(best,N){
-  const k=JSON.stringify([best&&(best.c?best.c[0]:best.v[0]),N.map(n=>n[0]),cd]);if(k===khoa)return;khoa=k;const o=$('the');o.textContent='';if(!best&&!N.length)return;$('mau').hidden=true;
-  let chinh=null;if(!best&&N.length){chinh=N[0];N=N.slice(1)}
-  const c=el('article','tt'),h=el('div','hinh'),I=best?best.c?[best.c[3],best.c[4]]:[best.v[5],best.v[6]]:[chinh[3],[]];h.append(im(I[0]));I[1].forEach(t=>{const i=el('i');i.append(im(t));h.append(i)});c.append(h);
-  if(best){const v=best.v,d=dang(v);if(d){if(d[0])c.append(el('div','v1',d[0]+' →'));c.append(el('div','v2',d[1]))}else{const r=el('div','v2 ba');v.slice(0,3).forEach(x=>r.append(el('span','',x)));c.append(r)}const g=el('div','ng',best.c?best.c[2]:v[3]);if(best.c)g.append(' ',el('small','',best.c[0]));c.append(g);ghi(v)}
-  else{c.append(el('div','v2',chinh[0]));const g=el('div','ng',chinh[2]+' ');g.append(el('small','','/'+chinh[1]+'/'));c.append(g)}
-  o.append(c);if(N.length){const q=el('div','con');N.slice(-3).forEach(n=>{const s=el('span'),t=el('div','',n[0]);t.append(el('small','',n[2]));s.append(im(n[3]),t);q.append(s)});o.append(q)}
-}
-function ghi(v){L=L.filter(x=>x!==v[0]);L.unshift(v[0]);if(L.length>60)L.pop();$('dem').textContent=L.length}
-function cau(t,r){const p=$('noi'),q=$('doi');p.textContent='';q.textContent='';const w=t.trim().split(/\s+/);if(!t.trim())return;if(r&&r.best&&r.best.a!=null){const T=w.slice(-24),lech=w.length-T.length;T.forEach((x,i)=>{const j=i+lech;p.append(j>=r.best.a&&j<=r.best.b?el('mark','',x):x,' ')})}else p.textContent=w.slice(-24).join(' ');if(cd==='qk'&&nn==='en'&&w.length>1){const z=quaKhu(w.slice(-24).join(' '));if(z)q.append(z.tr+' ',el('mark','',z.y),' '+z.sau)}}
-function nhan(t){t=t.trim();if(!t)return;let r;if(nn==='vi')r=hieuVi(t);else{r=hieu(t);if(nhac(t).length!==t.split(/\s+/).length&&r.best)r.best.a=null}if(r.best||r.N.length)the(r.best,r.N);cau(t,r);clearTimeout(tat);tat=setTimeout(()=>{$('noi').textContent='';$('doi').textContent=''},9000)}
-/* ===== Nghe ===== */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,nghe=false,loi=0;
-const bao=(t,f)=>{$('bao').firstChild.textContent=t;$('bao').hidden=!t};
-function nut(){$('mic').classList.toggle('on',nghe);$('mic').lastChild.textContent=nghe?'Đang nghe':'Bắt đầu nghe'}
-function batNghe(){
-  if(!SR)return bao('Trình duyệt này không nghe được giọng nói. Thầy mở trang bằng Chrome trên máy tính, hoặc dùng nút Bấm tay.');
-  rec=new SR;rec.lang=nn==='vi'?'vi-VN':'en-US';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
-  rec.onresult=e=>{loi=0;let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';nhan(t)};
-  rec.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){nghe=false;nut();bao('Chưa được phép dùng micro. Thầy bấm Cho phép khi trình duyệt hỏi, trang tự tải lại thì bấm Bắt đầu nghe lần nữa. Nếu đang mở trong ứng dụng Claude, Thầy mở trang này bằng Chrome.')}else if(e.error==='audio-capture'){nghe=false;nut();bao('Không thấy micro nào. Thầy kiểm tra lại micro của máy.')}else if(e.error==='network'&&++loi>3){nghe=false;nut();bao('Mạng chập chờn nên chưa nghe được. Thầy bấm lại sau ít giây, hoặc dùng Bấm tay.')}};
-  rec.onend=()=>{if(nghe)setTimeout(()=>{if(nghe)try{rec.start()}catch(e){}},loi?1200:120)};
-  nghe=true;nut();try{rec.start()}catch(e){}
-}
-function tatNghe(){nghe=false;nut();try{rec&&rec.stop()}catch(e){}}
-$('mic').onclick=()=>nghe?tatNghe():batNghe();
-/* ===== Camera ===== */
-let st=null;
-async function camera(){
-  if(st){st.getTracks().forEach(t=>t.stop());st=null;$('v').hidden=true;$('mau').hidden=!!khoa;$('cam').textContent='Bật camera';$('cam').classList.remove('on');return}
-  try{st=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false});$('v').srcObject=st;$('v').hidden=false;$('mau').hidden=true;$('cam').textContent='Tắt camera';$('cam').classList.add('on');bao('')}
-  catch(e){bao(e&&e.name==='NotFoundError'?'Không thấy camera nào trên máy này.':'Chưa bật được camera. Thầy bấm Cho phép khi trình duyệt hỏi, trang tự tải lại thì bấm lại lần nữa. Nếu đang mở trong ứng dụng Claude, Thầy mở trang này bằng Chrome.')}
-}
-$('cam').onclick=camera;$('baoX').onclick=()=>bao('');
-/* ===== Nút khác ===== */
-$('cd').value=cd;$('cd').onchange=e=>{cd=e.target.value;put('cd',cd);khoa='';if(L[0])the({v:vb.get(L[0])},[]);$('doi').textContent=''};
-const vnn=()=>{$('nn').textContent=nn==='vi'?'Nghe: tiếng Việt':'Nghe: tiếng Anh';$('nn').classList.toggle('on',nn==='vi');$('nn').setAttribute('aria-pressed',nn==='vi')};vnn();
-$('nn').onclick=()=>{nn=nn==='vi'?'en':'vi';put('nn',nn);vnn();if(nghe){tatNghe();setTimeout(batNghe,350)}};
-document.body.classList.toggle('phai',get('ben',0)===1);$('ben').onclick=()=>put('ben',document.body.classList.toggle('phai')?1:0);
-$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>bao('Trình duyệt chưa cho phóng to ở đây. Thầy nhấn F11.'))};
-/* thanh nút tự ẩn khi đang nghe mà chuột đứng yên, để hình thoáng */
-let yen=0;const thuc=()=>{document.body.classList.remove('an');clearTimeout(yen);yen=setTimeout(()=>{if(nghe&&$('bTay').hidden&&$('bOn').hidden)document.body.classList.add('an')},4500)};for(const k of['pointermove','pointerdown','keydown'])addEventListener(k,thuc);
-/* ===== Bấm tay ===== */
-const o1=(h,a,b)=>{const e=el('button','o');e.type='button';e.append(im(h),el('b','',a),el('span','',b));return e};
-function luoi(q=''){q=q.toLowerCase().trim();const g=$('bTay').querySelector('.luoi');g.textContent='';const f=(...x)=>!q||x.some(z=>z.toLowerCase().includes(q)),M=[];
-  D.V.forEach(v=>f(v[0],v[1],v[3])&&M.push([o1(v[5],v[0],v[3]),()=>the({v},[])]));D.C.forEach(c=>f(c[0],c[2])&&M.push([o1(c[3],c[0],c[2]),()=>the({c,v:vb.get(c[1])},[])]));D.W.forEach(n=>f(n[0],n[2])&&M.push([o1(n[3],n[0],n[2]),()=>the(null,[n])]));
-  M.slice(0,q?80:220).forEach(([e,h])=>{e.onclick=()=>{khoa='';h();$('bTay').hidden=true;$('noi').textContent=$('doi').textContent=''};g.append(e)});if(!M.length)g.append(el('p','','Không có từ này trong danh sách. Nhấn Enter để hiện cả câu Thầy vừa gõ.'))}
-$('tay').onclick=()=>{$('bTay').hidden=false;$('tim').value='';luoi();$('tim').focus()};$('tim').oninput=e=>luoi(e.target.value);$('tim').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){khoa='';nhan(e.target.value);$('bTay').hidden=true}};
-/* ===== Ôn lại: hình và từ gốc, bấm mới mở đáp án ===== */
-function on(){const g=$('bOn').querySelector('.luoi');g.textContent='';if(!L.length)g.append(el('p','','Chưa có từ nào. Thầy nói vài động từ rồi mở lại bảng này.'));L.forEach(k=>{const v=vb.get(k),e=o1(v[5],v[0],v[3]),d=dang(v),a=el('em','an','Bấm xem');e.append(a);e.onclick=()=>{a.className='';a.textContent=d?d[1]:v[1]+', '+v[2]};g.append(e)})}
-$('on').onclick=()=>{on();$('bOn').hidden=false};$('mo').onclick=()=>$('bOn').querySelectorAll('.o').forEach(e=>e.click());$('xoa').onclick=()=>{L=[];$('dem').textContent=0;on()};
-document.querySelectorAll('.bang header .d:last-child').forEach(b=>b.onclick=()=>{b.closest('.bang').hidden=true});addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.bang').forEach(b=>b.hidden=true);else if(e.key===' '&&e.target===document.body){e.preventDefault();$('mic').click()}});
-/* mở trang: có sẵn một thẻ mẫu để thấy ngay trang làm gì */
-$('mau').append(im(vb.get('teach')[5]));the({c:D.C[0],v:vb.get('sleep')},[]);$('mau').hidden=false;L=[];$('dem').textContent=0;$('noi').textContent='Bấm Bắt đầu nghe rồi nói: I want to go to sleep';
-window.CAMT={hieu,hieuVi,quaKhu,ing,thems,nhan};
-}
-</script>
+<script src="tay.js"></script>
+<script src="nghe-hieu.js"></script>
+<script src="trang.js"></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+Bộ nhận bàn tay (thư mục tay/) lấy từ gói npm @mediapipe/hands 0.4.1675469240, giấy phép Apache 2.0. Ba tệp dữ liệu gói thành base64 trong mau.js, ban-tay.js, so-do.js vì trang không phục vụ tệp .bin.
