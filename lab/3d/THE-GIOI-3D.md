@@ -183,3 +183,8 @@ Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/cla
 - **Chớp nhoáng** (IELTS): 10 dạng, nằm chung trong `mg-app.js`, nội dung `lab/mg/ielts.txt`, trần 150 XP một ngày.
 - **Lớp phủ mới** phải có tên trong danh sách được hiện `html.c3d-on body>*:not(...)` và trong `cover()` ở `js/class3d-boot.js`, nếu không thì bị cảnh 3D che.
 - **Camera dạy từ** là trang riêng của Thầy, nguồn ở `lab/camera/`, không nằm trong web lớp vì web lớp không được xin quyền camera.
+
+## Skin 60 đến 64 (Siêu Anh Hùng Làng Mình), lên web 26/12
+Nguồn: `lab/3d/src/skin11.js`; vá vào web bằng `lab/skin11/patch.py`; ảnh nhỏ bằng `lab/skin11/anh-nho.py`.
+Cách di chuyển riêng nằm ở `SIG.HR`, chỉ chạy khi `HR.on(me)` (đang mặc 60 đến 64), nên skin cũ và thầy đi y như trước.
+Không skin nào trong nhóm này bay tự do: bay tự do chỉ dành cho thầy (skin 90).
