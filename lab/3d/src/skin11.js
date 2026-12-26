@@ -94,7 +94,7 @@ for(const id in SIG11)SIG[id]=F=>{const run=SIG11[id](F);return(t,dt,k)=>{U9.val
 /* ---------------- cách di chuyển ----------------
    Chỉ chính chủ tính, các máy khác nhận x, z, y. look(a): đứng thường '', đang leo 'leo', đi trên trần 'tran', đang đu 'du', đang ở trên không 'bay' */
 const HR=SIG.HR={BTN:{60:'Siêu tốc',61:'Bám, đu',62:'Lướt cao',63:'Đùng!',64:'Xoay nón'},bt:0,
- is:s=>s>=60&&s<=64,on:a=>!!a&&!!a.look&&a.look.skin>=60&&a.look.skin<=64&&!a.owner&&!(a===me&&A.me.owner),
+ is:s=>s>=60&&s<=64,on:a=>!!a&&!!a.look&&a.look.skin>=60&&a.look.skin<=64,
  cap(a){try{return SIG.TL.ceil?SIG.TL.ceil():9}catch(e){return 2}},
  no:()=>!!seat||me.sit||!!(rm&&FD&&(FD.focus||FD.lock||FD.duty))||me.ko||me.lk||!!talking||!$('pan').hidden||!$('ward').hidden,
  hold:()=>key.Space||HR.bt,

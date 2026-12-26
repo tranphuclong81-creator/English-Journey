@@ -139,7 +139,7 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/class3d-long.js` (sửa ở nguồn, đừng sửa bản chép). `js/class3d-boot.js` nạp tệp này trước `js/class3d.js`; thiếu tệp thì Thầy mặc bộ 7 và đi bộ như thường.
 
 - **Chỉ Thầy có.** Bộ này không nằm trong `SK` nên cửa hàng, giải Chuông Vàng và tủ đồ học sinh không thấy nó. Máy nào thấy người có cờ Thầy (`o:1`) thì tự mặc bộ 90 cho người đó; học sinh gửi số 90 thì bị đổi về bộ 0. Tin của Thầy vẫn gửi số bộ cũ trong `l[0]` cho máy chưa tải lại.
-- **Luôn mặc.** `look.skin` của Thầy bị giữ ở 90, tủ đồ của Thầy chỉ hiện bộ này; khuôn mặt, tóc, thú cưng vẫn đổi được.
+- **Mặc định mặc bộ 90, đổi được** (từ 26/12/2026): Thầy chọn bộ khác trong tủ đồ hay cửa hàng thì nhớ ở `i8-tl-skin` (`tlS`, `tlSet`), gửi cho máy khác bằng `ts`. Mặc bộ 60 đến 64 thì đi theo `SIG.HR`, bộ khác thì vẫn bay như thường.
 - **Hiện ra** (`SIG.TL.arrive`): cột sáng, Thầy giáng xuống, bung sáu cánh, màn hình lóe một lần. Trong 40 giây chỉ có một lần đầy đủ, các lần sau là bản ngắn. Máy bật giảm chuyển động thì lóe nhẹ.
 - **Bay** (`SIG.TL.fly`): giữ Space hoặc nút Bay lên, giữ C hoặc nút Bay xuống, thả tay thì lơ lửng. Độ cao gửi bằng `y` trong tin. Ngoài đảo cao nhất 11, trong phòng theo trần (`lim`). Đang mở bảng, ngồi hay thi thì không bay. Bay quá 1,4 thì không ai đấm tới. Qua mái nhà: `bound` trong `js/class3d-world.js`.
 - **Đừng cho bộ khác** dùng lại sáu cánh, cột sáng, lóe màn hình hay bay: Thầy muốn chỉ mình Thầy có.
@@ -188,3 +188,6 @@ Nguồn ở `lab/long/long.js`, `python3 lab/long/patch.py` chép thành `js/cla
 Nguồn: `lab/3d/src/skin11.js`; vá vào web bằng `lab/skin11/patch.py`; ảnh nhỏ bằng `lab/skin11/anh-nho.py`.
 Cách di chuyển riêng nằm ở `SIG.HR`, chỉ chạy khi `HR.on(me)` (đang mặc 60 đến 64), nên skin cũ và thầy đi y như trước.
 Không skin nào trong nhóm này bay tự do: bay tự do chỉ dành cho thầy (skin 90).
+
+## Lớp phủ mở lúc đang ở 3D
+Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ danh sách trong `js/class3d-boot.js` (dòng `html.c3d-on body>*:not(...)`). Làm bảng mới gắn vào `body` thì phải thêm vào danh sách đó. Chuông Vàng bản nhẹ (`#cnHost`, `.cn-bar`) từng bị giấu vì quên bước này. Thử bằng `lab/thu/hai5.py`: Thầy và học sinh cùng một phòng giả.
