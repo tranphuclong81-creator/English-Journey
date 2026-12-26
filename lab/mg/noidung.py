@@ -18,9 +18,9 @@ def gram():
                 T[-1]['s'].append([m[1],m[3],o,m[4].strip(),h])
     return T
 def full(s): return re.sub(r'\s+',' ',s[0]+s[2][0]+s[1]).strip()
-def words():
+def words(f='tu.txt'):
     T=[]
-    for l in rd('tu.txt'):
+    for l in rd(f):
         if not l.strip(): continue
         if l[0]=='#': a=l[2:].split('|'); T.append(dict(id=a[0],lv=int(a[1]),e=a[2],t=a[3],w=[])); continue
         T[-1]['w'].append(l.split('|'))
@@ -31,7 +31,8 @@ def bai(f):
         if not l.strip(): continue
         if l[:2]=='##':
             a=l[3:].split('|'); T.append(dict(lv=int(a[0]),e=a[1],t=a[2],v=a[3],x=[],q=[])); 
-            if len(a)>4: T[-1]['who']={p.split('=')[0]:p.split('=')[1].split(' ',1) for p in a[4].split(';')}
+            if len(a)>4 and a[4][:2]=='7.': T[-1]['u']='u7-'+a[4][2:]; T[-1]['k']=a[5].split(',') if len(a)>5 else []  # k: chữ trong bài mang nghĩa khác từ điển của web, không gạch chân
+            elif len(a)>4: T[-1]['who']={p.split('=')[0]:p.split('=')[1].split(' ',1) for p in a[4].split(';')}
             continue
         m=re.match(r'^([tmg])\|',l)
         if m:
@@ -51,7 +52,7 @@ def ielts():
         T.append([k,lv]+r.split('|'))
     return T
 if __name__=='__main__':
-    G=gram(); W=words(); R=bai('doc.txt'); L=bai('nghe.txt'); print(len(G),[len(t['s']) for t in G]); print(sum(len(t['w']) for t in W),'từ'); print(len(R),len(L),[len(b['q']) for b in R+L])
+    G=gram(); W=words()+words('tu7.txt'); R=bai('doc.txt')+bai('doc7.txt'); L=bai('nghe.txt'); print(len(G),[len(t['s']) for t in G]); print(sum(len(t['w']) for t in W),'từ'); print(len(R),len(L),[len(b['q']) for b in R+L])
     for b in R:
         n=len(' '.join(b['x']).split()); print(b['lv'],n,end=' ')
     # đáp án điền phải có trong bài
