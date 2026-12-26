@@ -31,7 +31,7 @@
   document.addEventListener('mousedown', function(){ var p = panel(); wasOpen = !!p && !p.hidden; }, true);
   function word(){ if(wasOpen){ wasOpen = false; return; } if(window.I8_VSEARCH) I8_VSEARCH.open(); }
   add.addEventListener('click', word);
-  var NAME = { gt: 'Communication', g9: 'Lớp mất gốc', practice: 'Khu tự luyện', docs: 'Thư viện', achievements: 'Phòng của em', words: 'Sổ từ vựng', grammar: 'Ngữ pháp', 'class': 'Lớp của Thầy', speakcheck: 'Lịch sử học sinh' };
+  var NAME = { gt: 'Communication', g9: 'Lớp mất gốc', practice: 'Luyện thêm', docs: 'Thư viện', achievements: 'Phòng của em', words: 'Sổ từ vựng', grammar: 'Ngữ pháp', 'class': 'Lớp của Thầy', speakcheck: 'Lịch sử học sinh' };
   /* khu đang học: null là IELTS, còn lại là một mục trong js/world-tracks.js */
   function trk(){ return GATE && TRK[GATE.id()] || null; }
   function home(){ var t = trk(); return '#' + (t ? t.home : 'week-' + W.week()); }
@@ -148,14 +148,15 @@
   function nav(){
     var id = GATE ? GATE.id() : 'ielts', gt = id === 'gt', w = W.week(), g = W.prog(w), D = due().length, n = words().length;
     var week = { k: 'week', n: 'Bài tuần', rm: 7, c: '#5fb04c', s: 'Tuần ' + w + (g && g.n ? ', xong ' + g.d + '/' + g.n : '') }, voc = { k: 'voc', n: 'Từ vựng', rm: 6, c: '#8f73e6', s: D ? D + ' từ cần ôn' : n ? n + ' từ trong sổ' : 'Sổ từ của em', due: D },
+      /* khu IELTS: Rạp phim và các nơi đóng vai nằm trong bảng Luyện thêm, phần Speaking (LY trong js/kho-app.js) */
       film = { k: 'film', n: 'Rạp phim', rm: 3, c: '#e0444f', s: 'Lồng tiếng phim' }, pk = { k: 'pk', n: 'Đấu PK', f: pkOpen, c: '#c8322a', s: 'Thi đấu với bạn' }, cls = { k: 'cls', n: 'Học cùng bạn', rm: 0, c: '#2f9f88', s: 'Hẹn giờ, học chung' };
     /* khu Đóng vai đời thật: mỗi nơi một thẻ. Dựng xong siêu thị, bệnh viện lớn… thì bỏ soon và thêm rm (số phòng 3D) là mở */
     var food = { k: 'food', n: 'Phòng Food', rm: gt ? 15 : 1, c: '#e6a012', s: 'Nấu ăn, học từ' }, vai = { k: 'vai', n: 'Đóng vai đời thật', c: '#d9486f', s: 'Nhà hàng, phòng khám', l: [{ k: 'rest', n: 'Nhà hàng', rm: 14, c: '#d9486f', s: 'Làm phục vụ, đầu bếp hoặc khách' }].concat(gt ? [] : [{ k: 'food', n: food.n, rm: 1, c: food.c, s: 'Nấu ăn, học từ về món ăn' }], [{ k: 'clinic', n: 'Phòng khám', rm: 18, c: '#3f87c9', s: 'Làm bác sĩ hoặc bệnh nhân' }, { k: 'mart', n: 'Siêu thị', c: '#3ba567', s: 'Sắp mở', soon: 1 }]) };
     var MG = window.I8_MG, mo9 = function(k){ return function(){ MG.open(k); }; }, T9 = id === 'g9' && MG ? MG.tien(MG.muc()) : null, d9 = function(i){ return 'Xong ' + T9[i][2] + '/' + T9[i][3] + ' màn'; };
     var t1 = T9 ? [{ k: 'g9g', n: 'Ngữ pháp', f: mo9('g'), c: '#6a4ce2', s: d9(0) }, { k: 'lib', n: 'Reading', f: mo9('r'), c: '#1f7a5c', s: 'Đọc và chơi với câu chữ' }, { k: 'g9l', n: 'Listening', f: mo9('l'), c: '#c2571a', s: 'Nghe từng từ, từng câu' }, { k: 'voc', n: 'Nhà từ vựng', f: mo9('v'), c: '#1f66b0', s: MG.tuHoc() + ' từ đã học' }] : gt ? [week, voc, food, { k: 'talk', n: 'Phố nói chuyện', rm: 12, c: '#f08a2c', s: 'Gặp 8 người' }]
-      : [week, voc, id === 'g9' ? { k: 'nine', n: 'Góc Lớp 9', rm: 13, c: '#2fae7c', s: 'Luyện thi vào 10' } : { k: 'prac', n: 'Luyện thêm', rm: 8, c: '#f08a2c', s: '100 bài và Arcade' }, { k: 'lib', n: 'Thư viện', rm: 9, c: '#b9834a', s: 'Sách, video, PDF' }];
+      : [week, voc, id === 'g9' ? { k: 'nine', n: 'Góc Lớp 9', rm: 13, c: '#2fae7c', s: 'Luyện thi vào 10' } : { k: 'prac', n: 'Luyện thêm', rm: 8, c: '#f08a2c', s: 'Đủ bốn kỹ năng' }, { k: 'lib', n: 'Thư viện', rm: 9, c: '#b9834a', s: 'Sách, video, PDF' }];
     var out = { id: id, places: [
-      { k: 'school', n: 'Trường học', d: 'Vào đây để học', rm: 16, c: '#2f9f88', t1: { n: gt ? 'Tầng 1: Học nói' : 'Tầng 1: Học', l: t1 }, t2: { n: gt ? 'Tầng 2: Chơi mà nói' : 'Tầng 2: Chơi mà học', l: [film, vai, pk, cls].concat(T9 ? [{ k: 'nine', n: 'Phòng Lớp mất gốc', rm: 13, c: '#2fae7c', s: 'Chọn bàn, chọn mức' }] : []) } },
+      { k: 'school', n: 'Trường học', d: 'Vào đây để học', rm: 16, c: '#2f9f88', t1: { n: gt ? 'Tầng 1: Học nói' : 'Tầng 1: Học', l: t1 }, t2: { n: gt ? 'Tầng 2: Chơi mà nói' : 'Tầng 2: Chơi mà học', l: (id === 'ielts' ? [pk, cls] : [film, vai, pk, cls]).concat(T9 ? [{ k: 'nine', n: 'Phòng Lớp mất gốc', rm: 13, c: '#2fae7c', s: 'Chọn bàn, chọn mức' }] : []) } },
       { k: 'sea', n: 'Hải đăng', d: 'Nói với Thầy', rm: 11, c: '#f0705a', l: [{ k: 'letter', n: owner ? 'Thư của học sinh' : 'Viết thư cho Thầy' }, owner ? { k: 'his', n: 'Lịch sử học sinh', f: function(){ if(window.I8_TKT) I8_TKT.open('his'); else W.page('speakcheck'); } } : { k: 'fix', n: 'Lời Thầy nhắn' }] },
       { k: 'shop', n: 'Cửa hàng', d: 'Mua và thay đồ', rm: 2, c: '#3f9fdc', l: [{ k: 'skin', n: 'Mua skin và đồ' }, { k: 'pet', n: 'Thú cưng' }, { k: 'chieu', n: 'Chiêu chọc bạn' }, { k: 'home', n: 'Tủ đồ của em' }] },
       { k: 'home', n: owner ? 'Phòng của Thầy' : 'Phòng của em', d: owner ? 'Bài và điểm của lớp' : 'Xem mình tới đâu', rm: owner ? -1 : 10, f: owner ? function(){ W.page('class'); } : null, c: '#ef7d8f', l: owner ? [{ k: 'score', n: 'Lớp của Thầy' }, { k: 'fame', n: 'Thống kê lớp', f: function(){ I8_TKT.open('tk'); } }] : [{ k: 'score', n: 'Điểm và tiến độ' }, { k: 'badge', n: 'Huy hiệu, chuỗi ngày' }, { k: 'fame', n: 'Bảng vinh danh' }] }] };
@@ -173,7 +174,7 @@
     var gt = GATE && GATE.id() === 'gt', w = W.week(), L = W.skills(w).filter(function(q){ return !q.x; }), nx = L.filter(function(q){ return !q.ok; })[0], D = due().length, day = Math.floor((Date.now() + 252e5) / 864e5), P = [];
     P.push({ k: 'week', rm: 7, t: 'Bài tuần ' + w + (nx ? ': ' + nx.n : ''), s: L.length ? 'Xong ' + L.filter(function(q){ return q.ok; }).length + '/' + L.length + ' phần' : 'Thầy chưa giao bài', ok: L.length > 0 && !nx, f: nx ? function(){ W.open(w, nx.el); } : null });
     P.push(gt ? { k: 'cafe', rm: 14, t: 'Phục vụ khách ở Nhà hàng', s: 'Nói tiếng Anh với khách', ok: did('cafe') } : { k: 'voc', rm: 6, t: D ? 'Ôn từ vựng' : 'Thêm 1 từ mới', s: D ? D + ' từ đến hạn' : 'Sổ có ' + words().length + ' từ', ok: did('voc') || !D && W.today() > 0 });
-    var G = [{ k: 'film', rm: 3, t: 'Lồng tiếng 1 phim', s: 'Phim tự lưu cho Thầy nghe', ok: did('film', /^k_D/) }, { k: 'food', rm: 1, t: 'Nấu 1 món ở Phòng Food', s: 'Học từ về món ăn', ok: did('food', /^kd_c[345]$/) }, { k: 'prac', rm: 8, t: 'Chơi 1 trò Arcade', s: 'Trong phòng Luyện thêm', ok: did('arc', /^k_[^D]/) }];
+    var G = [{ k: 'film', rm: 3, t: 'Lồng tiếng 1 phim', s: 'Phim tự lưu cho Thầy nghe', ok: did('film', /^k_D/) }, { k: 'food', rm: 1, t: 'Nấu 1 món ở Phòng Food', s: 'Học từ về món ăn', ok: did('food', /^kd_c[345]$/) }, { k: 'prac', rm: 8, t: 'Chơi 1 trò luyện thêm', s: 'Trong phòng Luyện thêm', ok: did('arc', /^k_[^D]/) }];
     P.push(gt ? G[0] : G[day % 3]); return P;
   }
 

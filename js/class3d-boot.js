@@ -147,7 +147,7 @@
   var DL = null; if(window.claude && claude.use) try{ Promise.resolve(claude.use('downloads')).then(function(d){ DL = d || null; }, function(){}); }catch(e){}
   function playKit(){
     if(!window.I8_KHO || !I8_KHO.report) return null;
-    return { films: window.I8_PHIM && I8_PHIM.ok ? I8_PHIM : null, get save(){ return window.claude && claude.use ? DL && DL.save ? function(b, n){ return DL.save({ filename: n, data: b }); } : null : undefined; }, owner: own, report: I8_KHO.report, done: I8_KHO.done, go: function(k){ var n = I8_KHO.gnext(k), L = I8_KHO.games.filter(function(e){ return e.id[0] === k; }); if(!n || I8_KHO.gcount(k) >= L.length) I8_KHO.list('G'); else I8_KHO.open(n.id); }, prog: function(id){ return I8_KHO.progress()[id] || null; },
+    return { films: window.I8_PHIM && I8_PHIM.ok ? I8_PHIM : null, get save(){ return window.claude && claude.use ? DL && DL.save ? function(b, n){ return DL.save({ filename: n, data: b }); } : null : undefined; }, owner: own, report: I8_KHO.report, done: I8_KHO.done, go: function(k){ var n = I8_KHO.gnext(k), L = I8_KHO.games.filter(function(e){ return e.id[0] === k; }); if(!n || I8_KHO.gcount(k) >= L.length) I8_KHO.list('@' + k); else I8_KHO.open(n.id); }, prog: function(id){ return I8_KHO.progress()[id] || null; },
       next: function(id){ var v = id && I8_KHO.vt && I8_KHO.vt(id); if(v) return v.k + v.t + '-' + (v.n + 1); var L = I8_KHO.games.filter(function(e){ return !id || e.id[0] === id[0]; }), i = L.findIndex(function(e){ return e.id === id; }), M = L.slice(i + 1).concat(L.slice(0, Math.max(0, i))); var n = M.filter(function(e){ return !I8_KHO.done(e.id); })[0]; return n ? n.id : ''; },
       data: function(){ return window.I8_PLAY_DATA ? Promise.resolve(window.I8_PLAY_DATA) : load(base + 'play-data.js').then(function(){ return window.I8_PLAY_DATA; }); } };
   }
@@ -178,7 +178,8 @@
   /* mở thẳng một màn từ trang Luyện tập: chơi xong thì về lại chỗ cũ */
   var want = null;
   function play3d(id){ var from = in3d() ? null : location.hash || '#practice'; want = { id: id, back: from === null || from === '#room' ? null : function(){ close(); location.hash = from; } }; if(in3d()) go3d(); else open(); }
-  function go3d(){ var w = want; if(!w || !inst || !inst.play) return; want = null; inst.play(w.id, w.back); }
+  function go3d(){ var w = want; if(!w || !inst || !inst.play) return; want = null; if(w.rm) return inst.go(w.rm); inst.play(w.id, w.back); }
+  window.addEventListener('i8:room3d', function(e){ want = { rm: e.detail.rm }; if(in3d()) go3d(); else open(); }); /* bảng Luyện thêm mở thẳng một phòng: Nhà hàng, Phòng khám, The Long Shower… */
   window.addEventListener('i8:play3d', function(e){ play3d(e.detail.id); });
   function open(){
     document.body.classList.remove('dsb-open'); if(window.I8_WORLD && I8_WORLD.no3()){ if(location.hash !== '#room') location.hash = '#room'; return; } /* bản nhẹ: js/world-boot.js lo màn hình chính */

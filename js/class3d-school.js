@@ -63,7 +63,7 @@ let gr=null;function grid(){if(!gr){gr=el('div');gr.id='scg';const s=el('style')
 function paint(){const s=sch(),L=s.t1.l.concat(s.t2.l);DR.forEach((o,i)=>{o.h.visible=!!L[i];if(L[i])paintDoor(o,L[i])});paintBoard()}
 /* ================= Dựng ================= */
 const tick=()=>new Promise(r=>setTimeout(r,0));let built=false;
-async function build(prog){const b=new Build(),l=new Build();shell(b,l);prog(.4);await tick();[-8.6,-5.77,5.77,8.6].forEach((x,i)=>doorAt(b,l,i,x,0));[-7.6,-2.6,2.6,7.6].forEach((x,i)=>doorAt(b,l,4+i,x,H1));board(b);prog(.75);await tick();G0.add(b.mesh(matS,true,true));G0.add(l.mesh(matG,false,false));paint();grid();built=true;prog(1);W.on.push(k=>{if(!built||K.rm!==16)return;if(/^(words|back|kho|reviewed|did)$/.test(k)){paint();quests()}})}
+async function build(prog){const b=new Build(),l=new Build();shell(b,l);prog(.4);await tick();[-8.6,-5.77,5.77,8.6].forEach((x,i)=>doorAt(b,l,i,x,0));(sch().t2.l.length===2?[-3.4,3.4]:[-7.6,-2.6,2.6,7.6]).forEach((x,i)=>doorAt(b,l,4+i,x,H1));board(b);prog(.75);await tick();G0.add(b.mesh(matS,true,true));G0.add(l.mesh(matG,false,false));paint();grid();built=true;prog(1);W.on.push(k=>{if(!built||K.rm!==16)return;if(/^(words|back|kho|reviewed|did)$/.test(k)){paint();quests()}})}
 /* ================= Máy quay: vừa vào là nhìn thẳng bảng và tám cửa; bước đi thì quay về sau lưng em ================= */
 let land=1;function view(gp,gt,port){if(land&&K.me.walk>.3){land=0;wrap.classList.remove('sl')}if(!land)return 0;if(port){gp.set(0,4.5,8.4);gt.set(0,.9,ZN);return 1}gp.set(0,2.75,8);gt.set(0,3.75,ZN);return 1}
 function spawn(from,me){land=1;const o=DR.find(d=>d.q&&d.q.rm===from);me.x=0;me.z=2.3;me.ry=PI;wrap.classList.add('sc','sl');paint();return[0,.14,6]}
