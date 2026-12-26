@@ -95,6 +95,43 @@
   }
 
   /* chấm V→E: it = câu hỏi; ans = bài làm của học sinh */
+  /* so với câu mẫu gần nhất: câu giống mẫu mà chỉ hụt hay sai một từ ngữ pháp (thiếu is, are, a, an; is thành are; has thành have; mất s) thì chắc chắn sai.
+     Chỉ báo khi từ đứng ngay trước và ngay sau vẫn trùng mẫu, và cách viết của em không có trong câu mẫu nào khác. */
+  var BE = { is: 'are', are: 'is', was: 'were', were: 'was', has: 'have', have: 'has', does: 'do', 'do': 'does' }, TDT = { is: 1, are: 1, was: 1, were: 1, am: 1, be: 1, been: 1, has: 1, have: 1, had: 1, will: 1 }, DET = SETG('a an the this that these those my your his her its our their each every some any no one another'), MOT = SETG('a an this that each every one another'), NGOI = SETG('i you we they');
+  function SETG(x){ var o = {}; x.split(' ').forEach(function(w){ o[w] = 1; }); return o; }
+  function canh(a, b){ /* a: mẫu, b: bài làm. Trả về các chỗ khác nhau [chỉ số a hay -1, chỉ số b hay -1] */
+    var n = a.length, m = b.length, D = [], i, j; for(i = 0; i <= n; i++){ D.push([i]); for(j = 1; j <= m; j++) D[i][j] = i ? Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; }
+    var o = []; i = n; j = m; while(i || j){ if(i && j && a[i - 1] === b[j - 1] && D[i][j] === D[i - 1][j - 1]){ i--; j--; } else if(i && j && D[i][j] === D[i - 1][j - 1] + 1){ o.unshift([--i, --j]); } else if(i && D[i][j] === D[i - 1][j] + 1){ i--; o.unshift([i, -1, j]); } else { j--; o.unshift([-1, j, i]); } } return o;
+  }
+  function soMau(n, all){
+    var b = n.split(' '), best = null, R = all.map(function(x){ return normEn(x); }); if(b.length > 60) return [];
+    R.forEach(function(r){ var a = r.split(' '), o; if(Math.abs(a.length - b.length) > 4) return; o = canh(a, b); if(!best || o.length < best.o.length) best = { a: a, o: o }; });
+    if(!best || best.o.length > Math.max(3, Math.floor(best.a.length * .3))) return [];
+    var a = best.a, out = [], K = {}, KB = {}; best.o.forEach(function(x){ if(x[0] >= 0) K[x[0]] = 1; if(x[1] >= 0) KB[x[1]] = 1; });
+    function bao(t, m, sai, dung){ if(R.some(function(r){ return (' ' + r + ' ').indexOf(' ' + sai + ' ') >= 0; })) return; out.push({ t: [t], m: m, p: 2, f: sai, fix: dung }); }
+    best.o.forEach(function(x){
+      if(x[0] < 0) return; var i = x[0], w = a[i], tr = i ? a[i - 1] : '', sa = a[i + 1] || '', j = x[1], gan = !K[i - 1] && !K[i + 1]; if(!gan) return;
+      function cum(v){ return [tr, v, sa].filter(Boolean).join(' '); }
+      if(j < 0){ /* thiếu một từ */
+        if(KB[x[2]] || KB[x[2] - 1]) return;
+        if(/^ha(s|ve|d)$/.test(w) && !/^(been|gone|done|seen|written|taken|risen|grown|become|given|known|begun|chosen|driven|fallen|eaten|broken|spoken|shown)$/.test(sa)) return; /* bỏ have mà vẫn thành quá khứ đơn thì không chắc sai */
+        if((TDT[w] || w === 'a' || w === 'an') && (K[i + 2] || K[i + 3])) return;
+        if(TDT[w]) bao(w === 'be' || w === 'been' ? 6 : 9, 'Thiếu "' + w + '" trong câu.', cum(''), cum(w));
+        else if(w === 'a' || w === 'an') bao(3, 'Thiếu mạo từ "' + w + '" trước "' + sa + '".', cum(''), cum(w));
+        else if(w === 'the' && /^(number|amount|majority|rest|same|most|least|first|second|third|only|main|best|worst|world|government|environment|internet|future|past|sun|end|beginning|[a-z]{3,}est)$/.test(sa) && !/^(interest|request|forest|harvest|protest|honest)$/.test(sa)) bao(3, 'Thiếu "the" trước "' + sa + '".', cum(''), cum(w));
+        return;
+      }
+      var v = b[j]; if(!v) return;
+      if(BE[w] === v){ var c = 0; for(var k = Math.max(0, i - 6); k < i; k++) if(K[k]) c++; if(!c) bao(5, 'Động từ chưa hợp với chủ ngữ: ở đây dùng "' + w + '", không dùng "' + v + '".', cum(v), cum(w)); return; }
+      if((w === 'a' && v === 'an') || (w === 'an' && v === 'a')){ bao(3, 'Trước "' + sa + '" dùng "' + w + '".', cum(v), cum(w)); return; }
+      if(/^(math|maths|lot|lots)$/.test(w) || K[i - 2] || K[i - 3] || K[i - 4]) return;
+      var thieuS = w === v + 's' || w === v + 'es' || (/y$/.test(v) && w === v.slice(0, -1) + 'ies'), duS = v === w + 's' || v === w + 'es' || (/y$/.test(w) && v === w.slice(0, -1) + 'ies');
+      if(thieuS && v.length > 2 && !DET[tr] && !NGOI[tr]) bao(/^(he|she|it|who|which|that)$/.test(tr) ? 5 : 1, 'Thiếu "s": ở đây viết "' + w + '", không viết "' + v + '".', cum(v), cum(w));
+      else if(duS && w.length > 2 && (MOT[tr] || NGOI[tr] || /^(people|children|women|men)$/.test(w))) bao(NGOI[tr] ? 5 : 1, 'Dư "s": ở đây viết "' + w + '", không viết "' + v + '".', cum(v), cum(w));
+    });
+    return out;
+  }
+
   function gradeVE(it, ans, opts){
     opts = opts || {};
     var raw = String(ans || '').trim();
@@ -145,6 +182,9 @@
         });
       }catch(err){}
     }
+    if(!res.exact) try{
+      soMau(n, all).forEach(function(e){ var f = e.f; if(E.some(function(x){ var y = normEn(x.f || ''); return y && (f.indexOf(y) >= 0 || y.indexOf(f) >= 0) && (x.t || []).some(function(z){ return z === e.t[0] || (z === 5 || z === 9 || z === 6 || z === 12) && (e.t[0] === 5 || e.t[0] === 9 || e.t[0] === 6); }); })) return; E.push(e); });
+    }catch(err){}
     var pen = 0;
     E.forEach(function(e){
       var key = e.t.join(',') + '|' + e.m;
@@ -192,7 +232,7 @@
 
   function grade(it, ans, opts){ return it.d === 'ev' ? gradeEV(it, ans) : gradeVE(it, ans, opts); }
 
-  var API = { TAGNAME: TAGNAME, GROUPS: GROUPS, generic: generic, normEn: normEn, normVi: normVi, grade: grade, gradeVE: gradeVE, gradeEV: gradeEV };
+  var API = { TAGNAME: TAGNAME, GROUPS: GROUPS, generic: generic, normEn: normEn, normVi: normVi, grade: grade, soMau: soMau, gradeVE: gradeVE, gradeEV: gradeEV };
   if(typeof module !== 'undefined' && module.exports) module.exports = API;
   root.GPG = API;
 })(typeof window !== 'undefined' ? window : globalThis);
