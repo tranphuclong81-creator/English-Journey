@@ -43,14 +43,6 @@ def bai(f):
         else:
             m=re.match(r'^([A-Z]): (.+)$',l); T[-1]['x'].append([m[1],m[2]] if m and 'who' in T[-1] else l)
     return T
-def ielts():
-    T=[]
-    for l in rd('ielts.txt'):
-        if not l.strip() or l[0]=='#': continue
-        k,lv,r=l.split('|',2); lv=int(lv)
-        if k=='co': m=re.match(r'^(.*?)\[([^\]]+)\](.*)\|([^|]+)$',r); o=m[2].split('|'); assert len(set(o))==len(o)>=3,l; T.append([k,lv,m[1],m[3],o,m[4]]); continue
-        T.append([k,lv]+r.split('|'))
-    return T
 if __name__=='__main__':
     G=gram(); W=words()+words('tu7.txt'); R=bai('doc.txt')+bai('doc7.txt'); L=bai('nghe.txt'); print(len(G),[len(t['s']) for t in G]); print(sum(len(t['w']) for t in W),'từ'); print(len(R),len(L),[len(b['q']) for b in R+L])
     for b in R:

@@ -33,11 +33,5 @@ def main():
                 a,m=vo.say(b['who'][c][0],x,{2:.9,3:.95,4:1.0}[lv]); K.add('%d.%d'%(j,i),a)
                 if m['e']>.12: bad.append(('bài',b['t'],x,b['who'][c][0],m['h']))
         I['ht%d'%lv]=K.save(); print('bài',lv,len(K.b)//1024,flush=True)
-    K=Kho('iel')
-    for q in N.ielts():
-        if q[0] in('li','ln'):
-            a,m=vo.say(q[2],q[3],{2:.95,3:1.0,4:1.04}[q[1]]); K.add(q[3],a)
-            if m['e']>.12: bad.append(('ielts',q[3],q[2],m['h']))
-    I['iel']=K.save(); print('ielts',len(K.b)//1024,flush=True)
     json.dump(I,open(N.D+'tieng.json','w'),ensure_ascii=False,separators=(',',':')); print('chưa rõ:',len(bad)); [print(x) for x in bad]
 main()

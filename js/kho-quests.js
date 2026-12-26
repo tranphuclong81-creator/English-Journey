@@ -7,10 +7,10 @@
 const IX = window.I8_KHO_IX; if(!IX) return;
 const EX = IX.e.map(a => ({ id: a[0], y: a[1], on: a[2], lv: a[3], tr: a[7] || 0 })), BY = {}, GX = (IX.g || []).map(a => ({ id: a[0], y: a[1], on: '', lv: a[3], g: 1 })); EX.concat(GX).forEach(e => BY[e.id] = e);
 /* trò chơi: trò nghe tính là Listening, trò đọc và từ vựng tính là Reading, trò viết và nói thì không tính vào hai kỹ năng này */
-const sk = i => BY[i] && BY[i].g ? ((IX.gs || []).find(g => g[3].includes(i[0])) || [0, 0, 'l'])[2] === 'r' ? 'R' : /[NBWOTYMZDJ]/.test(i[0]) ? 'L' : '' : /[RL]/.test(i[0]) ? i[0] : '', GN = Object.fromEntries(Object.keys(IX.gm).map(k => [k, ({ N: '6 cuộc gọi từ chỗ ồn', B: '6 căn phòng', D: '12 phim lồng tiếng' })[k] || 'Xong cả ' + GX.filter(e => e.id[0] === k).length + ' màn']));
+const sk = i => BY[i] && BY[i].g ? ((IX.gs || []).find(g => g[3].includes(i[0])) || [0, 0, 'l'])[2] === 'r' ? 'R' : /[NBWOTYMZDJ]/.test(i[0]) ? 'L' : '' : i[0] === 'R' ? 'R' : 'L', GN = Object.fromEntries(Object.keys(IX.gm).map(k => [k, ({ N: '6 cuộc gọi từ chỗ ồn', B: '6 căn phòng', D: '12 phim lồng tiếng' })[k] || 'Xong cả ' + GX.filter(e => e.id[0] === k).length + ' màn']));
 const ids = f => EX.filter(f).map(e => e.id), SETXP = 30, MINIXP = 60, ROOMXP = 5;
 const SETS = Object.keys(IX.s).map(s => ({ k: s, n: IX.s[s][0], d: (s[0] === 'P' ? 'Bài đọc ' : 'Bài nghe ') + s.slice(1), xp: SETXP, ids: ids(e => e.on === s) }))
-  .concat([['sR', '12 bài Reading nhỏ', 'Mỗi bài một kỹ năng', 'R'], ['sL', '10 bài rèn tai', 'Tên, số, âm khó', 'L']].map(a => ({ k: a[0], n: a[1], d: a[2], xp: MINIXP, ids: ids(e => !e.on && e.y[0] !== 'x' && e.id[0] === a[3]) })))
+  .concat([['sR', '12 bài Reading nhỏ', 'Mỗi bài một kỹ năng', 'R'], ['sL', '10 bài rèn tai', 'Tên, số, âm khó', 'L']].map(a => ({ k: a[0], n: a[1], d: a[2], xp: MINIXP, ids: ids(e => !e.on && e.id[0] === a[3]) })))
   .concat(Object.keys(GN).filter(k => GX.some(e => e.id[0] === k)).map(k => ({ k: 'g' + k, n: IX.gm[k][1], d: GN[k], xp: MINIXP, ids: GX.filter(e => e.id[0] === k && !(k === 'D' && +e.id.slice(1) > 12)).map(e => e.id) })))
   /* 8 phim 2 phút là một bộ riêng: bộ 12 phim giữ nguyên đích cũ cho em đang làm dở */
   .concat([{ k: 'gD2', n: 'Phim 2 phút', d: '8 phim lồng tiếng dài 2 phút', xp: MINIXP, ids: GX.filter(e => e.id[0] === 'D' && +e.id.slice(1) > 12).map(e => e.id) }]).filter(a => a.ids.length);
@@ -50,7 +50,7 @@ let wait = [];
 const VMAX = 10, VXP = [0, 4, 6, 8, 10];
 function take(d){
   const L = LED(), S = st(); if(!S){ if(wait.length < 20) wait.push(d); return; } if(d.v){ if(d.pass && !d.had && S.vt < VMAX) L.award('kd_v' + (S.vt + 1), VXP[d.t] || 4, {}, 'Màn ' + (KHO().TI[d.t] || ['', 'mới'])[1]); return; } const kx = d.first && d.t === 1 && d.all;
-  if(d.pass && !S.codes.has('k_' + d.id)) L.award('k_' + d.id, exXp(d.id), {}, KHO() && KHO().lab ? KHO().lab(d.id) : d.id);
+  if(d.pass && !S.codes.has('k_' + d.id)) L.award('k_' + d.id, exXp(d.id), {}, d.id);
   if(kx && !S.codes.has('kx_' + d.id)) L.award('kx_' + d.id, IX.xp.perfect, {}, 'Trọn điểm');
   if(d.y === 'phone' && d.pass && d.s === 3 && !S.codes.has('kn_' + d.id)) L.award('kn_' + d.id, IX.xp.perfect, {}, 'Tai thính');
   const D = k => IX.day.find(a => a[0] === k);
