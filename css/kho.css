@@ -1,6 +1,8 @@
 /* ---------- Đường lên đỉnh 100 bài: màn hình làm bài và thẻ ở Practice ---------- */
 html.kho-on{overflow:hidden}
 .kho-ov{--kR:#0f6b5c;--kL:#b4481a;--ok:#1f7a4d;--okb:#e2f3e9;--no:#b42318;--nob:#fdecea;position:fixed;inset:0;z-index:2147482600;display:flex;flex-direction:column;background:var(--bg,#f1f6f5);color:var(--ink,#14282b);font-family:var(--d-font,var(--font-body,system-ui,sans-serif));font-size:16px;line-height:1.5;text-align:left}
+/* --f: đơn vị cỡ chữ theo màn hình, giống css/arc.css (tệp đó chỉ tải khi mở trò chơi) */
+.kho-ov{--f:clamp(1px,min(.0835vw,.156vh),2.100px)}@media(min-width:700px) and (max-width:1099px) and (min-height:900px){.kho-ov{--f:1.250px}}@media(min-width:960px) and (max-width:1199px) and (min-height:640px) and (max-height:899px){.kho-ov{--f:1.120px}}
 .kho-ov[hidden]{display:none}html.kho-on .qs-toast{z-index:2147483200!important;bottom:104px}
 html.dk .kho-ov{--kR:#4fd1c0;--kL:#f0a06f;--ok:#5fd08e;--okb:#152a1f;--no:#f97066;--nob:#33191a}
 .kho-ov *{box-sizing:border-box}.kho-ov button{font:inherit;color:inherit;cursor:pointer;text-shadow:none}.kho-ov button:disabled{cursor:default}
