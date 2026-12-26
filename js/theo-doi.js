@@ -239,13 +239,26 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
   function don(o){ var c = lui(GIU), w = hai(c); Object.keys(o.d).forEach(function(k){ if(k < c) delete o.d[k]; }); ['b', 'nb', 'g'].forEach(function(x){ Object.keys(ob(o[x])).forEach(function(k){ if(k < w) delete o[x][k]; }); }); return o; }
   function doc(){ return db.collection('dung').doc(me); }
   function has(s){ return !!(s && (typeof s.exists === 'function' ? s.exists() : s.exists)); }
+  /* ================= Độ mượt của máy, cho Đài quan sát =================
+     m = {mã máy: {k loại máy, g card, w màn hình, c nhân, r RAM, l chế độ nhẹ, at, d: {ngày: [giây dưới 15 khung, dưới 24, dưới 40, dưới 55, từ 55, số lần khựng, khựng lâu nhất (ms), mức tự giảm, đông nhất]}}}
+     Không ghi lượt riêng: đi kèm lần gửi có sẵn. Chỉ Thầy đọc được. */
+  var MF = {}, MT = null, MI = null, mid = '';
+  function loai(){ var u = navigator.userAgent || '', p = navigator.maxTouchPoints > 1, h = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || /Macintosh/.test(u) && p ? 'iPad' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Điện thoại Android' : 'Máy tính bảng Android') : /CrOS/.test(u) ? 'Chromebook' : /Windows/.test(u) ? 'Máy Windows' : /Macintosh/.test(u) ? 'Máy Mac' : /Linux/.test(u) ? 'Máy Linux' : 'Máy khác', b = /Edg\//.test(u) ? 'Edge' : /CocCoc|coc_coc/i.test(u) ? 'Cốc Cốc' : /OPR\//.test(u) ? 'Opera' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : ''; return h + (b ? ', ' + b : ''); }
+  function card(R){ try{ var g = R.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'), s = String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER) || ''), m = /ANGLE \([^,]*, *([^,]*)/.exec(s); s = m ? m[1] : s; return s.replace(/\(0x[0-9a-f]+\)|Direct3D.*|OpenGL.*|ANGLE Metal Renderer: *|\((?:R|TM)\)|, or similar/gi, '').replace(/\s+/g, ' ').trim().slice(0, 48); }catch(x){ return ''; } }
+  window.I8_MAY = { nhan: function(fps, giay, kh, lau, lv, dong, R){
+    if(!on) return; if(!MI){ try{ mid = localStorage.getItem('i8-may') || ''; }catch(e){} if(!/^[a-z0-9]{6}$/.test(mid)){ mid = ('000000' + Math.random().toString(36).slice(2)).slice(-6); try{ localStorage.setItem('i8-may', mid); }catch(e){} } MI = { k: loai(), g: card(R), w: [window.innerWidth, window.innerHeight], c: navigator.hardwareConcurrency || 0, r: navigator.deviceMemory || 0 }; }
+    var d = hom(), q = MF[d] || (MF[d] = [0, 0, 0, 0, 0, 0, 0, 0, 0]); q[fps < 15 ? 0 : fps < 24 ? 1 : fps < 40 ? 2 : fps < 55 ? 3 : 4] += giay; q[5] += kh; q[6] = Math.max(q[6], Math.round(lau * 1000)); q[7] = Math.max(q[7], lv | 0); q[8] = Math.max(q[8], dong | 0);
+  } };
+  function cm(a, b){ Object.keys(b).forEach(function(d){ var p = a[d] || (a[d] = [0, 0, 0, 0, 0, 0, 0, 0, 0]); b[d].forEach(function(v, i){ v = +v || 0; p[i] = i < 6 ? Math.round(((+p[i] || 0) + v) * 10) / 10 : Math.max(+p[i] || 0, v); }); }); return a; }
+  function mayGop(x){ x = ob(x); if(MI && MT && Object.keys(MT).length){ var l = 0, c = x[mid] || {}; try{ l = window.I8_WORLD && I8_WORLD.lite && I8_WORLD.lite() ? 1 : 0; }catch(e){} x[mid] = Object.assign({}, MI, { l: l, at: new Date().toISOString(), d: cm(ob(c.d), MT) }); }
+    var g = lui(28); Object.keys(x).forEach(function(k){ var D = ob(x[k] && x[k].d); Object.keys(D).forEach(function(d){ if(d < g) delete D[d]; }); if(!Object.keys(D).length) delete x[k]; }); Object.keys(x).sort(function(a, b){ return String(x[b].at) < String(x[a].at) ? -1 : 1; }).slice(4).forEach(function(k){ delete x[k]; }); return x; }
   /* gửi: đọc số trên kho, cộng phần mới đếm, ghi lại. Mã k để biết lần gửi này kho đã nhận hay chưa */
   function gui(){
-    if(!on || !db || busy) return Promise.resolve(false); if(!S && !Object.keys(Q).length) return Promise.resolve(false); busy = true; sent = Date.now(); T = Object.assign({ k: Math.random().toString(36).slice(2, 10) }, Q); Q = {}; giu();
+    if(!on || !db || busy) return Promise.resolve(false); if(!S && !Object.keys(Q).length) return Promise.resolve(false); busy = true; sent = Date.now(); T = Object.assign({ k: Math.random().toString(36).slice(2, 10) }, Q); Q = {}; MT = MF; MF = {}; giu();
     return Promise.resolve(doc().get()).then(function(s){
-      var x = has(s) ? s.data() || {} : {}, o = cong(x, T); o.bt = x.bt; o.nb = x.nb; o.g = x.g; o = don(them(o)); o.v = 1; o.n = String(window.I8_MYNAME || x.n || '').trim().slice(0, 60); o.z = window.I8_WORLD && I8_WORLD.track ? I8_WORLD.track() : 'ielts'; o.at = new Date().toISOString(); o.k = T.k; S = o;
+      var x = has(s) ? s.data() || {} : {}, o = cong(x, T); o.bt = x.bt; o.nb = x.nb; o.g = x.g; o = don(them(o)); try{ o.m = mayGop(x.m); }catch(e){ o.m = ob(x.m); } o.v = 1; o.n = String(window.I8_MYNAME || x.n || '').trim().slice(0, 60); o.z = window.I8_WORLD && I8_WORLD.track ? I8_WORLD.track() : 'ielts'; o.at = new Date().toISOString(); o.k = T.k; S = o;
       return doc().set(JSON.parse(JSON.stringify(o)));
-    }).then(function(){ T = null; busy = false; giu(); return true; }, function(){ Q = cong(T, Q); T = null; busy = false; giu(); return false; });
+    }).then(function(){ T = MT = null; busy = false; giu(); return true; }, function(){ Q = cong(T, Q); MF = cm(MT || {}, MF); T = MT = null; busy = false; giu(); return false; });
   }
   document.addEventListener('visibilitychange', function(){ if(document.hidden){ tick(); if(Object.keys(Q).length) gui(); } else last = Date.now(); });
   window.addEventListener('pagehide', function(){ giu(); });

@@ -204,3 +204,4 @@ Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ 
 - `onPeers`: nhiều bạn vào cùng lúc thì mỗi lượt chỉ dựng một bạn.
 - Máy yếu (`fpsK`, `LOD.lv`): dưới 30 khung một giây kéo dài thì giảm dần hiệu ứng, độ nét, số bạn vẽ 3D thật, bóng đổ vẽ ba khung một lần.
 - Thử: `lab/thu/tai3.py` (đếm mẫu bị dựng lúc đang vẽ), `ben.py` (vào cùng lúc, chơi lâu, máy yếu), `yeu.py` (hình ở mức nhẹ).
+- **Đo độ mượt thật**: `fpsK` gọi `I8_MAY.nhan` (`js/theo-doi.js`), số nằm ở `dung/{u}.m`, gửi kèm lượt ghi có sẵn (không ghi thêm lượt). Thầy xem ở Đài quan sát, `may()` và `mayLop()` trong `js/quan-sat.js`. Giật: từ 30% thời gian dưới 24 khung một giây hoặc từ 20 lần khựng mỗi 10 phút.
