@@ -1,3 +1,161 @@
+/* Gộp 4 tệp nhỏ thành một (26/12/2026): image-lookup, video-watch, weekly-vocab, xp-hints. Mỗi phần bọc riêng: phần nào hỏng thì các phần sau vẫn chạy. */
+
+/* ===== image-lookup ===== */
+try{
+
+/* ---------- Nút "Xem hình": mở Google Hình ảnh của từ đang gõ ---------- */
+(function(){
+  var all = [];
+  document.querySelectorAll('input[name="word"]').forEach(function(inp){
+    var a = document.createElement('a');
+    a.className = 'img-go off'; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<span aria-hidden="true">🖼</span> Xem hình';
+    a.title = 'Gõ từ trước, rồi bấm để xem hình trên Google';
+    function upd(){
+      var w = inp.value.trim();
+      if(w){ a.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(w); a.classList.remove('off'); a.title = 'Xem hình “' + w + '” trên Google'; }
+      else { a.removeAttribute('href'); a.classList.add('off'); a.title = 'Gõ từ trước, rồi bấm để xem hình trên Google'; }
+    }
+    a.addEventListener('click', function(e){ if(!inp.value.trim()){ e.preventDefault(); inp.focus(); } });
+    inp.addEventListener('input', upd);
+    var f = inp.form; if(f) f.addEventListener('reset', function(){ setTimeout(upd, 0); });
+    var row = document.createElement('span'); row.className = 'img-row';
+    inp.parentNode.insertBefore(row, inp); row.appendChild(inp); row.appendChild(a);
+    upd(); all.push(upd);
+  });
+  // sổ từ vựng xoá ô sau khi lưu bằng code: kiểm tra lại định kỳ cho chắc
+  setInterval(function(){ all.forEach(function(f){ f(); }); }, 1500);
+})();
+}catch(e){ setTimeout(function(){ throw e; }); }
+
+/* ===== video-watch ===== */
+try{
+/* ---------- Video chữa bài (YouTube) ở dưới nút nộp bài, trước phần dịch ----------
+   Mở sau khi em nộp bài. Theo dõi để thầy biết em có xem không và xem bao lâu:
+   books/<uid>/vlog/<id> = { secs, opens, est, mode, m: { "0": giây xem ở phút 0, "1": … } }
+   - Có file video của trang (file: 'video/xxx.mp4'): đo chính xác từng phút (m).
+   - Chỉ có link YouTube: trang không nhúng được YouTube nên chỉ biết em bấm mở và thời gian em rời trang rồi quay lại (ước lượng, est = true). */
+(function(){
+  var VIDS = [
+    { id: 'cam19t2p3v3', sec: 'w3r3', label: 'Cam 19 · Test 2 · Passage 3', yt: 'https://www.youtube.com/watch?v=AXLGGEo3jYc', file: '', dur: 1307, book: 'c19' },
+    { id: 'cam20t3p3v2', sec: 'w2r3', label: 'Cam 20 · Test 3 · Passage 3', yt: 'https://www.youtube.com/watch?v=qq0W046bXEM', file: '', dur: 1962, book: 'c20' }
+  ];
+  window.I8_VIDEOS = VIDS;
+  var db = null, myId = null, isOwner = false, done = {}, cards = [];
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
+  function minTxt(s){ s = Math.round(s || 0); if(s < 60) return s + ' giây'; var m = Math.floor(s / 60), r = s % 60; return m + ' phút' + (r ? ' ' + r + ' giây' : ''); }
+
+  VIDS.forEach(function(v){
+    var sec = document.getElementById(v.sec); if(!sec) return;
+    var sb = sec.querySelector('.submit-box'); if(!sb) return;
+    var S = { secs: 0, m: {}, opens: 0, est: false, mode: '', first: '' };
+    var card = el('div', 'vw-card locked'); card.dataset.vid = v.id;
+    card.innerHTML =
+      '<span class="vw-spark s1"></span><span class="vw-spark s2"></span><span class="vw-spark s3"></span><span class="vw-spark s4"></span>' +
+      '<div class="vw-row">' +
+        '<div class="vw-body">' +
+          '<div class="vw-kick">VIDEO CHỮA BÀI · ' + v.label.toUpperCase() + '</div>' +
+          '<div class="vw-h"></div><div class="vw-s"></div>' +
+          '<div class="vw-cta"></div>' +
+        '</div>' +
+        '<div class="vw-play"><i></i><i></i><i></i><span>' + PLAY + '</span></div>' +
+      '</div>' +
+      '<div class="vw-stage" hidden></div><div class="vw-stat" hidden></div>';
+    var H = card.querySelector('.vw-h'), Sx = card.querySelector('.vw-s'), CTA = card.querySelector('.vw-cta'), STG = card.querySelector('.vw-stage'), STAT = card.querySelector('.vw-stat');
+    sb.parentNode.insertBefore(card, sb.nextSibling);
+    var top = null, skb = sec.closest('.sk-body'), guide = skb && skb.querySelector('.sk-guide');
+    if(guide){
+      top = el(v.file ? 'div' : 'a', 'vw-top'); top.hidden = true; if(!v.file){ top.href = v.yt; top.target = '_blank'; top.rel = 'noopener'; }
+      top.innerHTML = '<span class="vw-top-ic">' + PLAY + '</span><span class="vw-top-t"><b>Video chữa bài ' + v.label.split('· ').pop() + '</b><i>Con học xong rồi thì coi video này nhé</i></span>';
+      guide.parentNode.insertBefore(top, guide.nextSibling);
+    }
+
+    var vid = null, last = null, dirty = false, pendT = 0;
+    function stat(){ if(S.secs >= 5){ STAT.hidden = false; STAT.textContent = 'Em đã xem ' + (S.est ? 'khoảng ' : '') + minTxt(S.secs) + ' video này.'; } }
+    function save(){
+      if(!db || !myId) return; dirty = false;
+      var m = {}; Object.keys(S.m).forEach(function(k){ m[k] = Math.round(S.m[k]); });
+      var d = { vid: v.id, label: v.label, at: new Date().toISOString(), first: S.first || new Date().toISOString(), secs: Math.round(S.secs), opens: S.opens, est: !!S.est, mode: S.mode, dur: v.dur || 0, m: m };
+      S.first = d.first;
+      try{ Promise.resolve(db.collection('books/' + myId + '/vlog').doc(v.id).set(d)).catch(function(){ dirty = true; }); }catch(e){ dirty = true; }
+    }
+    function setState(){
+      var open = true; /* mở sẵn cho mọi người, không cần nộp bài */
+      card.classList.toggle('locked', !open); card.classList.toggle('open', open);
+      if(top){ top.hidden = !open; if(open && !top.dataset.on){ top.dataset.on = 1; if(v.file){ top.setAttribute('role', 'button'); top.tabIndex = 0; }
+        var go = function(){ if(v.file){ start(); STG.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { S.opens++; S.mode = 'link'; pendT = Date.now(); save(); } }; /* link YouTube: thẻ <a> tự mở tab mới (window.open bị khung web chặn) */
+        top.addEventListener('click', go); top.addEventListener('keydown', function(e){ if(v.file && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); go(); } }); } }
+      if(!open){
+        H.textContent = 'Video chữa bài đang chờ con';
+        Sx.textContent = 'Làm ' + v.label.split('· ').pop() + ' xong, video sẽ mở ra ở đây nhé.';
+        CTA.textContent = ''; return;
+      }
+      H.textContent = ''; Sx.textContent = ''; /* bỏ câu "Con ơi, con học xong rồi hả?" (cô Esther, 04/12) */
+      if(CTA.firstChild) return;
+      if(v.file){
+        var b = el('button', 'vw-btn', 'Xem video ngay'); b.type = 'button';
+        b.addEventListener('click', function(){ start(); STG.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        CTA.appendChild(b);
+      } else {
+        var a = el('a', 'vw-btn', 'Xem video ngay'); a.href = v.yt; a.target = '_blank'; a.rel = 'noopener';
+        a.addEventListener('click', function(){ S.opens++; S.mode = 'link'; pendT = Date.now(); save(); });
+        CTA.appendChild(a);
+        CTA.appendChild(el('span', 'vw-note', 'Mở YouTube ở tab mới'));
+      }
+    }
+    function start(){
+      if(vid){ try{ vid.play(); }catch(e){} return; }
+      S.opens++; S.mode = 'file';
+      STG.hidden = false; vid = document.createElement('video'); vid.controls = true; vid.playsInline = true; vid.preload = 'metadata'; vid.src = v.file; STG.appendChild(vid);
+      vid.addEventListener('timeupdate', function(){
+        var t = vid.currentTime;
+        if(last != null && !vid.paused){ var d = t - last; if(d > 0 && d <= 1.2){ var k = String(Math.floor(last / 60)); S.m[k] = (S.m[k] || 0) + d; S.secs += d; dirty = true; } }
+        last = t;
+      });
+      ['seeking', 'seeked', 'play'].forEach(function(ev){ vid.addEventListener(ev, function(){ last = vid.currentTime; }); });
+      ['pause', 'ended'].forEach(function(ev){ vid.addEventListener(ev, function(){ stat(); save(); }); });
+      vid.addEventListener('loadedmetadata', function(){ if(!v.dur && isFinite(vid.duration)) v.dur = Math.round(vid.duration); });
+      try{ vid.play(); }catch(e){}
+      save();
+    }
+    /* link YouTube: ước lượng thời gian em rời trang rồi quay lại */
+    function back(){
+      if(!pendT) return; var away = (Date.now() - pendT) / 1000; pendT = 0;
+      if(away < 15) return;
+      var cap = v.dur ? v.dur : 4 * 3600; S.secs += Math.min(away, cap); S.est = true; stat(); save();
+    }
+    document.addEventListener('visibilitychange', function(){ if(document.hidden){ if(dirty) save(); } else back(); });
+    window.addEventListener('focus', back);
+    window.addEventListener('pagehide', function(){ if(dirty) save(); });
+    setInterval(function(){ if(dirty) save(); }, 20000);
+    cards.push({ v: v, S: S, setState: setState, stat: stat, track: function(){ S.opens++; S.mode = 'link'; pendT = Date.now(); save(); }, load: function(x){
+      if(!x) return; S.secs = Math.max(S.secs, +x.secs || 0); S.opens = Math.max(S.opens, +x.opens || 0); S.est = S.est || !!x.est; S.mode = S.mode || String(x.mode || ''); S.first = S.first || String(x.first || '');
+      if(x.m && typeof x.m === 'object') Object.keys(x.m).forEach(function(k){ S.m[k] = Math.max(S.m[k] || 0, +x.m[k] || 0); });
+      stat(); } });
+    setState();
+  });
+  /* Practice → Reading cũng có nút mở video: tính chung lượt xem với thẻ video của tuần đó */
+  window.I8_VIDEO_TRACK = function(id){ cards.forEach(function(c){ if(c.v.id === id) c.track(); }); };
+  if(!cards.length) return;
+  function all(){ cards.forEach(function(c){ c.setState(); }); }
+  window.addEventListener('i8:submitted', function(ev){ if(ev.detail && ev.detail.section){ done[ev.detail.section] = 1; all(); } });
+  window.CLS_AUTH.then(function(a){
+    isOwner = !!(a && a.isOwner); all();
+    if(!a || !a.db || !a.myId || !a.canWrite) return;
+    db = a.db; myId = a.myId;
+    db.collection('books/' + myId + '/attempts').orderBy('at', 'desc').limit(100).onSnapshot(function(snap){
+      snap.docs.forEach(function(d){ var x = d.data() || {}; if(x.section) done[x.section] = 1; }); all();
+    }, function(){});
+    cards.forEach(function(c){
+      try{ Promise.resolve(db.collection('books/' + myId + '/vlog').doc(c.v.id).get()).then(function(s){ c.load(s && s.data && s.data()); }, function(){}); }catch(e){}
+    });
+  }, function(){});
+})();
+}catch(e){ setTimeout(function(){ throw e; }); }
+
+/* ===== weekly-vocab ===== */
+try{
 
 /* ---------- Từ vựng theo tuần: thẻ từ + bài tập (học sinh tự chấm cả hai phần, không gửi thầy) ---------- */
 (function(){
@@ -250,3 +408,59 @@
     }, function(){});
   });
 })();
+}catch(e){ setTimeout(function(){ throw e; }); }
+
+/* ===== xp-hints ===== */
+try{
+/* ---------- Biển báo XP: cho học sinh biết làm phần nào thì được bao nhiêu XP ----------
+   Đọc tiến độ thật từ window.I8_SYSQ() (daily-tasks.js). Chưa đăng nhập thì chỉ hiện mức XP. */
+(function(){
+  var ST = { rl: ['📖', 'Một vòng Reading + một vòng Listening', 30, 2], pr: ['🎯', 'Một vòng Luyện tập đúng từ 70%', 15, 1], pr3: ['🔥', 'Ba vòng Luyện tập trong ngày', 25, 3],
+    vx: ['📚', 'Bài tập từ vựng: Phần 1 đúng từ 14/20', 25, 1], vt: ['🔤', 'Bài tập từ vựng: dịch đạt 5 câu', 20, 5],
+    gp10: ['🧩', 'Grammar Practice: 10 câu đúng', 25, 10], gp25: ['💪', 'Grammar Practice: 25 câu đúng', 40, 25],
+    wl: ['🛠️', 'Làm xong 1 bài Writing tương tác', 20, 1], ws1: ['📝', 'Viết ≥100 từ rồi bấm Tự chấm', 25, 1], ws3: ['✍️', 'Viết & tự chấm 3 bài khác nhau', 50, 3] };
+  function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
+  var css = document.createElement('style');
+  css.textContent = '.xph{border:2px solid rgba(217,164,65,.75);background:rgba(242,183,5,.11);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14.5px;line-height:1.45}.xph-h{font-weight:900;font-size:15.5px}.xph-s{opacity:.8;font-size:13.5px;margin:2px 0 6px}'
+    + '.xph-r{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed rgba(217,164,65,.5)}.xph-r:first-of-type{border-top:0}.xph-r .t{flex:1}.xph-r b{white-space:nowrap;color:#b45309}.xph-r small{white-space:nowrap;opacity:.8}.xph-r.done b,.xph-r.done .t{opacity:.55}.xph-r.done small{color:#1f8a43;font-weight:800;opacity:1}'
+    + '.xph-n{margin-top:6px;font-size:13.5px;opacity:.9}';
+  document.head.appendChild(css);
+  var list = [];
+  function live(){ var m = {}; try{ if(window.I8_SYSQ) window.I8_SYSQ().forEach(function(q){ m[q.id] = q; }); }catch(e){} return m; }
+  function paint(o){
+    var m = live(), b = o.box; b.textContent = ''; var ids = typeof o.ids === 'function' ? o.ids() : o.ids;
+    b.appendChild(el('div', 'xph-h', '🎁 ' + o.title)); b.appendChild(el('div', 'xph-s', 'XP dùng để mở khoá và mua trang phục (skin) trong Phòng học. Mỗi nhiệm vụ được nhận một lần mỗi ngày, máy tự cộng khi em làm xong.'));
+    ids.forEach(function(id){ var s = ST[id], q = m[id]; if(!s) return; var done = q && q.done, row = el('div', 'xph-r' + (done ? ' done' : ''));
+      row.appendChild(el('span', null, s[0])); row.appendChild(el('span', 't', (q ? q.t : s[1]) + (q && q.d ? '' : '')));
+      row.appendChild(el('b', null, '+' + (q ? q.xp : s[2]) + ' XP')); row.appendChild(el('small', null, done ? '✓ Đã nhận' : (q ? q.cur + '/' + q.max : '0/' + s[3]))); b.appendChild(row); });
+    if(o.note) b.appendChild(el('div', 'xph-n', o.note));
+  }
+  function add(o){ o.box = el('div', 'xph'); list.push(o); paint(o); return o.box; }
+  function all(){ list.forEach(paint); }
+  ['i8:quests', 'i8:sysact', 'i8:xp'].forEach(function(ev){ window.addEventListener(ev, function(){ setTimeout(all, 350); }); });
+  setTimeout(all, 2500);
+
+  /* bài tập từ vựng */
+  document.querySelectorAll('section.vx').forEach(function(sec){
+    var h = sec.querySelector('.sec-h'); if(!h) return;
+    var b = add({ ids: ['vx', 'vt'], title: 'Làm bài tập này để nhận XP' });
+    h.parentNode.insertBefore(b, h.nextSibling);
+  });
+
+  /* Practice: biển báo đổi theo kỹ năng đang mở */
+  var skill = document.querySelector('.pr-skill'), hR = document.getElementById('practiceHost'), hL = document.getElementById('practiceHostL'), hW = document.getElementById('practiceHostW'), hGP = document.getElementById('practiceHostGP');
+  if(skill){
+    function mode(){ var hLG = document.getElementById('practiceHostLG'); if(hLG && !hLG.hidden) return 'w'; var hB = document.getElementById('practiceHostB'); if(hB && !hB.hidden) return 'b'; if(hGP && !hGP.hidden) return 'gp'; if(hW && !hW.hidden) return 'w'; if(hL && !hL.hidden) return 'l'; return 'r'; }
+    var M = { r: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Reading để nhận XP' }, l: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Listening để nhận XP' },
+      w: { ids: ['wl', 'ws1', 'ws3'], title: 'Làm Writing để nhận XP' },
+      b: { ids: ['ws1', 'ws3'], title: 'Viết body đạt để nhận XP', note: 'Mỗi đoạn body đạt (đủ ý, không lỗi ngữ pháp) được +8 XP, mỗi đề một lần mỗi ngày.' },
+      gp: { ids: ['gr', 'gp10', 'gp25'], title: 'Làm Grammar Practice để nhận XP', note: 'Ngoài ra, mỗi câu đúng ngay lần đầu được +3 XP, câu sai nhưng sửa lại đúng được +1 XP (tối đa 20 câu có XP mỗi ngày).' } };
+    var cur = 'r', o = { ids: M.r.ids, title: M.r.title, note: M.r.note }; var box = add(o);
+    skill.parentNode.insertBefore(box, skill.nextSibling);
+    function sync(){ var m = mode(); if(m === cur) return; cur = m; o.ids = M[m].ids; o.title = M[m].title; o.note = M[m].note; paint(o); }
+    [hR, hL, hW, hGP].forEach(function(h){ if(h) try{ new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
+    document.addEventListener('click', function(){ setTimeout(sync, 80); });
+    setTimeout(function(){ hGP = document.getElementById('practiceHostGP'); if(hGP) try{ new MutationObserver(sync).observe(hGP, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} sync(); }, 1500);
+  }
+})();
+}catch(e){ setTimeout(function(){ throw e; }); }

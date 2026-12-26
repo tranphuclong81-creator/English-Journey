@@ -112,7 +112,7 @@
     blobP.catch(function(){ blobP = null; });
     return blobP;
   }
-  var LA = { el: au, ready: function(){ return !!blobUrl; }, load: loadBlob };
+  var LA = { src: SRC, el: au, ready: function(){ return !!blobUrl; }, load: loadBlob };
   window.I8_LAUDIOS[SECTION] = LA; if(SECTION === 'listening') window.I8_LAUDIO = LA;
 
   function play(){

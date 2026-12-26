@@ -14,7 +14,7 @@
   /* --- mở khoá --- */
   var open = false;
   try{ open = localStorage.getItem(DONE_KEY) === '1'; }catch(e){}
-  function setOpen(v){ if(v) open = true; lockEl.hidden = open; body.hidden = !open; if(open && !sec.dataset.pre){ sec.dataset.pre = '1'; setTimeout(function(){ prefetchSrc(DEF_SRC); }, 0); } }
+  function setOpen(v){ if(v) open = true; lockEl.hidden = open; body.hidden = !open; if(open && !sec.dataset.pre){ sec.dataset.pre = '1'; near(); } }
   window.addEventListener('i8:submitted', function(ev){ if(ev.detail && ev.detail.section === LSEC) setOpen(true); });
   setOpen(open);
   if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
@@ -43,14 +43,18 @@
     if(p.blob) return Promise.resolve(p.blob);
     if(p.loading) return p.loading;
     if(!window.fetch) return Promise.reject(new Error('nofetch'));
-    p.loading = fetch(p.src, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('x'); return r.blob(); }).then(function(b){
-      p.blob = URL.createObjectURL(b);
+    p.loading = get(p.src).then(function(u){
+      p.blob = u;
       if(p.a.paused) p.a.src = p.blob;
       return p.blob;
     });
     p.loading.catch(function(){ p.loading = null; });
     return p.loading;
   }
+  /* bản gốc dài cả đề: chỉ tải khi em kéo tới gần phần này, không tải lúc mới mở web */
+  function near(){ if(!window.IntersectionObserver) return; var io = new IntersectionObserver(function(L){ if(L.some(function(e){ return e.isIntersecting; })){ io.disconnect(); prefetchSrc(DEF_SRC); } }, { rootMargin: '200px' }); io.observe(sec); }
+  /* phần Listening ở trên đã tải (hoặc sẽ tải) đúng bản này thì dùng chung, khỏi tải hai lần */
+  function get(src){ var LA = (window.I8_LAUDIOS || {})[LSEC]; if(LA && LA.src === src && LA.load) return LA.load(); return fetch(src, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('x'); return r.blob(); }).then(function(b){ return URL.createObjectURL(b); }); }
   function prefetchSrc(src){ return prefetch(player(src)).catch(function(){}); }
   function idle(){
     if(curBtn){ curBtn.classList.remove('on'); curBtn.innerHTML = curBtn.dataset.label; }

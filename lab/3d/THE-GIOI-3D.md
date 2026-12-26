@@ -191,3 +191,8 @@ Không skin nào trong nhóm này bay tự do: bay tự do chỉ dành cho thầ
 
 ## Lớp phủ mở lúc đang ở 3D
 Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ danh sách trong `js/class3d-boot.js` (dòng `html.c3d-on body>*:not(...)`). Làm bảng mới gắn vào `body` thì phải thêm vào danh sách đó. Chuông Vàng bản nhẹ (`#cnHost`, `.cn-bar`) từng bị giấu vì quên bước này. Thử bằng `lab/thu/hai5.py`: Thầy và học sinh cùng một phòng giả.
+
+## Dung lượng web (26/12/2026)
+- Bốn bài nghe tuần (`audio/cam*.mp3`) chỉ có trên web, không để trong kho (kho công khai). Bản hiện tại: 48 kbps, 24 kHz, một kênh, không có thẻ Xing.
+- Nghe chép chính tả cả 4 tuần phát từ chính bản đó; `data-t0`, `data-t1` là giây của bản gốc. Đừng cắt tệp riêng nữa.
+- `js/gop-*.js` là các tệp nhỏ gộp lại, sửa thẳng trong đó.
