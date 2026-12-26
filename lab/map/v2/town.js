@@ -160,7 +160,7 @@ function mau(a,b,ky,ten,loaiT){
  const doan=(L,mo)=>{if(!L.length)return'';const s=L.slice().sort((x,y)=>nang(y)-nang(x)).map(cau);let r=mo+' '+s[0]+'.';for(let i=1;i<s.length;i++){if(i+1<s.length&&i%2){r+=' '+Cp(s[i])+', while '+s[i+1]+'.';i++}else r+=' '+(i===s.length-1?'Finally, '+s[i]:Cp(s[i]))+'.'}return r};
  const xua=rr=>{const L=PK.filter(k=>rr.includes(P[k].r)&&a.p[k]).map(k=>T[a.p[k].t].a.replace(/^trees$/,'woodland'));return[...new Set(L)]},Y0={now:'In 1995',past:'In 1990',fut:'At present'}[ky],mo=(x,rr)=>{const L=xua(rr);return Y0+', '+x+' '+(ky==='fut'?'is':'was')+' '+(L.length?'mainly occupied by '+lst(L):'largely undeveloped')+'. '};
  const A=ch.filter(c=>c.k==='road'||P[c.k]&&P[c.k].r==='n'),B=ch.filter(c=>!A.includes(c));
- return[intro,o,doan(A,mo('the northern half of the '+loaiT,'n')+'The most noticeable change here '+(ky==='fut'?'will be':'was')+' that'),doan(B,mo('the southern half','sb')+'Most notably,')].filter(Boolean)}
+ return[intro,o,doan(A,mo('the northern part of the '+loaiT,'n')+'The most noticeable change here '+(ky==='fut'?'will be':'was')+' that'),doan(B,mo('the rest of the area','sb')+'Most notably,')].filter(Boolean)}
 const TV={T,P,PK,GR,KY,NAMES,dau,ve,doi,dem,huong,nang,bai,doc,xemOv,hinhDung,mau,clone,rng};
 G.TOWN=TV;if(typeof module!=='undefined')module.exports=TV;
 })(typeof window!=='undefined'?window:globalThis);
