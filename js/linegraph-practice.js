@@ -135,6 +135,7 @@
     row.appendChild(btn('KIỂM TRA BÀI', 'pri', function(){
       var text = ta.value.trim(); out.textContent = '';
       if(words(text) < 20){ out.appendChild(h('p', 'gp-bad', 'Em viết thêm một chút rồi hãy kiểm tra nhé.')); return; }
+      try{ window.I8_KHO && I8_KHO.cham && I8_KHO.cham('line'); }catch(e){} /* bảng số liệu của Thầy: mỗi lần chấm là một lượt */
       var R = check(it, text), fb = h('div', 'gp-fb' + (R.pass ? ' good' : ''));
       fb.appendChild(h('h3', null, R.pass ? '🎉 Đạt rồi, bài đủ ý và không lỗi ngữ pháp!' : 'Còn vài chỗ cần sửa'));
       R.res.forEach(function(r){ fb.appendChild(h('div', 'lg-ck', [h('i', null, r.ok ? '✅' : '❌'), h('span', null, r.m)])); });

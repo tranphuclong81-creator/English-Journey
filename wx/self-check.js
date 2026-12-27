@@ -314,6 +314,7 @@ function mount(host,o){
  function manual(txt){out.innerHTML='<div class="sc-err"><div class="s">Máy không tự copy được. Em bấm vào ô dưới, chọn hết (Ctrl+A) rồi copy tay:</div><textarea readonly style="width:100%;height:140px;font:13px/1.4 inherit;margin-top:6px"></textarea></div>';var ta=out.querySelector('textarea');ta.value=txt;ta.onfocus=function(){ta.select();};}
  w.querySelector('.sc-cp').onclick=function(){var txt=build();
   if(!txt){out.innerHTML='<div class="sc-err"><div class="s">Em chưa viết bài. Viết bài vào ô trên rồi bấm lại nhé.</div></div>';return;}
+  try{var K=root.I8_KHO||(root.parent&&root.parent.I8_KHO);if(K&&K.cham)K.cham('proc');}catch(e){}
   var ok=function(){out.innerHTML='<div class="sc-good">✅ Đã copy lời nhờ chấm + đề + bài của em. Giờ bấm Bước 2 để mở ChatGPT, dán vào và đính kèm hình đề.</div>';};
   try{navigator.clipboard.writeText(txt).then(ok,function(){manual(txt);});}catch(e){manual(txt);}};
  return {render:function(){}};}

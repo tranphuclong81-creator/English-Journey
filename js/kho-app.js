@@ -45,15 +45,20 @@ function knew(t, L){ const k = '_' + t, m = Math.max(...L) + 1, q = (E[k] || '')
 const known = t => (E['_' + t] || '').replace(/[01]/g, '').length, met = t => (E['_' + t] || '').replace(/0/g, '').length;
 /* mức đang chọn của từng trò: nhớ trên máy, trò mới lấy theo mức chọn gần nhất */
 const LVK = () => 'i8-kho-lv-' + (me || 'x'); function lvOf(k){ const o = lsGet(LVK()) || {}; return +o[k] || +o['*'] || 2; } function setLv(k, t){ const o = lsGet(LVK()) || {}; o[k] = t; o['*'] = t; lsSet(LVK(), o); }
-/* C[thẻ] = {o: số lượt không rõ ngày, d: {ngày: số lượt}}: mỗi thẻ trong bảng Luyện thêm đã làm xong mấy lần. Thầy xem ở cuối trang Reading */
+/* C[thẻ] = {o: số lượt không rõ ngày, d: {ngày: số lượt}}: mỗi thẻ trong bảng Luyện thêm đã làm xong mấy lần. Thầy xem ở cuối trang của từng kỹ năng */
 let C = {}; const CK = () => KEY() + '-c';
 const theOf = id => (BY[id] && BY[id].g) || vt(id) ? id[0] : 'b' + id[0], cuaThe = (k, id) => k[0] === 'b' ? id[0] === k[1] : id[0] === k;
 /* lượt có từ trước khi bắt đầu đếm: bài soạn sẵn thì có ngày làm lần đầu, màn chơi mãi thì chỉ biết đã qua mấy màn */
 function goc(p, e, k){ const r = { o: 0, d: {} }; Object.keys(p || {}).forEach(id => { const z = p[id]; if(!z || !cuaThe(k, id) || !/^[A-Za-z]\d\d+$/.test(id)) return; const t = +z.t || (z.ok ? 1 : 0), n = String(z.d || z.o || ''); if(n) r.d[n] = (r.d[n] || 0) + t; else r.o += t; }); if(k.length === 1) Object.keys(e || {}).forEach(z => { if(z[0] === k && /^[1-4]$/.test(z[1])) r.o += String(e[z]).replace(/0/g, '').length; }); return r; }
 function mergeC(o){ Object.keys(o || {}).forEach(k => { const a = o[k]; if(!a || typeof a !== 'object') return; const b = C[k] || (C[k] = { o: 0, d: {} }); b.o = Math.max(b.o, +a.o || 0); Object.keys(a.d || {}).forEach(n => { b.d[n] = Math.max(b.d[n] || 0, +a.d[n] || 0); }); }); }
-function luot(k){ if(own || !k) return; const c = C[k] || (C[k] = goc(P, E, k)), n = day(); c.d[n] = (c.d[n] || 0) + 1; save(); }
-function save(){ lsSet(KEY(), P); lsSet(EK(), E); lsSet(CK(), C); clearTimeout(saveT); saveT = setTimeout(push, 1500); }
-function push(){ if(!db || !me || own) return; try{ Promise.resolve(db.collection('books/' + me + '/act').doc('kho').set({ v: 1, p: P, e: E, c: C, at: new Date().toISOString() })).catch(() => {}); }catch(e){} }
+/* gom: việc xong liên tục (từng câu Grammar Practice) thì gom lại 20 giây mới gửi một lần. m: mấy lượt (mặc định 1). o: số lượt đã có từ trước khi thẻ này bắt đầu ghi ngày */
+function luot(k, gom, m, o){ if(own || !k) return; const c = C[k] || (C[k] = goc(P, E, k)), n = day(); if(o && !c.o && !Object.keys(c.d).length) c.o = o; c.d[n] = (c.d[n] || 0) + (m || 1); save(gom); }
+/* một lần chấm bài viết: bấm chấm liền mấy cái trong 20 giây vẫn là một lần */
+const chT = {}; function cham(k){ const t = Date.now(); if(k === 'proc' && !(S && S.fr === k) || t - (chT[k] || 0) < 20000) return; chT[k] = t; luot(k, 0, 1, truoc(k)); }
+/* số lần đã xong ghi trong sổ giờ học tới lúc này, để lần đầu ghi ngày không mất các lần cũ */
+function truoc(k){ if(C[k]) return 0; try{ const p = I8_ACT.snapshot().it.p; return SO[k].reduce((a, q) => a + (+(p[q] || {}).c || 0), 0); }catch(e){ return 0; } }
+function save(gom){ lsSet(KEY(), P); lsSet(EK(), E); lsSet(CK(), C); if(gom && saveT) return; clearTimeout(saveT); saveT = setTimeout(push, gom ? 20000 : 1500); }
+function push(){ saveT = 0; if(!db || !me || own) return; try{ Promise.resolve(db.collection('books/' + me + '/act').doc('kho').set({ v: 1, p: P, e: E, c: C, at: new Date().toISOString() })).catch(() => {}); }catch(e){} }
 const led = c => { try{ return !!(window.I8_KHOQ && I8_KHOQ.has(c)); }catch(e){ return false; } };
 const done = id => { const z = vt(id); return z ? vstar(z) > 0 : !!(P[id] && P[id].ok) || led('k_' + id); }, perfect = id => !!(P[id] && P[id].b >= P[id].n && P[id].n);
 const count = f => EX.filter(e => done(e.id) && (!f || f(e))).length;
@@ -176,6 +181,13 @@ function nghia(o){
 }
 /* làm xong một bộ câu trong các khung này thì cũng tính một lượt cho thẻ đó */
 window.addEventListener('i8:sysact', e => { const d = e.detail || {}; if(d.k !== 'practice') return; if(S && S.fr) luot(S.fr); else if(d.the && SP[d.the]) luot(d.the); });
+/* Multiple Choice, Quick Ears và các phần Writing không báo như trên, nhưng có báo xong cho sổ giờ học (I8_ACT, js/gop-thong-bao.js): nghe ở đó.
+   Grammar Practice đếm từng câu (cả bài test thì m là số câu của bài). Line Graph và Body Paragraph đếm mỗi lần chấm, dù đạt hay chưa; Process Diagram đếm mỗi lần chép bài đi chấm: ba phần đó tự gọi hàm cham */
+const XG = { mcq: 'mcq', rf: 'reflex', wres: 'cuu', wgp: 'gram' };
+function noiDem(){ noiNoi(); const A = window.I8_ACT; if(!A || A.kh) return; const g = A.done; A.done = function(k, l, m){ const t = XG[k], o = t ? truoc(t) : 0, v = g.apply(this, arguments); try{ if(t) luot(t, k === 'wgp', +m || 1, o); }catch(e){} return v; }; A.kh = 1; }
+/* các phòng nhập vai (nhà hàng, phòng khám, phòng Food) báo kết quả mỗi bài qua I8_PHIM.speech. Phòng Food báo từng câu trả lời, nên mỗi phần chỉ tính một lần cho mỗi lượt vào web */
+const soNoi = (k, V) => (V || []).reduce((a, v) => a + (NOI[k].test(v.k) ? k === 'food' ? 1 : Math.max(1, +v.c || 0) : 0), 0);
+function noiNoi(){ const Z = window.I8_PHIM; if(!Z || !Z.speech || Z.kh) return; const g = Z.speech; Z.speech = function(id){ try{ const k = Object.keys(NOI).find(q => NOI[q].test(id)); if(k && !(k === 'food' && chT[id])){ chT[id] = 1; const L = C[k] ? null : Z.talks().find(q => q.u === me); luot(k, 0, 1, L ? soNoi(k, L.V) : 0); } }catch(e){} return g.apply(this, arguments); }; Z.kh = 1; }
 /* nút "luyện đúng lỗi em hay sai" ở bài tuần: mở Grammar Practice ngay trong Luyện thêm */
 function noiGP(){ const J = window.GP_JUMP; if(!J || J.kh) return; window.GP_JUMP = t => { frame('gram'); J(t); }; window.GP_JUMP.kh = 1; }
 
@@ -227,7 +239,7 @@ function lcard(k){
 }
 function board(w, sk){
   LY[sk].forEach(g => { const L = g[2].filter(k => WHY[k] && (SP[k] ? !SP[k][5] || SP[k][5]() : GK.includes(k))); if(!L.length) return; const s = $c('section', 'ly-s'), h = $c('div', 'kh-sh'), r = $c('div', 'ly-g'); h.append($c('strong', null, g[0]), $c('span', null, g[1])); L.forEach(k => r.appendChild(lcard(k))); s.append(h, r); w.appendChild(s); xep(r, 218, 14); });
-  if(own) w.appendChild(teacher(sk)); const n = /[RL]/.test(sk) && next(sk); foot.hidden = !n; if(n){ const go = btn('kh-go', null, () => open(n.id)); go.append('Làm bài tiếp: ' + n.id + ' · ' + TYPE(n.y)); foot.appendChild(go); } main.scrollTop = 0;
+  if(own){ w.appendChild(teacher(sk)); top.appendChild(btn('kh-ms', 'Số liệu học sinh', () => { const q = w.querySelector('.tp'); if(q) q.scrollIntoView({ behavior: 'smooth', block: 'start' }); })); } const n = /[RL]/.test(sk) && next(sk); foot.hidden = !n; if(n){ const go = btn('kh-go', null, () => open(n.id)); go.append('Làm bài tiếp: ' + n.id + ' · ' + TYPE(n.y)); foot.appendChild(go); } main.scrollTop = 0;
 }
 /* các đề Cambridge của một kỹ năng */
 function camb(w, sk){ const s = $c('section', 'kh-set'), h = $c('div', 'kh-sh'), g = $c('div', 'kh-g'), ST = { done: 'Đã xong', ip: 'Đang làm' }, r = sk.toLowerCase(); h.append($c('strong', null, 'Cambridge ' + PN[sk]), whyEl('c' + sk)); bks(r).filter(o => o.act === 'book').forEach(o => { const b = btn('kh-c ' + sk + (o.st === 'done' ? ' ok' : ''), null, () => frame('c' + sk, o.bk)); b.append($c('b', null, o.n), $c('i', null, ST[o.st] || 'Chưa làm')); if(o.st === 'done') b.appendChild(ic('ok')); g.appendChild(b); }); s.append(h, g); w.appendChild(s); xep(g, 190, 10); foot.hidden = true; main.scrollTop = 0; }
@@ -286,23 +298,53 @@ function climb(n){
   const b = $c('div', 'kh-bar'), f = $c('i'); f.style.width = cx(n) + '%'; b.appendChild(f); IX.camp.forEach(c => { const m = $c('span', n >= c[0] ? 'on' : null, c[0]); m.style.left = cx(c[0]) + '%'; b.appendChild(m); }); w.appendChild(b); return w;
 }
 /* thầy: em nào đã làm tới đâu */
-/* một thẻ của một học sinh: tổng số lần làm xong, số lần trong tuần này, ngày gần nhất. cu = số lần có từ trước ở đề Cambridge (bộ đếm giờ học act/total) */
-const thu2 = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
-function dem1(x, k, cu){ const c = x && x.c && x.c[k], g = goc(x && x.p, x && x.e, k), tong = z => z.o + Object.values(z.d).reduce((a, b) => a + (+b || 0), 0); let z = g; if(c && typeof c === 'object') z = { o: +c.o || 0, d: c.d || {} }; const N = Object.keys(z.d).filter(n => z.d[n]).sort(), m = thu2(); return { n: Math.max(tong(z), tong(g), cu || 0), w: N.filter(n => n >= m).reduce((a, n) => a + z.d[n], 0), l: N[N.length - 1] || '' }; }
-/* Thầy xem: từng học sinh dùng phần nào của Reading, mấy lần */
-function bangPhan(box, R, sk){
-  const CD = LY[sk].flatMap(g => g[2]).filter(k => !SP[k] || k[0] === 'b' || FR[k] || MO[k]), nm = k => k === 'doc' ? 'Đọc báo' : k[0] === 'b' && k.length === 2 ? '100 bài' : k === 'cR' ? 'Cambridge' : SP[k] ? SP[k][0] : GM[k][0], ng = d => d.slice(8) + '/' + d.slice(5, 7);
-  const L = R.map(r => { const t = r.t && r.t.it && r.t.it.p || {}, cam = ['a1', 'a2', 'a3', 'a4', 'B', 'C', 'D'].reduce((a, k) => a + (t[k] && +t[k].c || 0), 0), A = CD.map(k => dem1(r.x, k, k === 'cR' ? cam : 0)); return { ten: r.p.name, A: A, n: A.reduce((a, b) => a + b.n, 0), w: A.reduce((a, b) => a + b.w, 0), l: A.reduce((a, b) => b.l > a ? b.l : a, '') }; }).sort((a, b) => b.n - a.n);
-  const o = (z, c) => { const d = $c('td', (c || '') + (z.n ? '' : ' ko')); if(!z.n){ d.textContent = '–'; d.setAttribute('aria-label', 'chưa dùng'); return d; } d.append($c('b', null, String(z.n))); const s = $c('small'); s.append($c('span', null, z.w ? 'tuần này ' + z.w : z.l ? 'tuần này chưa' : 'chưa ghi ngày'), $c('span', null, z.l ? 'gần nhất ' + ng(z.l) : '')); d.appendChild(s); return d; };
-  const t = $c('table', 'tp-t'), h = $c('tr'), hd = $c('thead'), bd = $c('tbody'); ['Học sinh', 'Tất cả', ...CD.map(nm)].forEach(x => { const c = $c('th', null, x); c.scope = 'col'; h.appendChild(c); }); hd.appendChild(h);
-  L.forEach(r => { const tr = $c('tr'), n = $c('th', null, r.ten); n.scope = 'row'; tr.append(n, o(r, 'tg'), ...r.A.map(z => o(z))); bd.appendChild(tr); }); t.append(hd, bd); box.textContent = ''; box.appendChild(t);
+/* ================= Bảng của Thầy: từng học sinh dùng phần nào, mấy lần =================
+   Mỗi nơi giữ một phần số liệu nên phải gộp lại: sổ Luyện thêm (act/kho: p, e, c), sổ giờ học (act/total: đã mở mấy lần, bao nhiêu giây, xong mấy lần),
+   dòng thời gian trò chơi và các bài nói (I8_PHIM), nhật ký Maps và bài viết đã chấm (I8_CLS_ALL), phòng The Long Shower (wr3d/shower).
+   SO: thẻ nào ứng với mục nào trong sổ giờ học. NOI: thẻ nào ứng với bài nói nào */
+const SO = { cR: ['a1', 'a2', 'a3', 'a4', 'B', 'C', 'D'], cL: ['L1', 'L2', 'L3'], map: ['map'], mcq: ['mcq'], reflex: ['rf'], proc: ['wt1'], line: ['wlg'], body: ['wbody'], cuu: ['wres'], gram: ['wgp'] }, NOI = { rest: /^cafe-/, clinic: /^(kham|benh)-/, food: /^food-/ };
+const dk = t => { const d = new Date(t), z = n => String(n).padStart(2, '0'); return t && !isNaN(d) ? d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) : ''; }, thu2 = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dk(d); }, tongN = o => Object.values(o).reduce((a, b) => a + (+b || 0), 0);
+/* số liệu nằm ngoài sổ Luyện thêm. o: tổng số lần, d: {ngày: số lần}, mo: đã mở mấy lần, s: bao nhiêu giây, ld: ngày làm dở gần nhất */
+function ngoai(k, r){
+  const z = { o: 0, d: {}, mo: 0, s: 0, ld: '' }, them = at => { const n = dk(at); if(n) z.d[n] = (z.d[n] || 0) + 1; }, t = r.t && r.t.it && r.t.it.p || {}, c = r.c || {};
+  (SO[k] || []).forEach(q => { const v = t[q]; if(v){ z.o += +v.c || 0; z.mo += +v.n || 0; z.s += +v.s || 0; } });
+  if(k === 'map') (c.plog || []).forEach(q => { if(q.mode !== 'prac' && !q.past) them(q.at); });
+  else if(k === 'body') (c.wlog || []).forEach(q => { if(q.src === 'body') them(q.at); });
+  else if(k === 'proc') (c.wlog || []).forEach(q => { if(/^(task1|t1|process)$/.test(q.src)) them(q.at); });
+  else if(k === 'week') (c.spsub || []).forEach(q => them(q.at));
+  else if(k === 'shower'){ const w = r.w; if(w && w.open){ z.o = 1; them(w.at); } else if(w && w.at) z.ld = dk(w.at); }
+  else if(NOI[k]){ z.o = soNoi(k, r.V); (r.V || []).forEach(v => { if(NOI[k].test(v.k)) them(v.at); }); }
+  else if(!SO[k]) (r.G || []).forEach(g => { if(!/:/.test(g[1]) && theOf(g[1]) === k) them(g[0] * 60000); });
+  return z;
 }
+/* một thẻ của một học sinh: tổng số lần làm xong, số lần trong tuần này, ngày gần nhất. Cùng một ngày mà hai nơi cùng ghi thì lấy số lớn hơn, không cộng dồn */
+function dem1(k, r){
+  const x = r.x, c = x && x.c && x.c[k], g = goc(x && x.p, x && x.e, k), z = c && typeof c === 'object' ? { o: +c.o || 0, d: c.d || {} } : g, v = ngoai(k, r), D = Object.assign({}, z.d); Object.keys(v.d).forEach(n => { D[n] = Math.max(+D[n] || 0, v.d[n]); });
+  const N = Object.keys(D).filter(n => +D[n]).sort(), m = thu2(); return { n: Math.max(z.o + tongN(z.d), g.o + tongN(g.d), v.o, tongN(D)), w: N.filter(n => n >= m).reduce((a, n) => a + +D[n], 0), l: N[N.length - 1] || '', mo: v.mo, s: v.s, ld: v.ld };
+}
+const tenCot = k => k === 'doc' ? 'Đọc báo' : k === 'bR' || k === 'bL' ? '100 bài' : k === 'cR' || k === 'cL' ? 'Cambridge' : k === 'gram' ? 'Grammar Practice (số câu trả lời)' : SP[k] ? SP[k][0] : GM[k][0];
+function bangPhan(box, R, sk){
+  const CLS = (() => { try{ return I8_CLS_ALL().s || {}; }catch(e){ return {}; } })(), GG = {}, VV = {}; try{ I8_PHIM.plays().forEach(q => { GG[q.u] = q.G; }); I8_PHIM.talks().forEach(q => { VV[q.u] = q.V; }); }catch(e){}
+  const dung = z => z.n || z.mo || z.ld, ng = d => d.slice(8) + '/' + d.slice(5, 7), K0 = LY[sk].flatMap(g => g[2]).filter(k => SP[k] || GM[k]);
+  const H = R.map(r => { const q = { x: r.x, t: r.t, w: r.w, c: CLS[r.p.id], G: GG[r.p.id], V: VV[r.p.id] }, A = {}; K0.forEach(k => { A[k] = dem1(k, q); }); const L = K0.filter(k => k !== 'gram').map(k => A[k]); const kh = r.t && r.t.it && r.t.it.p && r.t.it.p['kho' + sk.toLowerCase()] || {}; return { ten: r.p.name, A: A, co: K0.some(k => dung(A[k])), hoc: K0.reduce((a, k) => a + A[k].s, 0) + (+kh.s || 0), n: L.reduce((a, b) => a + b.n, 0), w: L.reduce((a, b) => a + b.w, 0), l: K0.reduce((a, k) => A[k].l > a ? A[k].l : a, '') }; }).sort((a, b) => b.n - a.n || b.hoc - a.hoc || a.ten.localeCompare(b.ten, 'vi'));
+  const NH = LY[sk].map(g => [g[0], g[2].filter(k => K0.includes(k) && H.some(h => dung(h.A[k])))]).filter(g => g[1].length), trong = K0.filter(k => !H.some(h => dung(h.A[k]))), co = H.filter(h => h.co), khong = H.filter(h => !h.co), cu = box.querySelector('.tp-s'), sx = cu ? cu.scrollLeft : 0; box.textContent = '';
+  const o = (z, c) => { const d = $c('td', (c || '') + (z.n ? '' : ' ko')); if(!dung(z) && !(z.hoc >= 60)){ d.textContent = '–'; d.setAttribute('aria-label', 'chưa dùng'); return d; } d.append($c('b', null, String(z.n))); const s = $c('small'), ph = Math.round((z.s || 0) / 60), dong = x => s.appendChild($c('span', null, x)); if(z.n){ if(z.l) dong(z.w ? 'tuần này ' + z.w : 'tuần này chưa'); dong(z.l ? 'gần nhất ' + ng(z.l) : 'chưa ghi ngày'); } if(z.mo) dong('mở ' + z.mo + ' lần' + (ph ? ', ' + ph + ' phút' : '')); if(z.ld) dong('làm dở ' + ng(z.ld)); if(z.hoc >= 60) dong('học ' + Math.round(z.hoc / 60) + ' phút'); d.appendChild(s); return d; };
+  if(co.length && NH.length){
+    const t = $c('table', 'tp-t'), hd = $c('thead'), h1 = $c('tr', 'tp-n'), h2 = $c('tr'), bd = $c('tbody'), w = $c('div', 'tp-s'); ['Học sinh', 'Tất cả'].forEach(x => { const c = $c('th', null, x); c.rowSpan = 2; c.scope = 'col'; h1.appendChild(c); });
+    NH.forEach(g => { const c = $c('th', 'dau', g[0]); c.colSpan = g[1].length; c.scope = 'colgroup'; h1.appendChild(c); g[1].forEach((k, i) => { const e = $c('th', i ? null : 'dau', tenCot(k)); e.scope = 'col'; h2.appendChild(e); }); }); hd.append(h1, h2);
+    co.forEach(h => { const tr = $c('tr'), n = $c('th', null, h.ten); n.scope = 'row'; tr.append(n, o(h, 'tg')); NH.forEach(g => g[1].forEach((k, i) => tr.appendChild(o(h.A[k], i ? '' : 'dau')))); bd.appendChild(tr); }); t.append(hd, bd); w.appendChild(t); box.appendChild(w); w.scrollLeft = sx;
+  }
+  const dongC = (a, b) => { const p = $c('p', 'tp-c'); p.append($c('b', null, a), ' ' + b); box.appendChild(p); };
+  if(khong.length) dongC(co.length ? 'Chưa dùng phần nào của ' + PN[sk] + ':' : 'Chưa học sinh nào dùng phần ' + PN[sk] + ':', khong.map(h => h.ten).join(', ') + '.'); if(co.length && trong.length) dongC('Thẻ chưa ai dùng:', trong.map(tenCot).join(', ') + '.');
+}
+/* số liệu lớp tải dần, tới đâu vẽ lại bảng tới đó */
+let veBang = null, bangT = 0, bangN = 0; const goiBang = () => { clearTimeout(bangT); bangT = setTimeout(() => { if(veBang) veBang(); }, 500); };
 function teacher(sk){
-  const all = $c('div'), w = $c('section', 'kh-set th'), hd = $c('div', 'kh-sh'); hd.appendChild($c('strong', null, 'Cả lớp')); hd.appendChild($c('span', null, 'Số bài đã đạt của từng em')); w.appendChild(hd); const box = $c('div', 'kh-tb'); box.textContent = 'Đang tải…'; w.appendChild(box); all.appendChild(w); let bx = null;
-  if(sk === 'R'){ const q = $c('section', 'kh-set tp'), qh = $c('div', 'kh-sh'); qh.append($c('strong', null, 'Từng phần Reading'), $c('span', null, 'Số to là tổng số lần đã làm xong. Dòng nhỏ: tuần này mấy lần, lần gần nhất ngày nào.')); bx = $c('div', 'tp-s'); bx.textContent = 'Đang tải…'; q.append(qh, bx); all.prepend(q); }
+  const all = $c('div'), w = $c('section', 'kh-set th'), hd = $c('div', 'kh-sh'); hd.appendChild($c('strong', null, 'Cả lớp')); hd.appendChild($c('span', null, 'Số bài đã đạt của từng học sinh')); w.appendChild(hd); const box = $c('div', 'kh-tb'); box.textContent = 'Đang tải…'; w.appendChild(box); all.appendChild(w); let bx = null;
+  { const q = $c('section', 'kh-set tp'), qh = $c('div', 'kh-sh'); qh.append($c('strong', null, 'Từng phần ' + PN[sk]), $c('span', null, 'Số to là số lần đã làm xong' + ({ w: ', bài viết thì tính mỗi lần chấm. Cột Tất cả không cộng Grammar Practice vì phần đó đếm từng câu trả lời.', s: ', nhập vai thì tính mỗi lần nói xong một bài.' }[sk] || '.') + ' Chưa ghi ngày là làm từ trước 27/12.')); bx = $c('div', 'tp-b'); bx.textContent = 'Đang tải…'; q.append(qh, bx); all.prepend(q); }
   let L = []; try{ L = window.I8_HALL_DATA.players(); }catch(e){} if(!db || !L.length){ box.textContent = 'Chưa có dữ liệu học sinh.'; if(bx) bx.textContent = 'Chưa có dữ liệu học sinh.'; return all; }
-  const doc1 = (p, d) => Promise.resolve(db.collection('books/' + p.id + '/act').doc(d).get()).then(s => s && s.data && s.data() || null, () => null);
-  Promise.all(L.map(p => Promise.all([doc1(p, 'kho'), bx ? doc1(p, 'total') : null]).then(a => ({ p: p, x: a[0], t: a[1] })))).then(R => { box.textContent = ''; if(bx) bangPhan(bx, R, sk);
+  const doc1 = (p, d, m) => Promise.resolve(db.collection('books/' + p.id + '/' + (m || 'act')).doc(d).get()).then(s => s && s.data && s.data() || null, () => null);
+  Promise.all(L.map(p => Promise.all([doc1(p, 'kho'), doc1(p, 'total'), sk === 'w' ? doc1(p, 'shower', 'wr3d') : null]).then(a => ({ p: p, x: a[0], t: a[1], w: a[2] })))).then(R => { box.textContent = ''; veBang = () => { if(!bx.isConnected){ veBang = null; return; } bangPhan(bx, R, sk); }; bangPhan(bx, R, sk); if(!bangN){ bangN = 1; window.addEventListener('i8:clsdata', goiBang); try{ I8_PHIM.on(goiBang); }catch(e){} }
     R.map(r => { const o = r.x && r.x.p || {}, k = Object.keys(o).filter(i => o[i] && o[i].ok); const mon = (() => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(); return { td: k.filter(i => (o[i].o || o[i].d) === day()).length, wk: k.filter(i => (o[i].o || o[i].d) >= mon).length, n: r.p.name, k: k, h: k.filter(i => BY[i] && !BY[i].g).length, g: k.filter(i => BY[i] && BY[i].g).length, r: k.filter(i => i[0] === 'R').length, l: k.filter(i => i[0] === 'L').length, o: o, e: r.x && r.x.e || {}, at: r.x && r.x.at }; }).sort((a, b) => b.k.length - a.k.length).forEach(r => { const d = $c('details'), s = $c('summary'); s.appendChild($c('b', null, r.n)); const b = $c('span', 'kh-mb'), f = $c('i'); f.style.width = Math.min(100, r.h) + '%'; b.appendChild(f); s.append(b, $c('em', null, r.h + '/100'), $c('small', null, 'Hôm nay ' + r.td + ' · tuần này ' + r.wk)); d.appendChild(s); const q = $c('p'); q.textContent = r.k.length || Object.keys(r.o).length ? 'Reading ' + r.r + '/' + NR + ' · Listening ' + r.l + '/' + (EX.length - NR) + ' · Trò chơi ' + r.g + '/' + GX.length + (r.at ? ' · làm gần nhất ' + new Date(r.at).toLocaleDateString('vi-VN') : '') : 'Chưa làm bài nào.'; d.appendChild(q); const vz = [1, 2, 3, 4].map(t => Object.keys(r.e).reduce((a, k) => a + (+k[1] === t ? String(r.e[k]).replace(/0/g, '').length : 0), 0)); if(vz.some(Boolean)) d.appendChild($c('p', null, 'Chơi mãi: ' + vz.map((c, i) => TI[i + 1][1] + ' ' + c).join(' · '))); const weak = Object.keys(r.o).filter(i => BY[i] && r.o[i].n && r.o[i].f / r.o[i].n < .6).sort((a, b) => r.o[a].f / r.o[a].n - r.o[b].f / r.o[b].n).slice(0, 6); if(weak.length) d.appendChild($c('p', null, 'Lần đầu dưới 60%: ' + weak.map(i => i + ' ' + (IX.t[BY[i].y] || [''])[0] + ' (' + r.o[i].f + '/' + r.o[i].n + ')').join(', '))); box.appendChild(d); }); });
   return all;
 }
@@ -491,11 +533,11 @@ function card(){
   const a = $c('div', 'kc-a'), go = btn('kc-go', null, () => open(nx.id)); go.append($c('b', null, (P[nx.id] || n ? 'Next' : 'Start') + ': ' + nx.id), $c('span', null, TYPE(nx.y).replace(/^Part [\d, ]+: /, '') + ' · ' + nx.m + ' min')); const ln = $c('div', 'kc-ln'); ln.appendChild(btn('kc-all', 'See all 100', () => home(sk + '#'))); if(window.I8_KHOQ) ln.appendChild(btn('kc-all', own ? 'Class progress' : 'Missions', () => I8_KHOQ.open())); a.append(go, ln); cardEl.appendChild(a);
 }
 function boot(){
-  noiGP(); setTimeout(noiGP, 3000);
+  noiGP(); setTimeout(noiGP, 3000); noiDem(); setTimeout(noiDem, 3000);
   P = lsGet(KEY()) || {}; mergeE(lsGet(EK())); C = {}; mergeC(lsGet(CK())); card(); ['practiceHost', 'practiceHostL', 'practiceHostW'].forEach(i => { const h = document.getElementById(i); if(h) new MutationObserver(() => { clearTimeout(boot.t); boot.t = setTimeout(card, 60); }).observe(h, { childList: true, attributes: true, attributeFilter: ['hidden'] }); });
   document.addEventListener('i8-prac-tab', () => setTimeout(card, 0)); window.addEventListener('i8:xp', card);
   if(window.CLS_AUTH) window.CLS_AUTH.then(a => { if(!a) return; db = a.db || null; me = a.myId || ''; own = !!a.isOwner; const old = P, oe = E; P = lsGet(KEY()) || {}; mergeP(old); E = {}; mergeE(lsGet(EK())); mergeE(oe); C = {}; mergeC(lsGet(CK())); card(); if(!db || !me || own) return; Promise.resolve(db.collection('books/' + me + '/act').doc('kho').get()).then(s => { const x = s && s.data && s.data(); if(x && x.p) mergeP(x.p); if(x && x.e) mergeE(x.e); if(x && x.c) mergeC(x.c); lsSet(KEY(), P); lsSet(EK(), E); lsSet(CK(), C); card(); if(Object.keys(P).length && !(x && x.p) || Object.keys(E).length && JSON.stringify(E) !== JSON.stringify(x && x.e || {})) push(); emit('i8:kho', { n: count() }); }, () => {}); });
 }
-window.I8_KHO = { open: open, list: home, frame: frame, part: () => S && S.fr ? [FR[S.fr] ? FR[S.fr][4] : MO[S.fr][3], 'sp-' + S.fr] : null, mod: mod, tenThe: k => SP[k] ? SP[k][0] : GM[k] ? GM[k][0] : k, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => Date.now() - repAt < 9000 || !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), games: GX, gcount: gcount, gnext: gnext, report: report, art: pict, gs: GS, me: () => me, gm: GM, ex: EX, ix: IX, progress: () => P, TI: TI, vt: vt, vtk: VTK, vdone: vdone, vnext: vnext, vall: vall, known: known, met: met, lvOf: lvOf, setLv: setLv, tier: id => tier(ent(id)), ent: ent };
+window.I8_KHO = { open: open, list: home, frame: frame, cham: cham, part: () => S && S.fr ? [FR[S.fr] ? FR[S.fr][4] : MO[S.fr][3], 'sp-' + S.fr] : null, mod: mod, tenThe: k => SP[k] ? SP[k][0] : GM[k] ? GM[k][0] : k, next: next, done: done, count: count, close: close, isOpen: () => !!ov && !ov.hidden, doing: () => S && S.e && !S.home && ov && !ov.hidden ? S.e.id : '', scoring: () => Date.now() - repAt < 9000 || !!ov && !ov.hidden && Date.now() - shownAt < 8500, teacher: teacher, byType: t => EX.find(e => t.includes(e.y) && !done(e.id)), bySet: s => EX.find(e => e.on === s && !done(e.id)), games: GX, gcount: gcount, gnext: gnext, report: report, art: pict, gs: GS, me: () => me, gm: GM, ex: EX, ix: IX, progress: () => P, TI: TI, vt: vt, vtk: VTK, vdone: vdone, vnext: vnext, vall: vall, known: known, met: met, lvOf: lvOf, setLv: setLv, tier: id => tier(ent(id)), ent: ent };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

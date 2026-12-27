@@ -417,7 +417,7 @@ try{
              ['practiceHostGP', 'wgp', 'Writing · Grammar Practice'], ['practiceHostW', 'wt1', 'Writing · Task 1 Process diagram']];
   var lastInf = '';
   function inferred(){
-    for(var i = 0; i < INF.length; i++){ var h = document.getElementById(INF[i][0]); if(h && !h.hidden) return { key: INF[i][1], label: INF[i][2] }; }
+    for(var i = 0; i < INF.length; i++){ var h = document.getElementById(INF[i][0]); if(h && !h.hidden && h.getClientRects().length) return { key: INF[i][1], label: INF[i][2] }; } /* khung giờ nằm trong Luyện thêm, rời thẻ rồi khung vẫn còn đó: phải đang hiện mới tính */
     return null;
   }
   function practiceOpen(){ if(window.I8_KHO && I8_KHO.isOpen()) return true; var v = document.getElementById('viewPractice'); return !!(v && !v.hidden); }

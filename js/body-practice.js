@@ -127,7 +127,7 @@
     window.AICORR.run({ text: text, kind: 'body', hints: hints }).then(function(ai){ if(my === gseq) show(b, text, out, R, ai); });
   }
   function show(b, text, out, R, ai){
-    out.textContent = '';
+    out.textContent = ''; try{ window.I8_KHO && I8_KHO.cham && I8_KHO.cham('body'); }catch(e){} /* bảng số liệu của Thầy: mỗi lần chấm là một lượt */
     var useAI = !!(ai && window.AICORR && window.AICORR.ok(ai));
     if(useAI){ R.nerr = window.AICORR.count(ai); R.pass = R.nerr === 0 && R.nf >= MIN_IDEAS && R.W >= MIN_W && R.sents >= MIN_S; window.AICORR.log(ai, 'body'); }
     var first = R.pass && tries === 1;
