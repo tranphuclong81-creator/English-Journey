@@ -172,7 +172,16 @@
   function hoodNow(){ try{ return Math.max(0, Math.min(7, (window.I8_OUTFIT && I8_OUTFIT.hood()) | 0)); }catch(e){ return 0; } }
   function outfitNow(){ if(isOwner){ try{ return Math.max(0, Math.min(64, (window.I8_OUTFIT && I8_OUTFIT.ownWorn()) | 0)); }catch(e){ return 7; } } try{ return Math.max(0, Math.min(64, (window.I8_OUTFIT && I8_OUTFIT.worn()) | 0)); }catch(e){ return 0; } }
   window.addEventListener('i8:av', function(e){ if(st.seated) push(); else isoLookSave(e.detail); });
-  window.addEventListener('i8:outfit', function(){ if(st.seated) push(); setTimeout(draw, 0); });
+  /* em (hoặc Thầy) vừa đổi bộ: ghi ngay vào dòng của mình trong sổ lớp, để bảng xếp hạng, bản nhẹ và máy khác thấy đúng bộ, lần sau vào vẫn còn */
+  function wearNow(){ try{ return window.I8_OUTFIT && I8_OUTFIT.rec ? I8_OUTFIT.rec() : null; }catch(e){ return null; } }
+  var wearT = 0;
+  function wearSync(){ /* gom các lần đổi trong 0,7 giây thành một lần ghi. Đang chờ thì không hẹn lại từ đầu, kẻo lớp đông tin tới dồn dập là không bao giờ ghi được */
+    if(wearT) return; wearT = setTimeout(function(){
+      wearT = 0; if(!db || !me || !synced || !others[me]) return; var w = wearNow(), o = others[me], q = { ou: outfitNow(), hc: hoodNow(), pt: petNow() }; if(!w) return;
+      if(o.wt === w.t && o.ou === q.ou && o.hc === q.hc && o.pt === q.pt) return; q.wr = w; Promise.resolve(db.collection('room').doc(me).update(q)).catch(function(){});
+    }, 700);
+  }
+  window.addEventListener('i8:outfit', function(){ wearSync(); setTimeout(draw, 0); });
   function isoInvite(to){
     if(!db || !me || !synced || !others[me]) return;
     Promise.resolve(db.collection('room').doc(me).update({ inv: { to: String(to).slice(0, 80), t: Date.now() } })).catch(function(){});
@@ -182,7 +191,7 @@
     lastPush = Date.now(); AU.dirty = false;
     var doc = { name: (myName || (isOwner ? 'Thầy Long' : '')).slice(0, 40), alias: myAlias, status: status(), end: st.running ? Date.now() + Math.round(remaining() * 1000) : 0, left: st.running ? 0 : Math.round(st.left),
                 since: st.since || '', at: new Date().toISOString(), lk: isoLook(), act: actNow(), ou: outfitNow(), hc: hoodNow(), pt: petNow() };
-    Object.assign(doc, pubNow()); var w3 = where3(); if(w3){ doc.w3 = w3; w3At = Date.now(); }
+    var wr0 = wearNow(); if(wr0) doc.wr = wr0; Object.assign(doc, pubNow()); var w3 = where3(); if(w3){ doc.w3 = w3; w3At = Date.now(); }
     var tt = totals(), keep = {}, keepS = {};
     Object.keys(log).forEach(function(k){ keep[k] = Math.round(log[k]); }); // giữ toàn bộ lịch sử, không cắt bớt
     Object.keys(ses).forEach(function(k){ keepS[k] = ses[k]; });
@@ -568,6 +577,8 @@
 
   // máy khác của em đã học: gộp số liệu lại (lấy số lớn hơn từng ngày)
   var merged = false;
+  /* sổ lớp vừa có giờ nhiều hơn máy này (học ở máy khác, hoặc Thầy cộng thêm): gộp vào luôn, kẻo lần ghi sau của máy này xoá mất */
+  function hon(x){ var L = x.ep === EPOCH && x.log && typeof x.log === 'object' ? x.log : {}, k; for(k in L) if((+L[k] || 0) > (log[k] || 0) + 1 && /^\d{4}-\d\d-\d\d$/.test(k)) return true; return false; }
   function mergeMine(x){
     if(x.ep !== EPOCH) return;
     var ch = false;
@@ -707,7 +718,8 @@
         var o = others[d.id]; o.epOk = x.ep === EPOCH;
         if(x.ep !== EPOCH){ o.t = o.w = o.a = 0; o.bd = []; } // số liệu trước khi thầy reset: không tính
         else { var sd = sumDays((x.log && typeof x.log === 'object') ? x.log : {}, o.bf || {}); o.t = sd.t; o.w = sd.w; o.a = sd.a; o.d = dayKey(); o.wk = weekKey(); }
-        if(d.id === me){ myAlias = String(x.alias || '').slice(0, 40); if(!merged){ merged = true; mergeMine(x); } }
+        o.wt = x.wr && +x.wr.t || 0;
+        if(d.id === me){ myAlias = String(x.alias || '').slice(0, 40); if(!merged || hon(x)){ merged = true; mergeMine(x); } try{ if(window.I8_OUTFIT && I8_OUTFIT.remote && I8_OUTFIT.remote(x.wr, { ou: x.ou, hc: x.hc, pt: x.pt })) wearSync(); }catch(e){} }
       });
       if(!gotRoom){ gotRoom = true; maybeSync(); Object.keys(bfWait).forEach(function(u){ var w = bfWait[u]; delete bfWait[u]; window.I8_BF_SYNC(u, w[0], w[1]); }); }
       if(onlyPos && gotRoom0){ try{ if(window.I8_ISO && window.I8_ISO.ready()) window.I8_ISO.update(people()); }catch(e){} return; }

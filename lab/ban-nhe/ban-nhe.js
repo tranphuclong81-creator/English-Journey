@@ -109,18 +109,20 @@ function nhan(q, ngan){
 /* ================= Ảnh nhân vật =================
    Ảnh toàn thân do máy của từng em chụp khi vào bản 3D: avl/{mã} (208 x 229), chưa có thì avt/{mã} (104 x 114). Bộ đang mặc khác lúc chụp thì dùng ảnh bộ đồ chung của cửa hàng. */
 const HN = { h: 2.02, w: 138 / 152, g: .9192 }, HT = { h: 3.424, w: 700 / 620, g: .8355 }, AV = new Map();
-function layAnh(uid){
-  if(!uid || AV.has(uid)) return AV.get(uid) || null; const db = AU().db; if(!db) return null; AV.set(uid, null);
+function layAnh(uid, lai){
+  if(!uid || !lai && AV.has(uid)) return AV.get(uid) || null; const db = AU().db; if(!db) return null; if(!lai) AV.set(uid, null);
   const doc1 = c => Promise.resolve(db.collection(c).doc(uid).get()).then(s => { const x = s && (typeof s.exists === 'function' ? s.exists() : s.exists) && s.data() || null, i = x && String(x.i || ''); return x && (x.v | 0) >= 5 && /^data:image\/(webp|png);base64,/.test(i) && i.length < 60000 ? { o: x.o | 0, h: x.h | 0, i } : null; }).catch(() => null);
-  doc1('avl').then(x => x || doc1('avt')).then(x => { if(x){ AV.set(uid, x); ve(); if(PKM) PKM.anh(uid); } }); return null;
+  doc1('avl').then(x => x || doc1('avt')).then(x => { if(!x) return; const c = AV.get(uid); if(c && c.i === x.i) return; AV.set(uid, x); ve(); if(PKM) PKM.anh(uid); }); return null;
 }
+/* bạn vừa đổi bộ: tạm vẽ ảnh bộ đồ chung cho đúng skin, rồi hỏi lại ảnh có mặt bạn mà máy bạn vừa chụp. Mỗi người mỗi bộ chỉ hỏi hai lần */
+const HOI = {}; function hoiLai(uid, sk){ const k = uid + '|' + sk; if(HOI[k]) return; HOI[k] = 1; [5000, 20000].forEach(t => setTimeout(() => layAnh(uid, 1), t)); }
 /* trả về một thẻ ảnh mới của nhân vật và khoá để biết khi nào phải vẽ lại */
-function khoaAnh(uid, l, o){ if(o && l[0] === 90) return 't'; const a = layAnh(uid); return a && a.o === l[0] && (a.o !== 2 || a.h === l[1]) ? 'a' + a.o + '.' + a.i.length : 'c' + l[0] + (window.I8_ISO && I8_ISO.ready && I8_ISO.ready() ? '' : '?'); }
+function khoaAnh(uid, l, o){ if(o && l[0] === 90) return 't'; const a = layAnh(uid), dung = a && a.o === l[0] && (a.o !== 2 || a.h === l[1]); if(a && !dung) hoiLai(uid, l[0] + '.' + l[1]); return dung ? 'a' + a.o + '.' + a.i.length : 'c' + l[0] + (window.I8_ISO && I8_ISO.ready && I8_ISO.ready() ? '' : '?'); }
 function theAnh(uid, l, o){ const k = khoaAnh(uid, l, o); if(k === 't' || k[0] === 'a'){ const i = el('img'); i.alt = ''; i.draggable = false; i.src = k === 't' ? THAY : AV.get(uid).i; return i; } const c = window.I8_ISO && I8_ISO.thumb ? I8_ISO.thumb(l[0], 3) : null; return c || el('span', 'n-bong'); }
 /* mặt tròn nhỏ: phần đầu của ảnh toàn thân */
 function mat(uid, l, o, c){ const m = el('span', 'n-mat' + (c ? ' ' + c : '')), i = theAnh(uid, l, o); m.appendChild(i); if(o && l[0] === 90) m.classList.add('t'); return m; }
 const TUI = { uid: '', n: '', p: [0, 0], toi: 1, l: [0, 0] };
-function doTui(){ const b = K.base(); TUI.uid = AU().myId || ''; TUI.n = tenTui(); TUI.o = own(); TUI.l = b ? own() ? [90, 0] : [b.l[0] | 0, b.l[1] | 0] : TUI.l; TUI.lk = b ? b.l : []; TUI.f = b ? b.f : 0; TUI.tay = S.tay; TUI.d = S.tay ? 'hand' : ''; TUI.s = S.man === 'lop' ? S.ghe : -1; TUI.p = [S.x, S.z]; TUI.k = ''; return TUI; }
+function doTui(){ const b = K.base(); TUI.uid = AU().myId || ''; TUI.n = tenTui(); TUI.o = own(); TUI.l = b ? [own() ? window.I8_OUTFIT.tl() : b.l[0] | 0, b.l[1] | 0] : TUI.l; TUI.lk = b ? b.l : []; TUI.f = b ? b.f : 0; TUI.tay = S.tay; TUI.d = S.tay ? 'hand' : ''; TUI.s = S.man === 'lop' ? S.ghe : -1; TUI.p = [S.x, S.z]; TUI.k = ''; return TUI; }
 
 /* ================= Một cảnh: ảnh nền và mọi thứ vẽ chồng lên ================= */
 /* i: sân mùa tuyết, x: sân ngày thường, đổi theo ngày giống js/class3d-world.js (tuyết tới hết 10 tháng 1); c: khu Communication */

@@ -100,23 +100,56 @@
   function spOrder(){ var r = []; GROUPS.forEach(function(g){ g[3].forEach(function(id){ var o = spById(id); if(o) r.push(o); }); }); return r; }
   SP.forEach(function(r){ if(r[4] === 'zd') r[0] = 200; });
   function spUnlocked(id){ return owned('s' + id); }
-  function specSaved(){ try{ var v = +localStorage.getItem('i8-spec-' + me) | 0; return v >= 8 && v <= 64 ? v : 0; }catch(e){ return 0; } }
-  function cachedOutfit(){ try{ var v = localStorage.getItem('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 64 ? 0 : v; }catch(e){ return 0; } }
+  /* ---- bộ đang mặc: MỘT chỗ duy nhất. Trang web, bản 3D, bản nhẹ và các bảng đều đọc từ đây ----
+     WR = { s, h, p, t }: s số bộ (-1 theo cấp XP, 0 tới 6 bộ theo cấp em tự chọn mặc lại, 8 tới 64 bộ mua, 90 bộ riêng của Thầy), h màu hoodie, p thú cưng, t lúc chọn (ms).
+     Nhớ ở máy (i8-wear-<mã>) và ở dòng của mình trong sổ lớp (room/<mã>.wr, do js/room-desks.js ghi). Nhờ vậy đổi máy hay xoá dữ liệu trình duyệt vẫn còn bộ cũ.
+     Hai máy lệch nhau thì giữ lần chọn sau cùng: t lần sau luôn lớn hơn t đã biết, nên đồng hồ máy nào chạy sai cũng không sao */
+  var WR = null;
+  function lsg(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lss(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
+  function wearOk(s){ return s === (s | 0) && (ownerMode ? s >= 0 && s <= 64 || s === 90 : s >= -1 && s <= 64 && s !== 7); }
+  function wear(){
+    var id = ownerMode ? 'thay' : String(me); if(WR && WR.id === id) return WR; var w = null; try{ w = JSON.parse(lsg('i8-wear-' + id) || 'null'); }catch(e){}
+    if(!w || typeof w !== 'object' || !wearOk(w.s)){ /* lần đầu: dựng từ các khoá cũ. moi: máy này chưa từng chọn gì, chờ sổ lớp cho biết */
+      var a = ownerMode ? lsg('i8-tl-skin') : lsg('i8-spec-' + me), lo = lsg('c3d-low'), hd = lsg('i8-hood-' + me), pt = lsg('i8-pet-' + me);
+      a = a == null ? -1 : +a; if(!ownerMode && a < 8) a = lo == null ? -1 : +lo; if(!wearOk(a) || a < 0) a = ownerMode ? 90 : -1;
+      w = { s: a, h: +hd || 0, p: +pt || 0, t: 0 }; if((ownerMode ? lsg('i8-tl-skin') == null : a < 0 && !(+lsg('i8-spec-' + me) > 0)) && hd == null && !(+pt > 0)) w.moi = 1;
+    }
+    w.id = id; w.h = Math.max(0, Math.min(7, w.h | 0)); w.p = Math.max(0, w.p | 0); w.t = +w.t || 0; if(ownerMode) window.I8_TLS = w.s; return WR = w;
+  }
+  /* ghi lại rồi báo cho cả web vẽ lại. Các khoá cũ vẫn ghi theo, vì vài chỗ trong bản 3D đọc thẳng */
+  function wearSet(q, t){
+    var w = wear(), k; for(k in q) w[k] = q[k]; w.t = t || Math.max(Date.now(), w.t + 1); delete w.moi; lss('i8-wear-' + w.id, JSON.stringify({ s: w.s, h: w.h, p: w.p, t: w.t }));
+    if(ownerMode){ window.I8_TLS = w.s; lss('i8-tl-skin', w.s); lss('i8-own-outfit', w.s === 90 ? 7 : w.s); } else { lss('i8-spec-' + me, w.s >= 8 ? w.s : 0); lss('c3d-low', w.s >= 0 && w.s <= 6 ? w.s : -1); if(!loaded && w.s >= 0) lss('i8-outfit-' + me, w.s); }
+    lss('i8-hood-' + me, w.h); lss('i8-pet-' + me, w.p); thumbs = {}; wardKey = ''; ownKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} if(ownerMode) renderOwn(); else render();
+  }
+  function cachedOutfit(){ var v = lsg('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 64 ? 0 : v; }
   // trang phục do XP quyết định: em không tự chọn, tích đủ XP là bộ mới tự được mặc
   var HOOD_C = ['#4a90d9', '#e5634d', '#4fa876', '#f2a93b', '#7F77DD', '#d4537E', '#44606b', '#2f2f36'];
-  function hoodSaved(){ try{ return Math.max(0, Math.min(7, +localStorage.getItem('i8-hood-' + me) | 0)); }catch(e){ return 0; } }
-  window.I8_OUTFIT = { sale: function(){ return spOrder().filter(function(r){ return r[3] !== 40; }).map(function(r){ return { id: r[3], n: r[1], price: r[0], own: ownerMode || spUnlocked(r[3]) }; }); }, owned: function(id){ if(ownerMode) return true; if(!loaded) return id === cachedOutfit(); return id <= 6 ? id >= 0 && id <= unlockedMax() : id !== 7 && spUnlocked(id); }, ready: function(){ return ownerMode || !!loaded; }, hood: function(){ return hoodSaved(); }, ownWorn: function(){ try{ var v = localStorage.getItem('i8-own-outfit'); v = v == null ? 7 : (+v | 0); return v < 0 || v > 64 ? 7 : v; }catch(e){ return 7; } },
-    setOwn: function(i){ if(!ownerMode || i < 0 || i > 64) return; window.I8_TLS = i | 0; /* bộ Thầy mặc trong 3D, đọc ở tlS trong js/class3d.js */ try{ localStorage.setItem('i8-own-outfit', String(i | 0)); localStorage.setItem('i8-tl-skin', String(i | 0)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} renderOwn(); },
-    setHood: function(i){ if((!ownerMode && (!loaded || unlockedMax() < 2)) || i < 0 || i > 7) return; try{ localStorage.setItem('i8-hood-' + me, String(i | 0)); }catch(e){} thumbs = {}; wardKey = ''; ownKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} if(ownerMode) renderOwn(); else render(); }, worn: function(){ if(!loaded) return cachedOutfit(); var m = unlockedMax(), sp = specSaved(); if(sp && spUnlocked(sp)) m = sp; try{ localStorage.setItem('i8-outfit-' + me, String(m)); }catch(e){} return m; },
-    setSpec: function(id){ if(!loaded || (id && !spUnlocked(id))) return; try{ localStorage.setItem('i8-spec-' + me, String(id | 0)); }catch(e){} wardKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render(); } };
+  window.I8_OUTFIT = { sale: function(){ return spOrder().filter(function(r){ return r[3] !== 40; }).map(function(r){ return { id: r[3], n: r[1], price: r[0], own: ownerMode || spUnlocked(r[3]) }; }); }, owned: function(id){ if(ownerMode) return true; if(!loaded) return id === cachedOutfit(); return id <= 6 ? id >= 0 && id <= unlockedMax() : id !== 7 && spUnlocked(id); }, ready: function(){ return ownerMode || !!loaded; }, hood: function(){ return wear().h; }, ownWorn: function(){ var v = ownerMode ? wear().s : 7; return v === 90 ? 7 : v; },
+    tl: function(){ return ownerMode ? wear().s : 0; }, /* số bộ thật Thầy đang mặc, kể cả bộ 90 */
+    setOwn: function(i){ i = i | 0; if(!ownerMode || !wearOk(i)) return; wearSet({ s: i }); },
+    setHood: function(i){ if((!ownerMode && (!loaded || unlockedMax() < 2)) || i < 0 || i > 7) return; wearSet({ h: i | 0 }); },
+    worn: function(){ if(!loaded) return cachedOutfit(); var m = unlockedMax(), s = wear().s; if(s >= 8){ if(spUnlocked(s)) m = s; } else if(s >= 0 && s < m) m = s; lss('i8-outfit-' + me, m); return m; },
+    setSpec: function(id){ if(!loaded || (id && !spUnlocked(id))) return; wearSet({ s: id ? id | 0 : -1 }); }, /* 0: cởi ra, mặc bộ theo cấp */
+    /* mặc bất cứ bộ nào em có. Chọn đúng bộ cao nhất theo cấp thì coi như mặc theo cấp, lên cấp là tự đổi */
+    wear: function(id){ id = id | 0; if(ownerMode) return this.setOwn(id); if(!loaded || !this.owned(id)) return; wearSet({ s: id <= 6 && id === unlockedMax() ? -1 : id }); },
+    rec: function(){ if(!ownerMode && !me) return null; var w = wear(); return w.moi ? null : { s: w.s, h: w.h, p: w.p, t: w.t }; },
+    /* sổ lớp vừa tới (js/room-desks.js gọi): bộ trong sổ mới hơn thì mặc theo. Trả về true khi sổ đang cũ hơn máy này, cần ghi lại */
+    remote: function(x, cu){
+      if(!ownerMode && !me) return false; var w = wear(), has = !!x && typeof x === 'object' && wearOk(x.s) && +x.t > 0, so = function(v, n){ v = +v | 0; return v < 0 || v > n ? 0 : v; };
+      if(has){ if(+x.t > w.t) wearSet({ s: x.s, h: so(x.h, 7), p: so(x.p, 60) }, +x.t); return +x.t < w.t; }
+      if(w.moi && cu){ var o = +cu.ou | 0; if(!ownerMode && !loaded && o <= 64 && o !== 7) lss('i8-outfit-' + me, o); wearSet({ s: ownerMode ? o === 7 || !wearOk(o) ? 90 : o : o >= 8 && wearOk(o) ? o : -1, h: so(cu.hc, 7), p: so(cu.pt, 60) }, 1); }
+      else if(!w.t){ w.t = 2; lss('i8-wear-' + w.id, JSON.stringify({ s: w.s, h: w.h, p: w.p, t: 2 })); } /* máy cũ đã chọn từ trước khi có sổ: đưa lên sổ luôn */
+      return true; } };
   var wardKey = '', thumbs = {}, ownerMode = false, ownBox = null, ownKey = '', othumbs = {};
   /* tủ đồ của thầy: mở sẵn toàn bộ trang phục, thầy tự chọn */
   function renderOwn(){
     if(!ownBox) return;
-    var w = window.I8_OUTFIT.ownWorn(), ready = !!(window.I8_ISO && I8_ISO.ready()), hd0 = window.I8_OUTFIT.hood(), key = [w, ready, hd0].join('|');
+    var w = window.I8_OUTFIT.tl(), ready = !!(window.I8_ISO && I8_ISO.ready()), hd0 = window.I8_OUTFIT.hood(), key = [w, ready, hd0].join('|');
     if(key === ownKey) return; ownKey = key; if(!ready) othumbs = {}; ownBox.textContent = '';
     var hd = el('div', 'wd-h'); hd.appendChild(el('b', null, 'Tủ đồ của thầy')); hd.appendChild(el('span', null, 'Thầy mở khoá sẵn tất cả, bấm bộ nào là mặc bộ đó')); ownBox.appendChild(hd);
-    var all = []; OUT.forEach(function(o, i){ all.push([i, o[1], o[2]]); }); all.push([7, 'Vương miện cầu vồng', 'Bộ riêng của thầy: cánh và hào quang bảy sắc']); SP.forEach(function(o){ all.push([o[3], o[1], o[2]]); });
+    var all = []; OUT.forEach(function(o, i){ all.push([i, o[1], o[2]]); }); all.push([7, 'Vương miện cầu vồng', 'Bộ riêng của thầy: cánh và hào quang bảy sắc']); all.push([90, 'Chí Tôn Ánh Sáng', 'Bộ riêng của Thầy: sáu cánh vàng, vương miện tia nắng']); SP.forEach(function(o){ all.push([o[3], o[1], o[2]]); });
     all.sort(function(a, b){ return a[0] - b[0]; });
     var grid = el('div', 'wd-g');
     all.forEach(function(o){
@@ -487,7 +520,7 @@
         if(s.docs.length >= 1000){ var c0 = (s.docs[s.docs.length - 1].data() || {}).at; if(c0 && c0 !== xpCut) xpOlder(c0); }
         Object.keys(xpOld).forEach(function(k){ if(!m[k]) m[k] = xpOld[k]; });
         Object.keys(ledger).forEach(function(k){ if(!m[k]) m[k] = ledger[k]; });  // giữ bản vừa ghi tại máy
-        ledger = m; loaded = true; ledV++; if(s.docs.length < 1000) ledFull = true; refresh(); try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){}
+        var dau = !loaded, tam = dau ? cachedOutfit() : 0; ledger = m; loaded = true; ledV++; if(s.docs.length < 1000) ledFull = true; refresh(); if(dau && window.I8_OUTFIT.worn() !== tam) try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} try{ window.dispatchEvent(new Event('i8:xp')); }catch(e){}
         /* quà XP thầy tặng (code gift_*): báo cho em đúng một lần trên máy này */
         try{
           var gk = 'i8-gift-seen-' + me, seen = JSON.parse(localStorage.getItem(gk) || '[]'), fresh = [];
@@ -565,26 +598,25 @@
   var sgPet = 0;
   function petUnlocked(id){ if(ownerMode) return true; return owned('p' + id); }
   function petRow(id){ for(var i = 0; i < PT.length; i++) if(PT[i][3] === id) return PT[i]; return null; }
-  function petSaved(){ try{ var v = +localStorage.getItem('i8-pet-' + me) | 0; return petRow(v) ? v : 0; }catch(e){ return 0; } }
+  function petSaved(){ var v = wear().p; return petRow(v) ? v : 0; }
   window.I8_PET = { list: function(){ return PT.map(function(r){ return { id: r[3], n: r[1], price: r[0], own: petUnlocked(r[3]) }; }); }, cur: function(){ var v = petSaved(); if(!v) return 0; if(!ownerMode && loaded && !petUnlocked(v)) return 0; return v; },
     own: function(id){ return petUnlocked(id | 0); }, price: function(id){ var r = petRow(id | 0); return r ? r[0] : 0; }, bal: bal, isOwner: function(){ return ownerMode; }, ready: function(){ return ownerMode || !!loaded; },
     /* mua từ cửa hàng 3D: cùng một sổ XP với cửa hàng trên web */
     buy: function(id){ var r = petRow(id | 0); return new Promise(function(ok){ if(!r || ownerMode || !loaded || petUnlocked(r[3]) || bal() < r[0]){ ok(false); return; } var t = setTimeout(function(){ ok(owned('p' + r[3])); }, 12000); buy('p' + r[3], r[0], r[1], function(){ clearTimeout(t); window.I8_PET.set(r[3]); ok(true); }); }); },
-    set: function(id){ id = id | 0; if(id && (!petRow(id) || !petUnlocked(id))) return; try{ localStorage.setItem('i8-pet-' + me, String(id)); }catch(e){} try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} } };
+    set: function(id){ id = id | 0; if(id && (!petRow(id) || !petUnlocked(id))) return; wearSet({ p: id }); } };
   function sgList(){
     var x = xpAll(), um = unlockedMax(), L = [];
-    if(ownerMode){ OUT.forEach(function(o, i){ L.push({ id: i, n: o[1], d: o[2], ok: true }); }); L.push({ id: 7, n: 'Cầu vồng vương miện', d: 'Bộ riêng của thầy: cánh và hào quang bảy sắc', ok: true }); spOrder().forEach(function(o){ L.push({ id: o[3], n: o[1], d: o[2], ok: true, grp: o[4] }); }); return L; }
+    if(ownerMode){ OUT.forEach(function(o, i){ L.push({ id: i, n: o[1], d: o[2], ok: true }); }); L.unshift({ id: 90, n: 'Chí Tôn Ánh Sáng', d: 'Bộ riêng của Thầy: sáu cánh vàng, vương miện tia nắng', ok: true }); L.push({ id: 7, n: 'Cầu vồng vương miện', d: 'Bộ riêng của thầy: cánh và hào quang bảy sắc', ok: true }); spOrder().forEach(function(o){ L.push({ id: o[3], n: o[1], d: o[2], ok: true, grp: o[4] }); }); return L; }
     OUT.forEach(function(o, i){ L.push({ id: i, n: o[1], d: o[2], ok: i <= um, need: o[0], core: true }); });
     spOrder().forEach(function(o){ if(o[3] === 40) return; L.push({ id: o[3], n: o[1], d: o[2], ok: spUnlocked(o[3]), need: o[0], sp: true, grp: o[4] }); });
     return L;
   }
-  function sgWorn(){ return ownerMode ? window.I8_OUTFIT.ownWorn() : window.I8_OUTFIT.worn(); }
+  function sgWorn(){ return ownerMode ? window.I8_OUTFIT.tl() : window.I8_OUTFIT.worn(); }
   function sgThumb(id, k){ if(id === 40 && window.I8_HEARTSKIN){ try{ return window.I8_HEARTSKIN.thumb(k); }catch(e){} } var key = id + '|' + window.I8_OUTFIT.hood() + '|' + k; if(sgTh[key]) return sgTh[key]; try{ return (sgTh[key] = I8_ISO.thumb(id, k, window.I8_OUTFIT.hood())); }catch(e){ return null; } }
   function cpv(cv){ var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); return c; }
   function sgClose(){ if(sgOv) sgOv.hidden = true; try{ window.I8_ISO && I8_ISO.setPreview(null); }catch(e){} }
   function sgApply(id){
-    if(ownerMode){ window.I8_OUTFIT.setOwn(id); return; }
-    var um = unlockedMax(); if(id <= 6){ if(id === um) window.I8_OUTFIT.setSpec(0); } else window.I8_OUTFIT.setSpec(id);
+    window.I8_OUTFIT.wear(id);
   }
   function sgRender(){
     if(!sgOv || sgOv.hidden) return;
@@ -603,9 +635,8 @@
     info.appendChild(el('h4', null, cur.n)); info.appendChild(el('p', null, cur.d || ''));
     var chip = cur.id === worn ? 'Đang mặc' : (cur.ok ? (cur.sp ? 'Đã sở hữu' : 'Đã mở khoá') : (cur.sp ? '🔒 Giá ' + cur.need + ' XP' : '🔒 Cần ' + cur.need + ' XP'));
     info.appendChild(el('span', 'fs-chip' + (cur.ok ? ' ok' : ''), chip));
-    var can = cur.ok && cur.id !== worn && (ownerMode || !cur.core || cur.id === um);
+    var can = cur.ok && cur.id !== worn;
     if(can){ var bt = el('button', 'fs-btn', 'Mặc bộ này'); bt.type = 'button'; bt.addEventListener('click', function(){ sgApply(cur.id); setTimeout(sgRender, 60); }); info.appendChild(bt); }
-    else if(cur.core && cur.ok && cur.id < um && !ownerMode) info.appendChild(el('small', 'fs-note', 'Bộ này em đã vượt qua. Trang phục chính tự đổi khi em lên cấp.'));
     else if(!cur.ok && cur.sp){ info.appendChild(buyBtn('s' + cur.id, cur.need, cur.n, function(){ window.I8_OUTFIT.setSpec(cur.id); setTimeout(sgRender, 80); })); info.appendChild(el('small', 'fs-note', 'Mua bằng XP: mua xong là của em mãi mãi, XP sẽ bị trừ.')); }
     else if(!cur.ok) info.appendChild(el('small', 'fs-note', 'Em đang xem thử trên bục. Tích đủ XP là mặc được nhé!'));
     if(um >= 2 || ownerMode){

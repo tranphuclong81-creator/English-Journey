@@ -122,9 +122,8 @@
   function layer(){ return [].some.call(document.querySelectorAll('.fs-ov,.gate,.thu-ov,.tv-ov,.kho-ov,.kq-ov,.w3-ov,.dv-ov,.vs-panel,.ach-modal,.nt-ov,.nt-panel,body>#rv'), function(x){ return !x.hidden; }); }
   function stage(z, id){ window.dispatchEvent(new CustomEvent('i8:stage', { detail: { zone: z, id: id } })); }
   function pet(){ try{ return window.I8_PET ? I8_PET.cur() | 0 : 0; }catch(e){ return 0; } }
-  var low = -1; try{ low = +(localStorage.getItem('c3d-low') || -1); }catch(e){}
-  /* bộ theo cấp: trên web luôn là bộ cao nhất, trong phòng em được mặc lại bộ cũ hơn */
-  function worn(){ if(own) return O.ownWorn(); var w = O.worn(); return w <= 6 && low >= 0 && low < w && O.owned(low) ? low : w; }
+  /* bộ đang mặc: js/daily-tasks.js giữ, web và phòng 3D luôn cùng một bộ */
+  function worn(){ return own ? O.ownWorn() : O.worn(); }
   /* đổi đồ, mua đồ, đổi thú cưng ở web: nhân vật 3D đổi theo ngay */
   window.addEventListener('i8:outfit', function(){ setTimeout(function(){ if(inst && inst.sync && O) inst.sync({ skin: worn(), hood: O.hood(), pet: pet() }); }, 0); });
   function menu(){
@@ -193,12 +192,12 @@
       var au = r[2] || {}; own = !!au.isOwner; O = window.I8_OUTFIT; var mine = players().filter(function(p){ return p.mine; })[0], name = String(window.I8_MYNAME || '').trim() || (own ? 'Thầy Long' : mine && mine.name) || 'Em';
       document.documentElement.classList.add('c3d-on');
       inst = window.C3D.open({ demo: !!window.I8_XEMTHU, /* chỉ ở bản xem thử: hai máy cùng tài khoản thấy nhau */ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
-        onAvatar: function(c, s){ if(!own){ portrait(au, c, s); anhTo(au, c, s); } },
+        onAvatar: function(c, s){ if(!own) portrait(au, c, s); if(!own || s.split(',')[0] !== '90') anhTo(au, c, s); },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
         addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), talk: talkKit(), bell: bellKit(), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
-        onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
+        onSkin: function(id){ O.wear(id); } });
       go3d();
     }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); var w = window.I8_WORLD; if(w) w.fail(); alertBox(w ? 'Máy chưa mở được thế giới 3D nên vào bản nhẹ nhé. Muốn thử lại thì vào Thêm, bấm "Đổi sang bản 3D".' : 'Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
   }
@@ -230,7 +229,7 @@
   /* tin có mặt gốc: tên, đồ đang mặc, giờ tự học. Bản nhẹ (js/ban-nhe.js) thêm phòng và ghế ngồi vào đây */
   function tinGoc(){
     if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, boss = !!AU.isOwner; var d = myFace(String(AU.myId)), f = focus.state(), dg = w && w.gated && w.gated() ? 'gate' : !inst && location.hash === '#room' ? 'load' : '';
-    return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: (String(window.I8_MYNAME || '').trim() || (boss ? 'Thầy Long' : '')).slice(0, 40), o: boss ? 1 : 0, z: window.I8_GATE && I8_GATE.id() === 'gt' ? 1 : 0, aw: document.hidden ? 1 : null, h: null, x: null, y: null, b: null, d: dg, a: '', m: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
+    return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: (String(window.I8_MYNAME || '').trim() || (boss ? 'Thầy Long' : '')).slice(0, 40), o: boss ? 1 : 0, z: window.I8_GATE && I8_GATE.id() === 'gt' ? 1 : 0, aw: document.hidden ? 1 : null, h: null, x: null, y: null, b: null, d: dg, a: '', m: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], ts: boss && O.tl && O.tl() !== 90 ? O.tl() : null, /* như state() trong class3d.js: thiếu ts thì máy khác cho Thầy mặc bộ 90 */ f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
   /* em đang ở đâu, và máy em có nối được phòng chung không: js/room-desks.js ghi kèm giờ học. Nhờ vậy máy nào không vào được phòng chung thì Thầy vẫn thấy */
   window.I8_WHERE = function(){
