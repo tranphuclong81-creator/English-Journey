@@ -1,0 +1,30 @@
+/* Tiếng: mic luôn mở, giọng nhân vật, tiếng động nhỏ */
+import{norm,words}from'./nghe.js';import{spoken}from'./loi.js';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,UA=navigator.userAgent||'',AND=/Android/.test(UA),IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;
+export class Mic{
+ /* cb: text(các cách nghe, chốt chưa, số thứ tự), state(tên trạng thái) · stream(luồng tiếng để nói với bạn) */
+ constructor(cb){this.cb=cb;this.want=false;this.st='off';this.k=0;this.ok=!!SR}
+ set(s){if(s!==this.st){this.st=s;this.cb.state(s)}}
+ async start(){if(this.want)return;this.want=true;this.set('ask');
+  /* điện thoại Android và iPhone chỉ cho một nơi dùng micro, nên để dành cho phần nghe */
+  if(!AND&&!IOS&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)try{this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});this.cb.stream(this.stream);this.level()}catch(e){if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){this.want=false;this.set('deny');return}if(e&&e.name==='NotFoundError'){this.want=false;this.set('none');return}}
+  if(!SR){this.set('nosr');return}this.run()}
+ level(){try{const c=this.ac=new(window.AudioContext||window.webkitAudioContext)(),a=c.createAnalyser();a.fftSize=512;c.createMediaStreamSource(this.stream).connect(a);const b=new Float32Array(512);this.lv=()=>{a.getFloatTimeDomainData(b);let s=0;for(const x of b)s+=x*x;return Math.min(1,Math.sqrt(s/512)*9)};/* nói hoài mà không ra chữ thì đổi cách mở mic */let loud=0;setInterval(()=>{if(this.got||this.st!=='on'||this.notrack||document.hidden)return;if(this.lv()>.22)loud+=.25;if(loud>4){this.notrack=1;this.resume()}},250)}catch(e){}}
+ run(){if(!this.want||document.hidden)return;const r=this.r=new SR(),id=++this.k;r.lang='en-US';r.interimResults=true;r.maxAlternatives=4;r.continuous=!AND;const t0=performance.now();
+  r.onstart=()=>{this.fail=0;this.set('on')};r.onresult=e=>{this.got=1;for(let i=e.resultIndex;i<e.results.length;i++){const q=e.results[i];this.cb.text(Array.from(q,x=>x.transcript.trim()).filter(Boolean),q.isFinal,id+'.'+i)}};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){this.want=false;this.set('deny')}else if(e.error==='audio-capture'){this.want=false;this.set('none')}else if(e.error==='network')this.bad=(this.bad||0)+1};
+  r.onend=()=>{if(id!==this.k)return;if(!this.want)return;const quick=performance.now()-t0<900;this.fail=quick?(this.fail||0)+1:0;if(this.fail>5||this.bad>3)this.set('net');clearTimeout(this.tm);this.tm=setTimeout(()=>this.run(),this.fail>5?4000:quick?500:120)};
+  const go=t=>t?r.start(t):r.start();try{const t=this.stream&&this.stream.getAudioTracks()[0];if(t&&t.readyState==='live'&&!this.notrack)try{go(t)}catch(e){this.notrack=1;go()}else go()}catch(e){clearTimeout(this.tm);this.tm=setTimeout(()=>this.run(),800)}}
+ pause(){if(this.r)try{this.r.abort()}catch(e){}}
+ resume(){if(this.want&&SR){clearTimeout(this.tm);this.k++;this.pause();this.tm=setTimeout(()=>this.run(),250)}}
+ mute(m){if(this.stream)this.stream.getAudioTracks().forEach(t=>t.enabled=!m);if(m){this.want=false;clearTimeout(this.tm);this.pause();this.set('off')}else{if(!this.stream&&!AND&&!IOS){this.want=false;return this.start()}this.want=true;if(SR)this.run();else this.set('nosr')}}}
+/* giọng đã thu: bảng "giọng|câu" → mp3 dạng base64 */
+export class Voice{constructor(bank){this.b=bank;this.c={};this.end=0;this.line=''}
+ ctx(){if(!this.ac){this.ac=new(window.AudioContext||window.webkitAudioContext)();this.out=this.ac.createGain();this.out.connect(this.ac.destination)}if(this.ac.state==='suspended')this.ac.resume();return this.ac}
+ stop(){if(this.src){try{this.src.onended=null;this.src.stop()}catch(e){}this.src=null}if(window.speechSynthesis)speechSynthesis.cancel();if(this.done){const d=this.done;this.done=null;this.end=performance.now();d()}}
+ say(k,t,rate=1){this.stop();t=spoken(t);this.line=t;this.on=true;return new Promise(async res=>{let fin=false;const done=this.done=()=>{if(fin)return;fin=true;if(this.done===done)this.done=null;this.on=!!this.done;this.end=performance.now();res()};const est=700+t.length*75;
+   const d=this.b[k+'|'+t];if(d)try{const ac=this.ctx();let a=this.c[k+t];if(!a){const s=atob(d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);a=this.c[k+t]=await ac.decodeAudioData(u.buffer)}if(this.done!==done)return;const q=this.src=ac.createBufferSource();q.buffer=a;q.playbackRate.value=rate;q.connect(this.out);q.onended=done;q.start();setTimeout(done,a.duration*1000/rate+400);return}catch(e){}
+   if(this.done!==done)return;if(window.speechSynthesis&&speechSynthesis.getVoices().length){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9*rate;u.onend=done;u.onerror=done;speechSynthesis.speak(u);setTimeout(done,est*2)}else setTimeout(done,est)})}
+ /* bỏ phần mic nghe trúng tiếng loa: đang nói thì bỏ câu giống lời nhân vật, câu bắt đầu lúc nhân vật chưa nói xong thì cắt phần đầu */
+ clean(t,t0,soft){if(!this.line||t0>this.end+(soft?60:260)&&!this.on)return t;const L=words(this.line),W=t.split(/\s+/);let n=0;for(const w of W)if(words(w).some(x=>L.includes(x)))n++;if(n/W.length>=.7&&(this.on||W.length>2))return'';let i=0,m=0;while(i<W.length&&L.includes(norm(W[i])||'·')){i++;m++}return m>=2?W.slice(i).join(' '):t}
+ fx(n){let ac;try{ac=this.ctx()}catch(e){return}const t=ac.currentTime,N={ok:[[660,0,.12],[880,.09,.16],[1320,.19,.24]],no:[[260,0,.14],[208,.12,.2]],pop:[[520,0,.07]],win:[[523,0,.14],[659,.13,.14],[784,.26,.14],[1047,.39,.45]],coin:[[988,0,.07],[1319,.07,.26]],car:[[90,0,.2],[70,.1,.3]],click:[[1400,0,.03]],horn:[[392,0,.28],[494,0,.28]]}[n]||[];for(const[f,d,l]of N){const o=ac.createOscillator(),g=ac.createGain();o.type=n==='no'||n==='car'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(n==='no'||n==='car'?.05:.13,t+d+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d+l);o.connect(g).connect(this.out);o.start(t+d);o.stop(t+d+l+.03)}}}

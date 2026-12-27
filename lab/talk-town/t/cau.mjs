@@ -1,0 +1,8 @@
+import{TOPICS,PEDQ,NPC}from'../src/data.js';import{fill}from'../src/loi.js';import{hit,norm,sim}from'../src/nghe.js';
+let bad=0,tot=0,loose=[];const ALL=[];for(const T of TOPICS)for(const m of T.m)for(const s of m.steps)if(s.n)for(const q of s.s)ALL.push([m.id,s.g,q[0],s]);
+for(const T of TOPICS)for(const m of T.m){const K=Object.keys(m.vars);let C=[{}];for(const k of K)C=C.flatMap(o=>m.vars[k].map(x=>({...o,[k]:x})));
+ for(const v of C)for(const s of m.steps)if(s.n&&s.ok!=='*')for(const q of s.s){tot++;const t=fill(q[0],v);if(!hit(t,fill(s.ok,v))){bad++;console.log('KHONG NHAN',m.id,t,'|',fill(s.ok,v))}}
+ const v=C[0];for(const s of m.steps)if(s.n&&s.ok!=='*'){let n=0,e=[];for(const[a,g,x,o]of ALL)if(o!==s){const t=fill(x,v);if(!t.includes('{')&&hit(t,fill(s.ok,v))){n++;e.push(t)}}loose.push([n,m.id,s.g,e.slice(0,4).join(' / ')])}
+ for(const w of m.words)if(!hit(w.x,w.ok)&&!['fit'].includes(w.e))console.log('tu',m.id,w.e,'|',w.x)}
+console.log(tot,'câu mẫu, hỏng',bad);loose.sort((a,b)=>b[0]-a[0]).slice(0,22).forEach(x=>console.log(x.join(' | ')));
+for(const[t,k]of[['Hello','hi'],['How are you?','how'],["What's your name?",'name'],['Where is the bank?','bank'],['How do I get to the train station?','station'],['Where are you from?','from'],["I'm from Vietnam",'viet'],['My name is Nam','nice'],["I'm fine, thank you",'good'],['Nice to meet you','nice'],['thank you','thanks'],['goodbye','bye'],['what are you doing','doing'],['do you like this town','like'],['excuse me where is the park','park'],["it's a beautiful day",'weather'],['I am a student','what']]){let r='what';for(const[a,q]of PEDQ)if(hit(t,q)){r=a;break}if(r!==k)console.log('NGUOI DI DUONG',t,r,k)}

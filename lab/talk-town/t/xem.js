@@ -1,0 +1,7 @@
+import*as T from'three';import{buildWorld}from'../src/world.js';import{Person,Car}from'../src/people.js';import{NPC}from'../src/data.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.append(r.domElement);const s=new T.Scene();s.background=new T.Color('#8fd3f7');s.fog=new T.Fog('#bfe6f7',70,260);
+s.add(new T.HemisphereLight('#eaf6ff','#b7a68c',2.1));const d=new T.DirectionalLight('#fff0d2',2.5);d.position.set(-30,50,28);d.castShadow=true;d.shadow.mapSize.set(2048,2048);Object.assign(d.shadow.camera,{left:-80,right:80,top:80,bottom:-80,far:200});s.add(d);
+const W=buildWorld(s);W.anim.forEach(f=>f(1));let i=0;const P=[];for(const k in NPC){const p=new Person(NPC[k].look);p.at(-10+(i%11)*2,.15,16+(i/11|0)*2.4,0);s.add(p.g);P.push(p);i++}
+[['#ffcf2e',{taxi:1}],['#e2453c',{}],['#4aa3e0',{van:1}]].forEach((c,k)=>s.add(new Car(...c).at(-6+k*5,21,1.2).g));
+P[1].pose='dance';P[2].talk=1;P[3].pose='wave';P[15].pose='cry';P[4].pose='sit';for(let k=0;k<30;k++)P.forEach((p,j)=>p.step(.05,j===6?5.5:j===5?1.5:0));
+const c=new T.PerspectiveCamera(55,innerWidth/innerHeight,.1,500);window.cam=(x,y,z,a,b,e,ins)=>{c.position.set(x,y,z);c.lookAt(a,b,e);c.updateMatrixWorld();W.setInside(ins||null,c.position);const t=performance.now();r.render(s,c);return[r.info.render.calls,r.info.render.triangles]};window.ok=1;
