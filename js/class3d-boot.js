@@ -153,7 +153,8 @@
   }
   /* võ đài PK trong phòng 3D (js/class3d-pk.js). Sổ cược nằm ở js/daily-tasks.js (I8_PKX); mỗi bên còn ghi một dòng vào bộ sưu tập pk để đối chiếu */
   /* nhận lời PK từ bất cứ trang nào: mở thế giới 3D rồi mới vào trận */
-  function pk3d(){ if(!in3d()){ if(location.hash === '#room') open(); else location.hash = '#room'; } return new Promise(function(ok, no){ var t = Date.now(); (function w(){ if(inst && in3d() && inst.dbg && inst.dbg.me) return ok(inst); if(Date.now() - t > 60000) return no(new Error('3d')); setTimeout(w, 200); })(); }); }
+  function pk3d(){ var nh = window.I8_WORLD; if(nh && nh.no3 && nh.no3()) return nh.nhe().then(function(n){ if(location.hash !== '#room') location.hash = '#room'; return n.pkInst(); }); /* bản nhẹ có màn đấu riêng */
+    if(!in3d()){ if(location.hash === '#room') open(); else location.hash = '#room'; } return new Promise(function(ok, no){ var t = Date.now(); (function w(){ if(inst && in3d() && inst.dbg && inst.dbg.me) return ok(inst); if(Date.now() - t > 60000) return no(new Error('3d')); setTimeout(w, 200); })(); }); }
   /* Phố nói chuyện (js/class3d-street.js): nói chuyện xong với ai lần đầu thì được 10 XP. Sổ XP nhớ giúp nên đổi máy vẫn còn dấu đã nói chuyện */
   var TALKXP = 10;
   function talkKit(){
@@ -179,8 +180,8 @@
   var want = null;
   function play3d(id){ var from = in3d() ? null : location.hash || '#practice'; want = { id: id, back: from === null || from === '#room' ? null : function(){ close(); location.hash = from; } }; if(in3d()) go3d(); else open(); }
   function go3d(){ var w = want; if(!w || !inst || !inst.play) return; want = null; if(w.rm) return inst.go(w.rm); inst.play(w.id, w.back); }
-  window.addEventListener('i8:room3d', function(e){ want = { rm: e.detail.rm }; if(in3d()) go3d(); else open(); }); /* bảng Luyện thêm mở thẳng một phòng: Nhà hàng, Phòng khám, The Long Shower… */
-  window.addEventListener('i8:play3d', function(e){ play3d(e.detail.id); });
+  window.addEventListener('i8:room3d', function(e){ var n = window.I8_NHE; if(n && n.on) return n.can3d('Phần này', e.detail.rm); want = { rm: e.detail.rm }; if(in3d()) go3d(); else open(); }); /* bảng Luyện thêm mở thẳng một phòng: Nhà hàng, Phòng khám, The Long Shower… */
+  window.addEventListener('i8:play3d', function(e){ var n = window.I8_NHE; if(n && n.on) return n.can3d('Trò này', null, e.detail.id); play3d(e.detail.id); });
   function open(){
     document.body.classList.remove('dsb-open'); if(window.I8_WORLD && I8_WORLD.no3()){ if(location.hash !== '#room') location.hash = '#room'; return; } /* bản nhẹ: js/world-boot.js lo màn hình chính */
     if(location.hash !== '#room'){ location.hash = '#room'; return; }
@@ -188,24 +189,29 @@
     if(busy) return; busy = true; wait0.hidden = false;
     if(!document.getElementById('c3dFont')){ var l = document.createElement('link'); l.id = 'c3dFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap'; document.head.appendChild(l); }
     Promise.all([ window.THREE ? 0 : load('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'), window.C3D ? 0 : (window.C3D_LONG ? Promise.resolve() : Promise.resolve(load(base + 'class3d-long.js')).catch(function(){})).then(function(){ return load(base + 'class3d.js'); }), window.CLS_AUTH || Promise.resolve({}), LINE, wait(function(){ return window.I8_OUTFIT && I8_OUTFIT.ready && I8_OUTFIT.ready(); }, 6000) ]).then(function(r){
-      if(location.hash !== '#room') return; /* em đã sang trang khác trong lúc chờ */
+      if(location.hash !== '#room' || window.I8_WORLD && I8_WORLD.no3()) return; /* em đã sang trang khác, hoặc đã chọn bản nhẹ trong lúc chờ */
       var au = r[2] || {}; own = !!au.isOwner; O = window.I8_OUTFIT; var mine = players().filter(function(p){ return p.mine; })[0], name = String(window.I8_MYNAME || '').trim() || (own ? 'Thầy Long' : mine && mine.name) || 'Em';
       document.documentElement.classList.add('c3d-on');
       inst = window.C3D.open({ demo: !!window.I8_XEMTHU, /* chỉ ở bản xem thử: hai máy cùng tài khoản thấy nhau */ world: window.I8_WORLD || null, keep: true, me: { id: au.myId || '', name: name, owner: own }, owned: function(id){ return O.owned(id); }, worn: worn(), hood: O.hood(), pet: pet(), av: mine && mine.av || (window.I8_ISO && I8_ISO.av ? I8_ISO.av(I8_ISO.look()) : null), onFace: function(a){ if(window.I8_ISO && I8_ISO.setAv) I8_ISO.setAv(a); },
-        onAvatar: function(c, s){ if(!own) portrait(au, c, s); },
+        onAvatar: function(c, s){ if(!own){ portrait(au, c, s); anhTo(au, c, s); } },
         duck: function(on){ if(window.I8_SND && I8_SND.duck) I8_SND.duck(on); },
         addWord: function(w){ if(!window.I8_ADDWORD) return 'err'; w.week = window.CLS_CUR_WEEK || 1; w.source = w.source || 'Phòng Food 3D'; return Promise.resolve(I8_ADDWORD(w)).catch(function(){ return 'err'; }); }, players: players, focus: focus, db: au.db, room: r[3], onExit: close, rest: rest, busy: layer, menu: menu().concat(window.I8_WORLD ? I8_WORLD.menu() : []), quest: questKit(), play: playKit(), pk: pkKit(au, r[3]), talk: talkKit(), bell: bellKit(), zone: function(){ return window.I8_GATE ? I8_GATE.id() : 'ielts'; }, au: au,
         petShop: window.I8_PET && I8_PET.buy ? { own: I8_PET.own, price: I8_PET.price, bal: I8_PET.bal, buy: I8_PET.buy, set: I8_PET.set, owner: own } : null, outfits: function(){ return O.sale ? O.sale() : []; },
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ if(own){ O.setOwn(id); return; } low = id <= 6 ? id : -1; try{ localStorage.setItem('c3d-low', String(low)); }catch(e){} O.setSpec(id > 6 ? id : 0); } });
       go3d();
-    }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); var w = window.I8_WORLD; if(w) w.fail(); alertBox(w ? 'Máy chưa mở được thế giới 3D nên vào bản nhẹ nhé. Muốn thử lại thì bấm "Thử lại 3D".' : 'Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
+    }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); var w = window.I8_WORLD; if(w) w.fail(); alertBox(w ? 'Máy chưa mở được thế giới 3D nên vào bản nhẹ nhé. Muốn thử lại thì vào Thêm, bấm "Đổi sang bản 3D".' : 'Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
   }
   /* gửi ảnh chân dung nhỏ của em (khoảng 5 KB) để bảng xếp hạng hiện đúng mặt; chỉ gửi khi em đổi đồ hoặc đổi mặt */
   function portrait(au, c, s){
     if(!au.db || !au.myId) return; var x = { o: O.worn() | 0, h: O.hood() | 0, i: '', v: 5 }, k = 'v5|' + s + '|' + x.o + '|' + x.h; /* v 5: nhân vật mới từ 24/12/2026 */ try{ if(localStorage.getItem('c3d-avs') === k) return; }catch(e){}
     var t = document.createElement('canvas'); t.width = 104; t.height = 114; var g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 104, 114); x.i = t.toDataURL('image/webp', .82); if(!/^data:image\/(webp|png)/.test(x.i)) return;
     Promise.resolve(au.db.collection('avt').doc(au.myId).set(x)).then(function(){ try{ localStorage.setItem('c3d-avs', k); }catch(e){} if(window.I8_ISO && I8_ISO.setPortrait) I8_ISO.setPortrait(au.myId, x); }).catch(function(){});
+  }
+  /* cùng tấm đó nhưng giữ nguyên cỡ 208 x 229 (khoảng 10 KB) cho bản nhẹ: người trong lớp hiện đúng mặt, đúng đồ. Bảng xếp hạng vẫn dùng ảnh nhỏ */
+  function anhTo(au, c, s){
+    if(!au.db || !au.myId || !c.width) return; var k = 'v5|' + s; try{ if(localStorage.getItem('c3d-avl') === k) return; }catch(e){} var q = s.split(','), t = c.toDataURL('image/webp', .8); if(!/^data:image\/(webp|png)/.test(t) || t.length > 58000) return;
+    Promise.resolve(au.db.collection('avl').doc(au.myId).set({ o: q[0] | 0, h: q[1] | 0, i: t, v: 5 })).then(function(){ try{ localStorage.setItem('c3d-avl', k); }catch(e){} }).catch(function(){});
   }
   /* ---- em nào mở web là có mặt trong lớp ----
      Mỗi em gửi tên, trang phục, gương mặt và giờ tự học lên phòng chung ngay khi mở web (g: 1 = đang ở trang khác, chưa vào phòng 3D).
@@ -220,7 +226,10 @@
     if(a) Object.keys(d).forEach(function(k){ d[k] = a[k] | 0; }); return d;
   }
   function rest(){
-    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } var boss = !!AU.isOwner; if(AU.isEditor && !boss) return null; var d = myFace(String(AU.myId)), f = focus.state(), dg = w && w.gated && w.gated() ? 'gate' : !inst && location.hash === '#room' ? 'load' : '';
+    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, h = w && w.here && w.here(); if(h){ if(AU.isOwner || AU.isEditor) h.d = ''; return h; } if(AU.isEditor && !AU.isOwner) return null; return tinGoc(); }
+  /* tin có mặt gốc: tên, đồ đang mặc, giờ tự học. Bản nhẹ (js/ban-nhe.js) thêm phòng và ghế ngồi vào đây */
+  function tinGoc(){
+    if(!AU || !AU.myId || !O) return null; var w = window.I8_WORLD, boss = !!AU.isOwner; var d = myFace(String(AU.myId)), f = focus.state(), dg = w && w.gated && w.gated() ? 'gate' : !inst && location.hash === '#room' ? 'load' : '';
     return { v: 1, t: { ielts: 1, gt: 2, g9: 3 }[window.I8_GATE ? I8_GATE.id() : ''] || 0, u: AU.myId, n: (String(window.I8_MYNAME || '').trim() || (boss ? 'Thầy Long' : '')).slice(0, 40), o: boss ? 1 : 0, z: window.I8_GATE && I8_GATE.id() === 'gt' ? 1 : 0, aw: document.hidden ? 1 : null, h: null, x: null, y: null, b: null, d: dg, a: '', m: 0, p: [0, 0, 0], w: 0, s: -1, g: 1, r: 0, l: [worn(), O.hood(), d.tone, d.hair, d.hc, pet(), d.face, d.eye], f: f.running ? Math.round((Date.now() / 1000 + f.left) / 20) * 20 : 0, k: window.I8_KHO && I8_KHO.doing ? I8_KHO.doing() : '' };
   }
   /* em đang ở đâu, và máy em có nối được phòng chung không: js/room-desks.js ghi kèm giờ học. Nhờ vậy máy nào không vào được phòng chung thì Thầy vẫn thấy */
@@ -228,6 +237,7 @@
     var s = null, l = LINE && LINE.diag ? LINE.diag() : { s: 'dead', n: 0, e: 'khong-co-claude' }; try{ s = inst && inst.here && inst.here() || rest(); }catch(e){} s = s || {};
     return { v: 3, r: s.r | 0, z: s.z ? 1 : 0, g: s.g ? 1 : 0, d: String(s.d || ''), k: String(s.k || ''), aw: document.hidden ? 1 : 0, s: l.s, m: l.m, n: l.n, e: l.e, t: Date.now() };
   };
+  window.I8_KIT = { base: tinGoc, players: players, focus: focus, stage: function(z){ stage(z); }, au: function(){ return AU; }, menu: menu, pk: function(){ return pkKit(AU || {}, LINE); } };
   function beat(force){
     if(!RM || in3d() || off) return; var s = rest(), j = JSON.stringify(s); if(!s || j === restS && force !== true) return; restS = j;
     Promise.resolve(RM.presence(s)).catch(function(){ restS = ''; });
@@ -237,7 +247,7 @@
   function seen(){ off = false; restS = ''; beat(); }
   /* bạn trong phòng 3D vẫy hoặc rủ: báo cho em đang ở trang khác. Đang làm bài thi thì không làm phiền */
   function hello(name, invite){
-    if(Date.now() - hiT < 20000 || document.hidden || document.querySelector('.xm')) return; hiT = Date.now();
+    if(window.I8_NHE && I8_NHE.on && !I8_NHE.S.sau) return; /* đang đứng trong bản nhẹ thì bản nhẹ tự báo */ if(Date.now() - hiT < 20000 || document.hidden || document.querySelector('.xm')) return; hiT = Date.now();
     var t = document.createElement('div'), b = document.createElement('button'); t.className = 'qs-toast'; t.setAttribute('role', 'status');
     t.textContent = name + (invite ? ' rủ em vào Phòng học 3D' : ' đang vẫy chào em trong Phòng học 3D'); b.type = 'button'; b.className = 'qs-join'; b.textContent = 'Vào phòng'; b.addEventListener('click', function(){ t.remove(); open(); });
     t.appendChild(b); document.body.appendChild(t); setTimeout(function(){ t.classList.add('out'); }, 12000); setTimeout(function(){ t.remove(); }, 12600);
@@ -260,7 +270,7 @@
     return wait(fit, 1500).then(function(){
       O = O || window.I8_OUTFIT || null; RM = LINE; if(!RM) return;
       if(window.I8_PKINV) I8_PKINV({ room: RM, open: pk3d, ding: function(){ try{ I8_SND.sfx('coin'); }catch(e){} },
-        busy: function(){ if(document.querySelector('.xm')) return 'exam'; var k = inst && inst.pkBusy ? inst.pkBusy() : 0; return k === 2 ? 'pk' : k ? 'busy' : ''; },
+        busy: function(){ if(document.querySelector('.xm')) return 'exam'; var n = window.I8_NHE, k = n && n.on ? n.pkBusy() : inst && inst.pkBusy ? inst.pkBusy() : 0; return k === 2 ? 'pk' : k ? 'busy' : ''; },
         cap: function(){ var X = window.I8_PKX; return !own && X && X.ready() ? Math.min(50, X.bal()) : 0; },
         why: function(){ var X = window.I8_PKX; return own ? 'Thầy đấu thì không tính XP.' : !X || !X.ready() ? '' : 'Em còn ' + X.bal() + ' XP nên chưa cược được mức này.'; } });
       if(RM.onPeers) RM.onPeers(peersIn); if(RM.onConnection) RM.onConnection(function(c){ if(c) beat(true); });

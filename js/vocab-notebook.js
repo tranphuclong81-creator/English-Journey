@@ -496,18 +496,93 @@
     var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
     return re.test(ex) ? ex.replace(re, '_____') : '';
   }
+  /* --- hai kiểu ôn: 'va' hiện nghĩa, em gõ từ tiếng Anh; 'av' hiện từ tiếng Anh, em gõ nghĩa tiếng Việt (27/12/2026). Máy nhớ kiểu em chọn lần trước --- */
+  var rvDir = document.getElementById('rvDir'), rvAsk = document.getElementById('rvAsk'), dir = 'va';
+  try{ if(localStorage.getItem('i8-rv-dir') === 'av') dir = 'av'; }catch(e){}
+  function markDir(){ [].forEach.call(rvDir.children, function(b){ var on = b.dataset.dir === dir; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+  rvDir.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b || b.dataset.dir === dir) return;
+    dir = b.dataset.dir; try{ localStorage.setItem('i8-rv-dir', dir); }catch(e){} markDir();
+    /* câu đang hỏi: cất từ này xuống cuối lượt (em vừa nhìn thấy nó rồi) và hỏi từ khác theo kiểu mới; câu đã trả lời thì đổi từ câu sau */
+    if(session && !session.answered && session.items[session.i]){ if(session.items.length - session.i > 1) session.items.push(session.items.splice(session.i, 1)[0]); showQ(); }
+  });
+  markDir();
+  /* So nghĩa em gõ với nghĩa trong sổ. Trong sổ mỗi em ghi một kiểu, ví dụ "nhanh/ mau lẹ", "(adj) nặng, vất vả (nói về công việc)", "bị mệt, uể oải".
+     Đúng một trong các nghĩa là được; gõ không dấu, thiếu "sự", "bị", "một cách", hay lỡ tay sai một chữ cái vẫn tính. Không chắc thì hỏi lại em chứ không chấm sai ngay. */
+  function vnBo(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+  function vnGon(s){ return String(s || '').toLowerCase().normalize('NFC').replace(/[“”"'‘’`.!?*_~\[\]{}]/g, ' ').replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function vnTo(a){ return a.map(function(w){ return vnBo(w).replace(/^(ko|k|kh|hong|hok)$/, 'khong').replace(/^(dc|đc)$/, 'duoc').replace(/^([hklmst]|qu)y$/, '$1i'); }); }
+  /* tiếng đệm đứng đầu, đứng một mình thì giữ. Số 2: chỉ bỏ khi phía sau còn từ hai tiếng trở lên ("việc làm", "một mình", "được phép" phải giữ nguyên) */
+  var VN_DAU = { 'sự': 1, 'cái': 1, 'con': 1, 'chiếc': 1, 'các': 1, 'những': 1, 'bị': 1, 'là': 1, 'thì': 1, 'mà': 1, 'và': 1, 'việc': 2, 'một': 2, 'được': 2 }, VN_CUM = ['một cách', 'mang tính chất', 'mang tính', 'có tính chất', 'có tính', 'nghĩa là'], VN_DAU0 = {};
+  Object.keys(VN_DAU).forEach(function(k){ VN_DAU0[vnBo(k)] = VN_DAU[k]; }); var VN_CUM0 = VN_CUM.map(vnBo);
+  function vnCo(t){ /* t đã qua vnGon: trả về { d: đủ chữ, c: phần chính, dau: có gõ dấu không } (chữ đã bỏ dấu) */
+    var dau = t !== vnBo(t), D = dau ? VN_DAU : VN_DAU0, C = dau ? VN_CUM : VN_CUM0;
+    var x = (' ' + t + ' ').replace(dau ? / (cái gì đó|điều gì đó|người nào đó|ai đó|gì đó|cái gì|điều gì|sth|sb|smt|something|somebody)(?= )/g : / (cai gi do|dieu gi do|nguoi nao do|ai do|gi do|cai gi|dieu gi|sth|sb|smt|something|somebody)(?= )/g, '').trim(), lap = true;
+    while(lap){ lap = false;
+      C.forEach(function(c){ if(x.indexOf(c + ' ') === 0){ x = x.slice(c.length + 1); lap = true; } });
+      var a = x.split(' '), k = D[a[0]]; if(k && a.length > k && !(a[0] === 'bị' && a[1] === 'thương')){ x = a.slice(1).join(' '); lap = true; } }
+    return { d: vnTo(t.split(' ')), c: vnTo((x || t).split(' ')), dau: dau };
+  }
+  function vnParts(s){
+    var o = [], t = String(s || '').replace(/^\s*(nghĩa )?(đen|bóng)\s*:/i, ''), trong = [];
+    var ngoai = t.replace(/\(([^)]*)\)?/g, function(m, x){ trong.push(x); return ' '; });
+    function vao(y){ y = vnGon(y); if(y){ var p = vnCo(y); p.t = y; o.push(p); } }
+    function them(x){ x.split(/[,;\/|·•\n:=+]|\s[-–—]\s|\.\.\.|…|(?:^|\s)(?:hoặc|or)(?=\s)/i).forEach(function(y){ y = y.trim(); if(y && !/^(n|v|adj|adv|prep|phr|phr v|phrasal verb|np|vp|cũng|idiom|conj|pron)\.?$/i.test(y)) vao(y); }); }
+    them(ngoai);
+    if(o.length > 1) vao(ngoai.replace(/[,;\/|·•:=+]/g, ' '));
+    /* trong ngoặc thường là lời giải thích thêm, chỉ tính là nghĩa khi ghi "(cũng: ...)" hoặc khi ngoài ngoặc không có gì */
+    var co = o.length; trong.forEach(function(x){ if(!co || /^\s*(cũng|hoặc|hay|tức|nghĩa là|=|or\b|also\b)/i.test(x)) them(x.replace(/^\s*(cũng|hoặc|hay|tức là|tức|nghĩa là|=|or\b|also\b)\s*:?/i, '')); });
+    return o;
+  }
+  function gan1(a, b){ /* lệch nhau tối đa một chữ cái */
+    if(a === b) return true; if(Math.abs(a.length - b.length) > 1) return false;
+    var i = 0; while(i < a.length && i < b.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+  }
+  var VN_PHU = /^(khong|chua|chang|dung|thieu|mat|vo)$/;
+  function phu(l){ return l.filter(function(w){ return VN_PHU.test(w); }).length; }
+  function giong(g, a){
+    var gd = g.d.join(''), gc = g.c.join(''), ad = a.d.join(''), ac = a.c.join('');
+    if(gd === ad || gd === ac || gc === ad || gc === ac) return true;
+    if(phu(g.c) !== phu(a.c)) return false; /* "không thể tránh" khác "thể tránh" */
+    /* lỡ tay sai một chữ cái: em gõ có dấu thì so cả dấu, gõ không dấu thì chỉ bỏ qua khi cụm đủ dài */
+    if(g.dau ? g.t.length >= 5 && gan1(g.t, a.t) : gc.length >= 10 && gan1(gc, ac)) return true;
+    var c = 0, r = a.c.slice(); g.c.forEach(function(w){ var i = r.indexOf(w); if(i >= 0){ c++; r.splice(i, 1); } }); return 2 * c / (g.c.length + a.c.length) >= .85;
+  }
+  function sameMean(given, it){
+    var A = vnParts(it.lit).concat(vnParts(it.fig)), G = vnParts(given);
+    return G.some(function(g){ return A.some(function(a){ return giong(g, a); }); });
+  }
+  /* câu ví dụ trong sổ hay kèm bản dịch: lúc đang hỏi nghĩa thì chỉ để phần tiếng Anh, trả lời xong mới hiện đủ */
+  var CO_DAU = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+  function enOnly(x){
+    /* không dùng regex nhìn lui (?<=…): iPhone dưới iOS 16.4 không đọc được cả file */
+    return String(x || '').normalize('NFC').replace(/([.!?…])\s+/g, '$1\n').replace(/\(/g, '\n(').replace(/\)/g, ')\n').split(/\n|-{2,}>?|[→⇒➔=]|\bDịch\s*:/).map(function(y){ return y.trim(); }).filter(function(y){ return /[a-z]{2}/i.test(y) && !CO_DAU.test(y); }).join(' ').replace(/\s+/g, ' ').trim();
+  }
+  window.I8_SAMEMEAN = sameMean;
+  /* chưa khớp chữ nào chắc chắn: đưa nghĩa trong sổ ra cho em tự so, vì tiếng Việt có nhiều cách nói cùng một ý */
+  function judge(it){
+    session.judging = true; rvInput.disabled = true; rvCheck.hidden = true; rvGiveUp.hidden = true; rvFb.hidden = false; rvFb.className = 'rv-fb ask'; rvFb.textContent = '';
+    rvFb.appendChild(el('span', null, 'Nghĩa trong sổ:')); var m = el('b', null, meanText(it)); m.setAttribute('data-ugc', '1'); rvFb.appendChild(m);
+    var ch = el('div', 'rv-choice'); ch.appendChild(el('div', 'rv-choice-q', 'Nghĩa em gõ có cùng ý không?'));
+    [['Cùng ý, tính đúng', ''], ['Khác ý', ' alt']].forEach(function(q, i){ var b = el('button', 'rv-btn' + q[1], q[0]); b.type = 'button'; b.addEventListener('click', function(){ if(!session || !session.judging) return; session.judging = false; answer(!!i, !i); }); ch.appendChild(b); });
+    rvFb.appendChild(ch); try{ ch.querySelector('button').focus(); }catch(e){}
+  }
   function showQ(){
-    var it = session.items[session.i];
-    session.answered = false; session.choosing = false; stopWait();
+    var it = session.items[session.i], av = dir === 'av'; session.av = av;
+    session.answered = false; session.choosing = false; session.judging = false; stopWait();
+    rvAsk.textContent = av ? 'Từ này nghĩa là gì?' : 'Từ tiếng Anh nào có nghĩa là:';
+    rvInput.setAttribute('placeholder', av ? 'Gõ nghĩa tiếng Việt…' : 'Gõ từ tiếng Anh…'); rvInput.setAttribute('aria-label', av ? 'Gõ nghĩa tiếng Việt' : 'Gõ từ tiếng Anh'); rvInput.setAttribute('lang', av ? 'vi' : 'en');
     var tot = session.items.length + session.retry.length;
     document.getElementById('rvProgTxt').textContent = 'Từ ' + (session.i+1) + '/' + tot + (it.again ? ' · ôn lại' : '');
     document.getElementById('rvScore').textContent = 'Đúng ' + session.right + ' · Sai ' + session.wrong;
     document.getElementById('rvBar').style.width = (session.i / tot * 100) + '%';
-    rvMean.textContent = it.lit || it.fig;
+    rvMean.textContent = av ? it.word : it.lit || it.fig;
     if(it.pos){ rvMean.appendChild(document.createTextNode(' ')); rvMean.appendChild(el('span', null, '(' + it.pos + ')')); }
+    if(av){ var sy = el('button', 'say'); sy.type = 'button'; sy.dataset.say = it.word; sy.innerHTML = SPK; sy.setAttribute('aria-label', 'Nghe phát âm ' + it.word); rvMean.appendChild(document.createTextNode(' ')); rvMean.appendChild(sy); }
     var rf = document.getElementById('rvFig');
-    rf.hidden = !(it.lit && it.fig); rf.textContent = ''; if(it.lit && it.fig){ rf.appendChild(el('span', null, 'Nghĩa bóng: ')); var fgs = el('span', null, it.fig); fgs.setAttribute('data-ugc', '1'); rf.appendChild(fgs); }
-    var ex = blankOut(it.example, it.word);
+    rf.hidden = av || !(it.lit && it.fig); rf.textContent = ''; if(it.lit && it.fig){ rf.appendChild(el('span', null, 'Nghĩa bóng: ')); var fgs = el('span', null, it.fig); fgs.setAttribute('data-ugc', '1'); rf.appendChild(fgs); }
+    var ex = av ? enOnly(it.example) : blankOut(it.example, it.word);
     rvEx.hidden = !ex; rvEx.textContent = ex ? '“' + ex + '”' : '';
     rvInput.value = ''; rvInput.className = 'rv-input'; rvInput.disabled = false;
     rvFb.hidden = true; rvFb.textContent = '';
@@ -533,13 +608,18 @@
     }
     return col().doc(it._id).update(upd).then(function(){ words.forEach(function(d){ if(d._id === it._id){ Object.keys(upd).forEach(function(k){ d[k] = upd[k]; }); } }); return upd; });
   }
-  function answer(giveUp){
-    if(!session || session.answered) return;
-    var it = session.items[session.i];
+  function answer(giveUp, tuCham){
+    if(!session || session.answered || session.judging) return;
+    var it = session.items[session.i], av = session.av;
     var given = rvInput.value;
     if(!giveUp && !given.trim()){ rvInput.focus(); return; }
-    var ok = !giveUp && key(given) === key(it.word);
+    var ok = !giveUp && (tuCham || (av ? sameMean(given, it) : key(given) === key(it.word)));
+    if(av && !ok && !giveUp){
+      if(key(given) === key(it.word)){ rvFb.hidden = false; rvFb.className = 'rv-fb ask'; rvFb.textContent = ''; rvFb.appendChild(el('span', null, 'Đây là từ tiếng Anh rồi. Em gõ nghĩa tiếng Việt nhé.')); rvInput.select(); return; }
+      judge(it); return;
+    }
     session.answered = true;
+    if(av && it.example){ rvEx.hidden = false; rvEx.textContent = '“' + it.example + '”'; }
     if(ok) session.right++; else session.wrong++;
     try{ window.dispatchEvent(new CustomEvent('i8:sysact', { detail: { k: 'review', ok: ok } })); }catch(e){}
     rvInput.disabled = true;
@@ -552,9 +632,10 @@
       var ns = it.stage + 1;
       rvFb.appendChild(el('span', null, GOOD[Math.floor(Math.random()*GOOD.length)] + ' '));
       rvFb.appendChild(el('span', null, ns >= MAX ? 'Em đã thuộc hẳn từ này!' : 'Hẹn em ôn lại vào ngày ' + DAYS[ns+1] + ' (' + fmtDay(addDays(today(), gapAfter(ns))) + ').'));
+      if(av){ rvFb.appendChild(el('span', null, 'Nghĩa trong sổ:')); rvFb.appendChild(el('b', null, meanText(it))).setAttribute('data-ugc', '1'); }
     } else {
-      rvFb.appendChild(el('span', null, 'Đáp án là'));
-      rvFb.appendChild(el('b', null, it.word));
+      rvFb.appendChild(el('span', null, av ? 'Nghĩa là' : 'Đáp án là'));
+      rvFb.appendChild(el('b', null, av ? meanText(it) : it.word)).setAttribute('data-ugc', '1');
       rvFb.appendChild(el('span', null, '— không sao đâu, ai cũng có lúc quên!'));
     }
     var say = el('button', 'say'); say.type = 'button'; say.dataset.say = it.word; say.innerHTML = SPK;
@@ -606,6 +687,7 @@
   });
   rvForm.addEventListener('submit', function(ev){
     ev.preventDefault();
+    if(session && session.judging) return;
     if(session && session.choosing){ var b = rvFb.querySelector('.rv-choice .rv-btn'); if(b) b.focus(); return; }
     if(session && session.answered) next(); else answer(false);
   });
@@ -621,7 +703,7 @@
   function stopWait(){
     if(waitTimer){ clearInterval(waitTimer); waitTimer = null; }
     if(waitEl) waitEl.hidden = true;
-    [rvForm, rvSession.querySelector('.rv-ask'), rvMean].forEach(function(x){ if(x) x.hidden = false; });
+    [rvForm, rvAsk, rvDir, rvMean].forEach(function(x){ if(x) x.hidden = false; });
   }
   function waitRetry(){
     if(!waitEl){
@@ -633,7 +715,7 @@
       waitEl.appendChild(stop);
       rvSession.appendChild(waitEl);
     }
-    [rvForm, rvSession.querySelector('.rv-ask'), rvMean, rvFig, rvEx, rvFb].forEach(function(x){ if(x) x.hidden = true; });
+    [rvForm, rvAsk, rvDir, rvMean, rvFig, rvEx, rvFb].forEach(function(x){ if(x) x.hidden = true; });
     waitEl.hidden = false;
     function tick(){
       if(!session){ stopWait(); return; }

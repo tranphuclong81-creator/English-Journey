@@ -460,6 +460,7 @@ try{
   var RULES = [
     /* câu hay gặp: dịch trọn cả câu, tránh nửa Việt nửa Anh */
     [/^Đề thi thật như IELTS: 3 passage, 40 câu, đếm ngược 60 phút\.?$/, 'Just like the real IELTS: 3 passages, 40 questions, 60-minute countdown.'],
+    [/^Từ (\d+)\/(\d+) · ôn lại$/, 'Word $1/$2 · again'], [/^Từ (\d+)\/(\d+)$/, 'Word $1/$2'], [/^Đúng (\d+) · Sai (\d+)$/, 'Correct $1 · Wrong $2'], [/^(\d+) words will come back after (\d+) giây$/, function(_, a, b){ return a + (a === '1' ? ' word' : ' words') + ' will come back in ' + b + ' seconds'; }],
     [/audio chạy một mạch, không tua lại/g, 'the audio plays straight through, no rewinding'], [/nộp xong biết số câu đúng và band/g, 'see your score and band after submitting'], [/nộp xong biết số câu đúng và câu sai/g, 'see right and wrong answers after submitting'],
     [/(\d+) passage, (\d+) câu/g, '$1 passages, $2 questions'], [/(\d+) passage · (\d+) câu/g, '$1 passages · $2 questions'], [/(\d+) phút đếm ngược/g, '$1-minute countdown'],
     [/BÀI KIỂM TRA/g, 'TEST'], [/VIDEO CHỮA BÀI/g, 'REVIEW VIDEO'], [/Video chữa bài/g, 'Review video'], [/: điền từ$/, ': fill in the gaps'], [/: dịch câu$/, ': translate the sentences'],

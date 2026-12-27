@@ -3,6 +3,10 @@
 (function(){
   /* câu mới từ 24/12/2026 (bỏ nộp bài, link Google Docs, tự luyện nói); từ điển gốc nằm trong js/data-vex.js */
   Object.assign(window.I8_I18N = window.I8_I18N || {}, {
+    "Kiểu ôn": "Review direction", "Việt → Anh": "Vietnamese → English", "Anh → Việt": "English → Vietnamese",
+    "Từ này nghĩa là gì?": "What does this word mean?", "Gõ nghĩa tiếng Việt…": "Type the meaning in Vietnamese…", "Gõ nghĩa tiếng Việt": "Type the meaning in Vietnamese",
+    "Nghĩa trong sổ:": "Meaning in your notebook:", "Nghĩa là": "It means", "Nghĩa em gõ có cùng ý không?": "Does your answer mean the same?", "Cùng ý, tính đúng": "Same meaning, count it", "Khác ý": "Different meaning",
+    "Đây là từ tiếng Anh rồi. Em gõ nghĩa tiếng Việt nhé.": "That is the English word. Please type the meaning in Vietnamese.",
     "Kết quả gần nhất: Reading P1": "Latest result: Reading P1",
     "Chấm điểm Reading P1": "Check Reading P1",
     "Kết quả gần nhất: Reading P2": "Latest result: Reading P2",
