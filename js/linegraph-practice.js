@@ -40,7 +40,7 @@
   ];
   var BY = {}; L.forEach(function(x){ BY[x.id] = x; });
   var host = document.createElement('div'); host.id = 'practiceHostLG'; host.className = 'gp';
-  var anchor = document.getElementById('practiceHostB') || document.getElementById('practiceHostGP') || document.getElementById('practiceHostW');
+  var anchor = document.getElementById('practiceHostB') || document.getElementById('practiceHostW');
   anchor.parentNode.insertBefore(host, anchor.nextSibling);
   var st = document.createElement('style');
   st.textContent = '.lg-item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;border:1.5px solid var(--line,#e2d6bd);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#2b2118);font:inherit;cursor:pointer}.lg-item:hover{border-color:#7a4b22}.lg-item .ic{font-size:34px}.lg-item b{font-size:17px;display:block}.lg-item small{font-size:13px;color:var(--ink-muted,#7a6a58);display:block}.lg-badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(47,158,91,.15);color:#2f9e5b;white-space:nowrap}.lg-img{display:block;width:100%;max-width:720px;margin:10px auto;border:1.5px solid var(--line,#e2d6bd);border-radius:12px;background:#fff}.lg-q{font-size:17px;line-height:1.55;margin:6px 0}.lg-ck{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:15px}.lg-ck i{font-style:normal;flex:0 0 22px}.lg-model p{margin:8px 0;line-height:1.6}.lg-wc{font-size:14px;font-weight:800;margin:6px 0}.lg-wc.ok{color:#2f9e5b}.lg-hint li{margin:4px 0}';

@@ -214,12 +214,9 @@
       { id: 'rv', ic: '🧠', t: 'Ôn từ vựng theo lịch', d: 'Trả lời đúng 30 từ ở phần Ôn tập trong Sổ từ vựng', cur: got('rv', c.rv, 30), max: 30, xp: 15 },
       { id: 'pr', ic: '🎯', t: 'Một vòng Luyện tập', d: 'Làm xong 1 vòng Luyện tập (Reading hoặc Listening) và đúng từ 70%', cur: got('pr', c.pr, 1), max: 1, xp: 15 },
       { id: 'pr3', ic: '🔥', t: 'Ba vòng Luyện tập', d: 'Làm xong 3 vòng Luyện tập trong ngày, mỗi vòng đúng từ 70%', cur: got('pr3', c.pr, 3), max: 3, xp: 25 },
-      { id: 'gr', ic: '✏️', t: 'Luyện tập viết', d: 'Làm đúng 5 câu khác nhau trong Practice → Writing → Grammar Practice', cur: got('gr', Math.min(5, c.gp.length), 5), max: 5, xp: 20 },
       { id: 'rl', ic: '📖', t: 'Reading và Listening', d: 'Practice: làm xong 1 vòng Reading VÀ 1 vòng Listening, mỗi vòng đúng từ 70%', cur: got('rl', (c.rl.r > 0 ? 1 : 0) + (c.rl.l > 0 ? 1 : 0), 2), max: 2, xp: 30 },
       { id: 'vx', ic: '📚', t: 'Bài tập từ vựng: điền từ', d: 'Tự chấm bài tập từ vựng của tuần, Phần 1 đúng từ 14/20 câu', cur: got('vx', c.vx.g >= 14 ? 1 : 0, 1), max: 1, xp: 25 },
       { id: 'vt', ic: '🔤', t: 'Bài tập từ vựng: dịch câu', d: 'Trong Phần 2 (dịch), có ít nhất 5 câu được chấm là đạt', cur: got('vt', Math.min(5, c.vx.t), 5), max: 5, xp: 20 },
-      { id: 'gp10', ic: '🧩', t: 'Grammar Practice: 10 câu đúng', d: 'Làm đúng 10 câu khác nhau trong Practice → Writing → Grammar Practice', cur: got('gp10', Math.min(10, c.gp.length), 10), max: 10, xp: 25 },
-      { id: 'gp25', ic: '💪', t: 'Grammar Practice: 25 câu đúng', d: 'Làm đúng 25 câu khác nhau trong Grammar Practice (chuyên cần được thưởng lớn)', cur: got('gp25', Math.min(25, c.gp.length), 25), max: 25, xp: 40 },
       { id: 'wl', ic: '🛠️', t: 'Một bài Writing tương tác', d: 'Làm xong tất cả giai đoạn của 1 bài Task 1 (Practice → Writing)', cur: got('wl', Math.min(1, c.wl.length), 1), max: 1, xp: 10 },
       { id: 'ws1', ic: '📝', t: 'Viết & tự chấm 1 bài', d: 'Viết ít nhất 100 từ, nhắc đủ ít nhất nửa số ý trong hình, rồi bấm Tự chấm bài', cur: got('ws1', Math.min(1, c.ws.length), 1), max: 1, xp: 25 },
       { id: 'ws3', ic: '✍️', t: 'Viết nhiều bài', d: 'Viết & tự chấm 3 bài Task 1 khác nhau trong ngày (mỗi bài ≥100 từ, đủ ý)', cur: got('ws3', Math.min(3, c.ws.length), 3), max: 3, xp: 50 }
@@ -230,7 +227,6 @@
     var day = dkey(), c = sysGet(day);
     if(d.k === 'review'){ if(!d.ok) return; c.rv++; }
     else if(d.k === 'practice'){ if(!(d.n >= 5) || d.ok < 0.7 * d.n) return; c.pr++; if(d.t === 'r') c.rl.r++; else if(d.t === 'l') c.rl.l++; }
-    else if(d.k === 'gpq'){ var gq = String(d.id || ''); if(!gq || c.gp.indexOf(gq) >= 0) return; c.gp.push(gq); if(c.gp.length > 80) c.gp.shift(); }
     else if(d.k === 'vocabex'){ c.vx.g = Math.max(c.vx.g, +d.g | 0); c.vx.t = Math.max(c.vx.t, +d.t | 0); }
     else if(d.k === 'wlesson'){ var wl = String(d.id || ''); if(!wl || c.wl.indexOf(wl) >= 0) return; c.wl.push(wl); }
     else if(d.k === 'wself'){ var wsid = String(d.id || ''); if(!d.ok || !wsid || c.ws.indexOf(wsid) >= 0) return; c.ws.push(wsid); }
@@ -292,7 +288,7 @@
       ledger[id] = doc; ledV++; delete inflight[id]; xpToast(xp, label); popCard(); try{ window.dispatchEvent(new CustomEvent('i8:award', { detail: { code: code, xp: xp, label: label || '' } })); }catch(e){} var umAfter = unlockedMax(); if(umAfter > umBefore){ setTimeout(function(){ toast('🎁', 'Mở khoá trang phục: ' + OUT[umAfter][1]); }, 1800); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} wardKey = ''; } render(); if(/^(q_|bonus|f)/.test(code)){ try{ window.I8_ISO && I8_ISO.ready() && I8_ISO.celebrate(); }catch(e){} }
     }, function(){ delete inflight[id]; });
   }
-  /* cho module Grammar Practice: thưởng XP theo mã riêng; trả về true nếu thật sự ghi được */
+  /* thưởng XP theo mã riêng (Line Graph, Body…); trả về true nếu thật sự ghi được */
   window.I8_XPAWARD = function(code, xp, extra, label){ var id = dkey() + '_' + code; if(!db || !me || !loaded || ledger[id] || inflight[id] || !(xp > 0)) return false; award(code, xp, extra, label); return true; };
   /* nhiều phần thưởng tới cùng lúc: gộp thành một lời báo. Đang ở màn hình kết quả của 100 bài thì phần thưởng hiện ngay tại đó */
   var tq = [], tqT = 0;

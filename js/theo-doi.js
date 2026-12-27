@@ -219,7 +219,7 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
 
   /* ================= Việc làm xong, nghe từ các sự kiện có sẵn ================= */
   function xong(p, id, ok, n){ if(!on) return; if(p) f(p, 0, 0, 1); var b = gon(id); if(b) g(b[0], b[1], 0, 0, 1, n > 0 ? Math.round(ok / n * 100) : 0); giu(); }
-  window.addEventListener('i8:sysact', function(e){ var d = e.detail || {}; if(d.k === 'kho' && d.first !== false) xong(/^R/.test(d.id) ? 'k_r' : /^L/.test(d.id) ? 'k_l' : 'arc', d.id, d.ok, d.n); else if(d.k === 'review') xong('voc'); else if(d.k === 'grammar' || d.k === 'gpq') xong('gr'); });
+  window.addEventListener('i8:sysact', function(e){ var d = e.detail || {}; if(d.k === 'kho' && d.first !== false) xong(/^R/.test(d.id) ? 'k_r' : /^L/.test(d.id) ? 'k_l' : 'arc', d.id, d.ok, d.n); else if(d.k === 'review') xong('voc'); else if(d.k === 'grammar') xong('gr'); });
   window.addEventListener('i8:his', function(e){ var d = e.detail || {}; if(d.id) xong(/^MG:/.test(d.id) ? 'mg_' + d.id[3] : /^G9/.test(d.id) ? 'g9' : 'gt', d.id, d.ok, d.n); });
   window.addEventListener('i8:pkend', function(){ xong('pk'); }); window.addEventListener('i8:focusdone', function(){ xong('cls'); }); window.addEventListener('i8:exam-done', function(){ xong('exam'); });
   window.addEventListener('i8:submitted', function(e){ var s = String(e.detail && e.detail.section || ''); xong(/^vocab/.test(s) ? 'wk_v' : /listen|dict/.test(s) ? 'wk_l' : /writing|essay/.test(s) ? 'wk_w' : 'wk_r'); });

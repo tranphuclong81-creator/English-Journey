@@ -8,7 +8,7 @@
       url: 'https://drive.google.com/file/d/1ZbpicOTRrZO0Z9Tp0hNeAwCiHziJyTsw/view?usp=drive_link' }
   ];
   var host = document.createElement('div'); host.id = 'practiceHostR'; host.className = 'gp';
-  var anchor = document.getElementById('practiceHostLG') || document.getElementById('practiceHostB') || document.getElementById('practiceHostGP') || document.getElementById('practiceHostW');
+  var anchor = document.getElementById('practiceHostLG') || document.getElementById('practiceHostB') || document.getElementById('practiceHostW');
   anchor.parentNode.insertBefore(host, anchor.nextSibling);
   function h(tag, cls, kids, attrs){
     var e = document.createElement(tag); if(cls) e.className = cls;

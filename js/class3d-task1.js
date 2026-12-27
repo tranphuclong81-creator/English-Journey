@@ -759,8 +759,8 @@ function sunHome(){K.sun.position.copy(sun0);K.sun.target.position.copy(tar0);K.
 function show(v){ON=v;U.t.hidden=U.p.hidden=!v;wrap.classList.toggle('t1w',v);if(!v){lens(0);const c=U.p.querySelector('#tcv');if(c)c.classList.remove('on')}}
 /* báo cho bộ ghi giờ học biết em đang ở dạng nào */
 function tell1(ty){window.T1_NOW=ty?'t1'+ty:''}
-/* ra lại bảng Luyện thêm, phần Writing, ngay nhóm Task 1 */
-async function out(){SND.tap();await K.goRoom(8);const q=window.I8_KHO;if(K.rm===8&&q&&q.list){q.list('w');const g=[...document.querySelectorAll('.kho-ov .ly-s')].pop();if(g)g.scrollIntoView({block:'start'})}}
+/* ra lại bảng Writing của Luyện thêm */
+async function out(){SND.tap();await K.goRoom(8);const q=window.I8_KHO;if(K.rm===8&&q&&q.list)q.list('w')}
 const H={wedge,pie3,quiet:e=>{if(e instanceof Error){console.error('task1',e);ERR=e}},K,T,Build,Cut,rb,box,cyl,cap,sph,tor,cone,matS,matG,canvasTex,el,PI,TAU,CO,SI,clamp,E,EO,EB,lp,near,mix,pick,rnd,hs,port,low,CH,sunAt,free,btn,ic,svgE,R1,v3:(x,y,z)=>new T.Vector3(x,y,z),person,K0:K,calm:()=>0,TY};
 /* ================= Sảnh: năm hòn đảo, mỗi đảo một dạng bài, năm món trên đảo là năm game ================= */
 const HB={ty:null,draw(){}};

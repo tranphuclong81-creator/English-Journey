@@ -7,7 +7,7 @@ Mã nguồn các module của web lớp IELTS (artifact "IELTS" trên claude.ai)
 - `src/fc/`, `ach/`, `game/`, `heart/`, `hport/`, `leg/`, `sk/`: các module khác.
 
 Chưa có trong repo: audio và video (quá nặng). `index.html` là bản chính của web.
-- Grammar Practice (Practice → Writing → tab "Grammar Practice"): `js/grammar-practice.js` (giao diện, lưu tiến độ theo học sinh tại `books/<id>/gramprac/state`), `js/gp-grader.js` (bộ chấm), `js/gp-bank.js` (ngân hàng câu, file sinh ra). Nguồn câu hỏi + test tự động ở `src/gp/` (`node test.js` kiểm tra, `node build.js` sinh `js/gp-bank.js`). XP qua `window.I8_XPAWARD` (js/daily-tasks.js), mã `pgram_<id câu>`.
+- Practice → Writing: `js/writing-tabs.js` (hàng nút chọn phần, kiểu chữ `.gp`), `js/gp-grader.js` (bộ chấm câu). Grammar Practice đã bỏ hẳn ngày 27/12/2026; số liệu cũ của học sinh vẫn nằm ở `books/<id>/gramprac/state`.
 
 ## Practice → Writing: tương tác vật lý (wx/phys-*.js)
 - `wx/phys-core.js`: bộ công cụ `window.PHYS` (kéo-thả, thanh trượt, giữ nút, tween, trọng lực/nảy).
@@ -29,9 +29,9 @@ Thay nút "Sao chép bài" bằng **Tự chấm bài**: (1) nội dung so với 
 - Tự chấm: `LES.hydro` trong `wx/self-check.js` (9 ý, `first:true` = xét thứ tự theo lần nhắc đầu tiên).
 
 ## Từ vựng: Phần 2 tự chấm
-- `js/weekly-vocab.js`: nút "Nộp & tự chấm" chấm từng câu dịch (từ gợi ý, ý chính so với đáp án, ngữ pháp bằng `WXCHK._grammar`), lỗi ngữ pháp có nút tắt sang Grammar Practice (`GP_JUMP`). Bài vẫn được lưu nếu đã đăng nhập.
+- `js/weekly-vocab.js`: nút "Nộp & tự chấm" chấm từng câu dịch (từ gợi ý, ý chính so với đáp án, ngữ pháp bằng `WXCHK._grammar`), lỗi ngữ pháp có nhãn chủ điểm. Bài vẫn được lưu nếu đã đăng nhập.
 
 ## Nhiệm vụ phụ XP (hệ thống) + biển báo XP
-- `js/daily-tasks.js` → `sysQuests()` có thêm: `rl` (Reading+Listening, 30 XP), `vx`/`vt` (bài tập từ vựng, 25/20), `gp10`/`gp25` (Grammar Practice, 25/40), `wl` (xong 1 bài Writing tương tác, 20), `ws1`/`ws3` (viết & tự chấm 1/3 bài, 25/50). Tự trao qua `award('q_s_<id>')`, mỗi nhiệm vụ một lần mỗi ngày.
-- Sự kiện `i8:sysact`: `gpq` (grammar-practice.js), `vocabex` (weekly-vocab.js), `wlesson` (weather.js, khi hiện màn hoàn thành), `wself` (self-check.js, ≥100 từ và ≥50% ý), `practice` có thêm `t:'r'|'l'`.
-- `js/xp-hints.js`: khung "🎁 … để nhận XP" ở bài tập từ vựng và ở Practice (Reading/Listening/Writing/Grammar Practice), đọc tiến độ từ `window.I8_SYSQ()`.
+- `js/daily-tasks.js` → `sysQuests()` có thêm: `rl` (Reading+Listening, 30 XP), `vx`/`vt` (bài tập từ vựng, 25/20), `wl` (xong 1 bài Writing tương tác, 20), `ws1`/`ws3` (viết & tự chấm 1/3 bài, 25/50). Tự trao qua `award('q_s_<id>')`, mỗi nhiệm vụ một lần mỗi ngày.
+- Sự kiện `i8:sysact`: `vocabex` (weekly-vocab.js), `wlesson` (weather.js, khi hiện màn hoàn thành), `wself` (self-check.js, ≥100 từ và ≥50% ý), `practice` có thêm `t:'r'|'l'`.
+- `js/xp-hints.js`: khung "🎁 … để nhận XP" ở bài tập từ vựng và ở Practice (Reading/Listening/Writing), đọc tiến độ từ `window.I8_SYSQ()`.

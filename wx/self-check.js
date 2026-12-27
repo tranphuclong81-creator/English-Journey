@@ -1,6 +1,6 @@
 /* Tự chấm bài Writing Task 1 (process) — chạy hoàn toàn trên máy, không cần mạng.
    1) Nội dung so với hình: bài có nhắc đủ các bước trong hình, đúng thứ tự, có mở bài / overview / từ nối / bị động không.
-   2) Ngữ pháp: dùng chung bộ chấm của Grammar Practice (window.GPG.generic) + vài lỗi hay gặp ở bài process.
+   2) Ngữ pháp: dùng chung bộ chấm câu js/gp-grader.js (window.GPG.generic) + vài lỗi hay gặp ở bài process.
    Dùng: WXCHK.mount(hostEl, {lesson:'weather'|'rain'|'bamboo'|'brick', getText:function(){return '...';}}) */
 (function(root){
 'use strict';
@@ -146,7 +146,7 @@ function sentences(t){var out=[],paras=[],prev=null;
  });
  return out;}
 
-/* lỗi riêng của bài process (ngoài bộ lỏi chung của Grammar Practice) */
+/* lỗi riêng của bài process (ngoài bộ lỗi chung) */
 function extra(raw,n){
  var E=[],m;function add(t,msg,p,f){E.push({t:[t],m:msg,p:p,f:f||''});}
  if((m=n.match(/\b(\w+) \1\b/))&&!/^(had|that|is|very)$/.test(m[1]))add(9,'Lặp từ: "'+m[0]+'" — xoá một từ.',1,m[0]);
@@ -280,12 +280,12 @@ function render(out,text,lesson,ai){
  h+='<div class="sc-gram"><div class="sc-h">🧩 2. Ngữ pháp ('+Gm.list.reduce(function(a,x){return a+x.e.length;},0)+' lỗi trong '+Gm.count+' câu)</div>';
  if(!Gm.list.length)h+='<div class="sc-good">Không phát hiện lỗi ngữ pháp thường gặp. Rất tốt! 🎉</div>';
  else{var shown=0;Gm.list.forEach(function(x){if(shown>=60)return;var sh=esc(x.s);x.e.forEach(function(e){if(e.f){try{var rx=new RegExp('(^|[^A-Za-z])('+esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')(?![A-Za-z])','i');if(!/<mark>/.test(sh)||true)sh=sh.replace(rx,function(a,b,c){return b+'<mark>'+c+'</mark>';});}catch(er){}}});
-   h+='<div class="sc-err"><div class="s">'+sh+'</div>';var fx=suggest(x.s,x.e);if(fx)h+='<div class="sc-fix">✏️ Gợi ý sửa: '+fx+'</div>';x.e.forEach(function(e){shown++;h+='<div>'+(e.t[0]?'<button type="button" class="t" data-jump="'+e.t[0]+'" title="Luyện chủ điểm này">'+esc(root.GPG.TAGNAME[e.t[0]]||'Grammar')+' ➜</button>':'')+esc(e.m)+'</div>';});h+='</div>';});
+   h+='<div class="sc-err"><div class="s">'+sh+'</div>';var fx=suggest(x.s,x.e);if(fx)h+='<div class="sc-fix">✏️ Gợi ý sửa: '+fx+'</div>';x.e.forEach(function(e){shown++;h+='<div>'+(e.t[0]?'<b class=\"t\">'+esc(root.GPG.TAGNAME[e.t[0]]||'Grammar')+'</b> ':'')+esc(e.m)+'</div>';});h+='</div>';});
    if(shown>=60)h+='<p class="sc-note">… còn thêm lỗi ở các câu sau, em sửa các câu trên rồi chấm lại nhé.</p>';}
  var tc={};Gm.list.forEach(function(x){x.e.forEach(function(e){var t=e.t[0];if(t)tc[t]=(tc[t]||0)+1;});});
  var tk=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a];});
- if(tk.length){h+='<div class="sc-h">🎯 Luyện ngay điểm yếu của em</div><p class="sc-note" style="margin:0 0 6px">Bấm để mở Grammar Practice và luyện đúng chủ điểm em vừa sai:</p><div class="sc-jumps">';
-  tk.slice(0,5).forEach(function(t){h+='<button type="button" class="sc-btn sc-jump" data-jump="'+t+'">'+esc(root.GPG.TAGNAME[t]||'Grammar')+' · '+tc[t]+' lỗi ➜</button>';});h+='</div>';}
+ if(tk.length){h+='<div class="sc-h">🎯 Chủ điểm em cần xem lại</div><div class="sc-jumps">';
+  tk.slice(0,5).forEach(function(t){h+='<b class=\"t\">'+esc(root.GPG.TAGNAME[t]||'Grammar')+' · '+tc[t]+' lỗi</b> ';});h+='</div>';}
  h+='</div><p class="sc-note">Máy chỉ bắt được các lỗi phổ biến (mạo từ, hoà hợp chủ–vị, bị động, dạng động từ, dấu câu…). Em sửa bài rồi bấm <b>Tự chấm</b> lần nữa để xem điểm tăng.</p>';
  out.innerHTML=h;
  var WL=root.WLEDGER||(root.parent&&root.parent.WLEDGER);
@@ -298,7 +298,7 @@ function render(out,text,lesson,ai){
    A.log(r,'task1');var pw=out.querySelector('.sc-wl');if(pw&&WL)pw.innerHTML=WL.panelHtml();var n=A.count(r),tc2={};r.sentences.forEach(function(x){x.errors.forEach(function(e){if(e.t<=20)tc2[e.t]=(tc2[e.t]||0)+1;});});
    var gh='<div class="sc-h">🧩 2. Ngữ pháp ('+n+' lỗi trong '+r.sentences.length+' câu)</div>'+A.html(r);
    var k2=Object.keys(tc2).sort(function(a,b){return tc2[b]-tc2[a];});
-   if(k2.length){gh+='<div class="sc-h">🎯 Luyện ngay điểm yếu của em</div><p class="sc-note" style="margin:0 0 6px">Bấm để mở Grammar Practice và luyện đúng chủ điểm em vừa sai:</p><div class="sc-jumps">';k2.slice(0,5).forEach(function(t){gh+='<button type="button" class="sc-btn sc-jump" data-jump="'+t+'">'+esc(root.GPG.TAGNAME[t]||'Grammar')+' · '+tc2[t]+' lỗi ➜</button>';});gh+='</div>';}
+   if(k2.length){gh+='<div class="sc-h">🎯 Chủ điểm em cần xem lại</div><div class="sc-jumps">';k2.slice(0,5).forEach(function(t){gh+='<b class=\"t\">'+esc(root.GPG.TAGNAME[t]||'Grammar')+' · '+tc2[t]+' lỗi</b> ';});gh+='</div>';}
    g.innerHTML=gh;
    var gs=Math.max(0,Math.min(10,Math.round((10-(n*2)/Math.max(1,W/100)*1.2)*10)/10)),box=out.querySelector('.sc-gsc');
    if(box){box.className='sc-sc sc-gsc '+cls(gs);box.querySelector('b').textContent=gs.toFixed(1);}});}

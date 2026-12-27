@@ -524,7 +524,7 @@ window.C3D_WRITE = function (K) {
     if (F) { try { F.css(); const s = document.getElementById('ac-css'); if (s && !shadow.getElementById('w3ac')) { const c = document.createElement('style'); c.id = 'w3ac'; c.textContent = s.textContent; shadow.append(c); } } catch (e) { } }
     go = btn('Check my English', async () => { go.disabled = true; o.innerHTML = F.LOADING; look(o, 'nearest'); let q = null; try { q = await F.run({ text, kind: 'body' }); } catch (e) { q = { fail: 'error' }; } if (!z.isConnected) return;
       if (!F.ok(q)) { go.disabled = false; o.replaceChildren(el('p', 'w-ms', { cap: 'No checks left today.', rate_limited: 'Too busy now. Try again soon.', not_granted: 'You said no to Claude.' }[q && q.fail] || 'Not available here.'), manual()); look(o, 'nearest'); return; }
-      o.innerHTML = F.html(q); o.querySelectorAll('[data-jump]').forEach(b => { const s = el('span', 'ac-tag', b.textContent.replace(/\s*➜\s*$/, '')); b.replaceWith(s); }); try { F.log(q, 'body'); } catch (e) { } go.hidden = true; look(o, 'start'); }, 'pri', 'ok');
+      o.innerHTML = F.html(q); try { F.log(q, 'body'); } catch (e) { } go.hidden = true; look(o, 'start'); }, 'pri', 'ok');
     if (F) z.append(go, o); else { z.append(el('h3', '', 'Grammar and words'), manual(), o); } return z;
   }
   /* bàn phím điện thoại mở lên thì trang viết co lại đúng phần còn thấy */

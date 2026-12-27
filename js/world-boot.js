@@ -60,7 +60,7 @@
 
   /* ---- bản nhẹ: bốn tòa nhà trên một màn hình, cùng danh sách với đảo 3D (nav) ---- */
   var hb = null, HG = {
-    week: function(){ location.hash = home(); }, voc: function(){ W.page('words'); }, prac: function(){ if(window.I8_KHO) I8_KHO.list('R'); }, lib: function(){ W.page('docs'); },
+    week: function(){ location.hash = home(); }, voc: function(){ W.page('words'); }, prac: function(){ if(window.I8_KHO) I8_KHO.list('#'); }, lib: function(){ W.page('docs'); },
     letter: function(){ if(window.I8_THU) I8_THU.open(); }, fix: function(){ tap('.fb-bell'); }, score: function(){ W.page(owner ? 'class' : 'achievements'); }, badge: function(){ W.page('achievements'); }, fame: function(){ if(window.I8_HALL) I8_HALL.open('wall'); }, his: function(){ W.page('speakcheck'); }
   };
   function svg(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
@@ -101,7 +101,7 @@
   var HOST = { r: 'practiceHost', l: 'practiceHostL', w: 'practiceHostW' };
   function books(sk){ return [].map.call(document.querySelectorAll('#' + HOST[sk] + ' .pr-card[data-act]'), function(c){ var b = c.querySelector('b'), d = c.dataset; return { act: d.act, bk: d.bk || '', n: (b ? b.firstChild.textContent : '').trim(), st: d.st || '' }; }).filter(function(b){ return /^(book|map|mcq|reflex)$/.test(b.act); }); }
   var LAST = {}; /* mở lại đúng bài đang làm dở thì giữ nguyên chỗ đang làm */
-  function prac(sk, pick, key){ if(window.I8_KHO) return I8_KHO.list({ r: 'R', l: 'L', w: 'w' }[sk] || 'R');
+  function prac(sk, pick, key){ if(window.I8_KHO) return I8_KHO.list({ r: 'R', l: 'L', w: 'w', s: 's' }[sk] || '#');
     location.hash = '#practice'; until(function(){ return !$('viewPractice').hidden; }, function(){
       var t = document.querySelector('.pr-skill [data-sk="' + sk + '"]'), host = $(HOST[sk]), n = 0; if(!t || !host) return; if(host.hidden || !t.classList.contains('on')) t.click();
       setTimeout(function step(){ var c = pick && pick(host), b = [].filter.call(host.querySelectorAll('button'), function(x){ return /^\s*‹/.test(x.textContent); })[0]; if(b && !c && key && LAST[sk] === key){ c = b; n = 9; } else if(c) c.click(); else if(pick && b && n++ < 5){ b.click(); return setTimeout(step, 90); } if(key) LAST[sk] = key; setTimeout(function(){ (c && sk === 'w' || !c ? t : host).scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); }, 60); }, 160); });
