@@ -210,7 +210,7 @@ try{
   setTimeout(markAdded, 1500);
 
 
-  (function(){ var st = document.createElement('style'); st.textContent = '.vx-sg{margin:8px 0 4px 18px;border:2px solid #e1cfa6;border-radius:12px;background:#fffdf6;padding:10px 12px;font-size:14.5px}.vx-sg.ok{border-color:#9ad3a8;background:#eefaf1}.vx-sg.mid{border-color:#f2c36b;background:#fff9ea}.vx-sg.bad{border-color:#f0b4ab;background:#fff3f1}.vx-sgh{font-weight:900;margin-bottom:4px}.vx-sgl{list-style:none;margin:0;padding:0}.vx-sgl li{display:flex;gap:8px;padding:2px 0}.vx-sgl li i{font-style:normal;font-weight:900}.vx-sgl li.ok i{color:#1f8a43}.vx-sgl li.no i{color:#c0392b}.vx-sgl small{display:block;color:#6b5a45}.vx-sgsum{margin:12px 0}.vx-sgt{font-size:18px;font-weight:900;margin-bottom:6px}'; document.head.appendChild(st); })();
+  (function(){ var st = document.createElement('style'); st.textContent = '.vx-cd{display:inline-block;font-size:12.5px;font-weight:800;line-height:1.5;border-radius:99px;padding:2px 10px;margin:0 4px 4px 0;background:#2b2118;color:#fff}.vx-sg{margin:8px 0 4px 18px;border:2px solid #e1cfa6;border-radius:12px;background:#fffdf6;padding:10px 12px;font-size:14.5px}.vx-sg.ok{border-color:#9ad3a8;background:#eefaf1}.vx-sg.mid{border-color:#f2c36b;background:#fff9ea}.vx-sg.bad{border-color:#f0b4ab;background:#fff3f1}.vx-sgh{font-weight:900;margin-bottom:4px}.vx-sgl{list-style:none;margin:0;padding:0}.vx-sgl li{display:flex;gap:8px;padding:2px 0}.vx-sgl li i{font-style:normal;font-weight:900}.vx-sgl li.ok i{color:#1f8a43}.vx-sgl li.no i{color:#c0392b}.vx-sgl small{display:block;color:#6b5a45}.vx-sgsum{margin:12px 0}.vx-sgt{font-size:18px;font-weight:900;margin-bottom:6px}'; document.head.appendChild(st); })();
   /* ---- bài tập ---- */
   var db = null, myId = null, subs = [], boxes = [];
   exs.forEach(function(sec){
@@ -266,7 +266,7 @@ try{
     }, function(){ b.btn.disabled = false; b.st.textContent = msg + ' (Chưa lưu được bài, em thử lại sau.)'; });
   }
 
-  /* ---- Phần 2: em tự chấm (từ gợi ý · ý chính · ngữ pháp) + lối tắt Grammar Practice ---- */
+  /* ---- Phần 2: em tự chấm (từ gợi ý · ý chính · ngữ pháp) ---- */
   var STOP = ' that this with have been their they them there which from into about more some very sometimes would could should being does were what when where while than then also just only much many most other such these those make makes made ';
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function wordsOf(t){ return (String(t).toLowerCase().match(/[a-z]+/g) || []); }
@@ -313,7 +313,7 @@ try{
           x.e.forEach(function(e){ if(e.f){ try{ var rx = new RegExp('(^|[^A-Za-z])(' + esc(e.f).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + ')(?![A-Za-z])', 'i'); sh = sh.replace(rx, function(a, p, c){ return p + '<mark>' + c + '</mark>'; }); }catch(er){} } });
           var d = el('div', 'sc-err'); var h2 = '<div class="s">' + sh + '</div>';
           x.e.forEach(function(e){ var t0 = e.t && e.t[0]; if(t0) tagN[t0] = (tagN[t0] || 0) + 1;
-            h2 += '<div>' + (t0 ? '<button type="button" class="t" data-jump="' + t0 + '" title="Luyện chủ điểm này">' + esc((window.GPG && GPG.TAGNAME && GPG.TAGNAME[t0]) || 'Grammar') + ' ➜</button>' : '') + esc(e.m) + '</div>'; });
+            h2 += '<div>' + (t0 ? '<b class="vx-cd">' + esc((window.GPG && GPG.TAGNAME && GPG.TAGNAME[t0]) || 'Grammar') + '</b> ' : '') + esc(e.m) + '</div>'; });
           d.innerHTML = h2; box.appendChild(d);
         });
       }
@@ -324,21 +324,14 @@ try{
     var tk = Object.keys(tagN).sort(function(a, c){ return tagN[c] - tagN[a]; });
     var hh = '<div class="vx-sgt">📝 Phần dịch: <b>' + pass + '/' + items.length + '</b> câu đạt</div>';
     if(tk.length){
-      hh += '<div class="sc-h">🎯 Luyện ngay điểm yếu của em</div><p class="sc-note" style="margin:0 0 6px">Bấm để mở Grammar Practice (tab Practice) và luyện đúng chủ điểm em vừa sai:</p><div class="sc-jumps">';
-      tk.slice(0, 5).forEach(function(t){ hh += '<button type="button" class="sc-btn sc-jump" data-jump="' + t + '">' + esc((window.GPG && GPG.TAGNAME && GPG.TAGNAME[t]) || 'Grammar') + ' · ' + tagN[t] + ' lỗi ➜</button>'; });
+      hh += '<div class="sc-h">🎯 Chủ điểm em cần xem lại</div><div class="sc-jumps">';
+      tk.slice(0, 5).forEach(function(t){ hh += '<b class="vx-cd">' + esc((window.GPG && GPG.TAGNAME && GPG.TAGNAME[t]) || 'Grammar') + ' · ' + tagN[t] + ' lỗi</b> '; });
       hh += '</div>';
     } else if(pass === items.length) hh += '<p class="sc-note">Không phát hiện lỗi ngữ pháp thường gặp. Rất tốt! 🎉</p>';
     else hh += '<p class="sc-note">Em xem từng câu bên trên, sửa rồi bấm <b>Tự chấm bài</b> lần nữa.</p>';
     sum.innerHTML = hh;
     return { pass: pass, total: items.length };
   }
-  document.addEventListener('click', function(ev){
-    var bt = ev.target.closest && ev.target.closest('.vx [data-jump]'); if(!bt) return;
-    var tag = bt.getAttribute('data-jump');
-    var tab = [].find.call(document.querySelectorAll('.tab'), function(x){ return x.textContent.trim().indexOf('Practice') === 0; });
-    if(tab) tab.click();
-    setTimeout(function(){ if(window.GP_JUMP) window.GP_JUMP(tag); try{ window.scrollTo({ top: 0 }); }catch(e){} }, 160);
-  });
   function render(){
     boxes.forEach(function(b){
       var mine = subs.filter(function(d){ return d.week === b.wk; }), keep = {};
@@ -417,7 +410,6 @@ try{
 (function(){
   var ST = { rl: ['📖', 'Một vòng Reading + một vòng Listening', 30, 2], pr: ['🎯', 'Một vòng Luyện tập đúng từ 70%', 15, 1], pr3: ['🔥', 'Ba vòng Luyện tập trong ngày', 25, 3],
     vx: ['📚', 'Bài tập từ vựng: Phần 1 đúng từ 14/20', 25, 1], vt: ['🔤', 'Bài tập từ vựng: dịch đạt 5 câu', 20, 5],
-    gp10: ['🧩', 'Grammar Practice: 10 câu đúng', 25, 10], gp25: ['💪', 'Grammar Practice: 25 câu đúng', 40, 25],
     wl: ['🛠️', 'Làm xong 1 bài Writing tương tác', 20, 1], ws1: ['📝', 'Viết ≥100 từ rồi bấm Tự chấm', 25, 1], ws3: ['✍️', 'Viết & tự chấm 3 bài khác nhau', 50, 3] };
   function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
   var css = document.createElement('style');
@@ -448,19 +440,18 @@ try{
   });
 
   /* Practice: biển báo đổi theo kỹ năng đang mở */
-  var skill = document.querySelector('.pr-skill'), hR = document.getElementById('practiceHost'), hL = document.getElementById('practiceHostL'), hW = document.getElementById('practiceHostW'), hGP = document.getElementById('practiceHostGP');
+  var skill = document.querySelector('.pr-skill'), hR = document.getElementById('practiceHost'), hL = document.getElementById('practiceHostL'), hW = document.getElementById('practiceHostW');
   if(skill){
-    function mode(){ var hLG = document.getElementById('practiceHostLG'); if(hLG && !hLG.hidden) return 'w'; var hB = document.getElementById('practiceHostB'); if(hB && !hB.hidden) return 'b'; if(hGP && !hGP.hidden) return 'gp'; if(hW && !hW.hidden) return 'w'; if(hL && !hL.hidden) return 'l'; return 'r'; }
+    function mode(){ var hLG = document.getElementById('practiceHostLG'); if(hLG && !hLG.hidden) return 'w'; var hB = document.getElementById('practiceHostB'); if(hB && !hB.hidden) return 'b'; if(hW && !hW.hidden) return 'w'; if(hL && !hL.hidden) return 'l'; return 'r'; }
     var M = { r: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Reading để nhận XP' }, l: { ids: ['rl', 'pr', 'pr3'], title: 'Làm Listening để nhận XP' },
       w: { ids: ['wl', 'ws1', 'ws3'], title: 'Làm Writing để nhận XP' },
-      b: { ids: ['ws1', 'ws3'], title: 'Viết body đạt để nhận XP', note: 'Mỗi đoạn body đạt (đủ ý, không lỗi ngữ pháp) được +8 XP, mỗi đề một lần mỗi ngày.' },
-      gp: { ids: ['gr', 'gp10', 'gp25'], title: 'Làm Grammar Practice để nhận XP', note: 'Ngoài ra, mỗi câu đúng ngay lần đầu được +3 XP, câu sai nhưng sửa lại đúng được +1 XP (tối đa 20 câu có XP mỗi ngày).' } };
+      b: { ids: ['ws1', 'ws3'], title: 'Viết body đạt để nhận XP', note: 'Mỗi đoạn body đạt (đủ ý, không lỗi ngữ pháp) được +8 XP, mỗi đề một lần mỗi ngày.' } };
     var cur = 'r', o = { ids: M.r.ids, title: M.r.title, note: M.r.note }; var box = add(o);
     skill.parentNode.insertBefore(box, skill.nextSibling);
     function sync(){ var m = mode(); if(m === cur) return; cur = m; o.ids = M[m].ids; o.title = M[m].title; o.note = M[m].note; paint(o); }
-    [hR, hL, hW, hGP].forEach(function(h){ if(h) try{ new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
+    [hR, hL, hW].forEach(function(h){ if(h) try{ new MutationObserver(sync).observe(h, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
     document.addEventListener('click', function(){ setTimeout(sync, 80); });
-    setTimeout(function(){ hGP = document.getElementById('practiceHostGP'); if(hGP) try{ new MutationObserver(sync).observe(hGP, { attributes: true, attributeFilter: ['hidden'] }); }catch(e){} sync(); }, 1500);
+    setTimeout(sync, 1500);
   }
 })();
 }catch(e){ setTimeout(function(){ throw e; }); }

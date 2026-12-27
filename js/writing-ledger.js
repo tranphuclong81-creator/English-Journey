@@ -1,6 +1,6 @@
 /* Sổ ngữ pháp từ bài VIẾT (Task 1, body Task 2, Claude sửa chi tiết).
    - Mỗi lần chấm bài: ghi lại số lỗi theo từng chủ điểm (tag 1–20) → thống kê "hay sai nhất / đang ổn".
-   - Mỗi câu sai của học sinh được lưu (câu gốc + lỗi + gợi ý sửa) → Grammar Practice có chế độ "Sửa lại câu em đã viết sai".
+   - Mỗi câu sai của học sinh được lưu (câu gốc + lỗi + gợi ý sửa).
    API: WLEDGER.setUid(id) · record(src, text, G) · recordAI(r, src) · stats() · own() · markDone(id) · panelHtml(opt) · css()
    Lưu: localStorage i8_wled_<uid>. Trong iframe (bài làm gạch) dùng uid của trang cha. */
 (function(root){
@@ -116,25 +116,13 @@ function panelHtml(opt){
     if(s.list.length){
       h += '<div><b>Hay sai nhất</b></div>';
       s.list.slice(0, 5).forEach(function(x, i){
-        h += '<div class="wl-row"><span>' + (i + 1) + '. ' + esc(tagName(x.t)) + '</span><span class="wl-bar"><i style="width:' + Math.round(x.rate * 100) + '%"></i></span><span class="wl-n">sai ở ' + x.subs + '/' + s.N + ' bài · ' + x.errs + ' lỗi</span>' +
-          (x.t <= 20 ? '<button type="button" class="wl-t" data-jump="' + x.t + '">Luyện ➜</button>' : '') + '</div>';
+        h += '<div class="wl-row"><span>' + (i + 1) + '. ' + esc(tagName(x.t)) + '</span><span class="wl-bar"><i style="width:' + Math.round(x.rate * 100) + '%"></i></span><span class="wl-n">sai ở ' + x.subs + '/' + s.N + ' bài · ' + x.errs + ' lỗi</span>' + '</div>';
       });
     } else h += '<div class="wl-ok">Chưa có lỗi nào được ghi lại. Tốt!</div>';
     if(s.improved.length) h += '<div style="margin-top:6px"><span class="wl-ok">✅ Đã cải thiện</span> <span class="wl-n">(không sai ở 3 bài gần nhất):</span> ' + s.improved.slice(0, 6).map(function(t){ return esc(tagName(t)); }).join(' · ') + '</div>';
     if(s.good.length) h += '<div style="margin-top:4px"><span class="wl-ok">✅ Chưa sai lần nào</span> <span class="wl-n">:</span> ' + s.good.slice(0, 6).map(function(t){ return esc(tagName(t)); }).join(' · ') + '</div>';
   }
-  if(s.pend) h += '<div style="margin-top:8px"><button type="button" class="wl-pri" data-wl="own">✍️ Sửa lại ' + s.pend + ' câu em đã viết sai (trong Grammar Practice) ➜</button></div>';
-  else if(s.done) h += '<div class="wl-ok" style="margin-top:6px">🎉 Em đã sửa lại hết các câu từng viết sai (' + s.done + ' câu).</div>';
   return h + '</div>';
-}
-/* bấm nút "Sửa lại câu em đã viết sai" ở bất kỳ nơi nào có khối thống kê */
-if(root.document && !root.__wlBound){
-  root.__wlBound = 1;
-  root.document.addEventListener('click', function(ev){
-    var b = ev.target && ev.target.closest && ev.target.closest('[data-wl="own"]'); if(!b) return;
-    var J = root.GP_OWN || (function(){ try{ return root.parent && root.parent.GP_OWN; }catch(e){} })();
-    if(J) J();
-  });
 }
 var api = root.WLEDGER = { pushLog: pushLog, setUid: setUid, uid: uid, record: record, recordAI: recordAI, stats: stats, own: own, ownAll: ownAll, markDone: markDone, panelHtml: panelHtml, css: css, tagName: tagName };
 if(!parentL()){ var _tries = 0; (function waitAuth(){ try{ if(root.CLS_AUTH && root.CLS_AUTH.then){ root.CLS_AUTH.then(bootAuth, function(){}); return; } }catch(e){} if(_tries++ < 40) setTimeout(waitAuth, 500); })(); }

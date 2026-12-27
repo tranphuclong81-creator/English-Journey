@@ -414,7 +414,7 @@ try{
   var cur = {}, pItem = null, lastT = Date.now();
   /* Suy ra học sinh đang ở phần nào của Practice (khi module chưa tự khai báo), để không dồn hết thời gian vào "màn chọn bài". */
   var INF = [['practiceHostR', 'wres', 'Writing · Cứu bài Task 2'], ['practiceHostB', 'wbody', 'Writing · Viết body Task 2'], ['practiceHostLG', 'wlg', 'Writing · Task 1 Line graph'],
-             ['practiceHostGP', 'wgp', 'Writing · Grammar Practice'], ['practiceHostW', 'wt1', 'Writing · Task 1 Process diagram']];
+             ['practiceHostW', 'wt1', 'Writing · Task 1 Process diagram']];
   var lastInf = '';
   function inferred(){
     for(var i = 0; i < INF.length; i++){ var h = document.getElementById(INF[i][0]); if(h && !h.hidden && h.getClientRects().length) return { key: INF[i][1], label: INF[i][2] }; } /* khung giờ nằm trong Luyện thêm, rời thẻ rồi khung vẫn còn đó: phải đang hiện mới tính */

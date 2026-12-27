@@ -1,13 +1,13 @@
 /* Viết body Task 2 – tab con trong Practice → Writing.
    Đề: 1 đoạn body tiếng Việt (ngẫu nhiên theo chủ đề) → học sinh viết lại thành 1 đoạn tiếng Anh chỉnh chu, không lỗi ngữ pháp.
-   Chấm trên máy: ngữ pháp (WXCHK._grammar = bộ chấm của Grammar Practice) + đủ ý so với đoạn tiếng Việt. Dữ liệu: window.BODY_BANK (js/body-bank.js). */
+   Chấm trên máy: ngữ pháp (WXCHK._grammar = bộ chấm câu js/gp-grader.js) + đủ ý so với đoạn tiếng Việt. Dữ liệu: window.BODY_BANK (js/body-bank.js). */
 (function(){
   'use strict';
   if(!window.GP_ADDTAB || !window.BODY_BANK || !window.WXCHK) return;
   var BANK = window.BODY_BANK, BY = {}; BANK.forEach(function(b){ BY[b.id] = b; });
   var MIN_W = 50, MIN_S = 4, MIN_IDEAS = 4, XP_PASS = 8;
   var host = document.createElement('div'); host.id = 'practiceHostB'; host.className = 'gp';
-  var anchor = document.getElementById('practiceHostGP') || document.getElementById('practiceHostW');
+  var anchor = document.getElementById('practiceHostW');
   anchor.parentNode.insertBefore(host, anchor.nextSibling);
 
   var st = document.createElement('style');
@@ -66,7 +66,7 @@
       if(fx) out += '<div class="gp-fix" style="background:#eefaf1;border:2px solid #9ad3a8;border-radius:8px;padding:6px 9px;margin:4px 0 6px">✏️ Gợi ý sửa: ' + fx + '</div>';
       x.e.forEach(function(e){
         shown++;
-        out += '<div>' + (e.t && e.t[0] ? '<button type="button" class="gp-btn sm" data-jump="' + e.t[0] + '" style="margin:0 6px 4px 0">' + esc(window.GPG.TAGNAME[e.t[0]] || 'Grammar') + ' ➜</button>' : '') + esc(e.m) + '</div>';
+        out += '<div>' + (e.t && e.t[0] ? '<span class="gp-chip">' + esc(window.GPG.TAGNAME[e.t[0]] || 'Grammar') + '</span> ' : '') + esc(e.m) + '</div>';
       });
       out += '</div>';
     });
@@ -108,9 +108,6 @@
     ]));
     card.appendChild(out);
     host.appendChild(card);
-    out.addEventListener('click', function(ev){
-      var j = ev.target.closest && ev.target.closest('[data-jump]'); if(j && window.GP_JUMP) window.GP_JUMP(j.getAttribute('data-jump'));
-    });
   }
   var draft = {};
 

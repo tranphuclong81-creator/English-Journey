@@ -132,8 +132,8 @@
   /* ---------------- Dashboard ---------------- */
   var view, dp, mode = 'r', cards = {};
   function curSkill(){
-    var hB = $('practiceHostB'), hGP = $('practiceHostGP'), hLG = $('practiceHostLG');
-    if((hB && !hB.hidden) || (hLG && !hLG.hidden)) return 'b'; if(hGP && !hGP.hidden) return 'gp'; var w = $('practiceHostW'); if(w && !w.hidden) return 'w'; var l = $('practiceHostL'); if(l && !l.hidden) return 'l'; return 'r';
+    var hB = $('practiceHostB'), hLG = $('practiceHostLG');
+    if((hB && !hB.hidden) || (hLG && !hLG.hidden)) return 'b'; var w = $('practiceHostW'); if(w && !w.hidden) return 'w'; var l = $('practiceHostL'); if(l && !l.hidden) return 'l'; return 'r';
   }
   function build(){
     view = $('viewPractice'); if(!view || view.querySelector('.dp')) return;
@@ -208,7 +208,7 @@
     } else i.innerHTML = '<div class="t">Your level</div><div class="nm">Sign in to see your level and XP.</div>';
     box.appendChild(i);
   }
-  function missionIds(){ var m = curSkill(); return m === 'w' || m === 'b' ? ['wl', 'ws1', 'ws3'] : m === 'gp' ? ['gr', 'gp10', 'gp25'] : ['rl', 'pr', 'pr3']; }
+  function missionIds(){ var m = curSkill(); return m === 'w' || m === 'b' ? ['wl', 'ws1', 'ws3'] : ['rl', 'pr', 'pr3']; }
   var LAST_DONE = {};
   function paintMissions(){
     var all = quests(), by = {}; all.forEach(function(x){ by[x.id] = x; });
@@ -273,7 +273,7 @@
     filterEmpty();
   }
   function watch(){
-    ['practiceHost', 'practiceHostL', 'practiceHostW', 'practiceHostGP', 'practiceHostB', 'practiceHostLG'].forEach(function(id){ var h = $(id); if(!h || h.__dpw) return; h.__dpw = 1;
+    ['practiceHost', 'practiceHostL', 'practiceHostW', 'practiceHostB', 'practiceHostLG'].forEach(function(id){ var h = $(id); if(!h || h.__dpw) return; h.__dpw = 1;
       /* 26/12/2026: trước đây việc trang trí lại đánh thức chính bộ canh này nên chạy mãi 16 lần mỗi giây trên mọi trang. Giờ trang ẩn thì thôi, và bỏ qua thay đổi do mình gây ra */
       try{ var mo = new MutationObserver(function(){ var pv = $('viewPractice'); if(pv && pv.hidden) return; clearTimeout(watch.t); watch.t = setTimeout(function(){ onHosts(); paintMissions(); watch.all.forEach(function(m){ m.takeRecords(); }); }, 60); }); (watch.all = watch.all || []).push(mo); mo.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }catch(e){} });
     view.querySelector('.pr-skill').addEventListener('click', function(){ setTimeout(function(){ onHosts(); paintMissions(); paintSkills(); }, 120); });

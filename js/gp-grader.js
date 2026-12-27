@@ -1,4 +1,4 @@
-/* Grammar Practice – bộ chấm điểm (không chấm theo "khớp từng chữ").
+/* Bộ chấm câu tiếng Anh (không chấm theo "khớp từng chữ"), dùng cho mọi chỗ web tự soi ngữ pháp.
    V→E: chuẩn hoá câu -> so với đáp án mẫu + biến thể; nếu khác thì kiểm tra (1) ý nghĩa (nhóm từ khoá), (2) lỗi ngữ pháp
         chung (mạo từ, danh từ không đếm được, hoà hợp chủ–vị, dạng động từ, dấu câu...) và lỗi riêng của từng câu.
    E→V: chấm theo mức hiểu: mỗi nhóm ý (số ít/số nhiều, thì, quan hệ...) có gắn chủ điểm; thiếu ý nào ghi lỗi chủ điểm đó. */

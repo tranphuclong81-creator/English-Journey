@@ -1,4 +1,4 @@
-/* Sửa lỗi chi tiết bằng Claude cho mọi bài Writing (Task 1 process · Grammar Practice · Viết body Task 2).
+/* Sửa lỗi chi tiết bằng Claude cho mọi bài Writing (Task 1 process · Viết body Task 2).
    - Mỗi lỗi một dòng: chỗ sai → cách sửa · chủ điểm · vì sao sai · quy tắc cần nhớ; cuối mỗi câu có câu đã sửa hoàn chỉnh.
    - Bộ luật (WXCHK._grammar / GPG) vẫn chạy trước; lỗi của bộ luật được gửi kèm để Claude kiểm tra lại (bỏ báo oan, thêm lỗi còn thiếu).
    - Sổ lỗi: mọi lỗi được ghi theo chủ điểm (localStorage i8_errbook_<uid>), và trước khi viết bài mới học sinh thấy "lỗi em hay mắc".
@@ -139,7 +139,7 @@ function html(r, opt){
     h += '<div class="ac-s"><div class="ac-orig">' + (r.sentences.length > 1 ? '<span class="ac-sn">Câu ' + (r.sentences.indexOf(x) + 1) + '</span> ' : '') + markSentence(x.s, x.errors) + '</div><ol class="ac-list">';
     x.errors.forEach(function(e, i){
       h += '<li><span class="ac-n">' + num(i) + '</span><div><div class="ac-fix">' + (e.wrong ? '<s>' + esc(e.wrong) + '</s>' : '<i>(thiếu)</i>') + ' → <b>' + esc(e.right || '(bỏ)') + '</b>' +
-        (e.t <= 20 ? ' <button type="button" class="ac-tag" data-jump="' + e.t + '" title="Luyện chủ điểm này">' + esc(tagName(e.t)) + ' ➜</button>' : ' <span class="ac-tag">' + esc(tagName(e.t)) + '</span>') + '</div>' +
+        ' <span class="ac-tag">' + esc(tagName(e.t)) + '</span>' + '</div>' +
         (e.why ? '<div class="ac-why">' + esc(e.why) + '</div>' : '') + (e.rule ? '<div class="ac-rule">📌 Quy tắc: ' + esc(e.rule) + '</div>' : '') + '</div></li>';
     });
     h += '</ol>' + (x.fixed ? '<div class="ac-ok">✅ Câu đúng: ' + diffBold(x.s, x.fixed) + '</div>' : '') + '</div>';
