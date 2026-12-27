@@ -17,6 +17,7 @@ Mở web là vào thẳng `#room`, đứng ở khu trung tâm. Mỗi mục của
 | 14 | Nhà hàng (mọi khu, vào bằng cửa Đóng vai đời thật ở sảnh trường) | `js/class3d-cafe.js` (phục vụ), `js/class3d-cook.js` (đầu bếp), `js/class3d-guest.js` (khách), `js/class3d-that.js` (ca thật, nhiều vai, chơi chung), `js/cafe-data.js`, `js/*-talk.js` |
 | 15 | Phòng Food mức A2 (chỉ ở thế giới Communication) | `js/class3d-food-a2.js` |
 | 18 | Phòng khám (chỉ ở thế giới Communication) | `js/class3d-clinic.js`, `js/clinic-talk.js`, `audio/clinic/` |
+| 20 | Writing Task 1: 25 game 3D (khu IELTS, vào từ Luyện thêm → Writing → Task 1) | `js/class3d-task1.js`, sinh từ `lab/task1/` bằng `lab/task1/build.py` |
 
 - `js/world-boot.js` nối thế giới với dữ liệu thật của trang. Các trang có sẵn mở ra thành màn hình phẳng trước cảnh 3D.
 - Trang web kiểu cũ (thanh bên, hàng tab) thôi dùng từ 25/12/2026 theo ý Thầy: không còn nút hay địa chỉ nào dẫn vào, máy từng chọn "Trang web kiểu cũ" cũng vào thẳng 3D. Mã vẫn để trong kho, chưa xóa, vì các trang bài tập mở từ thế giới 3D dùng chung với nó.

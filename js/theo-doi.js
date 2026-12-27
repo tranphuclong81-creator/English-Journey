@@ -176,7 +176,7 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
   function g(id, ten, n, s, x, p){ if(!id) return; var w = hai(), B = Q.b || (Q.b = {}), k = B[w] || (B[w] = {}), o = k[id] || (k[id] = [0, 0, 0, 0, '']); o[0] += n; o[1] += s; o[2] += x; if(p > o[3]) o[3] = p; if(ten) o[4] = String(ten).slice(0, 60); }
 
   /* ================= Đang ở phần nào ================= */
-  var RM = { 0: 'cls', 1: 'food', 2: 'shop', 3: 'film', 4: 'wr3', 5: 'dao', 6: 'voc', 7: 'wk', 8: 'kho', 9: 'lib', 10: 'home', 11: 'sea', 12: 'pho', 13: 'g9', 14: 'cafe', 17: 'bell' }, SK = { rd: 'pr_r', ls: 'pr_l', wr: 'pr_w', sp: 'pr_s' }, KS = { reading: 'wk_r', listening: 'wk_l', writing: 'wk_w', speaking: 'wk_s', vocab: 'wk_v' };
+  var RM = { 0: 'cls', 1: 'food', 2: 'shop', 3: 'film', 4: 'wr3', 5: 'dao', 6: 'voc', 7: 'wk', 8: 'kho', 9: 'lib', 10: 'home', 11: 'sea', 12: 'pho', 13: 'g9', 14: 'cafe', 17: 'bell', 20: 'pr_w' }, SK = { rd: 'pr_r', ls: 'pr_l', wr: 'pr_w', sp: 'pr_s' }, KS = { reading: 'wk_r', listening: 'wk_l', writing: 'wk_w', speaking: 'wk_s', vocab: 'wk_v' };
   /* tên gọn của một bài hay một trò. Trò thì gộp theo trò (S01, S3-12 đều là trò S), bài đọc bài nghe thì để riêng từng bài */
   function gon(id){
     id = String(id || ''); var K = window.I8_KHO; if(!id) return null;
@@ -200,7 +200,7 @@ window.I8_TODAY = { plan: plan, open: open, close: shut, mark: mark, go: go, wea
     if(d === 'web') return [/^#grammar/.test(location.hash) ? 'gr' : /^#fd/.test(location.hash) ? 'fd' : '', ''];
     if(c && c.dbg && document.documentElement.classList.contains('c3d-on') || c && c.dbg && W){
       try{ r = c.dbg.rm; var x = c.here && c.here(), y = x && x.d || ''; if(y === 'pk' || y === 'see' || y === 'look' || y === 'chat') return [y, '']; if(y === 'st') return ['cls', '']; }catch(e){}
-      if(r === 16) return ['', '']; return [RM[r] || '', ''];
+      if(r === 16) return ['', '']; if(r === 20) return ['pr_w', window.T1_NOW ? 'sp-' + window.T1_NOW : '']; return [RM[r] || '', ''];
     }
     return ['', ''];
   }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Writing Task 1 bằng game 3D</title>
+<meta name="claude:search" content="25 trò chơi 3D luyện IELTS Writing Task 1: biểu đồ đường, biểu đồ cột, biểu đồ tròn, quy trình và bảng số liệu, mỗi dạng 5 game khác nhau. Chơi xong học sinh tự rút ra bài học: từ nào, câu nào dùng khi nào, rồi viết thử một câu. Có sổ tay bài học và phần viết cả bài.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#fff6e4;color:#2b2440;font:700 18px "Baloo 2",system-ui,sans-serif;color-scheme:light}#m{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:20px;background:#fff6e4;transition:opacity .4s}#m b{font-size:clamp(32px,8vw,52px);line-height:1.1;font-weight:800}#m i{display:block;width:190px;height:14px;border-radius:9px;background:#ffffff;overflow:hidden;margin-top:12px}#m i::after{content:"";display:block;width:45%;height:100%;border-radius:9px;background:#d2432a;animation:g 1.2s ease-in-out infinite alternate}@keyframes g{to{transform:translateX(122%)}}#m button{font:inherit;font-size:20px;font-weight:800;color:#fff;background:#d2432a;border:0;border-radius:18px;padding:12px 28px;margin-top:12px;cursor:pointer}</style></head><body>
+<!-- Trang riêng, không nằm trong web lớp. Nguồn: lab/task1/ -->
+<div id="m" role="status"><b>Writing Task 1</b><span>Đang dựng 25 game…</span><i></i></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>window.C3D_TRIAL=true;</script>
+<script src="js/class3d.js"></script>
+<script src="js/class3d-task1.js"></script>
+<script>
+(async () => {
+  const m = document.getElementById('m'), bad = t => { const b = document.createElement('button'); b.textContent = 'Tải lại'; b.onclick = () => location.reload(); m.replaceChildren(t, b); };
+  if (!window.THREE || !window.C3D) return bad('Chưa tải được phần 3D. Em kiểm tra mạng rồi tải lại nhé.');
+  const wait = f => new Promise(ok => { const t0 = Date.now(); (function go() { if (f() || Date.now() - t0 > 30000) return ok(f()); setTimeout(go, 60); })(); });
+  try {
+    const focus = { state: () => ({ running: false, left: 1500, min: 25, done: false }), start() { }, pause() { }, week: () => 0 };
+    const c = window.__c = C3D.open({ demo: true, me: { id: 'thu', name: 'Em', owner: false }, owned: () => true, worn: 2, hood: 0, pet: 0, players: () => [], focus });
+    await wait(() => c.dbg && c.dbg.me && c.dbg.goRoom);
+    await c.dbg.goRoom(20); if (c.dbg.rm !== 20) throw new Error('room');
+    m.style.opacity = 0; setTimeout(() => m.remove(), 450);
+  } catch (e) { console.error(e); bad('Chưa mở được trang. Em tải lại nhé.'); }
+})();
+</script></body></html>
