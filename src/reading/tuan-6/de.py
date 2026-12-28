@@ -1,0 +1,43 @@
+from khung import *
+TEN = 'IELTS Reading Test 3'
+# Đáp án: Thầy Long chọn dùng đáp án giải từ chính đề này (28/12/2026), vì bảng đáp án gửi kèm là của bản đề khác.
+Q1 = [tua('1–4', 'Reading Passage 1 has eight sections, <b>A–H</b>.', 'Which section contains the following information?', 'Write the correct letter, <b>A–H</b>, in boxes 1–4 on your answer sheet.'),
+ noi(1, 'A', "a prediction of the future size of the world's population"),
+ noi(2, 'H', 'a point that some proposed materials cannot be obtained in large quantities'),
+ noi(3, 'G', 'a description of the industrial by-products that can take the place of some cement'),
+ noi(4, 'C', 'a comment on how cheaply and easily the basic ingredients of concrete can be obtained'),
+ tua('5–8', 'Complete the summary below.', 'Choose <b>ONE WORD ONLY</b> from the passage for each answer.', 'Write your answers in boxes 5–8 on your answer sheet.'),
+ tom_tat('Making buildings with wood', ["Wood has long served as a building material, but today's environmental worries are encouraging {5} to choose it for modern construction. Working with wood does bring difficulties, however. As {6} in the atmosphere enters the wood, the timber swells; it is also prone to insect damage and carries a greater fire risk. Such drawbacks can be reduced by treating the wood and combining it with other materials. In one method, {7} of solid wood are glued together to form building blocks that weigh less than concrete and steel yet equal them in strength. Builders say that timber structures are better than those of concrete and steel both in the {8} at which they can be put up and in how little noise the work creates."],
+  {5: o_dien(5, 'designers'), 6: o_dien(6, 'water'), 7: o_dien(7, 'boards'), 8: o_dien(8, 'pace')}),
+ tua('9–13', 'Look at the following statements and the list of people below.', 'Match each statement with the correct person or people, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.', 'Write the correct letter in boxes 9–13 on your answer sheet.', '<i>NB&nbsp; You may use any letter more than once.</i>'),
+ bang('List of People', [('A', 'Henrik Sallinen'), ('B', 'Ilkka Ravn'), ('C', 'Marta Óskarsdóttir'), ('D', 'Cormac Delaney and Beatrix Lindqvist')]),
+ noi(9, 'A', 'Devising a substitute for concrete that offers a comparably wide range of useful qualities would be very hard.'),
+ noi(10, 'D', 'Expense has been one reason why newly developed cements have not been widely taken up.'),
+ noi(11, 'C', 'The carbon savings from cement substitutes can be cancelled out by the distances the materials must travel.'),
+ noi(12, 'B', 'Environmental concern has driven a growing appetite for building in timber.'),
+ noi(13, 'A', 'The environmental harm concrete does is a consequence of the vast quantities in which it is produced.')]
+Q2 = [tua('14–20', 'Reading Passage 2 has seven paragraphs, <b>A–G</b>.', 'Choose the correct heading for each paragraph from the list of headings below.', 'Write the correct number, <b>i–viii</b>, in boxes 14–20 on your answer sheet.'),
+ bang('List of Headings', [('i', 'Buyers are let down'), ('ii', 'Testing begins after a spell in the cold'), ('iii', 'A superior alternative emerges'), ('iv', 'Sales and promotion failings cause the collapse'), ('v', 'A conceivable answer to modern problems'), ('vi', 'Both benefits and drawbacks are carried over'), ('vii', 'Favourable press for a silent, clean and rapid machine'), ('viii', 'Refinements bring in paying customers')])] + [
+ noi(14 + i, a, 'Paragraph ' + 'ABCDEFG'[i], 4) for i, a in enumerate(['vi', 'iii', 'vii', 'viii', 'i', 'ii', 'v'])] + [
+ tua('21–23', 'Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.', 'Write the correct letter in boxes 21–23 on your answer sheet.'),
+ mcq(21, 'C', 'In Paragraph B, what does the writer suggest about steam-powered cars?', ['Manufacturers struggled to find buyers for them.', 'They were difficult for owners to control.', 'Their popularity lasted only a short time.', 'Too few of them were ever built.']),
+ mcq(22, 'D', 'In the course of creating their earliest steam car, the Reyburn brothers', ['made all the components from scratch.', 'kept written records of each stage of the work.', 'consulted seasoned figures from the motor trade.', 'needed several tries before they had a car able to compete.']),
+ mcq(23, 'A', 'To get the Mark III into production, the Reyburn brothers', ['obtained funding for the venture.', 'relocated their operation to another city.', 'took on an extra member of staff.', 'discarded the designs they had used before.']),
+ tua('24–26', 'Complete the summary below.', 'Choose <b>ONE WORD AND/OR A NUMBER</b> from the passage for each answer.', 'Write your answers in boxes 24–26 on your answer sheet.'),
+ tom_tat('The Mark V', ['The National Motoring Club tested the Mark V on the road in 1921 and judged it easy to handle despite its weight, to the admiration of those watching. On a later version, engineers coaxed the car to more than {24} miles an hour without letting its pollution rise. Because it cost so much and its design was forever being altered, few were sold: under {25} had been built by the time the company shut down. Even today, however, Mark Vs can be seen on British roads. They give little trouble to look after, and they are clean enough to pass the {26} controls on exhaust gases that London now applies. Perhaps modern materials and computing could bring the steam car back.'],
+  {24: o_dien(24, '110'), 25: o_dien(25, 'forty|40'), 26: o_dien(26, 'rigorous')})]
+Q3 = [tua('27–30', 'Choose the correct letter, <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>.', 'Write the correct letter in boxes 27–30 on your answer sheet.'),
+ mcq(27, 'D', "The writer's account of the Of Mice and Men lesson is intended to illustrate", ['how unsuitable classic novels are for most teenagers.', 'how disruptive less able students can be to the rest of the class.', 'how little enthusiasm teenagers tend to have for literature.', 'how a single teacher copes with widely differing needs in one room.']),
+ mcq(28, 'B', 'In the paragraph about streaming, the writer makes the point that the practice', ['is fairly straightforward to put into practice.', 'strikes almost everyone concerned as an attractive idea.', 'tends to work in favour of the more able pupils.', 'succeeds in some schools far more than in others.']),
+ mcq(29, 'A', 'The reference to the peak of Mont Blanc is used to suggest', ['learners falling short of what they are capable of.', 'learners taking on tasks that genuinely interest them.', 'learners following routes that are not right for them.', 'learners being unaware of their own limitations.']),
+ mcq(30, 'D', "In the paragraph on Varga's theory, the term 'propping' refers to", ["the targets that are set to match a learner's ability.", 'the surroundings in which most learning takes place.', 'the obstacles that stop a learner from making progress.', 'the temporary support a learner is given in the early stages.']),
+ tua('31–35', 'Complete the summary using the list of phrases, <b>A–I</b>, below.', 'Write the correct letter, <b>A–I</b>, in boxes 31–35 on your answer sheet.'),
+ tom_tat('Does streaming work?', ['According to Professor Ingrid Solberg of the Bergen Institute for Educational Research, there is very little sign that streaming produces {31}. She observes that, in schools that stream, the greatest effect is felt by the pupils put into {32}, particularly when many of these pupils come from {33}. By contrast, {34} gain only a slight advantage. A further problem is that teachers are inclined to hold {35} of pupils who have been streamed.'],
+  {n: o_chu(n, a) for n, a in zip(range(31, 36), 'DEGBA')}),
+ bang('List of Phrases', list(zip('ABCDEFGHI', ['reduced expectations', 'the most able pupils', 'selective schools', 'stronger results', 'the weakest groups', 'pupils of average ability', 'poorer households', 'wrongly placed learners', 'favourable impressions']))),
+ tua('36–40', 'Do the following statements agree with the claims of the writer in Reading Passage 3?', 'In boxes 36–40 on your answer sheet, write'), YNN,
+ ba(36, 'YES', "Taken at face value, Varga's theory points towards grouping pupils by ability rather than mixing them."),
+ ba(37, 'NO', 'Pupils from less well-off homes are found more often in the highest sets.'),
+ ba(38, 'NOT GIVEN', 'Some teachers are unwilling to let capable pupils take on the role of more-capable companion.'),
+ ba(39, 'YES', 'Peer explanation can work partly because a pupil who has only recently grasped an idea thinks in a way similar to a classmate who is still struggling.'),
+ ba(40, 'NO', 'The writer believes schools should give priority to the success of their highest achievers.')]

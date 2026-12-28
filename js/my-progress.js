@@ -7,7 +7,7 @@
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
   function p2(n){ return String(n).padStart(2, '0'); }
   function dk(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
-  function dayOf(w, i){ return new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i); }
+  function dayOf(w, i){ return new Date(START.getFullYear(), START.getMonth(), START.getDate() + (window.CLS_DAY0 ? CLS_DAY0(w) : (w - 1) * 7) + i); }
   function hm(sec){ var m = Math.round((sec || 0) / 60); if(m < 60) return m + ' phút'; return Math.floor(m / 60) + ' giờ' + (m % 60 ? ' ' + m % 60 + ' phút' : ''); }
   function wOf(x){ return +x.week || 1; }
   function maxWeek(){ var m = Math.max(window.CLS_CUR_WEEK || 1, 1); Object.keys(D).forEach(function(k){ D[k].forEach(function(x){ if(wOf(x) > m) m = wOf(x); }); }); return Math.max(m, Math.min(READY, window.CLS_CUR_WEEK || 1)); }

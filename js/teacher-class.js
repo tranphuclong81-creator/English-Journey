@@ -413,7 +413,7 @@
       var info = null;
       function calc(w){
         var secsMap = window.I8_ROOM_SECS ? window.I8_ROOM_SECS(s.uid) : {}, secs = 0;
-        for(var i = 0; i < 7; i++){ var d = new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i); secs += secsMap[dayOf(d)] || 0; }
+        for(var i = 0; i < 7; i++){ var d = new Date(START.getFullYear(), START.getMonth(), START.getDate() + (window.CLS_DAY0 ? CLS_DAY0(w) : (w - 1) * 7) + i); secs += secsMap[dayOf(d)] || 0; }
         var tw = TASKS.filter(function(t){ return t.w === w; }), left = todo.filter(function(t){ return t.w === w; });
         var hasV = !!(window.I8_VEX && window.I8_VEX[w]);
         var vSub = (s.vocabex || []).some(function(x){ return x.week === w; });
