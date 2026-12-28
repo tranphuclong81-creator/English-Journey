@@ -610,7 +610,7 @@
   /* --- Hoạt động học tập: game giới thiệu bài / luyện tập --- */
   var ACT = { g: { t: 'Game giới thiệu bài', unit: 'game', empty: 'Chưa em nào chơi game giới thiệu bài.', top: 'Game được chơi nhiều nhất' },
               p: { t: 'Luyện tập', unit: 'dạng bài', empty: 'Chưa em nào vào phần luyện tập.', top: 'Dạng bài được làm nhiều nhất' } };
-  var actKind = 'g', actRange = document.getElementById('clsActRange');
+  var actKind = 'p', actRange = document.getElementById('clsActRange');
   function fmtMin(sec){
     sec = Math.round(sec || 0); if(sec <= 0) return '0 phút';
     if(sec < 60) return '< 1 phút';
