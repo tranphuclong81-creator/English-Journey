@@ -51,8 +51,9 @@
     [2500, 'Thạch Sùng Leo Tường', 'Đi vào tường là bám leo lên, tới trần thì đi ngược, nhảy ra không trung bấm Space lần nữa để đu dây lưỡi. Bấm Q: đứt đuôi rồi mọc lại', 61, 'sh'],
     [2500, 'Phù Thủy Lọ Mực', 'Cưỡi cây bút máy khổng lồ lướt đi, kéo theo vệt mực. Giữ Space để lướt cao. Bấm Q: vòng thần chú bảng chữ cái', 62, 'sh'],
     [2500, 'Ông Đùng Dời Núi', 'Bấm Space nhảy thật cao, đáp xuống ĐÙNG một cái, đất nứt, ai đứng gần cũng nảy lên. Bấm Q: Đùng Đùng Đùng', 63, 'sh'],
-    [2500, 'Hiệp Sĩ Nón Lá', 'Bấm Space hai lần rồi giữ để xoay nón bay lượn xuống. Bấm Q: ném nón bay hai vòng rồi quay về đầu', 64, 'sh']];
-  var GROUPS = [['sh', '🦸 Siêu Anh Hùng Làng Mình', 'Năm bộ mới, mỗi bộ có cách di chuyển riêng: chạy siêu tốc, leo tường, cưỡi bút, nhảy rung đất, xoay nón', [60, 61, 62, 63, 64]], ['as', '🥁 Bộ sưu tập Ánh Sáng Việt', 'Mười bộ mới, mỗi bộ một công trình Việt Nam hoặc một góc học tập khổng lồ sau lưng', [50, 51, 52, 53, 54, 55, 56, 57, 58, 59]], ['dn', '🦈 Bộ sưu tập Độc nhất', 'Năm bộ, mỗi bộ một hiệu ứng và một chiêu không bộ nào có', [45, 46, 47, 48, 49]], ['rr', '✨ Bộ sưu tập rực rỡ', 'Mở khoá bằng XP, em tự chọn mặc bộ nào cũng được', [10, 11, 12]], ['noel', '🎄 Bộ sưu tập Noel', 'Năm bộ đồ mùa Giáng sinh', [13, 14, 15, 16, 17]], ['zd', '🐲 12 con giáp', 'Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi', [18, 19, 9, 20, 8, 21, 22, 23, 24, 25, 26, 27]], ['vip', '💎 Bộ sưu tập Hoàng kim', 'Hàng cao cấp: bóng loáng, chói loá, cần nhiều XP', [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]], ['vn', '📜 Sử Việt: học để lên cao', 'Nhân vật lịch sử Việt Nam, mỗi bộ có câu chuyện riêng', [41]], ['gl', '⚽ Tinh thần không bỏ cuộc', 'Học đều từng ngày, ghi bàn từng bài', [42, 43, 44]]];
+    [2500, 'Hiệp Sĩ Nón Lá', 'Bấm Space hai lần rồi giữ để xoay nón bay lượn xuống. Bấm Q: ném nón bay hai vòng rồi quay về đầu', 64, 'sh'],
+    [3000, 'Ma Vương Nhật Thực', 'Mũ sừng, mắt lửa, lưỡi hái trăng khuyết, đàn quạ bay quanh. Bấm Space: độn thổ, tan thành khói rồi vụt tới trước. Bấm Q: Đêm Vĩnh Hằng', 65, 'pd']];
+  var GROUPS = [['pd', '🌑 Phe Phản Diện', 'Bộ dành cho vai trùm cuối, có kĩ năng độn thổ', [65]], ['sh', '🦸 Siêu Anh Hùng Làng Mình', 'Năm bộ mới, mỗi bộ có cách di chuyển riêng: chạy siêu tốc, leo tường, cưỡi bút, nhảy rung đất, xoay nón', [60, 61, 62, 63, 64]], ['as', '🥁 Bộ sưu tập Ánh Sáng Việt', 'Mười bộ mới, mỗi bộ một công trình Việt Nam hoặc một góc học tập khổng lồ sau lưng', [50, 51, 52, 53, 54, 55, 56, 57, 58, 59]], ['dn', '🦈 Bộ sưu tập Độc nhất', 'Năm bộ, mỗi bộ một hiệu ứng và một chiêu không bộ nào có', [45, 46, 47, 48, 49]], ['rr', '✨ Bộ sưu tập rực rỡ', 'Mở khoá bằng XP, em tự chọn mặc bộ nào cũng được', [10, 11, 12]], ['noel', '🎄 Bộ sưu tập Noel', 'Năm bộ đồ mùa Giáng sinh', [13, 14, 15, 16, 17]], ['zd', '🐲 12 con giáp', 'Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi', [18, 19, 9, 20, 8, 21, 22, 23, 24, 25, 26, 27]], ['vip', '💎 Bộ sưu tập Hoàng kim', 'Hàng cao cấp: bóng loáng, chói loá, cần nhiều XP', [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]], ['vn', '📜 Sử Việt: học để lên cao', 'Nhân vật lịch sử Việt Nam, mỗi bộ có câu chuyện riêng', [41]], ['gl', '⚽ Tinh thần không bỏ cuộc', 'Học đều từng ngày, ghi bàn từng bài', [42, 43, 44]]];
   /* câu chuyện của skin Trạng Nguyên Nhí: hiện khi mua xong, hoặc bấm nút trên thẻ */
   function tnStory(){
     var ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(10,8,18,.72);display:flex;align-items:center;justify-content:center;padding:16px';
@@ -101,13 +102,13 @@
   SP.forEach(function(r){ if(r[4] === 'zd') r[0] = 200; });
   function spUnlocked(id){ return owned('s' + id); }
   /* ---- bộ đang mặc: MỘT chỗ duy nhất. Trang web, bản 3D, bản nhẹ và các bảng đều đọc từ đây ----
-     WR = { s, h, p, t }: s số bộ (-1 theo cấp XP, 0 tới 6 bộ theo cấp em tự chọn mặc lại, 8 tới 64 bộ mua, 90 bộ riêng của Thầy), h màu hoodie, p thú cưng, t lúc chọn (ms).
+     WR = { s, h, p, t }: s số bộ (-1 theo cấp XP, 0 tới 6 bộ theo cấp em tự chọn mặc lại, 8 tới 65 bộ mua, 90 bộ riêng của Thầy), h màu hoodie, p thú cưng, t lúc chọn (ms).
      Nhớ ở máy (i8-wear-<mã>) và ở dòng của mình trong sổ lớp (room/<mã>.wr, do js/room-desks.js ghi). Nhờ vậy đổi máy hay xoá dữ liệu trình duyệt vẫn còn bộ cũ.
      Hai máy lệch nhau thì giữ lần chọn sau cùng: t lần sau luôn lớn hơn t đã biết, nên đồng hồ máy nào chạy sai cũng không sao */
   var WR = null;
   function lsg(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function lss(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
-  function wearOk(s){ return s === (s | 0) && (ownerMode ? s >= 0 && s <= 64 || s === 90 : s >= -1 && s <= 64 && s !== 7); }
+  function wearOk(s){ return s === (s | 0) && (ownerMode ? s >= 0 && s <= 65 || s === 90 : s >= -1 && s <= 65 && s !== 7); }
   function wear(){
     var id = ownerMode ? 'thay' : String(me); if(WR && WR.id === id) return WR; var w = null; try{ w = JSON.parse(lsg('i8-wear-' + id) || 'null'); }catch(e){}
     if(!w || typeof w !== 'object' || !wearOk(w.s)){ /* lần đầu: dựng từ các khoá cũ. moi: máy này chưa từng chọn gì, chờ sổ lớp cho biết */
@@ -123,7 +124,7 @@
     if(ownerMode){ window.I8_TLS = w.s; lss('i8-tl-skin', w.s); lss('i8-own-outfit', w.s === 90 ? 7 : w.s); } else { lss('i8-spec-' + me, w.s >= 8 ? w.s : 0); lss('c3d-low', w.s >= 0 && w.s <= 6 ? w.s : -1); if(!loaded && w.s >= 0) lss('i8-outfit-' + me, w.s); }
     lss('i8-hood-' + me, w.h); lss('i8-pet-' + me, w.p); thumbs = {}; wardKey = ''; ownKey = ''; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} if(ownerMode) renderOwn(); else render();
   }
-  function cachedOutfit(){ var v = lsg('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 64 ? 0 : v; }
+  function cachedOutfit(){ var v = lsg('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 65 ? 0 : v; }
   // trang phục do XP quyết định: em không tự chọn, tích đủ XP là bộ mới tự được mặc
   var HOOD_C = ['#4a90d9', '#e5634d', '#4fa876', '#f2a93b', '#7F77DD', '#d4537E', '#44606b', '#2f2f36'];
   window.I8_OUTFIT = { sale: function(){ return spOrder().filter(function(r){ return r[3] !== 40; }).map(function(r){ return { id: r[3], n: r[1], price: r[0], own: ownerMode || spUnlocked(r[3]) }; }); }, owned: function(id){ if(ownerMode) return true; if(!loaded) return id === cachedOutfit(); return id <= 6 ? id >= 0 && id <= unlockedMax() : id !== 7 && spUnlocked(id); }, ready: function(){ return ownerMode || !!loaded; }, hood: function(){ return wear().h; }, ownWorn: function(){ var v = ownerMode ? wear().s : 7; return v === 90 ? 7 : v; },
@@ -139,7 +140,7 @@
     remote: function(x, cu){
       if(!ownerMode && !me) return false; var w = wear(), has = !!x && typeof x === 'object' && wearOk(x.s) && +x.t > 0, so = function(v, n){ v = +v | 0; return v < 0 || v > n ? 0 : v; };
       if(has){ if(+x.t > w.t) wearSet({ s: x.s, h: so(x.h, 7), p: so(x.p, 60) }, +x.t); return +x.t < w.t; }
-      if(w.moi && cu){ var o = +cu.ou | 0; if(!ownerMode && !loaded && o <= 64 && o !== 7) lss('i8-outfit-' + me, o); wearSet({ s: ownerMode ? o === 7 || !wearOk(o) ? 90 : o : o >= 8 && wearOk(o) ? o : -1, h: so(cu.hc, 7), p: so(cu.pt, 60) }, 1); }
+      if(w.moi && cu){ var o = +cu.ou | 0; if(!ownerMode && !loaded && o <= 65 && o !== 7) lss('i8-outfit-' + me, o); wearSet({ s: ownerMode ? o === 7 || !wearOk(o) ? 90 : o : o >= 8 && wearOk(o) ? o : -1, h: so(cu.hc, 7), p: so(cu.pt, 60) }, 1); }
       else if(!w.t){ w.t = 2; lss('i8-wear-' + w.id, JSON.stringify({ s: w.s, h: w.h, p: w.p, t: 2 })); } /* máy cũ đã chọn từ trước khi có sổ: đưa lên sổ luôn */
       return true; } };
   var wardKey = '', thumbs = {}, ownerMode = false, ownBox = null, ownKey = '', othumbs = {};
