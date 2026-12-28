@@ -1,0 +1,3 @@
+const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,120);S.background=new T.Color('#cfe3ee');S.fog=new T.Fog('#cfe3ee',16,40);
+S.add(new T.HemisphereLight('#e6ecff','#ffd2a0',2.0));{const s=new T.DirectionalLight('#ffe6c4',1.7);s.position.set(-4,9,7);s.castShadow=true;s.shadow.mapSize.set(1024,1024);Object.assign(s.shadow.camera,{left:-5,right:5,top:6,bottom:-4,near:1,far:26});s.shadow.bias=-.0008;s.shadow.normalBias=.025;S.add(s)}
+{const f=new T.Mesh(new T.CircleGeometry(40,64),new T.MeshLambertMaterial({color:'#b9d5a4'}));f.rotation.x=-PI/2;f.position.y=-.01;f.receiveShadow=true;S.add(f);const g=new T.Mesh(new T.CircleGeometry(4,64),new T.MeshLambertMaterial({color:'#eadcc2'}));g.rotation.x=-PI/2;g.receiveShadow=true;S.add(g)}
