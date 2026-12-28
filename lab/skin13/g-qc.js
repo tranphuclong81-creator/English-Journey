@@ -1,7 +1,7 @@
 /* ================= Màn hình quảng cáo skin trước Cửa hàng =================
    Một sân khấu nhỏ dựng thật bằng 3D, vẽ lên màn hình như đang chiếu phim: tự đổi bộ ngẫu nhiên, nhân vật nhảy ra, đi, ra chiêu, vẫy tay.
    Chạm vào màn hình (hoặc đứng gần bấm E) là xem đúng bộ đang chiếu. Không ai ở gần, không nhìn tới thì màn hình đứng yên, không tốn máy. */
-const QC=(()=>{const X=13.3,Z=-1.7,RY=Math.atan2(-11.2,10),W=2.7,H=3.9,Y0=.95,CK=8.8;let G=null,man,sc,cm,rt,bong,hub={},cu=null,moi=null,t=0,nghi=0,tui=[],loi=0,wt=0,co14=null,cz=[];const N=()=>innerWidth*innerHeight<5e5||mob13;
+const QC=(()=>{const X=12.4,Z=-1.7,RY=Math.atan2(-11.2,10),W=2.7,H=3.9,Y0=.95,CK=8.8;let G=null,man,sc,cm,rt,bong,hub={},cu=null,moi=null,t=0,nghi=0,tui=[],loi=0,wt=0,co14=null,cz=[];const N=()=>innerWidth*innerHeight<5e5||mob13;
  const ids=()=>SK.map(s=>s.id).filter(i=>i!==7&&i!==40&&i!==90&&(i>=66||!mob13||i>=41));
  /* xáo bài: hết lượt mới lặp lại; bộ siêu anh hùng mới hiện xen kẽ cho nổi */
  const boc=()=>{if(!tui.length&&co14)tui=[...co14];/* điện thoại: mỗi lần vào chỉ xoay 14 bộ cho nhẹ */if(!tui.length){const s=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]),L=ids(),m=s(L.filter(i=>i>=66)),c=s(L.filter(i=>i<66)).slice(0,m.length||12);for(let i=0;i<Math.max(m.length,c.length);i++){if(m[i]!=null)tui.push(m[i]);if(c[i]!=null)tui.push(c[i])}if(mob13){tui.length=Math.min(14,tui.length);co14=[...tui]}if(cu&&tui[0]===cu.id)tui.push(tui.shift())}return tui.shift()};
