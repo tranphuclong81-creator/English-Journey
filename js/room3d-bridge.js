@@ -1,6 +1,6 @@
 /* ---------- Phòng học 3D thay cho phòng pixel ----------
    Giữ nguyên các "cửa" mà phần còn lại của web đang gọi (ảnh trang phục, thú cưng, bảng xếp hạng),
-   nhưng ảnh lấy từ bộ nhân vật 3D (img/c3d-thumbs.webp: 66 trang phục; img/pets/thumbs.webp: thú cưng, mỗi hàng 8 con, con số 1 ở ô đầu). */
+   nhưng ảnh lấy từ bộ nhân vật 3D (img/c3d-thumbs.webp: 76 trang phục; img/pets/thumbs.webp: thú cưng, mỗi hàng 8 con, con số 1 ở ô đầu). */
 (function(){
   var W = 138, H = 152, im = new Image(), ok = false;
   im.onload = function(){ ok = true; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} }; im.src = 'img/c3d-thumbs.webp';
@@ -9,7 +9,7 @@
   function cut(i, k, w, h){ if(!ok) return null; var c = document.createElement('canvas'), x = c.getContext('2d'); k = Math.max(2, k || 2); c.width = w * k; c.height = h * k; x.imageSmoothingQuality = 'high'; var s = Math.min(c.width / W, c.height / H); x.drawImage(im, i % 10 * W, (i / 10 | 0) * H, W, H, (c.width - W * s) / 2, c.height - H * s, W * s, H * s); return c; }
   /* bộ 90 của Thầy không nằm trong tấm ảnh chung: chỉ tải khi có chỗ cần vẽ */
   var tim = null, tok = false; function thay(k){ if(!tim){ tim = new Image(); tim.onload = function(){ tok = true; try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} }; tim.src = 'img/skin90.webp'; } if(!tok) return null; var c = document.createElement('canvas'), x = c.getContext('2d'); k = Math.max(2, k || 2); c.width = 46 * k; c.height = 50 * k; x.imageSmoothingQuality = 'high'; var s = Math.min(c.width / tim.naturalWidth, c.height / tim.naturalHeight), w = tim.naturalWidth * s, h = tim.naturalHeight * s; x.drawImage(tim, (c.width - w) / 2, c.height - h, w, h); return c; }
-  function skin(id, k){ id = id | 0; if(id === 90) return thay(k); return cut(id < 0 || id > 65 ? 0 : id, k, 46, 50); }
+  function skin(id, k){ id = id | 0; if(id === 90) return thay(k); return cut(id < 0 || id > 75 ? 0 : id, k, 46, 50); }
   function vnDay(){ try{ return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Saigon' }); }catch(e){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } }
   function shift(t, n){ var a = t.split('-'), d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function wk(t){ var a = t.split('-'), d = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); return shift(t, -((d.getUTCDay() + 6) % 7)); }

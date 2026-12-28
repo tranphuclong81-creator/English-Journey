@@ -18,8 +18,8 @@ let dW=0,dK=0,dC='#150f38',DL=null,DM=null;const toi=(k,c)=>{if(k>dW){dW=k;if(c)
 const vanh=(q,x,y,z,c,r,sp=1)=>{const m=flat9(q.add(band9(.7,1,72),mau13(c,1,tx9('vn13',8,64,x=>{const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'#ffffff');g.addColorStop(.12,'#ffffff');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,8,64)}))),y);m.position.set(x,y,z);return u=>{const e=clamp(u*sp,0,1);m.scale.setScalar(.1+e*r);m.material.opacity=(1-e)*(1-e*.4)}};
 /* ---------- người bị trúng ---------- */
 const mien=b=>b.owner||b===K.me&&K.A.me.owner;
-function trung(b,a,k,o={}){const M=K.me;if(b===M){if(!choi()||K.no()||M.kb||M.hr&&/^(nha|do|vai)$/.test(M.hr.k))return false}else if(!b.mau||b.kb)return false;if((b.mi13||0)>now())return false;if(b!==a&&mien(b)){if(b===M&&k!=='tua')K.say(M,'Thầy đứng vững!',1);return false}
-  b.kb={k,t:0,a,x0:b.x,z0:b.z,y0:b.y||0,ry0:b.ry,...o};b.mi13=now()+(k==='tua'?6:k==='dung'?6:4.5);b.vy=0;b.kick=null;b.sw=null;b.wl=null;b.cei=0;if(b===M){K.push(1);try{const u=navigator.userActivation;if(navigator.vibrate&&(!u||u.hasBeenActive))navigator.vibrate(40)}catch(e){}}return true}
+function trung(b,a,k,o={}){const M=K.me;if(b===M){if(!choi()||K.no()||M.k13||M.hr&&/^(nha|do|vai)$/.test(M.hr.k))return false}else if(!b.mau||b.k13)return false;if((b.mi13||0)>now())return false;if(b!==a&&mien(b)){if(b===M&&k!=='tua')K.say(M,'Thầy đứng vững!',1);return false}
+  b.k13={k,t:0,a,x0:b.x,z0:b.z,y0:b.y||0,ry0:b.ry,...o};b.mi13=now()+(k==='tua'?6:k==='dung'?6:4.5);b.vy=0;b.kick=null;b.sw=null;b.wl=null;b.cei=0;if(b===M){K.push(1);try{const u=navigator.userActivation;if(navigator.vibrate&&(!u||u.hasBeenActive))navigator.vibrate(40)}catch(e){}}return true}
 const dat0=(b,x,z,y,ry)=>{const x0=b.x,z0=b.z;b.x=x;b.z=z;if(y!=null)b.y=Math.max(0,y);if(ry!=null)b.ry=ry;b.fh=b.y>1.05?b.y:0;if(y==null||y<2.2)K.walk(b);if(b!==K.me){b.B=null;b.tp=[b.x,b.z,b.ry]}b.walk=0;void x0;void z0};
 const thoi=(b,q)=>{K.say(b,PK(q),1)};
 const KBR={
@@ -33,7 +33,7 @@ const KBR={
  moc(b,q){const u=q.t/q.d,e=ez((u-.12)/.88);dat0(b,lerp(q.x0,q.x1,Math.pow(e,1.35)),lerp(q.z0,q.z1,Math.pow(e,1.35)),lerp(q.y0,q.y1,Math.min(1,ez(e*1.35)))+SI(e*PI)*.5);b.x=lerp(q.x0,q.x1,Math.pow(e,1.35));b.z=lerp(q.z0,q.z1,Math.pow(e,1.35));b.moc13=1;if(u>=1){b.moc13=0;b.vy=1;b.fh=b.y;return 1}},
  ve(b,q){const P=q.P,u=Math.min(1,q.t/q.d),f=(1-ez(u))*(P.length-1),i=Math.min(Math.max(0,P.length-2),f|0),k=f-i,A=P[i],B=P[i+1]||A;b.x=lerp(A[0],B[0],k);b.z=lerp(A[1],B[1],k);b.y=lerp(A[3],B[3],k);b.fh=b.y>.3?b.y:0;b.walk=.9;pf('star',PK([DO2,'#ff9ac0','#ffffff']),b.x,(b.g||0)+b.y+rnd(.2,1.4),b.z,0,.3,0,.9,.16);if(u>=1)return 1}};
 /* ---------- tìm bạn ở gần để ra chiêu ---------- */
-const gan=(r,all)=>{const m=K.me;let b=null,bd=99;for(const p of K.peers().values()){if(K.damNo(p)||p.kb||!all&&p.owner||(p.hr&&p.hr.k==='nha'))continue;const dx=p.x-m.x,dz=p.z-m.z,d=Math.hypot(dx,dz);if(d>r)continue;const w=abs(wrapA(Math.atan2(dx,dz)-m.ry)),s=d+w*1.4;if(s<bd){bd=s;b=p}}return b};
+const gan=(r,all)=>{const m=K.me;let b=null,bd=99;for(const p of K.peers().values()){if(K.damNo(p)||p.k13||!all&&p.owner||(p.hr&&p.hr.k==='nha'))continue;const dx=p.x-m.x,dz=p.z-m.z,d=Math.hypot(dx,dz);if(d>r)continue;const w=abs(wrapA(Math.atan2(dx,dz)-m.ry)),s=d+w*1.4;if(s<bd){bd=s;b=p}}return b};
 const quay=(m,p)=>{m.ry=Math.atan2(p.x-m.x,p.z-m.z)};
 /* gửi một chiêu: máy mình chạy ngay, máy khác nghe rồi chạy y hệt */
 const phat=(s,to,x={})=>{K.emit('h13',to||'',{s,...x});chay(K.me,{s,to:to||'',...x})};

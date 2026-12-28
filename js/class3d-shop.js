@@ -47,9 +47,9 @@ const zoneG=(ry,px,pz)=>{const g=new T.Group();g.position.set(px,0,pz);g.rotatio
 const AX=12,AZ=18,AH=8,NX=9,NH=6.6,WZ=AZ/2,WO=4,NO=6,PZ=1.85,FX=5.45,BX=7.45,FY=.3,BY1=1.08;
 const O=window.I8_OUTFIT&&I8_OUTFIT.cat?I8_OUTFIT:null,CH=window.I8_CHIEU&&I8_CHIEU.list?I8_CHIEU:null,skN=id=>(K.SK.find(s=>s.id===id)||{n:'Bộ '+id}).n;
 /* bản xem thử không nối với web lớp thì tự chia nhóm theo số bộ */
-const GR0=[['lv','Lên cấp cùng XP',0,6],['pd','Phe Phản Diện',65,65],['sh','Siêu Anh Hùng Làng Mình',60,64],['as','Ánh Sáng Việt',50,59],['dn','Độc nhất',45,49],['rr','Rực rỡ',10,12],['noel','Noel',13,17],['zd','12 con giáp',18,27],['vip','Hoàng kim',28,39],['vn','Sử Việt',41,41],['gl','Tinh thần không bỏ cuộc',42,44]];
+const GR0=[['lv','Lên cấp cùng XP',0,6],['pd','Phe Phản Diện',65,65],['sa','Siêu Anh Hùng Thế Hệ Mới',66,75],['sh','Siêu Anh Hùng Làng Mình',60,64],['as','Ánh Sáng Việt',50,59],['dn','Độc nhất',45,49],['rr','Rực rỡ',10,12],['noel','Noel',13,17],['zd','12 con giáp',18,27],['vip','Hoàng kim',28,39],['vn','Sử Việt',41,41],['gl','Tinh thần không bỏ cuộc',42,44]];
 const CAT=O?O.cat():GR0.map(([k,n,a,b])=>({k,n,L:K.SK.filter(s=>s.id>=a&&s.id<=b&&s.id!==7&&s.id!==40).map(s=>({id:s.id,n:s.n,d:'',price:0}))}));
-const HUE={lv:['#c8842a','#ffe2a8'],sh:['#1f6fc4','#bfe0ff'],as:['#b3202c','#ffd0a8'],dn:['#0f7f86','#b8f0ea'],rr:['#c2408c','#ffd0ea'],noel:['#b3202c','#ffd9d0'],zd:['#c25a1c','#ffdcae'],vip:['#6a3fb0','#e3d2ff'],vn:['#2f7a3f','#cfeec0'],gl:['#24407f','#c6d6ff'],pd:['#3a2350','#c9b2e6'],soon:['#8a6a3a','#f3e2bf']},HX=[['#2f6f8f','#c8e8f4'],['#8f3f6f','#f6d0e4'],['#4f7a2f','#dcefc0'],['#8f5a2f','#f4dcc0']],hue=(k,i=0)=>HUE[k]||HX[i%HX.length];
+const HUE={lv:['#c8842a','#ffe2a8'],sa:['#d3541a','#ffe0a8'],sh:['#1f6fc4','#bfe0ff'],as:['#b3202c','#ffd0a8'],dn:['#0f7f86','#b8f0ea'],rr:['#c2408c','#ffd0ea'],noel:['#b3202c','#ffd9d0'],zd:['#c25a1c','#ffdcae'],vip:['#6a3fb0','#e3d2ff'],vn:['#2f7a3f','#cfeec0'],gl:['#24407f','#c6d6ff'],pd:['#3a2350','#c9b2e6'],soon:['#8a6a3a','#f3e2bf']},HX=[['#2f6f8f','#c8e8f4'],['#8f3f6f','#f6d0e4'],['#4f7a2f','#dcefc0'],['#8f5a2f','#f4dcc0']],hue=(k,i=0)=>HUE[k]||HX[i%HX.length];
 const SLOT=[],BAY=[];let NL=0,ZE=0;/* ZE: mép trước sân khấu cuối gian Skin */
 (()=>{const st=CAT.find(g=>g.k==='as')||null,side=[[-1,1.7],[1,1.7]],G=CAT.filter(g=>g!==st&&g.L.length);
   /* một kệ: hàng trước f bục, hàng sau b bục đứng so le nên nhìn thấy hết */
@@ -223,7 +223,7 @@ function hallE(){const q=kit(GE),{D,B,L}=q,w2=EW/2,d2=ED/2;
 /* ================= Trưng bày skin =================
    Mỗi skin là một nhân vật khoảng 35 nghìn tam giác, hơn sáu mươi bộ thì máy nào cũng đuối. Nên bộ ở xa là hình chụp sẵn (img/skins/skins.webp),
    bộ ở gần em thì đổi thành nhân vật 3D thật. Bộ mới chưa có trong ảnh thì máy tự chụp lúc vào cửa hàng, không cần làm lại ảnh. */
-const CW=216,CC=8,CHH=243,IDS=[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65];
+const CW=216,CC=8,CHH=243,IDS=[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75];
 const QW=2.4,QH=2.7,cell=new Map(IDS.map((id,i)=>[id,i])),shot=new Set();let nC=IDS.length;SKINS.forEach(s=>{if(!cell.has(s.id))cell.set(s.id,nC++)});
 const RW=Math.ceil(nC/CC),aC=document.createElement('canvas');aC.width=CW*CC;aC.height=CHH*RW;const aX=aC.getContext('2d'),aT=new T.CanvasTexture(aC);aT.colorSpace=T.SRGBColorSpace;aT.anisotropy=4;let aDirty=false,aLoad=null;
 const faceOf=id=>({hood:0,tone:(id*7)%3,hair:[0,5,2,6,4,3,7,1][id%8],hc:id%3,face:id%12,eye:id%8});
@@ -257,7 +257,7 @@ function stepCards(){const c=K.cam3.position,A=cP;for(const s of SKINS){const i=
 let kT=0;function stepBake(dt){kT-=dt;if(kT>0||!aDone)return;kT=K.mob?.45:.12;if(aDirty){aDirty=false;aT.needsUpdate=true}if(foc||K.mob&&K.me.walk>.12)return;let b=null,bd=1e9;for(const s of SKINS)if(!shot.has(s.id)&&!s.bad){const d=wants(s);if(d<bd){bd=d;b=s}}if(b)try{bake(b.id)}catch(e){b.bad=1;console.error('chụp',b.id,e)}}
 let aDone=false;
 /* ---- bục xoay giữa sảnh: mỗi ngày một bộ trong ba bộ sưu tập đầu ---- */
-let star=null,starC=null;function pickStar(){const L=SKINS.filter(s=>s.g.k!=='lv'),d=Math.floor(Date.now()/864e5+7/24),a=L.filter(s=>['sh','as','dn','gl','vn','vip'].includes(s.g.k)),b=a.length?a:L;star=b.length?b[(d*7)%b.length]:null}
+let star=null,starC=null;function pickStar(){const L=SKINS.filter(s=>s.g.k!=='lv'),d=Math.floor(Date.now()/864e5+7/24),a=L.filter(s=>['sa','sh','as','dn','gl','vn','vip'].includes(s.g.k)),b=a.length?a:L;star=b.length?b[(d*7)%b.length]:null}
 function starOn(){if(!star||starC)return;starC=doll(star.id);starC.root.position.set(0,.49,WZ);starC.root.scale.setScalar(1.18);starC.root.traverse(m=>{if(m.isMesh)m.castShadow=!K.mob});GA.g.add(starC.root)}
 /* ---- mặc thử lên người em, có đủ hiệu ứng ---- */
 let PV=null;function pvOff(){if(PV){K.kill(PV);PV=null}}

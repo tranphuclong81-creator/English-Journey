@@ -1,7 +1,7 @@
 /* ================= Trưng bày skin =================
    Mỗi skin là một nhân vật khoảng 35 nghìn tam giác, hơn sáu mươi bộ thì máy nào cũng đuối. Nên bộ ở xa là hình chụp sẵn (img/skins/skins.webp),
    bộ ở gần em thì đổi thành nhân vật 3D thật. Bộ mới chưa có trong ảnh thì máy tự chụp lúc vào cửa hàng, không cần làm lại ảnh. */
-const CW=216,CC=8,CHH=243,IDS=[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65];
+const CW=216,CC=8,CHH=243,IDS=[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75];
 const QW=2.4,QH=2.7,cell=new Map(IDS.map((id,i)=>[id,i])),shot=new Set();let nC=IDS.length;SKINS.forEach(s=>{if(!cell.has(s.id))cell.set(s.id,nC++)});
 const RW=Math.ceil(nC/CC),aC=document.createElement('canvas');aC.width=CW*CC;aC.height=CHH*RW;const aX=aC.getContext('2d'),aT=new T.CanvasTexture(aC);aT.colorSpace=T.SRGBColorSpace;aT.anisotropy=4;let aDirty=false,aLoad=null;
 const faceOf=id=>({hood:0,tone:(id*7)%3,hair:[0,5,2,6,4,3,7,1][id%8],hc:id%3,face:id%12,eye:id%8});
@@ -35,7 +35,7 @@ function stepCards(){const c=K.cam3.position,A=cP;for(const s of SKINS){const i=
 let kT=0;function stepBake(dt){kT-=dt;if(kT>0||!aDone)return;kT=K.mob?.45:.12;if(aDirty){aDirty=false;aT.needsUpdate=true}if(foc||K.mob&&K.me.walk>.12)return;let b=null,bd=1e9;for(const s of SKINS)if(!shot.has(s.id)&&!s.bad){const d=wants(s);if(d<bd){bd=d;b=s}}if(b)try{bake(b.id)}catch(e){b.bad=1;console.error('chụp',b.id,e)}}
 let aDone=false;
 /* ---- bục xoay giữa sảnh: mỗi ngày một bộ trong ba bộ sưu tập đầu ---- */
-let star=null,starC=null;function pickStar(){const L=SKINS.filter(s=>s.g.k!=='lv'),d=Math.floor(Date.now()/864e5+7/24),a=L.filter(s=>['sh','as','dn','gl','vn','vip'].includes(s.g.k)),b=a.length?a:L;star=b.length?b[(d*7)%b.length]:null}
+let star=null,starC=null;function pickStar(){const L=SKINS.filter(s=>s.g.k!=='lv'),d=Math.floor(Date.now()/864e5+7/24),a=L.filter(s=>['sa','sh','as','dn','gl','vn','vip'].includes(s.g.k)),b=a.length?a:L;star=b.length?b[(d*7)%b.length]:null}
 function starOn(){if(!star||starC)return;starC=doll(star.id);starC.root.position.set(0,.49,WZ);starC.root.scale.setScalar(1.18);starC.root.traverse(m=>{if(m.isMesh)m.castShadow=!K.mob});GA.g.add(starC.root)}
 /* ---- mặc thử lên người em, có đủ hiệu ứng ---- */
 let PV=null;function pvOff(){if(PV){K.kill(PV);PV=null}}

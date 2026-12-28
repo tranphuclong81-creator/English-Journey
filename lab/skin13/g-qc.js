@@ -1,10 +1,10 @@
 /* ================= Màn hình quảng cáo skin trước Cửa hàng =================
    Một sân khấu nhỏ dựng thật bằng 3D, vẽ lên màn hình như đang chiếu phim: tự đổi bộ ngẫu nhiên, nhân vật nhảy ra, đi, ra chiêu, vẫy tay.
    Chạm vào màn hình (hoặc đứng gần bấm E) là xem đúng bộ đang chiếu. Không ai ở gần, không nhìn tới thì màn hình đứng yên, không tốn máy. */
-const QC=(()=>{const X=13.3,Z=-1.7,RY=Math.atan2(-11.2,10),W=2.7,H=3.9,Y0=.95,CK=8.8;let G=null,man,sc,cm,rt,bong,hub={},cu=null,moi=null,t=0,nghi=0,tui=[],loi=0,wt=0,cz=[];const N=()=>innerWidth*innerHeight<5e5||mob13;
+const QC=(()=>{const X=13.3,Z=-1.7,RY=Math.atan2(-11.2,10),W=2.7,H=3.9,Y0=.95,CK=8.8;let G=null,man,sc,cm,rt,bong,hub={},cu=null,moi=null,t=0,nghi=0,tui=[],loi=0,wt=0,co14=null,cz=[];const N=()=>innerWidth*innerHeight<5e5||mob13;
  const ids=()=>SK.map(s=>s.id).filter(i=>i!==7&&i!==40&&i!==90&&(i>=66||!mob13||i>=41));
  /* xáo bài: hết lượt mới lặp lại; bộ siêu anh hùng mới hiện xen kẽ cho nổi */
- const boc=()=>{if(!tui.length){const s=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]),L=ids(),m=s(L.filter(i=>i>=66)),c=s(L.filter(i=>i<66)).slice(0,m.length||12);for(let i=0;i<Math.max(m.length,c.length);i++){if(m[i]!=null)tui.push(m[i]);if(c[i]!=null)tui.push(c[i])}if(cu&&tui[0]===cu.id)tui.push(tui.shift())}return tui.shift()};
+ const boc=()=>{if(!tui.length&&co14)tui=[...co14];/* điện thoại: mỗi lần vào chỉ xoay 14 bộ cho nhẹ */if(!tui.length){const s=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]),L=ids(),m=s(L.filter(i=>i>=66)),c=s(L.filter(i=>i<66)).slice(0,m.length||12);for(let i=0;i<Math.max(m.length,c.length);i++){if(m[i]!=null)tui.push(m[i]);if(c[i]!=null)tui.push(c[i])}if(mob13){tui.length=Math.min(14,tui.length);co14=[...tui]}if(cu&&tui[0]===cu.id)tui.push(tui.shift())}return tui.shift()};
  const chu=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;return{c,x,tx,w,h}};
  const viet=(o,f)=>{o.x.setTransform(1,0,0,1,0,0);o.x.clearRect(0,0,o.w,o.h);f(o.x,o.w,o.h);o.tx.needsUpdate=true};
  /* ---------- dựng khung ngoài sân ---------- */
@@ -45,7 +45,7 @@ const QC=(()=>{const X=13.3,Z=-1.7,RY=Math.atan2(-11.2,10),W=2.7,H=3.9,Y0=.95,CK
   for(let i=0;i<44;i+=1){if((i+(T0*9|0))%4===0)CQ.set('#ffffff');else CQ.set((i+(T0*9|0))%4===1?'#ff8a3a':'#8a6a2a');bong.setColorAt(i,CQ)}bong.instanceColor.needsUpdate=true;
   const d=Math.hypot(cam.position.x-X,cam.position.z-Z);vS.set(X,2.9,Z).project(cam);const thay=vS.z<1&&abs(vS.x)<1.25&&abs(vS.y)<1.3&&d<34&&(cam.position.x-X)*SI(RY)+(cam.position.z-Z)*CO(RY)>.4;if(!thay&&cu)return;
   if(!cu){cu=tao(boc());len(cu);t=0}t+=Math.min(dt,.05);
-  /* bộ kế tiếp nặn sẵn lúc bộ này đang chiếu và em đang đứng yên, nên không ai thấy khựng */if(!moi&&t>5.2&&!K.me.kb&&(K.me.walk<.12||cu.lap>1)){moi=tao(boc());an(moi,true);const r=R.getRenderTarget();try{R.setRenderTarget(rt);K.prep(moi.a.c.root,sc,cm);if(moi.a.fx)K.prep(moi.a.fx.g,sc,cm)}catch(e){}finally{R.setRenderTarget(r)}an(moi,false)}
+  /* bộ kế tiếp nặn sẵn lúc bộ này đang chiếu và em đang đứng yên, nên không ai thấy khựng */if(!moi&&t>5.2&&!K.me.k13&&(K.me.walk<.12||cu.lap>1)){moi=tao(boc());an(moi,true);const r=R.getRenderTarget();try{R.setRenderTarget(rt);K.prep(moi.a.c.root,sc,cm);if(moi.a.fx)K.prep(moi.a.fx.g,sc,cm)}catch(e){}finally{R.setRenderTarget(r)}an(moi,false)}
   if(t>=CK){if(moi){const c=cu;cu=moi;moi=null;bo(c);len(cu)}else{cu.q=cu.w=0;cu.lap=(cu.lap|0)+1}t=0}
   nghi+=dt;const iv=K.calm?.5:N()?d>12?.16:.085:d>18?.1:d>9?.05:.034;if(nghi<iv)return;const e=Math.min(nghi,.17);nghi=0;try{canh(cu,e);ve()}catch(q){loi++;console.error('qc',q)}}
  const mo=()=>{if(!cu)return;const id=cu.id;keu('ting',K.me);if(K.A.thuSkin||window.C3D_THU){K.setLook({skin:id});K.note('Em đang mặc thử '+ten(id)+'.');return}/* vào Cửa hàng 3D, tới đúng bộ đó */const S2=[];K.goRoom(2);let n=0;const k=setInterval(()=>{const F=K.FD,q=K.rm===2&&F&&F.dbg&&F.dbg.SKINS;if(++n>120)clearInterval(k);if(!q)return;clearInterval(k);const o=q.find(s=>s.id===id);if(o)setTimeout(()=>F.dbg.show(o),700)},100);void S2};
