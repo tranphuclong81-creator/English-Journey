@@ -231,3 +231,10 @@ Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ 
 - Trong nhà thì treo ngược ở đúng mặt trần, gặp dầm hoặc cửa vòm thì bò xuống rồi bò lên. Ngoài trời (đảo, phố, núi) không có trần, chỉ leo tường và lên mái.
 - Kệ, bàn: leo tới nóc và đứng được trên nóc. Skin khác đi y như cũ.
 - Thử: `lab/skin11/thu-bam.py <khu 0..2> "[số phòng]" <số lượt>`.
+
+## Mười bộ siêu anh hùng 66 đến 75 và màn hình quảng cáo (lên web lớp 28/12/2026)
+- Nguồn ở `lab/skin13/` (a-do, b-do: đồ mặc; c-hieu: hiệu ứng sau lưng và Q; d-ky: Space; e-vat: vật chung cả lớp như búa, cổng, cầu; f-san: chiêu lên sân; g-qc: màn hình quảng cáo). Ghép bằng `python3 lab/skin13/gop.py` thành `js/class3d-hero.js`, đừng sửa tệp ghép.
+- `python3 lab/skin13/cua-hang.py` đưa 10 bộ vào cửa hàng, tủ đồ, bảng xếp hạng, bản nhẹ (giá 3.000 XP, nhóm `sa`). Thêm bộ mới nữa thì nâng số 75 ở `js/daily-tasks.js`, `js/room-desks.js`, `js/room3d-bridge.js`.
+- Phím R: chiêu lên bạn. Ai đang ngồi, đang học hoặc đang ngất thì không dính.
+- Ảnh nhỏ: `img/c3d-thumbs.webp` nay 10 cột, 8 hàng; ảnh kệ `img/skins/skins.webp` nay 8 cột, 10 hàng.
+- Màn hình quảng cáo ở x 12.4, z -1.7 trên đảo; dời sang phải thì che biển Hải đăng. Không chiếu bộ 7, 40, 90. Thiếu tệp hero thì web vẫn chạy, chỉ không có 10 bộ và màn hình.
