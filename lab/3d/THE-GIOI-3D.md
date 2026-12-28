@@ -120,7 +120,7 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - Nằm trong `lab/ko/ko.js` (chép sang `js/class3d-ko.js`), từ chỗ `const SK=[`. Không đụng `js/class3d.js`. Mọi lời gọi đi qua `safe()`: lỗi thì chỉ phần Chiêu tự tắt, Đấm và phần còn lại chạy như cũ.
 - Tin `{k:'sk',to,c}` là ra chiêu, `{k:'sr',to,c}` là bị đỡ nên dội về. Trang mở từ trước (bản cũ) nhận tin này thì bỏ qua.
 - Chống spam: sức 100 hồi 2,5 mỗi giây (nhớ trong sessionStorage), thời gian chờ từng chiêu, nghỉ 1,5 giây giữa hai chiêu, người trúng miễn 5 giây, chọc một bạn quá 4 lần trong 1 phút thì tha bạn 30 giây.
-- Mua ở Cửa hàng: mỗi chiêu 500 XP một lần, dòng sổ `buy_c<số>`, bảng `CHL` và `I8_CHIEU` trong `js/daily-tasks.js` (thứ tự phải trùng `SK`). Quầy 3D là `stall()` trong `js/class3d-shop.js`. Thầy có sẵn cả 12.
+- Mua ở Cửa hàng: mỗi chiêu 500 XP một lần, dòng sổ `buy_c<số>`, bảng `CHL` và `I8_CHIEU` trong `js/daily-tasks.js` (thứ tự phải trùng `SK`). Trưng ở gian Skill của cửa hàng (`lab/shop/src/4-chieu.js`). Thầy có sẵn cả 12.
 - Chỉ ở nơi có nốc ao (`PLAY`). Đang học, mở bảng, ngồi, PK thì không trúng.
 - Mất XP: `I8_KOX.lose` trong `js/daily-tasks.js`, dòng sổ `guc_ngay` (dùng `cost` như PK). Trong 10 phút: gục lần 2 và 3 mất 1, từ lần 4 mất 2, một ngày tối đa 6, không âm, Thầy đánh thì không trừ.
 
@@ -211,3 +211,14 @@ Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ 
 - Mã nguồn ở `lab/skin12/skin12.js`, ghép vào web bằng `python3 lab/skin12/patch.py` (chạy lại nhiều lần không sao). Xem riêng: `lab/skin12/build.py`.
 - Phím Space: Độn thổ (`HR.jump` nhánh 65). Vụt tới khoảng 5 m bằng `HR.step` nên không xuyên tường, bàn; nghỉ 1,2 giây; đang ngồi thì không dùng được. Máy bạn tự nhận ra qua tốc độ, không gửi thêm dữ liệu.
 - Q: Đêm Vĩnh Hằng. Ảnh nhỏ ở ô cột 5, hàng 6 của `img/c3d-thumbs.webp`.
+
+## Cửa hàng mới (28/12/2026)
+
+- Nguồn ở `lab/shop/src/` (7 tệp), ghép bằng `sh lab/shop/ghep.sh` thành `js/class3d-shop.js`. Đừng sửa thẳng tệp ghép.
+- Vào cửa là sảnh. Thẳng là Skin, trái là Skill, phải là Animal. Ba nút dưới màn hình (Skin, Skill, Animal) đưa tới thẳng gian đó.
+- **Thêm skin mới:** chỉ cần thêm vào `SP` và `GROUPS` trong `js/daily-tasks.js` như trước giờ. Bộ mới tự lên bục trống của bộ sưu tập đó, bộ sưu tập mới tự có kệ riêng, gian hàng tự dài ra, và cuối mỗi dãy luôn còn ít nhất 5 bục "Sắp có". Đã thử thật với bộ 65. Màu kệ của bộ sưu tập mới đặt ở `HUE` (`1-mat-bang.js`), không đặt thì lấy một trong bốn màu sẵn.
+- **Thêm chiêu mới:** thêm vào `CHL`. Tự lên bục trống ở gian Skill. Chưa vẽ mẫu trong `ART` (`4-chieu.js`) thì hiện hộp quà.
+- Ảnh đứng xa của mọi bộ nằm chung một tấm `img/skins/skins.webp` (8 ô một hàng, thứ tự theo `IDS` trong `3-skin.js`). Bộ chưa có trong `IDS` thì máy tự chụp lúc vào cửa hàng, vẫn đúng, chỉ tốn vài phần trăm giây mỗi bộ. Lại gần thì đổi sang mẫu 3D thật (máy tính 9 bộ, điện thoại 3 bộ).
+- Bộ 7, 40 và 90 không bao giờ lên kệ. Bộ 90 là của riêng Thầy.
+- "Xem thử chiêu" chạy đúng hiệu ứng của `js/class3d-ko.js` trên một người mẫu, không đụng tới bạn nào trong phòng.
+- Máy quay trong gian Skin chỉ đi trên lối đi (`CAMB`), còn mắt nhìn và ngón tay bấm tới được cả hai hàng kệ (`SEEB`). Đừng gộp hai cái: gộp lại là hàng sau bấm không ăn.

@@ -127,7 +127,12 @@
   function cachedOutfit(){ var v = lsg('i8-outfit-' + me); v = v == null ? 0 : (+v | 0); return v === 7 || v < 0 || v > 65 ? 0 : v; }
   // trang phục do XP quyết định: em không tự chọn, tích đủ XP là bộ mới tự được mặc
   var HOOD_C = ['#4a90d9', '#e5634d', '#4fa876', '#f2a93b', '#7F77DD', '#d4537E', '#44606b', '#2f2f36'];
-  window.I8_OUTFIT = { sale: function(){ return spOrder().filter(function(r){ return r[3] !== 40; }).map(function(r){ return { id: r[3], n: r[1], price: r[0], own: ownerMode || spUnlocked(r[3]) }; }); }, owned: function(id){ if(ownerMode) return true; if(!loaded) return id === cachedOutfit(); return id <= 6 ? id >= 0 && id <= unlockedMax() : id !== 7 && spUnlocked(id); }, ready: function(){ return ownerMode || !!loaded; }, hood: function(){ return wear().h; }, ownWorn: function(){ var v = ownerMode ? wear().s : 7; return v === 90 ? 7 : v; },
+  window.I8_OUTFIT = { /* cho cửa hàng 3D: đủ mọi bộ theo từng bộ sưu tập. Thêm bộ mới vào SP và GROUPS là cửa hàng tự có thêm chỗ trưng */ cat: function(){
+      var r = [{ k: 'lv', n: 'Lên cấp cùng XP', L: OUT.map(function(o, i){ return { id: i, n: o[1], d: o[2], need: o[0], price: 0 }; }) }];
+      GROUPS.forEach(function(g){ var L = g[3].filter(function(id){ return id !== 40; }).map(spById).filter(Boolean).map(function(o){ return { id: o[3], n: o[1], d: o[2], price: o[0] }; }); if(L.length) r.push({ k: g[0], n: g[1].replace(/^[^A-Za-zÀ-ỹ0-9]+/, '').replace(/^Bộ sưu tập /, '').replace(/:.*$/, '').replace(/^./, function(c){ return c.toUpperCase(); }), L: L }); });
+      return r; }, xp: function(){ return xpAll(); },
+    buy: function(id){ id = id | 0; var o = id === 40 ? null : spById(id); return o ? buyP('s' + id, o[0], o[1], function(){ window.I8_OUTFIT.setSpec(id); if(id === 41) tnStory(); if(id === 42) srStory(); if(id === 43) hkStory(); }) : Promise.resolve(false); },
+    sale: function(){ return spOrder().filter(function(r){ return r[3] !== 40; }).map(function(r){ return { id: r[3], n: r[1], price: r[0], own: ownerMode || spUnlocked(r[3]) }; }); }, owned: function(id){ if(ownerMode) return true; if(!loaded) return id === cachedOutfit(); return id <= 6 ? id >= 0 && id <= unlockedMax() : id !== 7 && spUnlocked(id); }, ready: function(){ return ownerMode || !!loaded; }, hood: function(){ return wear().h; }, ownWorn: function(){ var v = ownerMode ? wear().s : 7; return v === 90 ? 7 : v; },
     tl: function(){ return ownerMode ? wear().s : 0; }, /* số bộ thật Thầy đang mặc, kể cả bộ 90 */
     setOwn: function(i){ i = i | 0; if(!ownerMode || !wearOk(i)) return; wearSet({ s: i }); },
     setHood: function(i){ if((!ownerMode && (!loaded || unlockedMax() < 2)) || i < 0 || i > 7) return; wearSet({ h: i | 0 }); },
@@ -307,6 +312,8 @@
       ledger[lid] = doc; ledV++; delete inflight[lid]; toast('🛍️', 'Đã mua ' + label + ' (−' + cost + ' XP)'); wardKey = ''; if(done) done(); try{ window.dispatchEvent(new Event('i8:outfit')); }catch(e){} render();
     }, function(){ delete inflight[lid]; });
   }
+  /* mua cho cửa hàng 3D: trả về true khi mua xong */
+  function buyP(k, cost, label, done){ return new Promise(function(ok){ if(ownerMode || !loaded || owned(k) || bal() < cost){ ok(false); return; } var t = setTimeout(function(){ ok(owned(k)); }, 12000); buy(k, cost, label, function(){ clearTimeout(t); if(done) done(); ok(true); }); }); }
   function buyBtn(k, cost, label, done, cls){
     var ok = bal() >= cost, b = el('button', cls || 'fs-btn', ok ? '🛍️ Mua · ' + cost + ' XP' : '🔒 Cần ' + cost + ' XP (còn thiếu ' + (cost - bal()) + ')'); b.type = 'button'; b.disabled = !ok;
     b.addEventListener('click', function(){ if(b.dataset.arm){ buy(k, cost, label, done); return; } b.dataset.arm = '1'; b.textContent = 'Bấm lần nữa để trừ ' + cost + ' XP'; setTimeout(function(){ if(b.isConnected){ delete b.dataset.arm; b.textContent = '🛍️ Mua · ' + cost + ' XP'; } }, 3500); });
@@ -352,7 +359,7 @@
   function pkSave(id, doc){ var lid = doc.day + '_pk_' + id; ledger[lid] = doc; pkMine[id] = doc; ledV++; render(); return Promise.resolve(db.collection('books/' + me + '/xp').doc(lid).set(doc)); }
   /* Chiêu chọc bạn trong lớp 3D (js/class3d-ko.js): mỗi chiêu 500 XP, mua một lần dùng mãi, dòng sổ buy_c<số>. Thứ tự phải trùng bảng SK bên đó */
   var CHG = 500, CHL = [['❄️', 'Cục tuyết', 'Ném cục tuyết vào bạn'], ['🍰', 'Bánh kem', 'Úp bánh kem vào mặt bạn'], ['🍌', 'Vỏ chuối', 'Bạn giẫm vỏ chuối, té ngửa'], ['💃', 'Bắt nhảy', 'Bạn nhảy múa không dừng được'], ['🎈', 'Đầu to', 'Đầu bạn phình to 8 giây'], ['🐜', 'Tí hon', 'Bạn nhỏ xíu trong 8 giây'], ['🧊', 'Đông đá', 'Bạn đứng im trong khối băng'], ['🌪️', 'Lốc xoáy', 'Lốc cuốn bạn quay mòng mòng'], ['🫧', 'Bóng bay', 'Bạn phồng lên, bay rồi nổ'], ['⚡', 'Sét đánh', 'Sét đánh bạn đen thui'], ['📕', 'Sách rơi', 'Sách IELTS khổng lồ rơi trúng đầu'], ['🐔', 'Hoá gà', 'Biến bạn thành con gà']];
-  window.I8_CHIEU = { price: CHG, own: function(i){ return owned('c' + (i | 0)); }, open: function(i){ sgOpen('ch', i); } };
+  window.I8_CHIEU = { price: CHG, own: function(i){ return owned('c' + (i | 0)); }, open: function(i){ sgOpen('ch', i); }, /* cho cửa hàng 3D */ list: function(){ return CHL.map(function(r){ return { e: r[0], n: r[1], d: r[2] }; }); }, buy: function(i){ i = i | 0; return CHL[i] ? buyP('c' + i, CHG, CHL[i][1]) : Promise.resolve(false); } };
   /* Bị đánh gục nhiều lần liền trong lớp 3D thì mất 1 hoặc 2 XP (js/class3d-ko.js). Mỗi ngày một dòng guc_ngay, nhiều nhất 6 XP, không bao giờ âm */
   var gucQ = Promise.resolve();
   window.I8_KOX = { lose: function(n){ try{
