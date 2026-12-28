@@ -7,7 +7,7 @@ def goi(f):
     if f=='lan' or re.match(r'(nho|vua)_',f): return 'dao'       # đảo Tết: máy nào cũng cần
     if f=='ongdia' or re.match(r'(de|khi)_',f): return 'dao-to'  # đảo Tết, bản cho máy tính
     t=re.match(r'(?:bo_|di_|dl_)?([a-z]+)',f).group(1)
-    return next(g for g in('rong-ran','chuot-trau','ho-meo','ngua-de','khi-ga','cho-heo') if t in g.split('-'))
+    return 'rong-ran' if t in('rong','ran') else 'thu-1' if t in('chuot','trau','ho','meo') else 'thu-2'
 if __name__=='__main__':
     os.makedirs(O,exist_ok=True); G=collections.defaultdict(list)
     for f in sorted(os.listdir(H)):
