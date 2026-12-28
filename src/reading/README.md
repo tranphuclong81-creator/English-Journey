@@ -11,3 +11,5 @@ Khi Thầy Long nói "cập nhật reading tuần N" và gửi ảnh đề:
 Mỗi tuần luôn có hai ô **Thi thật** và **Review Reading**. Bôi đen rồi bấm chuột phải để chọn Highlight. Điểm tự gửi về trang của Thầy, bài tự lên "Bài Thầy giao".
 
 Số tuần: Tuần 5 kéo dài hai tuần (14/12 đến 27/12/2026), Tuần 6 bắt đầu 28/12. Cách tính nằm ở `lop()` và `CLS_DAY0` trong `js/data-spdrive.js`.
+
+Bản in: `python3 src/reading/in_pdf.py N <thư mục ra>` ra đề A4 đen trắng (mỗi passage một tờ hai mặt, tự chọn cỡ chữ) và đáp án riêng.
