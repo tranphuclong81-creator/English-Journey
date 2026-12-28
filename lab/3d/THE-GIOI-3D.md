@@ -222,3 +222,10 @@ Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ 
 - Bộ 7, 40 và 90 không bao giờ lên kệ. Bộ 90 là của riêng Thầy.
 - "Xem thử chiêu" chạy đúng hiệu ứng của `js/class3d-ko.js` trên một người mẫu, không đụng tới bạn nào trong phòng.
 - Máy quay trong gian Skin chỉ đi trên lối đi (`CAMB`), còn mắt nhìn và ngón tay bấm tới được cả hai hàng kệ (`SEEB`). Đừng gộp hai cái: gộp lại là hàng sau bấm không ăn.
+
+## Skin 61 Thạch Sùng bám mọi tường, mọi trần (28/12/2026)
+- Mã: `lab/skin11/bam.js` và `lab/skin11/bam.py` (chạy lại nhiều lần không sao). Chạy sau `lab/skin11/patch.py`.
+- `VX` đọc hình thật của phòng thành lưới ô 25 cm, tối đa 3 ms mỗi khung hình, chỉ khi có người mặc bộ 61. Phòng mới làm sau này tự bám được, không phải khai báo gì.
+- Trong nhà thì treo ngược ở đúng mặt trần, gặp dầm hoặc cửa vòm thì bò xuống rồi bò lên. Ngoài trời (đảo, phố, núi) không có trần, chỉ leo tường và lên mái.
+- Kệ, bàn: leo tới nóc và đứng được trên nóc. Skin khác đi y như cũ.
+- Thử: `lab/skin11/thu-bam.py <khu 0..2> "[số phòng]" <số lượt>`.
