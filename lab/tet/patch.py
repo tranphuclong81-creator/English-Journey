@@ -7,7 +7,7 @@ def r(a,b,n=1):
     global s
     if b in s: return
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-r("const SN=!GZ&&(d=>","/* TẾT MẬU THÂN 2028: js/class3d-tet.js lo phần nhìn. Bật bằng window.C3D_TET_ON hoặc ?tet=1, tắt bằng ?tet=0. Không tải được tệp đó thì đảo thường hiện ra */\nconst TE=!location.search.includes('tet=0')&&(location.search.includes('tet=1')||!!window.C3D_TET_ON);let TT=null;\nconst tetLoad=()=>window.C3D_TET?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=K.base+'class3d-tet.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('tet'))};document.head.append(s)});\nconst SN=!TE&&!GZ&&(d=>")
+r("const SN=!GZ&&(d=>","/* ĐẢO TẾT: js/class3d-tet.js lo phần nhìn. Bật bằng window.C3D_TET_ON hoặc ?tet=1, tắt bằng ?tet=0. Không tải được tệp đó thì đảo thường hiện ra */\nconst TE=!location.search.includes('tet=0')&&(location.search.includes('tet=1')||!!window.C3D_TET_ON);let TT=null;\nconst tetLoad=()=>window.C3D_TET?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=K.base+'class3d-tet.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('tet'))};document.head.append(s)});\nconst SN=!TE&&!GZ&&(d=>")
 r("const R0=1.72,H=7.2,n=6;for(let i=0;i<n;i++){","const R0=1.72,H=7.2,n=6;if(TT)TT.tower(b,l,R0,H);else{for(let i=0;i<n;i++){")
 r("b.add(sph(.17,12,9),'#ffd34a',x,H+2.82,z);","b.add(sph(.17,12,9),'#ffd34a',x,H+2.82,z)}")
 r("b.add(cyl(3.3,4.2,1.1,22),sc('#a79b93','#c3cfe2'),x,-.5,z);for(let i=0;i<15;i++){const a=i/15*TAU;if(CO(a)<-.86)continue;","if(!TT)b.add(cyl(3.3,4.2,1.1,22),sc('#a79b93','#c3cfe2'),x,-.5,z);for(let i=0;i<15&&!TT;i++){const a=i/15*TAU;if(CO(a)<-.86)continue;")
@@ -19,7 +19,7 @@ r("function on(v){if(SN){const h=","function on(v){if(SN||TT){const h=")
 r("if(v){sun.color.set('#fff0e0');","if(v&&TT)TT.light(v,h);else if(v){sun.color.set('#fff0e0');")
 r(" flags.forEach((m,i)=>{m.rotation.y="," if(TT)TT.step(dt,t);flags.forEach((m,i)=>{m.rotation.y=")
 r('const E=port?[0,6.2,20.5,0,2.2,-10]:[0,5.3,21.4,0,3.2,-7];','const E=TT?port?[0,6.4,21.6,0,4.6,-10]:innerHeight<480?[0,4.4,22.2,0,7.1,-7]:[0,5.0,21.8,0,4.5,-7]:port?[0,6.2,20.5,0,2.2,-10]:[0,5.3,21.4,0,3.2,-7];')
-r("/* hàng chọn bài, dùng chung cho đường leo núi và khu tự luyện */","/* đảo Tết: dòng nhắc nằm dưới, không che số 2028 và bảng đếm ngược */@media(min-width:901px) and (min-height:481px){#wrap.isl.tt #note{top:auto;bottom:98px}}@media(max-height:480px){#wrap.isl.tt #note{top:auto;bottom:66px}}\n/* hàng chọn bài, dùng chung cho đường leo núi và khu tự luyện */")
+r("/* hàng chọn bài, dùng chung cho đường leo núi và khu tự luyện */","/* đảo Tết: dòng nhắc nằm dưới, không che số năm và bảng đếm ngược */@media(min-width:901px) and (min-height:481px){#wrap.isl.tt #note{top:auto;bottom:98px}}@media(max-height:480px){#wrap.isl.tt #note{top:auto;bottom:66px}}\n/* hàng chọn bài, dùng chung cho đường leo núi và khu tự luyện */")
 r("function paintDock(n){if(!dock||dead)return;","function paintDock(n){if(!dock||dead)return;wrap.classList.toggle('tt',!!TT&&n===5);")
 r('dbg:{PL,BY,LH,FM,circ,','dbg:{get TT(){return TT},hits,PL,BY,LH,FM,circ,')
 open(p,'w',encoding='utf8').write(s);print('đã gắn')
