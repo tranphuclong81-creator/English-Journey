@@ -1612,36 +1612,88 @@ const TRL11={61:['leaf',['#c8ff8a','#7cc34a']],64:['leaf',['#9fd06a','#e8d48a']]
 for(const id in kit11)SK.push(kit11[id]);Object.assign(SKL,SKL11);Object.assign(SHN,SHN11);Object.assign(TRL,TRL11);
 for(const id in SIG11)SIG[id]=F=>{const run=SIG11[id](F);return(t,dt,k)=>{U9.value=performance.now()/1000%3600;run(t,dt,k)}};
 
+/* ---------- chỗ bám của skin 61 ----------
+   Đọc hình thật của căn phòng (tường, trần, kệ) thành lưới ô 25 cm, làm dần mỗi khung hình vài mili giây nên không khựng máy. Chỉ chạy khi trong phòng có người mặc bộ 61.
+   F: mặt nằm ngang (trần, sàn, mặt kệ), 0 là trống, còn lại là độ cao trong ô; V: mặt đứng (tường). Chân người treo ngược chạm trần khi y = trần - 2,62 */
+const VX=(()=>{const C=.25,N=56,HB=2.62;let v=null,key='',tops=new WeakMap();
+ const mk=()=>{const g=rm&&FD?[FD.group]:RM0,L=[],bx=[1e9,-1e9,1e9,-1e9],s=new T.Sphere(),b=new T.Box3();g.forEach(o=>o&&o.updateMatrixWorld(true));
+  g.forEach(o=>o&&o.traverseVisible(q=>{if(!q.isMesh||q.isSkinnedMesh||!q.geometry||!q.geometry.attributes.position)return;const m=[].concat(q.material)[0];if(!m||m.transparent||m.blending>1||m.colorWrite===false||m.visible===false)return;for(let p=q;p;p=p.parent)if(acSet.has(p))return;
+   const G=q.geometry,n=q.isInstancedMesh?q.count:1;if(!G.boundingSphere)G.computeBoundingSphere();if(!G.boundingBox)G.computeBoundingBox();for(let i=0;i<n;i++){const M=new T.Matrix4();if(q.isInstancedMesh){q.getMatrixAt(i,M);M.premultiply(q.matrixWorld)}else M.copy(q.matrixWorld);s.copy(G.boundingSphere).applyMatrix4(M);if(!(s.radius>.3)||s.radius>70||s.center.y-s.radius>14)continue;b.copy(G.boundingBox).applyMatrix4(M);bx[0]=Math.min(bx[0],b.min.x);bx[1]=Math.max(bx[1],b.max.x);bx[2]=Math.min(bx[2],b.min.z);bx[3]=Math.max(bx[3],b.max.z);L.push([G,M.elements.slice()])}}));
+  if(!L.length)return{ok:1,no:1};const x0=Math.max(-60,bx[0]-.5),z0=Math.max(-60,bx[2]-.5),nx=Math.max(1,Math.ceil((Math.min(60,bx[1]+.5)-x0)/C)),nz=Math.max(1,Math.ceil((Math.min(60,bx[3]+.5)-z0)/C));return{L,x0,z0,nx,nz,F:new Uint8Array(nx*nz*N),V:new Uint8Array(nx*nz*N),G:null,i:0,t:0,r:0,ok:0}};
+ const acSet=new Set();
+ const tri=(o,ax,ay,az,bx,by,bz,cx,cy,cz)=>{if(ay>14&&by>14&&cy>14||ay<-.3&&by<-.3&&cy<-.3)return;const ux=bx-ax,uy=by-ay,uz=bz-az,wx=cx-ax,wy=cy-ay,wz=cz-az,X1=uy*wz-uz*wy,Y1=uz*wx-ux*wz,Z1=ux*wy-uy*wx,l=Math.hypot(X1,Y1,Z1);if(l<1e-7)return;const f=Math.abs(Y1)/l>.45,e=Math.max(Math.hypot(ux,uy,uz),Math.hypot(wx,wy,wz),Math.hypot(cx-bx,cy-by,cz-bz)),n=e<.2?1:Math.min(500,Math.ceil(e/.19)),{x0,z0,nx,nz,F,V}=o;
+  for(let i=0;i<=n;i++)for(let j=0;j<=n-i;j++){const p=n===1&&!i&&!j?.33:i/n,q=n===1&&!i&&!j?.33:j/n,y=ay+uy*p+wy*q,k=Math.floor(y/C);if(k<0||k>=N)continue;const a=Math.floor((ax+ux*p+wx*q-x0)/C),c=Math.floor((az+uz*p+wz*q-z0)/C);if(a<0||c<0||a>=nx||c>=nz)continue;const d=(c*nx+a)*N+k;if(f){const r=1+Math.min(253,(y/C-k)*254|0);if(!F[d]||r<F[d])F[d]=r}else V[d]=1}};
+ /* làm tiếp trong khoảng ms cho phép */
+ const work=(o,ms)=>{const end=performance.now()+ms;while(o.i<o.L.length){const[G,e]=o.L[o.i],P=G.attributes.position,I=G.index,n=(I?I.count:P.count)/3|0;while(o.t<n){const stop=Math.min(n,o.t+160);for(;o.t<stop;o.t++){const q=[];for(let k=0;k<3;k++){const j=I?I.getX(o.t*3+k):o.t*3+k,x=P.getX(j),y=P.getY(j),z=P.getZ(j);q.push(e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14])}tri(o,...q)}if(performance.now()>end)return}o.t=0;o.i++}
+  /* chỉ giữ mặt trần đủ rộng: bỏ dây đèn, bông tuyết, quả cầu treo */
+  const{nx,nz,F}=o;if(!o.G)o.G=new Uint8Array(F.length);while(o.r<nz){const c=o.r++;for(let a=0;a<nx;a++)for(let k=10;k<N;k++){const d=(c*nx+a)*N+k;if(!F[d])continue;let s=0;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++){const A1=a+i,C1=c+j;if(A1<0||C1<0||A1>=nx||C1>=nz)continue;const h=(C1*nx+A1)*N+k;if(F[h]||F[h-1]||F[h+1])s++}if(s>=13)o.G[d]=F[d]}if(performance.now()>end)return}
+  /* trong nhà hay ngoài trời: đếm số ô quanh chỗ đứng có trần */
+  const hs=[];let al=0;for(let x=-6;x<=6;x+=.5)for(let z=-6;z<=6;z+=.5){const i=col(o,me.x+x,me.z+z);if(i<0||!F.subarray(i,i+3).some(Boolean))continue;al++;let h=0;for(let k=N-1;k>9;k--)if(o.G[i+k]){h=(k+(o.G[i+k]-1)/254)*C}if(h)hs.push(h)}hs.sort((p,q)=>p-q);o.in=hs.length>al*.5&&hs.length>8;o.typ=hs.length?hs[hs.length>>1]:0;o.L=null;o.ok=1};
+ const col=(o,x,z)=>{const a=Math.floor((x-o.x0)/C),c=Math.floor((z-o.z0)/C);return a<0||c<0||a>=o.nx||c>=o.nz?-1:(c*o.nx+a)*N};
+ const near=[[0,0]];for(let r=1;r<13;r++)for(let i=0;i<8;i++)near.push([Math.sin(i*PI/4)*r*C,Math.cos(i*PI/4)*r*C]);
+ const H=(o,i,k)=>(k+(o.G[i+k]-1)/254)*C;
+ const wallAt=(o,i,h)=>{let n=0;for(let k=Math.max(0,Math.floor((h-2.3)/C)),e=Math.min(N,Math.floor((h-.4)/C));k<e;k++)n+=o.V[i+k];return n>=4};
+ return{HB,get:()=>v&&v.ok&&!v.no&&key===rm+'|'+gz()&&v.o===FD?v:null,
+  tick(ms){const k=rm+'|'+gz();if(key!==k||!v||v.o!==FD){if(moving||rm&&!FD)return;key=k;tops=new WeakMap();acSet.clear();for(const a of actors)if(a.c)acSet.add(a.c.root);v=mk();v.o=FD}if(!v.ok)work(v,ms)},
+  /* trần ngay phía trên người đang ở độ cao y */
+  up(x,z,y){const o=v;for(let n=0;n<17;n++){const i=col(o,x+near[n][0],z+near[n][1]);if(i<0)continue;for(let k=Math.max(10,Math.floor((y+2.3)/C));k<N;k++)if(o.G[i+k])return H(o,i,k)}return 0},
+  /* đang treo ở trần cao h: mặt trần nào ở ô này gần h nhất mà không vướng tường; hết trần thì tìm trong tầm rộng w ô (giếng trời, khe hở) */
+  at(x,z,h,w){const o=v;let lui=0;for(let n=0;n<Math.min(near.length,1+w*8);n++){const i=col(o,x+near[n][0],z+near[n][1]);if(i<0)continue;let b=0,s=1e9;for(let k=11;k<N;k++)if(o.G[i+k]){const c=H(o,i,k),d=Math.abs(c-h)+(wallAt(o,i,c)?50:0);if(d<s&&(!n||Math.abs(c-h)<1.2)){s=d;b=c}}if(b&&s<50)return n>16?h:b;if(b&&!lui)lui=b}return lui},
+  /* vật trước mặt cao tới đâu (tường, thân cây, cột) */
+  wall(x,z,nx,nz){const o=v;let h=0;for(let r=.15;r<1.35;r+=.2){const i=col(o,x-nx*r,z-nz*r);if(i<0)continue;for(let k=N-1;k*C>h;k--)if(o.V[i+k]||o.F[i+k]){h=(k+1)*C;break}}return h},
+  /* mặt trên của một khối đồ đạc, đếm từ sàn lên, bỏ đồ treo lơ lửng phía trên */
+  top(q){let h=tops.get(q);if(h!=null)return h;const o=v;let gap=0;h=0;for(let k=0;k<N&&gap<4;k++){let c=0;for(let x=q[0]+.06;x<q[1];x+=C)for(let z=q[2]+.06;z<q[3];z+=C){const i=col(o,x,z);if(i>=0){if(o.F[i+k])c+=2,h=(k+(o.F[i+k]-1)/254)*C;else if(o.V[i+k])c++}}gap=c?0:gap+1}tops.set(q,h);return h},
+  dbg:()=>v}})();/* hết VX */
 /* ---------------- cách di chuyển ----------------
    Chỉ chính chủ tính, các máy khác nhận x, z, y. look(a): đứng thường '', đang leo 'leo', đi trên trần 'tran', đang đu 'du', đang ở trên không 'bay' */
 const HR=SIG.HR={BTN:{60:'Siêu tốc',61:'Bám, đu',62:'Lướt cao',63:'Đùng!',64:'Xoay nón',65:'Độn thổ'},bt:0,
  is:s=>s>=60&&s<=65,on:a=>!!a&&!!a.look&&a.look.skin>=60&&a.look.skin<=65,
  cap(a){try{return SIG.TL.ceil?SIG.TL.ceil():9}catch(e){return 2}},
  no:()=>!!seat||me.sit||!!(rm&&FD&&(FD.focus||FD.lock||FD.duty))||me.ko||me.lk||!!talking||!$('pan').hidden||!$('ward').hidden,
- hold:()=>key.Space||HR.bt,
+ hold:()=>key.Space||HR.bt,vx:()=>VX.get()?VX:null,VX,
  /* hệ số tốc độ */sp(m,dt,l){if(!HR.on(m)||HR.no()){m.tc=0;return 1}const s=m.look.skin;if(s===60){const g=key.ShiftLeft||key.ShiftRight||HR.bt;m.tc=clamp((m.tc||0)+(g&&l>.2?dt*1.5:-dt*4),0,1);return g||m.tc>.05?(key.ShiftLeft?1:1.5)*(1+1.25*ez(m.tc)):1.12}if(s===62)return 1.35;if(s===63)return m.y>.1?1.35:.95;if(s===64)return m.y>.2?1.4:1.05;return 1},
  /* đi từng đoạn ngắn để chạy nhanh không xuyên tường */step(m,x,z){const d=Math.hypot(x,z),n=Math.max(1,Math.ceil(d/.14));for(let i=0;i<n;i++){m.x+=x/n;m.z+=z/n;walkable(m)}},
  jump(m){if(HR.no())return;const s=m.look.skin,lo=m.lo11||0,gr=m.y<=lo+.02;if(s===61){if(m.cei){m.cei=0;m.vy=-.5;m.cd11=.35;return}if(m.wl){const n=m.wl;m.wl=null;m.cd11=.3;m.vy=2.6;m.kick=[n[0]*4.2,n[1]*4.2,.32];m.ry=Math.atan2(n[0],n[1]);event('jump');return}if(!gr&&!m.sw&&m.y>.35){m.sw={t:0,x:SI(m.ry),z:CO(m.ry),y:m.y};m.vy=0;return}if(gr){m.vy=5.2;m.y=lo+.01;event('jump')}return}
   if(s===63){if(gr){m.vy=8.4;m.y=lo+.01;event('jump')}return}if(s===64){if(gr){m.vy=5.4;m.y=lo+.01;m.j2=0;event('jump')}else if(!m.j2){m.j2=1;m.vy=5.2}return}if(s===62)return;/* độn thổ: vụt 5 mét theo hướng đang nhìn, đi từng đoạn ngắn nên không xuyên tường; nghỉ 1,2 giây */if(s===65){if(gr&&!(m.cd11>0)&&!m.kick&&!(m.shine>0)){m.cd11=1.2;m.gh12=.36;m.kick=[SI(m.ry)*15.6,CO(m.ry)*15.6,.32];event('jump')}return}if(gr){m.vy=5;m.y=lo+.01;event('jump')}},
- move(m,dt){const s=m.look.skin,no=HR.no(),lo=m.flo||0,cap=Math.max(HR.cap(m),lo),il=Math.hypot(m.ix||0,m.iz||0);m.flo=0;m.lo11=lo;m.cd11=Math.max(0,(m.cd11||0)-dt);
+ move(m,dt){const s=m.look.skin,no=HR.no(),lo=m.flo||0,cap=Math.max(s===61&&VX.get()?HR.cap6(m):HR.cap(m),lo),il=Math.hypot(m.ix||0,m.iz||0);m.flo=0;m.lo11=lo;m.cd11=Math.max(0,(m.cd11||0)-dt);
   if(no){m.wl=null;m.cei=0;m.sw=null;m.vy=0;m.kick=null;if(m.y>lo)m.y=Math.max(lo,m.y-5*dt);m.fh=m.y>.3?m.y:0;return}
   if(m.kick){const k=m.kick;k[2]-=dt;HR.step(m,k[0]*dt,k[1]*dt);if(k[2]<=0)m.kick=null}
   if(s===61&&HR.gecko(m,dt,il,lo,cap))return;
   if(s===62){const up=HR.hold()&&(m.st11=(m.st11==null?1:m.st11)-dt/3.2)>0;if(!HR.hold())m.st11=Math.min(1,(m.st11==null?1:m.st11)+dt/1.4);const w=up?Math.min(cap,lo+2):lo+(m.walk>.15?.42:0),v=up?2.2:-1.5;m.y+=clamp(w-m.y,-1.5*dt,(up?2.2:1.8)*dt);m.vy=0;if(m.y<lo)m.y=lo;m.fh=m.y>.3?m.y:0;return}
   if(m.vy||m.y>lo){m.y+=m.vy*dt;m.vy-=(s===63?17:12.5)*dt;if(s===64&&m.vy<-1.05&&(HR.hold()||m.j2))m.vy=-1.05;if(m.y>cap){m.y=cap;m.vy=Math.min(0,m.vy)}if(m.y<=lo){m.y=lo;m.vy=0;m.j2=0}}m.fh=m.y>.3?m.y:0},
+ /* độ cao trần của skin 61 tại chỗ đang đứng, đo từ sàn. m.c6: có trần thật để treo ngược hay không */
+ cap6(m){const g=m.g||0,o=VX.get(),c=VX.up(m.x,m.z,g+m.y);m.c6=c-VX.HB-g>.45?c:0;return m.c6?c-VX.HB-g:o.in&&o.typ?Math.max(m.y,o.typ-VX.HB-g):HR.cap(m)},
+ /* độ cao trần của skin 61 tại chỗ đang đứng, đo từ sàn. m.c6: có trần thật để treo ngược hay không */
+ cap6(m){const g=m.g||0,o=VX.get(),c=VX.up(m.x,m.z,g+m.y);m.c6=c-VX.HB-g>.45?c:0;return m.c6?c-VX.HB-g:o.in&&o.typ?Math.max(m.y,o.typ-VX.HB-g):HR.cap(m)},
+ /* độ cao trần của skin 61 tại chỗ đang đứng, đo từ sàn. m.c6: có trần thật để treo ngược hay không */
+ cap6(m){const g=m.g||0,o=VX.get(),c=VX.up(m.x,m.z,g+m.y);m.c6=c-VX.HB-g>.45?c:0;return m.c6?c-VX.HB-g:o.in&&o.typ?Math.max(m.y,o.typ-VX.HB-g):HR.cap(m)},
+ /* độ cao trần của skin 61 tại chỗ đang đứng, đo từ sàn. m.c6: có trần thật để treo ngược hay không */
+ cap6(m){const g=m.g||0,o=VX.get(),c=VX.up(m.x,m.z,g+m.y);m.c6=c-VX.HB-g>.45?c:0;return m.c6?c-VX.HB-g:o.in&&o.typ?Math.max(m.y,o.typ-VX.HB-g):HR.cap(m)},
+ /* độ cao trần của skin 61 tại chỗ đang đứng, đo từ sàn. m.c6: có trần thật để treo ngược hay không */
+ cap6(m){const g=m.g||0,o=VX.get(),c=VX.up(m.x,m.z,g+m.y);m.c6=c-VX.HB-g>.45?c:0;return m.c6?c-VX.HB-g:o.typ?Math.max(m.y,o.typ-VX.HB-g):HR.cap(m)},
+ /* độ cao trần của skin 61 tại chỗ đang đứng, đo từ sàn. m.c6: có trần thật để treo ngược hay không */
+ cap6(m){const g=m.g||0,o=VX.get();/* ngoài trời không có trần, chỉ leo tường và lên mái */if(!o.in){m.c6=0;return HR.cap(m)+(rm===12?1.2:0)}const c=VX.up(m.x,m.z,g+m.y);m.c6=c-VX.HB-g>.45?c:0;return m.c6?c-VX.HB-g:o.typ?Math.max(m.y,o.typ-VX.HB-g):HR.cap(m)},
  /* tường có ở ngay trước mặt không: thử nhích một bước vào rồi xem có bị đẩy ra */
- wall(m,x,z){const d={x:m.x+x*.1,z:m.z+z*.1,y:m.y,fh:m.y};const a=d.x,b=d.z;/* dưới 1,05 thì bàn ghế, kệ tủ cũng leo được, cao hơn thì chỉ còn tường và thân cây (walkable cho bay qua bàn ghế) */if(!(m.y>1.05))walkable(d);else if(rm&&FD&&FD.bound)FD.bound(d,.27);else{d.x=clamp(d.x,-X+.35,X-.35);d.z=clamp(d.z,ZF+.45,ZB-.4)}const px=d.x-a,pz=d.z-b,l=Math.hypot(px,pz);if(l<.03||rm===5&&Math.hypot(m.x,m.z)>22.2)return null;return[px/l,pz/l]},
- gecko(m,dt,il,lo,cap){const x=il?m.ix/il:0,z=il?m.iz/il:0,out=rm===5;
-  if(m.sw){const w=m.sw;w.t+=dt/.95;const u=Math.min(1,w.t);HR.step(m,w.x*7.6*dt,w.z*7.6*dt);m.y=clamp(w.y-SI(u*PI)*Math.min(1,w.y*.65)+u*u*1.1,lo+.05,cap);m.fh=m.y;const n=HR.wall(m,w.x,w.z);if(n){m.sw=null;m.wl=n;m.vy=0}else if(u>=1){m.sw=null;m.vy=3.4}return true}
-  if(m.cei){m.y=cap;m.vy=0;m.fh=m.y;return true}
-  if(m.wl){const n=m.wl,k=-(x*n[0]+z*n[1]),st=Math.min(1,il/Math.max(dt,.001)/3.6);if(il&&k<0){m.x-=n[0]*-k*il;m.z-=n[1]*-k*il;walkable(m)}const c=HR.wall(m,-n[0],-n[1]);if(!c){m.wl=null;m.vy=k>0?2.6:0;if(k>0&&m.y>.9)m.kick=[-n[0]*2.2,-n[1]*2.2,.28];return false}m.wl=c;m.vy=0;m.y+=k*2.9*st*dt;const a=Math.atan2(-c[0],-c[1])-m.ry;m.ry+=Math.atan2(SI(a),CO(a))*Math.min(1,dt*12);
-   if(m.y>=cap){m.y=cap;if(!out&&k>.3){m.cei=1;m.wl=null}}if(m.y<=lo){m.y=lo;if(k<0||!il)m.wl=null}m.fh=m.y;return true}
+ wall(m,x,z){const V=VX.get(),d={x:m.x+x*.1,z:m.z+z*.1,y:m.y,fh:m.y,g:m.g,look:m.look};const a=d.x,b=d.z;/* skin 61: walkable tự biết mỗi món đồ cao tới đâu. Chưa đọc xong hình phòng thì theo cách cũ: trên 1,05 chỉ còn tường và thân cây */if(V||!(m.y>1.05))walkable(d);else if(rm&&FD&&FD.bound)FD.bound(d,.27);else{d.x=clamp(d.x,-X+.35,X-.35);d.z=clamp(d.z,ZF+.45,ZB-.4)}const px=d.x-a,pz=d.z-b,l=Math.hypot(px,pz);if(l<.03||rm===5&&Math.hypot(m.x,m.z)>22.2)return null;const n=[px/l,pz/l];
+  /* mép đường đi mà không có vật gì đứng đó thì không bám vào không khí */if(V){n[2]=VX.wall(m.x,m.z,n[0],n[1])-(m.g||0);if(n[2]<.5)return null}return n},
+ /* đang treo trên trần: theo đúng mặt trần, gặp dầm hay cửa vòm thì bò xuống, qua rồi bò lên */
+ roof(m,dt){const V=VX.get();if(!V)return false;const g=m.g||0,h=g+m.y+VX.HB,w=V.in?12:2;let c=VX.at(m.x,m.z,h,w);if(!c&&m.r6){const[x,z]=m.r6,a=m.x,b=m.z;if(c=VX.at(a,z,h,w))m.z=z;else if(c=VX.at(x,b,h,w))m.x=x;else{m.x=x;m.z=z;c=VX.at(x,z,h,w)}}if(!c)return false;m.r6=[m.x,m.z];const y=c-VX.HB-g;if(y<.3)return false;m.y+=clamp(y-m.y,-7*dt,7*dt);return true},
+ gecko(m,dt,il,lo,cap){const x=il?m.ix/il:0,z=il?m.iz/il:0,V=VX.get(),hang=()=>{m.cei=1;m.wl=m.sw=m.kick=null;m.vy=0;m.r6=[m.x,m.z];m.y=cap;m.fh=cap;return true},can=V?V.in&&!!m.c6:rm!==5;
+  if(m.sw){const w=m.sw;w.t+=dt/.95;const u=Math.min(1,w.t);HR.step(m,w.x*7.6*dt,w.z*7.6*dt);const y=w.y-SI(u*PI)*Math.min(1,w.y*.65)+u*u*1.1;m.y=clamp(y,lo+.05,Math.max(cap,lo+.05));m.fh=m.y;if(can&&y>=cap&&u>.4)return hang();const n=HR.wall(m,w.x,w.z);if(n){m.sw=null;m.wl=n;m.vy=0}else if(u>=1){m.sw=null;m.vy=3.4}return true}
+  if(m.cei){m.vy=0;if(V){if(!HR.roof(m,dt)){m.cei=0;m.cd11=.2;return false}}else m.y=cap;m.fh=m.y;return true}
+  /* đang bám mặt này mà đẩy vào mặt khác (góc tường, tường sau kệ) thì chuyển sang mặt đó */if(V&&m.wl&&il>1e-4){const n=m.wl,k=-(x*n[0]+z*n[1]);if(k<.6){const q=HR.wall(m,x,z);if(q&&-(x*q[0]+z*q[1])>k+.25)m.wl=q}}
+  if(m.wl){const n=m.wl,k=-(x*n[0]+z*n[1]),st=Math.min(1,il/Math.max(dt,.001)/3.6);if(il&&k<0){m.x-=n[0]*-k*il;m.z-=n[1]*-k*il;walkable(m)}const c=HR.wall(m,-n[0],-n[1]);if(!c){m.wl=null;m.vy=k>0?2.6:0;if(k>0&&m.y>(V?.3:.9))m.kick=[-n[0]*2.2,-n[1]*2.2,.28];return false}m.wl=c;m.vy=0;let y=m.y+k*2.9*st*dt;
+   /* cột, thân cây: leo tới ngọn thì dừng, không leo vào khoảng không */if(V&&y>m.y&&c[2]<cap+1.2&&y>c[2]-.25&&!HR.over(m,c))y=Math.max(Math.min(m.y,y),Math.min(y,c[2]-.25));m.y=y;const a=Math.atan2(-c[0],-c[1])-m.ry;m.ry+=Math.atan2(SI(a),CO(a))*Math.min(1,dt*12);
+   if(m.y>=cap){if(can&&k>.3)return hang();m.y=cap}if(m.y<=lo){m.y=lo;if(k<0||!il)m.wl=null}m.fh=m.y;return true}
+  if(can&&m.vy>0&&m.y+m.vy*dt>=cap&&m.y>lo+.2)return hang();
   if(il>1e-4&&!m.cd11){const n=HR.wall(m,x,z);if(n&&-(x*n[0]+z*n[1])>.55){m.wl=n;m.vy=0;m.y=Math.max(m.y,lo+.02);m.fh=m.y;return true}}
   return false},
+ /* vật này leo hết là bước lên nóc được (nhà ngoài đảo, kệ tủ) */
+ over(m,c){const d={x:m.x-c[0]*.1,z:m.z-c[1]*.1,y:60,fh:60,g:m.g,look:m.look},a=d.x,b=d.z;walkable(d);return Math.hypot(d.x-a,d.z-b)<.03},
  peer(a,dt){a.vy=0;a.y+=((a.ty||0)-a.y)*Math.min(1,dt*9);if(a.y<.02&&!a.ty)a.y=0;a.fh=a.y>.3?a.y:0},
- look(a){if(!HR.on(a)||a.sit)return'';if(a.look.skin!==61)return a.y>.1?'bay':'';if(a===me)return a.cei?'tran':a.wl?'leo':a.sw?'du':a.y>.1?'bay':'';if(!(a.y>.1))return'';if(rm!==5&&a.y>=HR.cap(a)-.06)return'tran';return(a.v11||0)>5.2?'du':HR.wall(a,SI(a.ry),CO(a.ry))?'leo':'bay'},
+ look(a){if(!HR.on(a)||a.sit)return'';if(a.look.skin!==61)return a.y>.1?'bay':'';if(a===me)return a.cei?'tran':a.wl?'leo':a.sw?'du':a.y>.1?'bay':'';if(!(a.y>.1))return'';if(VX.get()){const h=(a.g||0)+a.y+VX.HB,c=VX.at(a.x,a.z,h,2);if(c&&Math.abs(c-h)<.16&&a.y>.4)return'tran'}else if(rm!==5&&a.y>=HR.cap(a)-.06)return'tran';return(a.v11||0)>5.2?'du':HR.wall(a,SI(a.ry),CO(a.ry))?'leo':'bay'},
  /* dáng người, chạy sau cùng */
- pose(a,dt,t){if(!HR.on(a)||!a.c)return;const c=a.c,P=c.P,B=c.bodyG,s=a.look.skin,L=HR.look(a),set=(g,x,z,k=1)=>{g.rotation.x+=(x-g.rotation.x)*k;g.rotation.z+=(z-g.rotation.z)*k};if(a.shine>0||a.ko)return;
+ pose(a,dt,t){if(!HR.on(a)||!a.c)return;const c=a.c,P=c.P,B=c.bodyG,s=a.look.skin,L=HR.look(a),set=(g,x,z,k=1)=>{g.rotation.x+=(x-g.rotation.x)*k;g.rotation.z+=(z-g.rotation.z)*k};if(s===61)VX.tick(a===me?3:1.5);if(a.shine>0||a.ko)return;
   if(a.fl11&&L!=='tran'){a.fl11=0;c.root.rotation.z=0}
   if(s===61){if(L==='leo'){const w=SI(a.y*7+(a.x+a.z)*5);B.position.z=.1;set(P.aL,-2.55+w*.42,.55);set(P.aR,-2.55-w*.42,-.55);P.lL.rotation.set(-.55-w*.45,0,.75);P.lR.rotation.set(-.55+w*.45,0,-.75)}
    else if(L==='tran'){a.fl11=1;c.root.rotation.set(0,a.ry,PI);c.root.position.y=(a.g||0)+a.y+2.62;B.position.y=.02+abs(SI(a.ph*9))*.03*a.walk;set(P.aL,-.4,.75);set(P.aR,-.4,-.75)}
@@ -1817,9 +1869,9 @@ function findNear(){let best=null,bd=9;const t=(x,z,r,n,f)=>{if(me.fh>1.4)return
     t(-8.2,-.2,2.3,'Xem bảng vinh danh',honorPanel);if(A.world)t(-X+1.1,5.4,1.9,'Về sảnh trường',()=>goRoom(16));if(AQ&&!zn)t(QB.x-.35,QB.z+.75,1.35,'Xem bảng nhiệm vụ',questOpen);if(!zn)GPR.forEach(g=>t(g.tx,g.tz,1.3,g.n,()=>A.play.go(g.k)));DOORS.forEach(d=>t(d.x,ZB-.5,1.4,'Vào '+d.n,()=>d.go?goRoom(d.go):say(me,d.v+' is coming soon!')))}
   if((best&&best.n)!==(near&&near.n)){const u=$('use');u.hidden=!best;if(best){const k=el('kbd','','E');u.replaceChildren(k,document.createTextNode(best.n))}}near=best}
 function walkable(a){const r=.27;if(rm&&FD&&FD.bound)FD.bound(a,r);else{a.x=clamp(a.x,-X+.35,X-.35);a.z=clamp(a.z,ZF+.45,ZB-.4)}
-  /* siêu anh hùng đang ở trên cao thì bay qua bàn ghế */if(!(a.fh>1.05&&SIG.HR.on(a)))for(const[x0,x1,z0,z1]of rm&&FD?FD.solid:solid){const cx=clamp(a.x,x0,x1),cz=clamp(a.z,z0,z1),dx=a.x-cx,dz=a.z-cz,d=Math.hypot(dx,dz);
+  /* siêu anh hùng đang ở trên cao thì bay qua bàn ghế */const v6=a.look&&a.look.skin===61?SIG.HR.vx():null;if(v6||!(a.fh>1.05&&SIG.HR.on(a)))for(const q6 of rm&&FD?FD.solid:solid){const[x0,x1,z0,z1]=q6;if(v6){const h6=v6.top(q6)-(a.g||0);if(h6>.3&&(a.y||0)>=h6-.12){if(a.x>x0-.1&&a.x<x1+.1&&a.z>z0-.1&&a.z<z1+.1)a.flo=Math.max(a.flo||0,h6);continue}}const cx=clamp(a.x,x0,x1),cz=clamp(a.z,z0,z1),dx=a.x-cx,dz=a.z-cz,d=Math.hypot(dx,dz);
     if(d>=r)continue;if(d>1e-4){a.x=cx+dx/d*r;a.z=cz+dz/d*r}else{const m=[a.x-x0,x1-a.x,a.z-z0,z1-a.z],i=m.indexOf(Math.min(...m));if(i===0)a.x=x0-r;if(i===1)a.x=x1+r;if(i===2)a.z=z0-r;if(i===3)a.z=z1+r}}
-  for(const p of rm?actors.filter(a=>a.rm===rm&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;const dx=a.x-p.x,dz=a.z-p.z,d=Math.hypot(dx,dz);if(d<.55&&d>1e-4){a.x=p.x+dx/d*.55;a.z=p.z+dz/d*.55}}}
+  if(!(v6&&a.y>1.05))for(const p of rm?actors.filter(a=>a.rm===rm&&a!==me&&!a.peer):[tea,santa,...pals]){if(p.sit||p.off)continue;const dx=a.x-p.x,dz=a.z-p.z,d=Math.hypot(dx,dz);if(d<.55&&d>1e-4){a.x=p.x+dx/d*.55;a.z=p.z+dz/d*.55}}}
 function move(dt){if(rm&&FD&&FD.hold&&FD.hold(me,dt)){if(me.fh)SIG.TL.land(me,dt);return}let x=(key.KeyD||key.ArrowRight?1:0)-(key.KeyA||key.ArrowLeft?1:0)+joy.x,y=(key.KeyS||key.ArrowDown?1:0)-(key.KeyW||key.ArrowUp?1:0)+joy.y,l=me.ko||me.lk?0:Math.hypot(x,y);
   me.ix=me.iz=0;if(l>.12)walkIn=0;if(walkIn>0){walkIn-=dt;const s=Math.sin(yaw),c=Math.cos(yaw);x=c;y=s;l=.8;x*=.8;y*=.8;if(me.x>-4.6)walkIn=0}if(!$('ward').hidden||!$('pan').hidden)l=0;if(FD&&FD.focus){if(l>.3&&performance.now()-foT>500&&!joy.x&&!joy.y)FD.shut();else l=0}if(l>.12&&seat&&!talking)stand();let w=0;
   if(l>.12&&!seat){if(talking)endTalk();if(l>1){x/=l;y/=l;l=1}const s=Math.sin(yaw),c=Math.cos(yaw),dx=x*c+y*s,dz=-x*s+y*c,sp=(key.ShiftLeft?5.4:3.6)*(me.fh>.3&&!SIG.HR.on(me)?1.55:1)*SIG.HR.sp(me,dt,l)*dt;me.ix=dx*sp;me.iz=dz*sp;if(sp>.15&&SIG.HR.on(me))SIG.HR.step(me,dx*sp,dz*sp);else{me.x+=dx*sp;me.z+=dz*sp}let a=Math.atan2(dx,dz)-me.ry;a=Math.atan2(Math.sin(a),Math.cos(a));me.ry+=a*Math.min(1,dt*13);w=l}
