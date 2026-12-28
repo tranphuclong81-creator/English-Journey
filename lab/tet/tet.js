@@ -3,7 +3,7 @@
    Năm con vật của năm: một con khổng lồ ôm cuốn thư trên núi, và bốn chú quanh sân (trống, đèn, lì xì, đào). Bấm vào là các chú diễn. */
 window.C3D_TET=X=>{const{K,G0,PL,BY,LH,LHO,GT,BG,FM,DQ,circ,LP,ST,near2,veil,lump,signTex,hits,GZ,MZ,mp}=X,{T,S,Build,rb,box,cyl,sph,tor,cone,matS,matG,canvasTex,PI,TAU,CO,SI,clamp,M0,sun}=K,mob=K.mob,D2=PI/180,GP=K.SIG.GP,Z=GP.Z,abs=Math.abs,min=Math.min,max=Math.max;
 /* Đổi năm: sửa NAM. Hình 2028 (khỉ) nặn sẵn trong lab/giap/con/_khitet.js, chạy nan.py là có tệp */
-const NAM=+window.C3D_TET_NAM||2027,XU={2027:{con:'de',ten:'Đinh Mùi',t0:Date.UTC(2027,1,5,17),ng:'6/2/2027',bon:['den','banh','lixi','trong'],loi:'Năm Dê bền chân, leo tới đỉnh!',cao:.93,ha:.3},2028:{con:'khi',ten:'Mậu Thân',t0:Date.UTC(2028,0,25,17),ng:'26/1/2028',bon:['den','dao','lixi','trong'],loi:'Năm Khỉ lanh lẹ, từ vựng vào đầu!',cao:1,ha:0}}[NAM];
+const NAM=+window.C3D_TET_NAM||2027,XU={2027:{con:'de',ten:'Đinh Mùi',t0:Date.UTC(2027,1,5,17),ng:'6/2/2027',bon:['den','banh','lixi','trong'],loi:'Năm Dê bền chân, leo tới đỉnh!',cao:.92,ha:-.12},2028:{con:'khi',ten:'Mậu Thân',t0:Date.UTC(2028,0,25,17),ng:'26/1/2028',bon:['den','dao','lixi','trong'],loi:'Năm Khỉ lanh lẹ, từ vựng vào đầu!',cao:1,ha:0}}[NAM];
 let sd=2028;const rn=(a=0,b=1)=>(sd=(sd*16807)%2147483647,a+(b-a)*sd/2147483647),pk=a=>a[Math.random()*a.length|0],ez=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
 const R1='#c9402a',R2='#a32c1c',R3='#e8683c',Y='#ffc53d',Y2='#ffe08a',DO='#c4202c',DO2='#8f1420',GO='#8a4a26',GO2='#6b361a',KEM='#fff1d6',DA='#c2b6a6',DA2='#9b8f86',XA='#4f9a48';
 /* ống cong thon: P điểm, r0 gốc, r1 ngọn */

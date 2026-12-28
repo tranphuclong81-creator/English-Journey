@@ -53,13 +53,25 @@ const gpRan=()=>{const g=new T.Group(),H=GH(),P=[[0,3.12,.5],[0,3.25,.1],[0,2.75
 const gpThu=n=>{if(n==='rong')return gpRong();if(n==='ran')return gpRan();const q=GZ.make(GH()[n]),g=new T.Group(),f=GCD[n];g.add(q.m);return{g,b:q.b,m:q.m,run(t,k){if(q.b.than)q.b.than.scale.setScalar(1+.012*SI(t*1.7));f(q.b,t,k)}}};
 /* hạt bay quanh mỗi con */
 const GHT={chuot:['gold',['#ffd23a','#fff0a0']],trau:['leaf',['#ffd23a','#c8e06a']],ho:['leaf',['#ff9a2e','#c8e06a']],meo:['drop',['#8fdcff','#ffffff']],rong:['flame',['#ff7a2e','#ffd23a']],ran:['leaf',['#8fff7a','#d8f06a']],ngua:['flame',['#ff5a1e','#ffb52e']],de:['snow',['#ffffff','#cfe6ff']],khi:['leaf',['#ff8fb8','#ffd0de']],ga:['feather',['#ffb52e','#ff6a3a','#8ff0c0']],cho:['star',['#ffd23a','#fff0c0']],heo:['heart',['#ff8fa8','#ffd23a']]};
-const gpSIG=n=>F=>{const s=GS[n],a=F.a,D=F.addO(new T.Group(),F.b),W=new T.Group();D.add(W);
- const hq=F.add(pl(1,1),new T.MeshBasicMaterial({map:gpHQ(),color:s.hq,transparent:true,opacity:.8,depthWrite:false,side:T.DoubleSide}),D),gl=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:s.aura,transparent:true,opacity:.55,depthWrite:false})),gd=flat9(F.add(pl(1,1),new T.MeshBasicMaterial({map:gpHQ(),color:s.hq,transparent:true,opacity:.55,depthWrite:false})),.025);hq.renderOrder=-4;gl.renderOrder=-5;gd.renderOrder=-3;D.add(gl);
- let B=null,die=0,dy=0,ln=0;const rg=ring9(F,s.hq,2);const put9=()=>{if(a.fx!==F&&a.fx)return;B=gpThu(n);B.g.traverse(m=>{if(m.isMesh)m.castShadow=true});W.add(B.g)};if(gpCo(n))put9();else gpA(n).then(put9).catch(()=>0);
- return(t,dt,k)=>{const u=su(F),on=u>=0,sh=on?ez(sg(u,.04,.2))*(1-ez(sg(u,.86,1))):0,w=a.walk>.3&&!on;ln+=((w?1:0)-ln)*Math.min(1,dt*6);let q=(w?a.ry-F.b.rotation.y:0)-dy;dy+=Math.atan2(SI(q),CO(q))*Math.min(1,dt*6);
-  W.rotation.y=dy;W.scale.setScalar(1.12*(1+.28*sh));W.position.y=(w?abs(SI(t*5))*.12:0)+EN(sg(u,.05,.45))*.5*(on?1:0);D.position.z=-1.15-.25*sh;if(B)B.run(t,sh);
-  hq.visible=gl.visible=ln<.9;hq.position.set(0,2.15+.2*sh,-1.55);hq.scale.setScalar((4.5+.12*SI(t*1.3))*(1+.32*sh)*(1-ln*.6));hq.rotation.z=t*.09;hq.material.opacity=(.62+.2*sh)*(1-ln);gl.position.set(0,2.1,-1.7);gl.scale.setScalar((6.6+.3*SI(t*1.7))*(1+.3*sh));gl.material.opacity=(.5+.2*sh)*(1-ln);
+/* Linh thú luôn ở SAU LƯNG avatar (theo hướng avatar quay), camera ở góc nào cũng vậy.
+   Camera đứng phía sau thì linh thú nép sang một bên và nhỏ bớt, để không che avatar. GW: nửa bề ngang của từng con. */
+const GW={chuot:1.05,trau:1.3,ho:.95,meo:1.05,rong:1.75,ran:1.55,ngua:1.0,de:1.15,khi:1.4,ga:1.55,cho:.95,heo:1.15},goc=x=>Math.atan2(SI(x),CO(x)),dong=()=>{let n=0;for(const b of actors)if(!b.stat&&!gone(b))n++;return n>=9};
+const gpSIG=n=>F=>{const s=GS[n],a=F.a,D=F.addO(new T.Group()),W=new T.Group(),H=F.addO(new T.Group());D.add(W);
+ const hq=F.add(pl(1,1),new T.MeshBasicMaterial({map:gpHQ(),color:s.hq,transparent:true,opacity:.8,depthWrite:false,side:T.DoubleSide}),H),gl=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:s.aura,transparent:true,opacity:.55,depthWrite:false})),gd=flat9(F.add(pl(1,1),new T.MeshBasicMaterial({map:gpHQ(),color:s.hq,transparent:true,opacity:.55,depthWrite:false})),.025);hq.renderOrder=-4;gl.renderOrder=-5;gd.renderOrder=-3;H.add(gl);
+ let B=null,bong=null,ln=0,th=null,rd=0,be=1,yw=0,co9=1;const rg=ring9(F,s.hq,2);const put9=()=>{if(a.fx!==F&&a.fx)return;B=gpThu(n);bong=null;W.add(B.g)};/* chưa hiện ra thì chưa tải: lớp đông, máy yếu đỡ phải tải đủ 12 con */let xin=0;if(gpCo(n)){xin=1;put9()}
+ return(t,dt,k)=>{if(!xin){xin=1;gpA(n).then(put9).catch(()=>{setTimeout(()=>xin=0,4000)})}const u=su(F),on=u>=0,sh=on?ez(sg(u,.04,.2))*(1-ez(sg(u,.86,1))):0,w=a.walk>.3&&!on,q=F.g.scale.x||1,k6=Math.min(1,dt*6);ln+=((w?1:0)-ln)*k6;
+  /* c: camera ở sau lưng tới đâu (1 là ngay sau, -1 là ngay trước mặt); e: lệch sang bên nào */
+  const ux=cam.position.x-a.x,uz=cam.position.z-a.z,ul=Math.hypot(ux,uz)||1,cx=ux/ul,cz=uz/ul,bx=-SI(a.ry),bz=-CO(a.ry),c=cx*bx+cz*bz,e=cx*bz-cz*bx,sau=ez(sg(c,.02,.55)),doc=cam.aspect<.8;
+  const c9=1-sau*(doc?.46:.32)*(1-ln*.6);co9+=(c9-co9)*k6;const hw=GW[n]*1.12*co9*(1+.28*sh),b=Math.max((a.stat?1.6:1.95)*(1-.36*sau)+.35*sh,(a.stat?.7:.85)/q),N=hw+.4/q;
+  if(e*be>.3||c<0&&e*be>0)be=-be;let y=0;if(c>0){y=(be*N+e*b)/Math.max(.25,c);y=(be>0?clamp(y,0,N):clamp(y,-N,0))*ez(sg(c,0,.3))}
+  /* e>0: camera lệch về phía (bz,-bx); y đo theo đúng trục đó */
+  const X=bx*b+bz*y,Z=bz*b-bx*y,ta=Math.atan2(X,Z),tr=Math.hypot(X,Z),lg=Math.atan2(bx,bz);if(th==null){th=ta;rd=tr;yw=Math.atan2(cx,cz)}th+=goc(ta-th)*Math.min(1,dt*(w?10:7));rd+=(tr-rd)*Math.min(1,dt*8);{const l=goc(th-lg);if(abs(l)>1.25)th=lg+Math.sign(l)*1.25}
+  D.position.set(SI(th)*rd,0,CO(th)*rd);yw+=goc((w?a.ry:Math.atan2(cx,cz))-yw)*Math.min(1,dt*7);
+  W.rotation.y=yw;W.scale.setScalar(1.12*co9*(1+.28*sh));W.position.y=(w?abs(SI(t*5))*.12:0)+EN(sg(u,.05,.45))*.5*(on?1:0);if(B){B.run(t,sh);const bg=a===me||!dong();if(bg!==bong){bong=bg;B.g.traverse(m=>{if(m.isMesh)m.castShadow=bg})}}
+  /* hào quang đứng xa hơn cả linh thú lẫn avatar, nên không phủ màu lên ai */
+  const xa=Math.max(.42,D.position.x*cx+D.position.z*cz+.6);H.position.set(D.position.x-cx*xa,0,D.position.z-cz*xa);H.rotation.y=Math.atan2(cx,cz);
+  hq.visible=gl.visible=ln<.9;hq.position.set(0,2.15*co9+.2*sh,0);hq.scale.setScalar((4.5+.12*SI(t*1.3))*co9*(1+.32*sh)*(1-ln*.6));hq.rotation.z=t*.09;hq.material.opacity=(.62+.2*sh)*(1-ln);gl.position.set(0,2.1*co9,-.15);gl.scale.setScalar((6.6+.3*SI(t*1.7))*co9*(1+.3*sh));gl.material.opacity=(.5+.2*sh)*(1-ln);
   gd.scale.setScalar((3.3+.1*SI(t*1.5))*(1+.5*sh));gd.rotation.z=-t*.12;gd.material.opacity=.5+.25*sh;rg(t,.7,on?3.4:0);
-  const h=GHT[n];F.em(dt,on?26:5,()=>{const b=rnd(0,TAU),R=rnd(.6,1.9);F.p(h[0],PK(h[1]),CO(b)*R,rnd(.1,on?2.6:1.2),SI(b)*R-.6,rnd(-.2,.2),rnd(.25,on?1.6:.7),rnd(-.2,.2),rnd(1,1.9),rnd(.09,.2))})}};
+  const h=GHT[n];F.em(dt,on?26:5,()=>{const b=rnd(0,TAU),R=rnd(.6,1.9)*co9;F.p(h[0],PK(h[1]),D.position.x*.7+CO(b)*R,rnd(.1,on?2.6:1.2),D.position.z*.7+SI(b)*R,rnd(-.2,.2),rnd(.25,on?1.6:.7),rnd(-.2,.2),rnd(1,1.9),rnd(.09,.2))})}};
 for(const id in GP)SIG10[id]=gpSIG(GP[id]);
 SIG.GP={tai:gpT,id:GP,s:GS,cho:id=>GP[id]&&!GH()['bo_'+GP[id]]?gpT('bo_'+GP[id]):null,can:gpA,thu:gpThu,Z:GZ,H:GH,hq:gpHQ};

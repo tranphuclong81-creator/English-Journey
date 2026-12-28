@@ -10,7 +10,10 @@ if D0 in s: i=s.index(D0); s=s[:i]+s[s.index(D1,i)+len(D1):]
 assert s.count(dm)==1; s=s.replace(dm,D+D1+dm)
 for a,c in [
  ("function fxRun(dt){for(","function fxRun(dt){SIG.GP.run(dt);for("),
- ("a.joyT=SD;skillName(a);const id=a.look.skin;","a.joyT=SD;skillName(a);SIG.GP.chieu(a);const id=a.look.skin;"),
+ ("a.joyT=SD;skillName(a);const id=a.look.skin;","a.joyT=SD;if(SIG.GP.ten(a))skillName(a);SIG.GP.chieu(a);const id=a.look.skin;"),
+ ("function shine(){if(me.ko||me.hn||me.shine>0)return;doShine(me)","function shine(){if(me.ko||me.hn||me.shine>0)return;SIG.GP.quay(me);doShine(me)"),
+ ("return(t,dt,k)=>{E.d=Math.hypot(a.x-cam.position.x,a.z-cam.position.z);if(a!==me&&!(a.shine>0)){","return(t,dt,k)=>{E.d=Math.hypot(a.x-cam.position.x,a.z-cam.position.z);if(SIG.GP.nhieu(E,L9)){F.g.visible=false;return}if(a!==me&&!(a.shine>0)){"),
+ ("const lodBusy=a=>a.ko||a.hn||a.ck||a.shine>0||","const lodBusy=a=>a.ko||a.hn||a.ck||a.shine>0&&!a.gpx||"),
  # ảnh nhỏ: chờ tải xong bộ áo rồi chụp lại
  ("function thumb(o,c2){const c=chibi","function thumb(o,c2){const gw=SIG.GP&&SIG.GP.cho(o.skin);if(gw)gw.then(()=>thumb(o,c2)).catch(()=>0);const c=chibi"),
 ]:

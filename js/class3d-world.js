@@ -19,8 +19,8 @@ const LHO=!!window.I8_THU,LH=(()=>{const q=NV().find(e=>e.k==='sea'),a=72*D2,r=2
 /* Đài quan sát: nhà riêng của Thầy, chỉ dựng trên máy của Thầy (js/quan-sat.js) */
 DQ=(()=>{const q=NV().find(e=>e.k==='dai');if(!q)return null;const a=-128*D2,r=18.6,x=SI(a)*r,z=-CO(a)*r,f=[-SI(a),CO(a)];return{n:q.n,s2:q.d,c:q.c,ic:q.ic,enter:()=>q.f(),x,z,ry:-a,f,dx:x+f[0]*3.6,dz:z+f[1]*3.6}})(),TKC={ielts:['#ffc53d','#ffe9a8'],gt:['#ff7fa8','#ffd3e0'],g9:['#3fcf9a','#c8f7e4']},tk=()=>W.track?W.track():'ielts';
 /* === TUYẾT === */
-/* ĐẢO TẾT: js/class3d-tet.js lo phần nhìn. Bật bằng window.C3D_TET_ON hoặc ?tet=1, tắt bằng ?tet=0. Không tải được tệp đó thì đảo thường hiện ra */
-const TE=!location.search.includes('tet=0')&&(location.search.includes('tet=1')||!!window.C3D_TET_ON);let TT=null;
+/* ĐẢO TẾT: js/class3d-tet.js lo phần nhìn. Tự bật tới hết 21/2/2027 (sau Rằm tháng Giêng) rồi đảo thường trở lại. Tắt sớm: window.C3D_TET_ON=false hoặc ?tet=0. Không tải được tệp đó thì đảo thường hiện ra */
+const TE=!location.search.includes('tet=0')&&(location.search.includes('tet=1')||window.C3D_TET_ON!==false&&Date.now()<Date.UTC(2027,1,21,17));let TT=null;
 const tetLoad=()=>window.C3D_TET?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=K.base+'class3d-tet.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('tet'))};document.head.append(s)});
 const SN=!TE&&!GZ&&(d=>location.search.includes('tuyet=0')?false:location.search.includes('tuyet=1')||d.getMonth()===11||d.getMonth()===0&&d.getDate()<11)(new Date()),sc=(a,b)=>SN?b:a,WHT='#f6faff',XB=['#ff4a4a','#ffd34a','#3fdc8c','#4ab4ff','#ff8ad0'];
 /* phủ tuyết lên mọi mặt ngửa lên trời của một khối đã dựng, rồi đắp thêm vài lớp mỏng cho có độ dày */
