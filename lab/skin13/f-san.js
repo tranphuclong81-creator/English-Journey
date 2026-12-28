@@ -98,10 +98,10 @@ const bacRun=(dt,t)=>{for(const a of tatCa()){if(a.look.skin!==72)continue;const
 let ghi=0;function step(dt,t){T0=t;U9.value=performance.now()/1000%3600;const m=K.me;if(m.cr>0)m.cr-=dt;if(m.cd70>0)m.cd70-=dt;
  if(muon&&(muon.t-=dt)<=0)traLai();
  if(m.hr){if(m.hrT>0&&(m.hrT-=dt)<=0)boHr();else if(m.hrR!==K.rm&&m.hr.k!=='nho')boHr();else if((m.sit||K.seat||m.ko)&&/^(nha|do|vai|nho)$/.test(m.hr.k))boHr();else{const s=m.look.skin,q={bua:69,cong:70,cau:73,nha:73,do:74,vai:71,nho:71,giap:68,dau:75}[m.hr.k];if(q!==s)boHr()}}
- /* nhớ đường vừa đi, để tua ngược */ghi-=dt;if(ghi<=0){ghi=.1;for(const a of tatCa()){if(a!==m&&!a.mau)continue;if(a.k13||a.sit)continue;const v=a.vet||(a.vet=[]),l=v[v.length-1];if(l&&Math.hypot(l[0]-a.x,l[1]-a.z)>3)v.length=0;if(!l||Math.hypot(l[0]-a.x,l[1]-a.z)>.04||abs(l[3]-a.y)>.05){v.push([a.x,a.z,a.ry,a.y||0]);if(v.length>42)v.shift()}if(a===m&&m.hr&&m.hr.k==='dau'){(m.vd||(m.vd=[])).push([a.x,a.z,a.ry,a.y||0]);if(m.vd.length>260)m.vd.shift()}}}
+ /* nhớ đường vừa đi, để tua ngược */ghi-=dt;if(ghi<=0){ghi=.1;for(const a of tatCa()){if(a.k13||a.gi13||a.sit||a!==m&&!a.mau&&K.gone(a))continue;const v=a.vet||(a.vet=[]),l=v[v.length-1];if(l&&Math.hypot(l[0]-a.x,l[1]-a.z)>3)v.length=0;if(!l||Math.hypot(l[0]-a.x,l[1]-a.z)>.04||abs(l[3]-a.y)>.05){v.push([a.x,a.z,a.ry,a.y||0]);if(v.length>42)v.shift()}if(a===m&&m.hr&&m.hr.k==='dau'){(m.vd||(m.vd=[])).push([a.x,a.z,a.ry,a.y||0]);if(m.vd.length>260)m.vd.shift()}}}
  for(const a of tatCa()){a.san=sanO(a);if(a.shine>SD-.2){if(!a.q13&&!K.gone(a)){a.q13=1;raChieu(a)}}else if(a.q13&&a.shine<=SD-.4)a.q13=0;
   if(a.dgT>0){a.dgT-=dt;if(!a.dg13)a.dg13=t;if(a.dgT<=0)a.dg13=0}
-  if(a!==m&&a.k13){const q=a.k13;q.t+=dt;if(KBR[q.k](a,q,dt)){a.k13=null;a.y=0;a.nam=a.lon=0}}}
+  if(a!==m&&(a.k13||a.gi13))xaRun(a,dt)}
  vatRun(dt,t);bacRun(dt,t);hoaRun(dt);nutRun();mayRun(dt);QC.step(dt);
  for(let i=W3.length;i--;){const q=W3[i];q.t+=dt;let het=q.t>=q.D||q.rm!==K.rm||ban();if(!het)try{q.run(q.t/q.D,q.t,dt)}catch(e){console.error('fx',e);het=1}if(het){if(q.end)q.end();don(q.g);W3.splice(i,1)}}
  denRun(dt)}

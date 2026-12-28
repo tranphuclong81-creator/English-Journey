@@ -236,5 +236,6 @@ Lúc có `html.c3d-on`, mọi thứ gắn vào `body` đều bị giấu, trừ 
 - Nguồn ở `lab/skin13/` (a-do, b-do: đồ mặc; c-hieu: hiệu ứng sau lưng và Q; d-ky: Space; e-vat: vật chung cả lớp như búa, cổng, cầu; f-san: chiêu lên sân; g-qc: màn hình quảng cáo). Ghép bằng `python3 lab/skin13/gop.py` thành `js/class3d-hero.js`, đừng sửa tệp ghép.
 - `python3 lab/skin13/cua-hang.py` đưa 10 bộ vào cửa hàng, tủ đồ, bảng xếp hạng, bản nhẹ (giá 3.000 XP, nhóm `sa`). Thêm bộ mới nữa thì nâng số 75 ở `js/daily-tasks.js`, `js/room-desks.js`, `js/room3d-bridge.js`.
 - Phím R: chiêu lên bạn. Ai đang ngồi, đang học hoặc đang ngất thì không dính.
+- Máy nào thấy chiêu cũng tự diễn cảnh bạn bị trúng ngay (`trung`, `xaRun` trong `d-ky.js`), không đợi máy bạn báo về. Trước 29/12/2026 phải đợi, mà học sinh đi đường sổ nên trễ vài giây, Thầy ném người mà không thấy gì. Diễn xong thì đứng chờ tin thật tối đa 6 giây rồi trôi về chỗ thật. Thử: hai trình duyệt, cả đường phòng chung lẫn đường sổ.
 - Ảnh nhỏ: `img/c3d-thumbs.webp` nay 10 cột, 8 hàng; ảnh kệ `img/skins/skins.webp` nay 8 cột, 10 hàng.
 - Màn hình quảng cáo ở x 12.4, z -1.7 trên đảo; dời sang phải thì che biển Hải đăng. Không chiếu bộ 7, 40, 90. Thiếu tệp hero thì web vẫn chạy, chỉ không có 10 bộ và màn hình.
