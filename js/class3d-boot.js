@@ -117,7 +117,7 @@
   var door = document.createElement('button'); door.type = 'button'; door.className = 'c3d-door';
   door.innerHTML = '<img src="img/c3d-door.webp" alt=""><span><b>Phòng học 3D</b><em class="c3d-who"></em><i>Vào phòng</i></span>'; door.addEventListener('click', open);
   var iso = document.getElementById('rmIso'); if(iso){ iso.textContent = ''; iso.appendChild(door); } var dk = document.getElementById('rmDesks'); if(dk) dk.hidden = true;
-  var wait0 = document.createElement('div'); wait0.className = 'c3d-wait'; wait0.hidden = true; wait0.setAttribute('role', 'status'); wait0.innerHTML = '<b>Phòng học 3D</b><span>Đang thắp đèn cây thông…</span>'; document.body.appendChild(wait0);
+  var wait0 = document.createElement('div'); wait0.className = 'c3d-wait'; wait0.hidden = true; wait0.setAttribute('role', 'status'); wait0.innerHTML = '<b>Phòng học 3D</b><span>Đang mở cửa lớp…</span>'; document.body.appendChild(wait0);
   function close(){ if(inst) inst.hide(); document.documentElement.classList.remove('c3d-on'); window.scrollTo(0, 0); door.focus({ preventScroll: true }); }
   function layer(){ return [].some.call(document.querySelectorAll('.fs-ov,.gate,.thu-ov,.tv-ov,.kho-ov,.kq-ov,.w3-ov,.dv-ov,.vs-panel,.ach-modal,.nt-ov,.nt-panel,body>#rv'), function(x){ return !x.hidden; }); }
   function stage(z, id){ window.dispatchEvent(new CustomEvent('i8:stage', { detail: { zone: z, id: id } })); }

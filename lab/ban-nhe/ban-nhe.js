@@ -31,7 +31,7 @@ const nguoc = (c, x, y) => { const a = (x - .5) * 2 * c.k * c.a, b = (.5 - y) * 
 
 /* ================= Các chỗ trong thế giới 3D (đo từ js/class3d-world.js, class3d-school.js, class3d.js) ================= */
 const PHONG = { san: 5, truong: 16, lop: 0 };
-/* 12 bàn, 4 ghế tự học, 2 chỗ trên xe tuần lộc: đúng thứ tự SE trong class3d.js */
+/* 12 bàn, 4 ghế tự học, 2 chỗ trên ghế sofa: đúng thứ tự SE trong class3d.js */
 const GHE = []; [-1.8, .9, 3.6].forEach(z => [-4.8, -1.6, 1.6, 4.8].forEach(x => GHE.push([x, z]))); [[5.7, 5.5], [7.3, 5.5], [5.7, 7.1], [7.3, 7.1], [7.95, 2.1], [8.65, 2.1]].forEach(q => GHE.push(q));
 const CUA = { school: [0, -9.6], home: [-9.8, -7.6], shop: [9.8, -7.8], sea: [15.4, -4.4], dai: [-13, 9] }, TRUOC = { school: [0, -7.4], home: [-8, -5.6], shop: [8, -5.8], sea: [13, -3.4], dai: [-9, 8] };
 const CUA1 = [-8.6, -5.77, 5.77, 8.6], CUA2 = n => n === 2 ? [-3.4, 3.4] : [-7.6, -2.6, 2.6, 7.6];
@@ -41,7 +41,7 @@ const BUC = [{ k: 'last', c: '#ff7a5c', x: -14.1, z: -3.4, q: [[-14.626, 1.515, 
 const CO = { n: '00 00 00 00 01 11 11 11 00 11 11 11'.split(' '), d: '00 01 00 01 11 11 10 11 01 11 11 11'.split(' ') };
 const coO = i => { const h = .9 + i * 1.12, f = (i % 2 ? 1 : -1) * (.62 - i * .028), r = 14.2 * Math.pow(Math.max(0, 1 - h / 16.5), .86) * (1 + .09 * Math.sin(3 * f + h * .55) + .055 * Math.sin(7 * f - h * 1.2)) + .25; return [Math.sin(f) * r, h, -37 + Math.cos(f) * r]; };
 /* lớp học: nền và ba hàng bàn nằm chung một tệp ảnh. b: [x, y, rộng, cao, chỗ cất trong tệp] */
-const LOP = { n: { w: 1600, h: 900, H: 1218, b: [[134, 594, 1332, 119, 904], [249, 426, 1102, 98, 1027], [330, 304, 940, 85, 1129]] }, d: { w: 960, h: 900, H: 1131, b: [[38, 567, 884, 78, 904], [84, 412, 792, 71, 986], [122, 286, 716, 66, 1061]] } };
+const LOP = { n: { w: 1600, h: 900, H: 1229, b: [[134, 594, 1332, 119, 904], [249, 423, 1102, 103, 1027], [330, 299, 940, 91, 1134]] }, d: { w: 960, h: 900, H: 1133, b: [[38, 567, 884, 78, 904], [84, 412, 792, 72, 986], [122, 285, 716, 67, 1062]] } };
 /* chỗ chỉ có ở bản 3D */
 const CAN3D = { film: 1, vai: 1, food: 1, talk: 1, rest: 1, clinic: 1, nine: 1 };
 /* việc đang làm: cùng bộ mã với DO trong class3d.js */
@@ -125,10 +125,10 @@ const TUI = { uid: '', n: '', p: [0, 0], toi: 1, l: [0, 0] };
 function doTui(){ const b = K.base(); TUI.uid = AU().myId || ''; TUI.n = tenTui(); TUI.o = own(); TUI.l = b ? [own() ? window.I8_OUTFIT.tl() : b.l[0] | 0, b.l[1] | 0] : TUI.l; TUI.lk = b ? b.l : []; TUI.f = b ? b.f : 0; TUI.tay = S.tay; TUI.d = S.tay ? 'hand' : ''; TUI.s = S.man === 'lop' ? S.ghe : -1; TUI.p = [S.x, S.z]; TUI.k = ''; return TUI; }
 
 /* ================= Một cảnh: ảnh nền và mọi thứ vẽ chồng lên ================= */
-/* i: sân mùa tuyết, x: sân ngày thường, đổi theo ngày giống js/class3d-world.js (tuyết tới hết 10 tháng 1); c: khu Communication */
-const tuyet = (d => /tuyet=0/.test(location.search) ? false : /tuyet=1/.test(location.search) || d.getMonth() === 11 || d.getMonth() === 0 && d.getDate() < 11)(new Date());
-const san = { ielts: tuyet ? 'i' : 'x', g9: tuyet ? 'i' : 'x', gt: 'c' }, truongA = { ielts: 'i', gt: 'c', g9: 'n' };
-const tep = (man, d) => IMG + (man === 'san' ? 'san-' + san[khu()] : man === 'truong' ? 'truong-' + truongA[khu()] : 'lop') + '-' + (d ? 'd' : 'n') + '.webp?v=1';
+/* i: sân ngày Tết, x: sân ngày thường, đổi theo ngày giống js/class3d-world.js (Tết tới hết 21/2/2027); c: khu Communication */
+const tet = !/tet=0/.test(location.search) && (/tet=1/.test(location.search) || window.C3D_TET_ON !== false && Date.now() < Date.UTC(2027, 1, 21, 17));
+const san = { ielts: tet ? 'i' : 'x', g9: tet ? 'i' : 'x', gt: 'c' }, truongA = { ielts: 'i', gt: 'c', g9: 'n' };
+const tep = (man, d) => IMG + (man === 'san' ? 'san-' + san[khu()] : man === 'truong' ? 'truong-' + truongA[khu()] : 'lop') + '-' + (d ? 'd' : 'n') + '.webp?v=2';
 const DA = {};
 function tai(u){ return DA[u] || (DA[u] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(u); i.onerror = () => { delete DA[u]; no(new Error('ảnh nền')); }; i.src = u; })); }
 function dungCanh(man){

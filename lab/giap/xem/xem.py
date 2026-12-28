@@ -7,7 +7,7 @@ P=Page(port,T+'p%d'%port,'800,600')
 try:
     P.go('http://localhost:8768/w2/lab/giap/xem/index.html'); wait(P,'window.ok',20)
     for k in N:
-        for f in {'rong':['rong_than','rong_dau','rong_chan','rong_may'],'ran':['ran_than','ran_dau','ran_co']}.get(k,[k]): P.js("return new Promise(r=>{const s=document.createElement('script');s.src='../../../js/giap/%s.js?'+Math.random();s.onload=()=>r(1);s.onerror=()=>r(0);document.head.append(s)})"%f)
+        for f in {'rong':['rong_than','rong_dau','rong_chan','rong_may'],'ran':['ran_than','ran_dau','ran_co']}.get(k,[k]): P.js("return new Promise(r=>{const s=document.createElement('script');s.src='../../../lab/giap/hinh/%s.js?'+Math.random();s.onload=()=>r(1);s.onerror=()=>r(0);document.head.append(s)})"%f)
         d=P.js("return shot(['%s'],%s,%d,%d,%d)"%(k,json.dumps(V),W,H,man)); open(T+'z_%s.jpg'%k,'wb').write(base64.b64decode(d.split(',')[1]))
     print('xong',[e for e in errs(P)][:4])
 finally: P.close()

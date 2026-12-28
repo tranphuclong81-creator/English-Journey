@@ -56,7 +56,9 @@ Mọi bài trong khu Communication, bài đang có và bài làm sau này, đề
 - **Giới hạn của một phiên bản artifact**: 512 tệp (web lớp đang 492) và 256 MiB (đang 198, tối 24/12). Thêm ảnh thì gộp tấm. Muốn thêm nhạc, audio, video thì phải nén hoặc bớt tệp cũ trước; nặng nhất là audio đề Listening (85 MB). Nhạc nền đã bỏ hết (24/12).
 - **Dựng lõi**: `bash /tmp/p3d/go.sh` (bản lưu `lab/3d/src/go.sh`): `gen.py`, các bản vá `*_patch.py`, dựng Phố nói chuyện, rồi **`lab/cafe/khu_patch.py`** (phần Communication là thế giới riêng, nằm trong `class3d.js`, `class3d-food.js`, `class3d-film.js`), cuối cùng là eslint. Đừng sửa tay ba tệp này trong `js/`: lần dựng sau sẽ mất. Sửa thêm phần Communication thì thêm vào `khu_patch.py`.
 - **Bản xem thử**: `python3 lab/xem-thu/build.py <thư mục>` chép web, thêm `js/xem-thu.js` (thẻ "Xem thử" ở mép trái, chuyển qua lại giữa mắt học sinh và mắt thầy).
-- **Cảnh tuyết** ở `js/class3d-world.js`, tự tắt sau 10/1.
+- **Giáng sinh đã bỏ hẳn ngày 28/12/2026** (Thầy yêu cầu): đảo tuyết, bộ màu đỏ xanh, chuông, ảnh cổng và ảnh Bản nhẹ có tuyết. Skin Noel 13 đến 17 giữ lại vì các em đã đổi bằng XP. Lớp học 3D có "Cây đố vui" thay cây thông, ghế sofa thay xe trượt.
+- **Đảo Tết 2027 (Đinh Mùi, con dê)** ở `js/class3d-tet.js`, tự bật tới hết 21/2/2027 rồi trả lại đảo thường. Tắt sớm: đặt `window.C3D_TET_ON=false` hoặc mở web với `?tet=0`. Bản con khỉ 2028 còn trong cùng tệp (`C3D_TET_NAM=2028`).
+- **Hình 12 con giáp** gom thành 8 gói trong `js/giap/` bằng `lab/giap/goi.py`, hình lẻ ở `lab/giap/hinh/`. Web lớp chứa tối đa 512 tệp mỗi phiên bản, tài khoản được mời không xoá được tệp, nên thêm gì cũng phải gom ít tệp.
 
 ## Trò luyện tập, phim 2 phút, giờ học tự tính (24/12/2026)
 

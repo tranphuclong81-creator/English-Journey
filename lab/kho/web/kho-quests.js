@@ -16,7 +16,7 @@ const SETS = Object.keys(IX.s).map(s => ({ k: s, n: IX.s[s][0], d: (s[0] === 'P'
   .concat([{ k: 'gD2', n: 'Phim 2 phút', d: '8 phim lồng tiếng dài 2 phút', xp: MINIXP, ids: GX.filter(e => e.id[0] === 'D' && +e.id.slice(1) > 12).map(e => e.id) }]).filter(a => a.ids.length);
 const SKILL = IX.skill.map(a => ({ k: a[0], n: a[1], d: a[2], ys: a[3], xp: a[4], ids: ids(e => a[3].includes(e.y)) }));
 /* việc làm ngay trong phòng 3D: mỗi việc một lần mỗi ngày */
-const ROOM = [['c1', 'Bài trên bảng', 'Trả lời hết các câu của bài trên bảng', 'les'], ['c2', 'Câu đố ở cây thông', 'Trả lời đúng 1 câu đố Giáng sinh', 'san'], ['c3', 'Nấu một món', 'Phòng Food: nấu xong 1 món với bếp trưởng', 'cook'], ['c4', 'Nói một câu', 'Phòng Food: trả lời 1 câu Speaking', 'speak'], ['c5', 'Đi chợ', 'Phòng Food: tìm đủ 5 món bếp trưởng nhờ', 'find']];
+const ROOM = [['c1', 'Bài trên bảng', 'Trả lời hết các câu của bài trên bảng', 'les'], ['c2', 'Câu đố vui ở gốc cây', 'Trả lời đúng 1 câu đố vui trong lớp', 'san'], ['c3', 'Nấu một món', 'Phòng Food: nấu xong 1 món với bếp trưởng', 'cook'], ['c4', 'Nói một câu', 'Phòng Food: trả lời 1 câu Speaking', 'speak'], ['c5', 'Đi chợ', 'Phòng Food: tìm đủ 5 món bếp trưởng nhờ', 'find']];
 const LED = () => window.I8_LED, KHO = () => window.I8_KHO;
 const $c = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; };
 const btn = (c, x, f) => { const b = $c('button', c, x); b.type = 'button'; if(f) b.addEventListener('click', f); return b; };

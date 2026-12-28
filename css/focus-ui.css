@@ -1,8 +1,6 @@
 /* ---------- Giao diện tập trung: mỗi màn hình một việc nổi bật, phần phụ thu lại ---------- */
 body.fu .hype,body.fu .nb-head p,body.fu .nb-head>svg,body.fu .dp-banner,body.fu .dp-ico,body.fu .rm-back,body.fu .rt-hint,body.fu .gr-catnav,body.fu .week-range,body.fu .skill-focus,body.fu .pg-card .wu-note{display:none!important}
 body.fu .wrap{padding-bottom:110px!important}
-html[data-skin] body.fu.fu:not(.fu-home) .wrap::before,html[data-skin] body.fu.fu.fu-in .wrap::before{display:none!important}
-html[data-skin] body.fu.fu.fu-home .wrap::before{height:120px}
 body.fu:not(.fu-home) .wrap{padding-top:72px!important}
 body.fu .nb-head{margin:0 0 14px!important;padding:0!important;min-height:0!important}
 /* chọn khóa học: một nút, bấm mới xổ ra */
@@ -50,7 +48,7 @@ body.fu .mu-mini{bottom:16px!important;right:auto!important;left:var(--fu-x,14px
 .wu-todo:not(.all)>.wu-go:nth-of-type(n+3){display:none!important}.fu-more{font:inherit;font-weight:700;background:none;border:0;color:var(--primary);min-height:44px;cursor:pointer}
 @media(max-width:700px){
  body.fu .zone-sw{left:64px!important;top:10px;width:98px!important}body.fu .zone-sw.open{width:200px!important}body.fu .zone-sw>*{font-size:14px!important;padding-left:8px!important}body.fu .zone-sw:not(.open) .fu-cur::after{right:8px}
- html[data-skin] body.fu.fu.fu-home .wrap::before{height:92px;margin-bottom:12px}body.fu .zone-sw:not(.open) .zs-ic{display:none!important}body.fu .zone-sw:not(.open) .zs-t{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.fu .zone-sw:not(.open) .zs-ic{display:none!important}body.fu .zone-sw:not(.open) .zs-t{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .fu-main{flex-wrap:wrap;gap:14px;padding:18px;min-height:0}.fu-main .fu-ic{width:56px;height:56px;border-radius:16px}.fu-main .fu-ic svg{width:32px;height:32px}.fu-main .fu-tx{flex:1 1 60%}.fu-tx b{font-size:25px}.fu-cta{flex:1 1 100%;text-align:center}
  .fu-grid{grid-template-columns:1fr 1fr;gap:9px}.fu-t{flex-direction:column;align-items:flex-start;gap:9px;padding:13px}.fu-t b{font-size:16px}
  #fuBar h2{font-size:21px}#fuBar button{padding:0 12px}

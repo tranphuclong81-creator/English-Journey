@@ -3,7 +3,9 @@ const GP={18:'chuot',19:'trau',9:'ho',20:'meo',8:'rong',21:'ran',22:'ngua',23:'d
 const GPF={rong:['rong_than','rong_dau','rong_chan','rong_may'],ran:['ran_than','ran_dau','ran_co']};
 const GZ=GIAP({T,env:()=>matP.envMap}),GH=()=>window.GIAP_HINH||{},gpL={};
 /* tải một tệp hình, tải rồi thì thôi; lỗi mạng thì lần sau thử lại */
-const gpT=f=>gpL[f]||(gpL[f]=new Promise((ok,no)=>{if(GH()[f])return ok(GH()[f]);const s=document.createElement('script');s.src=C3D_BASE+'giap/'+f+'.js';s.onload=()=>GH()[f]?ok(GH()[f]):no(Error(f));s.onerror=()=>{s.remove();delete gpL[f];no(Error(f))};document.head.append(s)}));
+/* hình nằm trong ít gói (js/giap/*.js, gom bằng lab/giap/goi.py): web lớp chỉ chứa được 512 tệp */
+const gpGoi=f=>f==='lan'||/^(nho|vua)_/.test(f)?'dao':f==='ongdia'||/^(de|khi)_/.test(f)?'dao-to':['rong-ran','chuot-trau','ho-meo','ngua-de','khi-ga','cho-heo'].find(g=>g.split('-').includes(/^(?:bo_|di_|dl_)?([a-z]+)/.exec(f)[1])),gpGL={},gpGT=g=>gpGL[g]||(gpGL[g]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=C3D_BASE+'giap/'+g+'.js';s.onload=ok;s.onerror=()=>{s.remove();delete gpGL[g];no(Error('không tải được '+g))};document.head.append(s)}));
+const gpT=f=>gpL[f]||(gpL[f]=GH()[f]?Promise.resolve(GH()[f]):gpGT(gpGoi(f)).then(()=>{if(!GH()[f])throw Error('thiếu hình '+f);return GH()[f]}).catch(e=>{delete gpL[f];throw e}));
 const gpA=n=>Promise.all((GPF[n]||[n]).map(gpT)),gpCo=n=>(GPF[n]||[n]).every(f=>GH()[f]);
 /* tên, màu áo khi đang tải, áo choàng, hào quang [vàng, màu phụ] */
 const GS={

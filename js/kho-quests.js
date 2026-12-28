@@ -18,7 +18,7 @@ const SKILL = IX.skill.map(a => ({ k: a[0], n: a[1], d: a[2], ys: a[3], xp: a[4]
 /* bài khó có thêm XP: Khó +5, Siêu khó +10 */
 const exXp = id => IX.xp.ex + (BY[id] && BY[id].tr > 2 ? (BY[id].tr - 2) * 5 : 0);
 /* việc làm ngay trong phòng 3D: mỗi việc một lần mỗi ngày */
-const ROOM = [['c1', 'Bài trên bảng', 'Trả lời hết các câu của bài trên bảng', 'les'], ['c2', 'Câu đố ở cây thông', 'Trả lời đúng 1 câu đố Giáng sinh', 'san'], ['c3', 'Nấu một món', 'Phòng Food: nấu xong 1 món với bếp trưởng', 'cook'], ['c4', 'Nói một câu', 'Phòng Food: trả lời 1 câu Speaking', 'speak'], ['c5', 'Đi chợ', 'Phòng Food: tìm đủ 5 món bếp trưởng nhờ', 'find']];
+const ROOM = [['c1', 'Bài trên bảng', 'Trả lời hết các câu của bài trên bảng', 'les'], ['c2', 'Câu đố vui ở gốc cây', 'Trả lời đúng 1 câu đố vui trong lớp', 'san'], ['c3', 'Nấu một món', 'Phòng Food: nấu xong 1 món với bếp trưởng', 'cook'], ['c4', 'Nói một câu', 'Phòng Food: trả lời 1 câu Speaking', 'speak'], ['c5', 'Đi chợ', 'Phòng Food: tìm đủ 5 món bếp trưởng nhờ', 'find']];
 const LED = () => window.I8_LED, KHO = () => window.I8_KHO;
 const $c = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; };
 const btn = (c, x, f) => { const b = $c('button', c, x); b.type = 'button'; if(f) b.addEventListener('click', f); return b; };
