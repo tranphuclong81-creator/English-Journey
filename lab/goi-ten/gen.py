@@ -5,8 +5,9 @@ import sys,json,re,subprocess,os,hashlib,numpy as np,soundfile as sf,librosa,she
 from kokoro_onnx import Kokoro
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'); V=sys.argv[1]; F=R+'/js/goi-ten.js'; CA='/tmp/goi-ten'; os.makedirs(CA,exist_ok=True)
 D=json.loads(subprocess.check_output(['node','-e',"global.window={};eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(window.I8_GOITEN.D))",F]))
-DOC={'bifold wallet':['by-fold wallet','buy-fold wallet'],'arms':['arms,','the arms','Arms'],'ear cups':['ear-cups','earcups','ear cups,'],'analogue wristwatch':['analogue wristwatch,','analog wristwatch','Analogue wristwatch'],'eyelets':['eye-lets','eyelets,','Eyelets']}; L=[]
+DOC={'bifold wallet':['by-fold wallet','buy-fold wallet'],'arms':['arms,','the arms','Arms'],'ear cups':['ear-cups','earcups','ear cups,'],'analogue wristwatch':['analogue wristwatch,','analog wristwatch','Analogue wristwatch'],'eyelets':['eye-lets','eyelets,','Eyelets']}; L=[]; CH=int(sys.argv[2]) if len(sys.argv)>2 else 1 # tệp số mấy, mỗi tệp 10 món theo thứ tự trong D
 for i,(k,o) in enumerate(D.items()):
+    if i//10!=CH-1: continue
     w='bf_emma'; m='bm_george' if i%2 else 'bf_emma'
     for j,b in enumerate(o['bac']): L.append((f'{k}.b{j}',b[0],w,.88))
     for q in o['w']: L.append((f'{k}.{q[0]}',q[1],w,.85)); L.append((f'{k}.{q[0]}.v',q[5],m,.93))
@@ -40,6 +41,6 @@ for id,x,v,sp in L:
                 if len(c)>.35*SR and nz(nghe(c))==nz(x): d,a,h=1,c,x; print('cắt đuôi',id,q[0],q[1],ms,round(len(c)/SR,2)); break
             if d==1: break
     if d<1: print(id,round(d,2),'|',x[:80],'→',h[:200 if cau and len(x)<120 else 60],flush=True)
-    T[id]=[round(t+.06,2),round(len(a)/SR+.12,2)]; a=np.concatenate([np.zeros(int(.12*SR),np.float32),a,np.zeros(int(.3*SR),np.float32)]); out.append(a); t+=len(a)/SR
-sf.write(CA+'/all.wav',np.concatenate(out),SR); subprocess.check_call(['ffmpeg','-y','-loglevel','error','-i',CA+'/all.wav','-ac','1','-ar','24000','-c:a','libmp3lame','-b:a','40k','-write_xing','1',R+'/audio/kho/goi-ten.mp3'])
-s=open(F,encoding='utf-8').read(); s=re.sub(r'/\*TI\*/.*?/\*TI\*/',lambda m:'/*TI*/'+json.dumps(T,separators=(',',':'))+'/*TI*/',s,flags=re.S); open(F,'w',encoding='utf-8').write(s); print('mục',len(T),'giây',round(t),'KB',os.path.getsize(R+'/audio/kho/goi-ten.mp3')//1024)
+    T[id]=[round(t+.06,2),round(len(a)/SR+.12,2)]+([CH] if CH>1 else []); a=np.concatenate([np.zeros(int(.12*SR),np.float32),a,np.zeros(int(.3*SR),np.float32)]); out.append(a); t+=len(a)/SR
+sf.write(CA+f'/all{CH}.wav',np.concatenate(out),SR); subprocess.check_call(['ffmpeg','-y','-loglevel','error','-i',CA+f'/all{CH}.wav','-ac','1','-ar','24000','-c:a','libmp3lame','-b:a','40k','-write_xing','1',R+'/audio/kho/goi-ten'+(f'-{CH}' if CH>1 else '')+'.mp3'])
+s=open(F,encoding='utf-8').read(); T0=json.loads(re.search(r'/\*TI\*/(.*?)/\*TI\*/',s,re.S)[1]); T0.update(T); T=T0; s=re.sub(r'/\*TI\*/.*?/\*TI\*/',lambda m:'/*TI*/'+json.dumps(T,separators=(',',':'))+'/*TI*/',s,flags=re.S); open(F,'w',encoding='utf-8').write(s); print('mục',len(T),'giây',round(t),'KB',os.path.getsize(R+'/audio/kho/goi-ten'+(f'-{CH}' if CH>1 else '')+'.mp3')//1024)
