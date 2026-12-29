@@ -574,8 +574,9 @@ const QC=(()=>{const X=12.4,Z=-1.7,RY=Math.atan2(-11.2,10),W=2.7,H=3.9,Y0=.95,CK
   /* tạo dáng bằng đúng bộ máy của nhân vật thật, mượn ống kính của sân khấu một chút */vS.copy(cam.position);cam.position.copy(cm.position);try{K.pose(a,dt,T0);if(nun)a.c.root.scale.y*=1-nun}finally{cam.position.copy(vS)}hub.pr(dt)}
  const ve=(o)=>{const r=R.getRenderTarget(),sh=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;try{R.setRenderTarget(rt);R.clear();R.render(sc,cm)}finally{R.setRenderTarget(r);R.shadowMap.autoUpdate=sh}};
  const gan2=()=>Math.hypot(K.me.x-X,K.me.z-Z);
- function step(dt){if(loi>3)return;const on=K.rm===5&&!K.seat&&!(K.FD&&K.FD.focus);if(!on){if(G)G.visible=false;return}if(!G){if((wt+=dt)<1.2)return;dung()}G.visible=true;
+ function step(dt){if(loi>3)return;const on=K.rm===5&&!K.seat&&!(K.FD&&K.FD.focus);if(!on){if(G)G.visible=false;return}if(!G){if((wt+=dt)<3)return;dung()}G.visible=true;
   /* đi xuyên qua thì bị đẩy ra */
+  /* em đứng xa, hoặc đang tung kĩ năng: giữ nguyên hình cuối, nhường máy cho kĩ năng */if(cu&&(t>2.4&&t<CK-.5||cu.lap)&&(gan2()>7||K.me.shine>0||K.me.hr))return;
   for(let i=0;i<44;i+=1){if((i+(T0*9|0))%4===0)CQ.set('#ffffff');else CQ.set((i+(T0*9|0))%4===1?'#ff8a3a':'#8a6a2a');bong.setColorAt(i,CQ)}bong.instanceColor.needsUpdate=true;
   const d=Math.hypot(cam.position.x-X,cam.position.z-Z);vS.set(X,2.9,Z).project(cam);const thay=vS.z<1&&abs(vS.x)<1.25&&abs(vS.y)<1.3&&d<34&&(cam.position.x-X)*SI(RY)+(cam.position.z-Z)*CO(RY)>.4;if(!thay&&cu)return;
   if(!cu){cu=tao(boc());len(cu);t=0}t+=Math.min(dt,.05);
