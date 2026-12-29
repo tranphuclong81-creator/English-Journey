@@ -5,7 +5,7 @@ import sys,json,re,subprocess,os,hashlib,numpy as np,soundfile as sf,librosa,she
 from kokoro_onnx import Kokoro
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'); V=sys.argv[1]; F=R+'/js/goi-ten.js'; CA='/tmp/goi-ten'; os.makedirs(CA,exist_ok=True)
 D=json.loads(subprocess.check_output(['node','-e',"global.window={};eval(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify(window.I8_GOITEN.D))",F]))
-DOC={'bifold wallet':['by-fold wallet','buy-fold wallet'],'arms':['arms,','the arms','Arms'],'ear cups':['ear-cups','earcups','ear cups,'],'analogue wristwatch':['analogue wristwatch,','analog wristwatch','Analogue wristwatch'],'eyelets':['eye-lets','eyelets,','Eyelets']}; L=[]; CH=int(sys.argv[2]) if len(sys.argv)>2 else 1 # tệp số mấy, mỗi tệp 10 món theo thứ tự trong D
+DOC={'bifold wallet':['by-fold wallet','buy-fold wallet'],'arms':['arms,','the arms','Arms'],'ear cups':['ear-cups','earcups','ear cups,'],'analogue wristwatch':['analogue wristwatch,','analog wristwatch','Analogue wristwatch'],'eyelets':['eye-lets','eyelets,','Eyelets']}; CHOT={'spokes':'bike spokes','frets':'guitar frets','spout':'the spout','collar':'the collar'}; L=[]; CH=int(sys.argv[2]) if len(sys.argv)>2 else 1 # tệp số mấy, mỗi tệp 10 món theo thứ tự trong D
 for i,(k,o) in enumerate(D.items()):
     if i//10!=CH-1: continue
     w='bf_emma'; m='bm_george' if i%2 else 'bf_emma'
@@ -27,13 +27,14 @@ import difflib
 for id,x,v,sp in L:
     x1=x.replace('’',"'"); cau=x1[-1] in '.!?'; TH=[(x1,v,sp),(x1,v,sp-.04),(x1,'bm_george' if v=='bf_emma' else 'bf_emma',sp)] if cau else [(x1,'bf_emma',.88),(x1,'bf_emma',.82),(x1,'bf_isabella',.88),(x1,'bm_george',.9),(x1+'.','bf_emma',.85),(x1+'.','bm_george',.88),(x1+'.','bf_isabella',.9),(x1+'!','bf_emma',.88)]
     if x in DOC: TH=[(y,v2,.86) for y in DOC[x] for v2 in ('bf_emma','bf_isabella','bm_george')]+TH
+    if x in CHOT: TH=[(CHOT[x],'bf_emma',.86)]
     best=(-1,None,'')
     for q in TH: # đọc vài kiểu, lấy kiểu máy nghe ra đúng chữ nhất
         a=doc(*q); h=nghe(a); d=difflib.SequenceMatcher(None,nz(h),nz(x)).ratio()
         if d>best[0]: best=(d,a,h)
         if d==1 or cau and d>.985: break
     d,a,h=best
-    if d<1 and not cau: # cuối từ dính thêm một âm: cắt bớt đuôi cho tới khi nghe đúng
+    if d<1 and not cau and x not in CHOT: # cuối từ dính thêm một âm: cắt bớt đuôi cho tới khi nghe đúng
         for q in TH:
             b=doc(*q)
             for ms in range(40,340,40):
