@@ -1,6 +1,6 @@
 /* ---------- Cổng vào: mở web là em chọn IELTS, Communication hay Lớp mất gốc ----------
    IELTS và Lớp mất gốc chung một sảnh 3D nên thấy nhau. Communication là thế giới riêng: đảo riêng, ít nơi hơn, chỉ gặp người cùng khu.
-   Chọn khu xong thì chọn bản: Bản 3D hay Bản nhẹ (27/12/2026; js/world-boot.js gắn G.ban, máy không mở được 3D thì bỏ qua bước này).
+   Chọn khu xong thì chọn bản: Bản 3D hay Bản web (js/world-boot.js gắn G.ban, máy không mở được 3D thì bỏ qua bước này).
    Lựa chọn nhớ ở localStorage 'i8-track'. Cổng hiện mỗi lần mở web; tải lại trang trong cùng một thẻ thì không hỏi lại.
    Địa chỉ đã chỉ tới một trang cụ thể (#week-5, #gt/week-2...) thì vào thẳng trang đó. Ảnh cổng: img/gate/, nguồn vẽ ở lab/gate/. */
 (function(){
@@ -32,7 +32,7 @@
     enter: function(id){ location.hash = id === 'ielts' ? '#week-' + (window.CLS_CUR_WEEK || 1) : '#' + id; window.scrollTo(0, 0); return Promise.resolve(); },
     /* đếm bạn đang có mặt ở từng khu */
     who: function(o){ who = o || {}; if(ov) ov.count(); },
-    /* bước chọn bản: { nen(): 'nhe' nếu máy yếu, last(): bản chọn lần trước, take(k): em chọn 'nhe' hay '3d' } */
+    /* bước chọn bản: { nen(): 'web' nếu máy yếu, last(): bản chọn lần trước, take(k): em chọn 'web' hay '3d' } */
     ban: null
   };
 
@@ -55,14 +55,14 @@
     window.addEventListener('keydown', key, true);
     setTimeout(function(){ var f = L.filter(function(q){ return q.t.id === last; })[0]; if(f && !busy) f.b.focus({ preventScroll: true }); }, 60);
     var busy = false, two = null;
-    /* bước hai: Bản 3D hay Bản nhẹ */
+    /* bước hai: Bản 3D hay Bản web */
     function hai(t, inn){
       if(busy || two) return; var P = G.ban, nen = P.nen(), lan = P.last(), d = el('div', 'g-2'), bx = el('div', 'g-2b'), r = el('div', 'g-2r'), lui = el('button', 'g-2l'), h2 = el('h1', '', 'Em vào bằng bản nào?'); d.style.setProperty('--c', t.c); h2.id = 'gateT2'; w.setAttribute('aria-labelledby', 'gateT2');
       lui.type = 'button'; lui.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span>Chọn lại khu</span>'; lui.addEventListener('click', mot);
-      function the(k, n, a, c, x){ var b = el('button', 'g-2c'), v = el('span', 'g-2v' + (k === 'nhe' ? ' n' : '')), g = el('span', 'g-2t'), m = k === 'nhe' && nen === 'nhe' ? 'Nên chọn cho máy này' : lan === k ? 'Lần trước em dùng bản này' : ''; b.type = 'button'; v.style.backgroundImage = 'url("' + chon + '")'; g.appendChild(el('b', '', n)); g.appendChild(el('i', '', a)); g.appendChild(el('em', '', c)); if(m) b.appendChild(el('span', 'g-2n' + (m[0] === 'N' ? '' : ' l'), m)); b.appendChild(v); b.appendChild(g); b.addEventListener('click', function(){ if(busy) return; P.take(k); pick(t, inn); }); r.appendChild(b); return b; }
-      two = { d: d, t: t, L: [the('3d', 'Bản 3D', 'Tự đi lại trong trường, chơi hết game\u00a03D', 'Hợp với máy mạnh, mạng khỏe'), the('nhe', 'Bản nhẹ', 'Vẫn trường này, lớp này, bấm là tới nơi', 'Hợp với máy yếu, mạng chậm')] };
+      function the(k, n, a, c, x){ var b = el('button', 'g-2c'), v = el('span', 'g-2v' + (k === 'web' ? ' n' : '')), g = el('span', 'g-2t'), m = k === 'web' && nen === 'web' ? 'Nên chọn cho máy này' : lan === k ? 'Lần trước em dùng bản này' : ''; b.type = 'button'; v.style.backgroundImage = 'url("' + chon + '")'; g.appendChild(el('b', '', n)); g.appendChild(el('i', '', a)); g.appendChild(el('em', '', c)); if(m) b.appendChild(el('span', 'g-2n' + (m[0] === 'N' ? '' : ' l'), m)); b.appendChild(v); b.appendChild(g); b.addEventListener('click', function(){ if(busy) return; P.take(k); pick(t, inn); }); r.appendChild(b); return b; }
+      two = { d: d, t: t, L: [the('3d', 'Bản 3D', 'Tự đi lại trong trường, chơi hết game\u00a03D', 'Hợp với máy mạnh, mạng khỏe'), the('web', 'Bản web', 'Trang web như trước, menu bên trái, bấm là vào bài', 'Hợp với mọi máy, kể cả máy yếu')] };
       bx.appendChild(el('span', 'g-2k', 'Khu ' + t.n)); bx.appendChild(h2); bx.appendChild(r); bx.appendChild(el('p', '', 'Chọn bản nào thì Thầy và các bạn cũng thấy em trong lớp. Đổi lại lúc nào cũng được.')); d.appendChild(bx); d.appendChild(lui); w.appendChild(d); w.classList.add('two'); w.scrollTop = 0;
-      two.L[nen === 'nhe' || lan === 'nhe' ? 1 : 0].focus({ preventScroll: true });
+      two.L[nen === 'web' || lan === 'web' ? 1 : 0].focus({ preventScroll: true });
     }
     function mot(){ if(!two || busy) return; var t = two.t; two.d.remove(); two = null; w.classList.remove('two'); w.setAttribute('aria-labelledby', 'gateT'); L.forEach(function(q){ if(q.t.id === t.id) q.b.focus({ preventScroll: true }); }); }
     function shut(){ dead = true; stop(); window.removeEventListener('keydown', key, true); document.documentElement.style.overflow = lock; w.classList.add('out'); ov = null; setTimeout(function(){ w.remove(); }, 460); if(o.closed) o.closed(); }
@@ -86,7 +86,7 @@
     function go(t){ if(dead()) return; raf = requestAnimationFrame(go); if(document.hidden) return; var dt = Math.min(.05, (t - t0) / 1000 || 0); t0 = t; if(W !== w.clientWidth || H !== w.clientHeight){ W = w.clientWidth; H = w.clientHeight; c.width = W * D; c.height = H * D; } x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); for(var k = 0; k < 3; k++){ x.fillStyle = C[k]; x.beginPath(); for(var i = k; i < n; i += 3){ var f = F[i]; f[1] += f[3] * dt; if(f[1] > 1.03) f[1] = -.03; var X = (f[0] + Math.sin(t / 1500 + f[4]) * .02) * W, Y = f[1] * H, a = t / 900 + f[4]; x.moveTo(X + f[2] * Math.cos(a), Y + f[2] * Math.sin(a)); x.ellipse(X, Y, f[2], f[2] * .55, a, 0, 6.3); } x.fill(); } }
     if(n) raf = requestAnimationFrame(go); return function(){ cancelAnimationFrame(raf); };
   }
-  var styled = false, chon = base.replace(/gate\/$/, 'nhe/') + 'chon.webp?v=2';
+  var styled = false, chon = base.replace(/gate\/$/, 'nhe/') + 'chon.webp?v=3';
   function css(){
     if(styled) return; styled = true;
     if(!document.getElementById('c3dFont')){ var l = el('link'); l.id = 'c3dFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Patrick+Hand&display=swap'; document.head.appendChild(l); }

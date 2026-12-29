@@ -1,8 +1,7 @@
 /* ---------- Thế giới 3D: cả trang web là một thế giới, mỗi mục là một nơi để tới ----------
-   Mở web là qua cổng chọn khu (js/gate.js) rồi vào thẳng đây; ba khu chung một sảnh, bài của Communication và Lớp 9 lấy ở js/world-tracks.js.
-   Trang web kiểu cũ (thanh bên, hàng tab) đã thôi dùng từ 25/12/2026: không còn lối nào vào. Mã của nó vẫn nằm trong kho, vì các trang bài tập mở từ thế giới 3D dùng chung.
-   Qua cổng thì học sinh chọn Bản 3D hay Bản nhẹ (27/12/2026). Bản nhẹ (js/ban-nhe.js) là chính các nơi đó nhưng nền là ảnh chụp sẵn; máy không có WebGL, 3D hỏng giữa chừng hoặc mạng quá chậm cũng dùng bản này.
-   Tệp bản nhẹ tải không được thì còn danh sách chữ (hub0): một màn hình bốn tòa nhà, bấm là mở đúng trang bài đó.
+   Mở web là qua cổng chọn khu (js/gate.js) rồi chọn bản. Bản 3D vào thẳng đây; ba khu chung một sảnh, bài của Communication và Lớp 9 lấy ở js/world-tracks.js.
+   Bản web (js/ban-web.js, 29/12/2026) thay cho Bản nhẹ: khung trang có thanh bên như web cũ, theme Tết, mọi nơi trong trường là một mục trong menu; phòng học vẫn là phòng 3D.
+   Máy yếu hoặc không có WebGL cũng dùng Bản web, khi đó phòng học là ảnh chụp sẵn (js/ban-nhe.js, nay chỉ còn dùng cho phòng học và Đấu PK).
    Tệp này nối thế giới với dữ liệu thật của trang: sổ từ, tuần học, và các trang có sẵn (mở ra thành màn hình phẳng ngay trước cảnh 3D). */
 (function(){
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -10,10 +9,13 @@
   var MEM = false; /* card đồ họa chạy bằng phần mềm: 3D sẽ rất chậm */
   function gl(){ try{ var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), x = g && g.getExtension('WEBGL_lose_context'), i = g && g.getExtension('WEBGL_debug_renderer_info'); if(i) MEM = /SwiftShader|llvmpipe|softpipe|Basic Render/i.test(String(g.getParameter(i.UNMASKED_RENDERER_WEBGL) || '')); if(x) x.loseContext(); return !!g; }catch(e){ return false; } }
     var GATE = window.I8_GATE, TRK = window.I8_TRACKS || {}, entry = window.I8_ENTRY !== undefined ? window.I8_ENTRY : (location.hash || '').slice(1);
-  /* no3: máy này đang dùng bản nhẹ. ?nhe để thử bản nhẹ trên máy có 3D. Lựa chọn "trang kiểu cũ" từng lưu trên máy thì bỏ đi */
+  /* no3: máy này đang dùng bản nhẹ. ?web để thử Bản web. Lựa chọn "trang kiểu cũ" từng lưu trên máy thì bỏ đi */
   var H = document.documentElement, B = document.body, KEY = 'i8-world-lite', GL = gl();
   /* bản em chọn lần trước nhớ ở 'i8-ban' ('3d' hoặc 'nhe'). Máy yếu mà chưa chọn lần nào: chờ em chọn ở cổng rồi mới tải 3D, để cổng không bị giật */
-  var YEU = yeu(), BAN = get('i8-ban'), no3 = !GL || /[?&]nhe\b/.test(location.search) || BAN === 'nhe' || !!(GATE && GATE.asked && BAN !== '3d' && YEU); put('i8-flat', null);
+  var YEU = yeu(), BAN = get('i8-ban'), THU = /[?&](nhe|web)\b/.test(location.search);
+  /* WEB: đang dùng Bản web (js/ban-web.js): trang có thanh bên như trước ngày 24/12, theme Tết. Phòng học 3D chỉ tải khi em bấm vào phòng.
+     no3: lúc này không dùng 3D. Trong Bản web, máy yếu hoặc không có WebGL thì phòng học là ảnh chụp sẵn (js/ban-nhe.js) */
+  var WEB = !GL || THU || BAN === 'web' || BAN === 'nhe' || !!(GATE && GATE.asked && BAN !== '3d' && YEU), no3 = WEB && (!GL || YEU); put('i8-flat', null);
   /* máy có yếu không: trước hết xem lần trước chạy 3D có mượt không ('i8-muot': [số giây dưới 24 khung hình, tổng số giây]), chưa có thì nhìn card, số nhân và RAM */
   function yeu(){ var m = null; try{ m = JSON.parse(get('i8-muot')); }catch(e){} if(m && m[1] >= 25) return m[0] / m[1] > .4; return MEM || (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2; }
   function $(i){ return document.getElementById(i); }
@@ -46,8 +48,23 @@
   /* trang Practice cũ đã bỏ (27/12/2026). Ai tới #practice từ nút hay đường dẫn cũ thì mở Luyện thêm ngay trên trang đang đứng */
   var truoc = '', chay = false;
   function boPractice(){ if((location.hash || '').slice(1) !== 'practice' || !window.I8_KHO) return false; var ve = '#' + (truoc || 'room'); try{ history.replaceState(null, '', ve); }catch(e){ location.hash = ve; } try{ window.dispatchEvent(new Event('hashchange')); }catch(e){} if(chay) I8_KHO.list(); return true; }
+  /* Bản web: trang nằm thẳng trong khung web, chỉ #room mới là phòng học */
+  function routeW(){
+    var h = (location.hash || '').slice(1); if(h === 'practice' && window.I8_KHO){ var ve = '#' + (truoc && truoc !== 'room' ? truoc : home().slice(1)); try{ history.replaceState(null, '', ve); }catch(e){ location.hash = ve; } try{ window.dispatchEvent(new Event('hashchange')); }catch(e){} if(chay) I8_KHO.list(); return; }
+    if(!h || h === 'world'){ location.replace(home()); return; } chay = true; if(h === 'room' && !dich){ dich = { rm: 0 }; W.at = 0; } if(h !== 'room'){ truoc = h; dich = null; if(was) setTimeout(emit, 60, 'back'); } was = h !== 'room';
+    H.classList.remove('w3-scr', 'w3-hubon'); H.classList.toggle('w3-web', h !== 'room'); B.classList.remove('dsb-open'); if(w0 && h !== 'room') w0.hidden = true;
+    if(no3) hub(h === 'room'); else if(NHE && NHE.on) NHE.show(false); if(h === 'room' && !no3){ slow(); var i = window.C3D && C3D.inst; if(i && up()) setTimeout(function(){ if(dich && i.dbg.rm !== dich.rm) i.go(dich.rm); }, 60); }
+    webJs().then(function(b){ b.ve(h); }, function(){});
+  }
+  var webP = null, dich = null;
+  function webJs(){ return webP || (webP = new Promise(function(ok, no){ if(window.I8_WEB) return ok(I8_WEB); var s = el('script'); s.src = goc + 'js/ban-web.js'; s.onload = function(){ if(window.I8_WEB) ok(I8_WEB); else no(new Error('ban-web')); }; s.onerror = function(){ s.remove(); webP = null; no(new Error('ban-web')); }; document.head.appendChild(s); })); }
+  /* vào một phòng từ Bản web. rm 0 là phòng học; bấm nút lui trong phòng thì về đúng trang vừa đứng (veWeb) */
+  function phong(rm, ep){
+    rm = +rm || 0; if(no3 && ep && GL){ no3 = false; if(NHE) NHE.show(false); } if(no3 && rm){ if(!GL) return webJs().then(function(b){ b.bao('Phòng này là cảnh 3D, mà máy của em chưa mở được 3D. Em học các phần khác nhé.'); }); return webJs().then(function(b){ b.hoi(rm); }); }
+    dich = { rm: rm }; W.at = rm; if(location.hash === '#room') route(); else location.hash = '#room';
+  }
   function route(){
-    if(boPractice()) return; truoc = (location.hash || '').slice(1); chay = true;
+    if(WEB) return routeW(); H.classList.remove('w3-web'); if(boPractice()) return; truoc = (location.hash || '').slice(1); chay = true;
     var h = (location.hash || '').slice(1), flat = h !== 'room'; if(was && !flat) setTimeout(emit, 60, 'back'); was = flat; H.classList.toggle('w3-scr', flat); clockAt(); if(flat) ttl.textContent = name(h); B.classList.remove('dsb-open');
     /* về lại sảnh thì trang trở về đúng khu em chọn ở cổng, dù vừa ghé trang của khu khác */
     if(!flat && GATE && window.I8_ZONE) I8_ZONE.set(GATE.id());
@@ -56,11 +73,11 @@
   window.addEventListener('hashchange', route);
   function clockAt(){ var c = window.I8_CLOCKEL; if(c && c.parentNode !== bar) bar.insertBefore(c, ttl); }
   /* chuyển sang bản nhẹ ngay tại chỗ (không tải lại trang) */
-  function light(){ no3 = true; if(ov) ov.shut(); clearInterval(slowT); esc.hidden = true; H.classList.remove('c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; back.lastChild.textContent = 'Về trường'; if(location.hash === '#room') route(); else location.hash = '#room'; window.scrollTo(0, 0); }
-  function again(){ no3 = false; hub(false); back.lastChild.textContent = 'Về thế giới 3D'; if(w0 && !up()) w0.hidden = false; slow(); route(); try{ window.dispatchEvent(new Event('hashchange')); }catch(e){} }
+  function light(){ if(WEB && location.hash !== '#room') return; WEB = true; no3 = true; if(ov) ov.shut(); clearInterval(slowT); esc.hidden = true; H.classList.remove('c3d-on'); if(window.C3D && C3D.inst) C3D.inst.hide(); if(w0) w0.hidden = true; clearInterval(slowT); if(location.hash === '#room' && dich && !dich.rm) route(); else W.veWeb(); window.scrollTo(0, 0); }
+  function again(){ WEB = false; no3 = false; W.at = 5; H.classList.remove('w3-web'); if(window.C3D && C3D.inst) setTimeout(function(){ C3D.inst.go(5); }, 200); if(location.hash !== '#room') location.hash = '#room'; hub(false); back.lastChild.textContent = 'Về thế giới 3D'; if(w0 && !up()) w0.hidden = false; slow(); route(); try{ window.dispatchEvent(new Event('hashchange')); }catch(e){} }
   function tap(c){ setTimeout(function(){ var b = document.querySelector(c); if(b) b.click(); }, 30); }
   /* mạng chậm hoặc máy yếu: chờ 12 giây chưa vào được thì đưa sẵn lối sang bản nhẹ */
-  var esc = el('button', 'w3-esc', 'Lâu quá? Vào bản nhẹ'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', light);
+  var esc = el('button', 'w3-esc', 'Lâu quá? Dùng bản web'), slowT = 0; esc.type = 'button'; esc.hidden = true; B.appendChild(esc); esc.addEventListener('click', light);
   function up(){ var h = $('c3dHost'); return !!(window.C3D && C3D.inst && h && !h.shadowRoot.getElementById('load')); }
   function slow(){ clearInterval(slowT); var n = 0; slowT = setInterval(function(){ if(no3 || up()){ clearInterval(slowT); esc.hidden = true; return; } if(location.hash === '#room' && ++n >= 12) esc.hidden = false; }, 1000); }
 
@@ -75,8 +92,8 @@
   function nhe(){ return nheP || (nheP = new Promise(function(ok, no){ var s = el('script'); s.src = goc + 'js/ban-nhe.js'; s.onload = function(){ NHE = window.I8_NHE || null; if(NHE) ok(NHE); else no(new Error('ban-nhe')); }; s.onerror = function(){ s.remove(); nheP = null; no(new Error('ban-nhe')); }; document.head.appendChild(s); })); }
   function hub(on){
     if(!no3){ if(NHE) NHE.show(false); return hub0(false); }
-    if(NHE){ hub0(false); return NHE.show(true, !on); } if(nheLoi > 1) return hub0(on);
-    if(w0 && on && !(GATE && GATE.isOpen())){ w0.querySelector('span').textContent = 'Đang mở bản nhẹ…'; w0.hidden = false; }
+    if(NHE){ hub0(false); if(WEB){ if(on) NHE.S.man = 'lop'; return NHE.show(on, false); } return NHE.show(true, !on); } if(WEB && !on) return; if(nheLoi > 1) return hub0(on);
+    if(w0 && on && !(GATE && GATE.isOpen())){ w0.querySelector('span').textContent = 'Đang mở phòng học…'; w0.hidden = false; }
     nhe().then(function(n){ return n.san(); }).then(function(){ if(w0) w0.hidden = true; if(no3) hub(location.hash === '#room'); }, function(){ nheLoi++; if(!no3) return; if(nheLoi < 2) return hub(on); if(w0) w0.hidden = true; hub0(location.hash === '#room'); });
   }
   function hub0(on){
@@ -198,10 +215,10 @@
   }
 
   var W = window.I8_WORLD = {
-    nav: nav, plan: plan, mark: mark, hg: HG,
+    nav: nav, plan: plan, web: function(){ return WEB; }, veWeb: function(){ location.hash = '#' + (truoc && truoc !== 'room' ? truoc : home().slice(1)); }, phong: phong, home: home, mark: mark, hg: HG,
     /* đổi bản: sang 3D thì mở ngay tại chỗ (rm: vào thẳng phòng đó, id: mở thẳng trò đó); sang bản nhẹ thì tải lại trang cho máy nhả hết bộ nhớ của 3D */
-    co3d: function(){ return GL; }, sang3d: function(rm, id){ if(!GL) return; put('i8-ban', '3d'); again(); if(rm != null || id != null) setTimeout(function(){ window.dispatchEvent(new CustomEvent(id != null ? 'i8:play3d' : 'i8:room3d', { detail: { rm: rm, id: id } })); }, 60); },
-    sangNhe: function(){ put('i8-ban', 'nhe'); var luu = false; try{ sessionStorage.setItem('i8-gate', '1'); luu = sessionStorage.getItem('i8-gate') === '1' && get('i8-ban') === 'nhe'; }catch(e){} /* trình duyệt không cho nhớ thì đổi ngay tại chỗ, khỏi hỏi lại từ đầu */ if(!luu) return light(); if(location.hash && location.hash !== '#room') location.hash = '#room'; location.reload(); }, nhe: nhe, room: function(n){ emit('room', n); },
+    co3d: function(){ return GL; }, sang3d: function(rm, id){ if(!GL) return; if(WEB && rm != null) return phong(rm, 1); if(WEB && id != null){ no3 = false; if(NHE) NHE.show(false); dich = { rm: -1 }; window.dispatchEvent(new CustomEvent('i8:play3d', { detail: { id: id } })); return; } put('i8-ban', '3d'); again(); if(rm != null || id != null) setTimeout(function(){ window.dispatchEvent(new CustomEvent(id != null ? 'i8:play3d' : 'i8:room3d', { detail: { rm: rm, id: id } })); }, 60); },
+    sangNhe: function(){ put('i8-ban', 'web'); var luu = false; try{ sessionStorage.setItem('i8-gate', '1'); luu = sessionStorage.getItem('i8-gate') === '1' && get('i8-ban') === 'web'; }catch(e){} /* trình duyệt không cho nhớ thì đổi ngay tại chỗ, khỏi hỏi lại từ đầu */ if(!luu){ WEB = true; return W.veWeb(); } location.hash = home(); location.reload(); }, nhe: nhe, room: function(n){ emit('room', n); },
     doing: doing, here: here,
     /* khu đang học: mã, tên, góc luyện riêng; đổi khu thì mở lại cổng */
     track: function(){ return GATE ? GATE.id() : 'ielts'; }, trackName: function(){ return GATE ? GATE.name() : 'IELTS'; }, corner: function(){ var t = trk(); return t ? t.room : 8; }, T: trk, kho: TRK.kho,
@@ -226,7 +243,7 @@
       if(owner) M.push({ t: 'Lớp của Thầy', f: function(){ W.page('class'); } }, { t: 'Nhắn cả lớp', f: function(){ tap('.nt-btn'); } });
       if(sp && !sp.hidden) M.push({ t: owner ? 'Lịch sử học sinh' : 'Hỏi Speaking', f: function(){ W.page('speakcheck'); } });
       if(GATE) M.push({ t: 'Đổi khu học', f: W.gate });
-      return M.concat([{ t: 'Đổi sang bản nhẹ', f: W.sangNhe }, { t: 'Bớt hiệu ứng 3D: ' + (lite() ? 'bật' : 'tắt'), f: function(b){ var v = !lite(); setLite(v); b.lastChild.textContent = 'Bớt hiệu ứng 3D: ' + (v ? 'bật' : 'tắt'); } }]);
+      return M.concat([{ t: 'Đổi sang bản web', f: W.sangNhe }, { t: 'Bớt hiệu ứng 3D: ' + (lite() ? 'bật' : 'tắt'), f: function(b){ var v = !lite(); setLite(v); b.lastChild.textContent = 'Bớt hiệu ứng 3D: ' + (v ? 'bật' : 'tắt'); } }]);
     }
   };
   /* qua cổng là vào sảnh 3D: đợi sảnh dựng xong rồi cổng mới mở ra. Trang phẳng thì tới thẳng lộ trình của khu */
@@ -234,13 +251,13 @@
   if(GATE){
     GATE.on(function(){ emit('track'); });
     GATE.enter = function(id, o){
-      if(window.I8_ZONE) I8_ZONE.set(id); if(no3){ if(location.hash === '#room') route(); else location.hash = '#room'; window.scrollTo(0, 0); return nhe().then(function(n){ return n.san(); }).then(function(){ if(no3 && NHE) NHE.show(true, false); }, function(){}); }
+      if(window.I8_ZONE) I8_ZONE.set(id); if(WEB){ if(location.hash === home()) route(); else location.hash = home(); window.scrollTo(0, 0); return Promise.race([webJs().catch(function(){}), new Promise(function(ok){ setTimeout(ok, 6000); })]); } if(no3){ if(location.hash === '#room') route(); else location.hash = '#room'; window.scrollTo(0, 0); return nhe().then(function(n){ return n.san(); }).then(function(){ if(no3 && NHE) NHE.show(true, false); }, function(){}); }
       var i = window.C3D && C3D.inst; if(location.hash !== '#room') location.hash = '#room'; if(o && o.again && o.changed && i && i.go) setTimeout(function(){ i.go(5); }, 0);
       return Promise.race([new Promise(function(ok){ if(!land) ok(); else land.push(ok); }), new Promise(function(ok){ setTimeout(ok, 12000); })]);
     };
   }
   /* bước chọn bản ở cổng. Máy không có 3D thì khỏi hỏi */
-  if(GATE && GL) GATE.ban = { nen: function(){ return YEU ? 'nhe' : ''; }, last: function(){ return get('i8-ban') || ''; }, take: function(k){ put('i8-ban', k); if(k === 'nhe'){ if(!no3){ if(window.THREE) W.sangNhe(); /* 3D đã kịp tải trong lúc em chọn: tải lại trang cho máy nhả hết bộ nhớ */ else light(); } } else if(no3) again(); } };
+  if(GATE && GL) GATE.ban = { nen: function(){ return YEU ? 'web' : ''; }, last: function(){ var k = get('i8-ban') || ''; return k === 'nhe' ? 'web' : k; }, take: function(k){ put('i8-ban', k); if(k === 'web'){ if(!WEB){ WEB = true; no3 = YEU; clearInterval(slowT); esc.hidden = true; if(window.C3D && C3D.inst) C3D.inst.hide(); H.classList.remove('c3d-on'); if(w0) w0.hidden = true; } } else if(WEB) again(); } };
   /* đo độ mượt của 3D ở máy này để lần sau gợi ý đúng bản. Số đo lấy từ js/theo-doi.js */
   setTimeout(function(){ var M = window.I8_MAY, q = [0, 0], g = 0, f = M && M.nhan; if(!f) return; M.nhan = function(fps, giay){ q[1] += giay; if(fps < 24) q[0] += giay; if(q[1] >= 25 && q[1] - g > 12){ g = q[1]; put('i8-muot', JSON.stringify([Math.round(q[0]), Math.round(q[1])])); } return f.apply(this, arguments); }; }, 3000);
   var dq = 0;
@@ -270,6 +287,6 @@
   + 'html.c3d-on body.rv-focus #rv{inset:0!important;margin:auto!important;width:min(780px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 28px);padding:20px clamp(16px,4vw,40px) 26px!important;border-radius:26px!important;box-shadow:0 10px 0 #1b244040,0 0 0 200vmax #16263c66}'
   + '@media(max-width:640px){.w3-bar .w3-ttl{display:none}html.w3-scr body>.wrap,html.w3-scr body.dash>.wrap{margin:70px 0 0!important;border-radius:24px 24px 0 0;padding-inline:12px!important}}';
   document.head.appendChild(st);
-  clockAt(); H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); if(no3){ back.lastChild.textContent = 'Về trường'; if(w0) w0.hidden = true; if(BAN === 'nhe' || !GL) nhe().then(function(n){ n.san(); }, function(){}); } else slow();
-  if(!entry || entry === 'world' || !location.hash) location.hash = '#room'; else route();
+  clockAt(); H.classList.add('w3'); if(lite()) H.classList.add('w3-lite'); if(WEB){ if(w0) w0.hidden = true; webJs().catch(function(){}); } else slow();
+  if(!entry || entry === 'world' || !location.hash){ if(WEB){ location.hash = home(); route(); } else location.hash = '#room'; } else if(WEB && entry === 'room') location.hash = home(); else route();
 })();

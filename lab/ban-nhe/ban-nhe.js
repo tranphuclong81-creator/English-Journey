@@ -243,7 +243,7 @@ function can3d(ten, rm, id){
   if(S.sau && location.hash !== '#room'){ location.hash = '#room'; setTimeout(() => can3d(ten, rm, id), 420); return; }
   hop(ten + ' cần bản 3D', W.co3d() ? 'Chỗ này làm bằng cảnh 3D nên bản nhẹ chưa có. ' + em() + ' đổi sang bản 3D lúc này, xong đổi lại cũng được.' : 'Chỗ này làm bằng cảnh 3D, mà máy của em không mở được 3D. Em học các phần khác trong bản nhẹ nhé.', W.co3d() ? [['Đổi sang bản 3D', () => W.sang3d(rm, id)], ['Ở lại bản nhẹ']] : [['Đã hiểu']]);
 }
-const doi3d = () => hop('Đổi sang bản 3D', em() + ' tự đi lại trong trường và chơi được các game 3D. Máy chạy chậm thì vào Thêm, chọn Đổi sang bản nhẹ.', [['Đổi sang bản 3D', () => W.sang3d()], ['Ở lại bản nhẹ']]);
+const doi3d = () => W.web && W.web() ? W.sang3d(0) : hop('Đổi sang bản 3D', em() + ' tự đi lại trong trường và chơi được các game 3D. Máy chạy chậm thì vào Thêm, chọn Đổi sang bản nhẹ.', [['Đổi sang bản 3D', () => W.sang3d()], ['Ở lại bản nhẹ']]);
 /* một tòa nhà ngoài sân: mở danh sách việc của tòa đó */
 const STAGE = z => () => K.stage(z), DOI = { skin: STAGE('skin'), pet: STAGE('pet'), chieu: STAGE('chieu'), home: STAGE('skin') };
 function nha(p){
@@ -318,7 +318,7 @@ function bangGio(){
 
 /* ================= Nút Thêm ================= */
 function them(){
-  const L = [['Đổi sang bản 3D', doi3d, 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500']]; K.menu().concat(W.menu()).forEach(m => { if(/^(Đổi sang bản|Bớt hiệu ứng)/.test(m.t)) return; L.push([m.t, () => { const b = { lastChild: {} }; m.f(b); if(b.lastChild.textContent) bao(b.lastChild.textContent); }, '']); }); if(!W.co3d()) L.shift(); if(!vung() && window.I8_CHUONG && I8_CHUONG.open) L.push(['Rung Chuông Vàng', () => I8_CHUONG.open(), '']);
+  const L = [[W.web && W.web() ? 'Mở phòng 3D' : 'Đổi sang bản 3D', doi3d, 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500']]; K.menu().concat(W.menu()).forEach(m => { if(/^(Đổi sang bản|Bớt hiệu ứng)/.test(m.t)) return; L.push([m.t, () => { const b = { lastChild: {} }; m.f(b); if(b.lastChild.textContent) bao(b.lastChild.textContent); }, '']); }); if(!W.co3d()) L.shift(); if(!vung() && window.I8_CHUONG && I8_CHUONG.open) L.push(['Rung Chuông Vàng', () => I8_CHUONG.open(), '']);
   hop('Thêm', em() + ' đang dùng bản nhẹ.', L, { ds: 1 });
 }
 
@@ -357,7 +357,7 @@ function canhSan(ui){
   if(S.doc){ const d = el('div', 'n-duoi'), L = N.places.map(p => { const b = nut('to', null, () => toi(p)); b.append(oIc(p.ic, p.c), el('b', null, p.n), el('small', null, p.d)); return b; }); d.append(el('h2', null, 'Em muốn đi đâu?'), luoi(2, L), nhom()); ui.appendChild(d); }
   else { const d = el('div', 'n-v n-day'); N.places.forEach(p => { const b = nut('', null, () => toi(p)), t = el('span'); t.append(el('b', null, p.n), el('small', null, p.d)); b.append(oIc(p.ic, p.c), t); d.appendChild(b); }); ui.appendChild(d); chip(ui, N.places.length > 4); }
 }
-function chip(ui, cao){ if(!W.co3d()) return; const b = nut('n-v n-chip' + (cao ? ' cao' : ''), null, doi3d); b.innerHTML = svg(IC.long); b.appendChild(el('span', null, 'Bản nhẹ, đổi sang 3D')); ui.appendChild(b); }
+function chip(ui, cao){ if(!W.co3d()) return; const b = nut('n-v n-chip' + (cao ? ' cao' : ''), null, doi3d); b.innerHTML = svg(IC.long); b.appendChild(el('span', null, W.web && W.web() ? 'Mở phòng 3D' : 'Bản nhẹ, đổi sang 3D')); ui.appendChild(b); }
 
 /* ================= Trong Trường học ================= */
 function dsViec(){ const M = W.me(W.week()).todo || []; if(!M.length) return hop('Bài chưa làm', 'Em không còn bài nào chưa làm. Giỏi quá!', [['Đóng']]); hop('Bài chưa làm', '', M.slice(0, 30).map(t => [t.label, () => { if(t.kind === 'words') W.hg.voc(); else W.task(t); }, t.kind === 'words' ? 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14' : 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4']), { ds: 1 }); }
@@ -381,7 +381,7 @@ function canhTruong(ui){
 function canhLop(ui){
   const c = C, O = {}; if(S.ghe < 0 || that(S.ghe)) S.ghe = gheTrong(); ngoiVao(S.ghe, 1);
   for(let i = 0; i < 12; i++){ const g = GHE[i], f = chieu(c.c, [g[0], .95, g[1]]), b = nut('n-ghe', '+', () => { S.tay = 0; ngoiVao(i); }); b.appendChild(el('span', null, 'Ngồi đây')); b.setAttribute('aria-label', 'Ngồi vào bàn ' + (i + 1)); b.style.left = f.x + '%'; b.style.top = f.y + '%'; c.k.appendChild(b); O[i] = b; }
-  dinh(ui, ['Trường học', () => { S.x = X0(); S.z = -3.2; mo('truong'); }]); const th = el('div', 'n-v n-thay'); th.hidden = true; ui.appendChild(th);
+  dinh(ui, [W.web && W.web() ? 'Trang web' : 'Trường học', () => { S.x = X0(); S.z = -3.2; mo('truong'); }]); const th = el('div', 'n-v n-thay'); th.hidden = true; ui.appendChild(th);
   const L = [['tay', 'Giơ tay', IC.tay, () => gioTay()], ['vay', 'Vẫy chào', IC.vay, () => vay()], ['hen', 'Hẹn giờ học', IC.gio, hen], ['tin', 'Nhắn tin', IC.chat, () => tin()]]; let tt = null;
   if(S.doc){ const d = el('div', 'n-duoi'); tt = el('h2'); d.append(tt, luoi(2, L.map(q => { const b = nut('to mot', null, q[3]); b.dataset.a = q[0]; b.append(oIc(q[2], '#2f9f88'), el('b', null, q[1])); if(q[0] === 'tin'){ const e = el('em', 'n-cd n-cu'); e.hidden = true; b.appendChild(e); } return b; }))); ui.appendChild(d); }
   else { const d = el('div', 'n-v n-day'); L.forEach(q => { const b = nut('hd', null, q[3]); b.dataset.a = q[0]; b.innerHTML = svg(q[2]); b.appendChild(el('span', null, q[1])); d.appendChild(b); }); ui.appendChild(d); chip(ui); }
@@ -398,7 +398,7 @@ let tayT = 0; function gioTay(){ S.tay = S.tay ? 0 : 1; clearTimeout(tayT); if(S
 /* ================= Mở một cảnh ================= */
 function doKhung(){ const w = innerWidth, h = innerHeight; S.doc = w / h < .86; S.hep = w <= 620; const u = S.doc ? kep(Math.min(w / 390, h / 700), .8, 1.55) : kep(Math.min(w / 1366, h / 768), .56, 1.3); G.style.setProperty('--u', u.toFixed(4) + 'px'); G.classList.toggle('doc', S.doc); G.classList.toggle('hep', S.hep); }
 function mo(man, giu){
-  if(!S.on) return; clearInterval(diT); S.di = 0; const cu = S.man; if(man !== 'lop' && !giu) S.tay = 0; S.man = man; dongHop(); for(const q of BAN.values()) boNguoi(q); boNguoi(TUI);
+  if(!S.on) return; if(man !== 'lop' && W.web && W.web()) return W.veWeb(); /* Bản web chỉ dùng phòng học */ clearInterval(diT); S.di = 0; const cu = S.man; if(man !== 'lop' && !giu) S.tay = 0; S.man = man; dongHop(); for(const q of BAN.values()) boNguoi(q); boNguoi(TUI);
   if(!giu && man === 'san' && cu !== 'san' && cu !== 'truong'){ S.x = 0; S.z = 9.4; } if(!giu && man === 'truong' && cu !== 'lop'){ S.x = 0; S.z = .6; } S.ry = PI; if(man === 'san' && S.z < -7.4) S.z = -7.4;
   G.classList.remove('n-loi'); if(U) U.remove(); U = el('div', 'n-ui'); G.insertBefore(U, G.firstChild); C = dungCanh(man); ({ san: canhSan, truong: canhTruong, lop: canhLop })[man](U); veNgay(); dau(); nhip(); gui(); const c = C; tai(tep(man, S.doc)).catch(() => { if(C === c){ G.classList.add('n-loi'); setTimeout(() => { if(C === c && S.on) mo(man, 1); }, 6000); } }); taiTruoc();
 }

@@ -179,8 +179,8 @@
   var want = null;
   function play3d(id){ var from = in3d() ? null : location.hash || '#practice'; want = { id: id, back: from === null || from === '#room' ? null : function(){ close(); location.hash = from; } }; if(in3d()) go3d(); else open(); }
   function go3d(){ var w = want; if(!w || !inst || !inst.play) return; want = null; if(w.rm) return inst.go(w.rm); inst.play(w.id, w.back); }
-  window.addEventListener('i8:room3d', function(e){ var n = window.I8_NHE; if(n && n.on) return n.can3d('Phần này', e.detail.rm); want = { rm: e.detail.rm }; if(in3d()) go3d(); else open(); }); /* bảng Luyện thêm mở thẳng một phòng: Nhà hàng, Phòng khám, The Long Shower… */
-  window.addEventListener('i8:play3d', function(e){ var n = window.I8_NHE; if(n && n.on) return n.can3d('Trò này', null, e.detail.id); play3d(e.detail.id); });
+  window.addEventListener('i8:room3d', function(e){ var w = window.I8_WORLD, n = window.I8_NHE; if(w && w.web && w.web()) return w.phong(e.detail.rm); if(n && n.on) return n.can3d('Phần này', e.detail.rm); want = { rm: e.detail.rm }; if(in3d()) go3d(); else open(); }); /* bảng Luyện thêm mở thẳng một phòng: Nhà hàng, Phòng khám, The Long Shower… */
+  window.addEventListener('i8:play3d', function(e){ var n = window.I8_NHE; if(n && n.on) return n.can3d('Trò này', null, e.detail.id); var w = window.I8_WORLD; if(w && w.web && w.web() && w.no3() && window.I8_WEB) return I8_WEB.hoi(null, e.detail.id); play3d(e.detail.id); });
   function open(){
     document.body.classList.remove('dsb-open'); if(window.I8_WORLD && I8_WORLD.no3()){ if(location.hash !== '#room') location.hash = '#room'; return; } /* bản nhẹ: js/world-boot.js lo màn hình chính */
     if(location.hash !== '#room'){ location.hash = '#room'; return; }
@@ -199,7 +199,7 @@
         shop: function(id, kind){ stage(kind || 'skin', id); }, onHood: function(i){ O.setHood(i); },
         onSkin: function(id){ O.wear(id); } });
       go3d();
-    }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); var w = window.I8_WORLD; if(w) w.fail(); alertBox(w ? 'Máy chưa mở được thế giới 3D nên vào bản nhẹ nhé. Muốn thử lại thì vào Thêm, bấm "Đổi sang bản 3D".' : 'Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
+    }).catch(function(e){ console.warn(e); document.documentElement.classList.remove('c3d-on'); var w = window.I8_WORLD; if(w) w.fail(); alertBox(w ? 'Máy chưa mở được cảnh 3D nên em dùng bản web nhé. Muốn thử lại thì bấm "Sang bản 3D" trong menu.' : 'Chưa mở được phòng 3D. Em kiểm tra mạng rồi bấm "Vào phòng" lại nhé.'); }).then(function(){ busy = false; wait0.hidden = true; });
   }
   /* gửi ảnh chân dung nhỏ của em (khoảng 5 KB) để bảng xếp hạng hiện đúng mặt; chỉ gửi khi em đổi đồ hoặc đổi mặt */
   function portrait(au, c, s){
