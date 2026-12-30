@@ -427,6 +427,7 @@
       var at = new Date(x.at).getTime() || 0, fresh = now - at < STALE;
       var live = fresh && (x.status === 'focus' || x.status === 'break');
       var rem = x.end ? (x.end - now) / 1000 : x.left;
+      var la = live && window.I8_LINE && I8_LINE.last && I8_LINE.last(id); if(la && !la.on && la.t >= at - 65000) live = false; // sổ có mặt báo em đã ra
       if(live && x.end && rem < -60) live = false; // hết giờ lâu rồi mà không thấy báo lại
       if(live || now - at < 3 * 3600 * 1000) list.push({ id: id, name: nameFor(id, x), status: live ? x.status : 'off', rem: rem, paused: !x.end, at: at, lk: x.lk, em: x.em, act: x.act, ou: x.ou, hc: x.hc, pt: x.pt, pos: x.pos, xd: x.xd, xa: x.xa, xw: x.xw, xl: x.xl, nw: x.nw, xm: x.xm, lv: x.lv, ach: x.ach });
     });

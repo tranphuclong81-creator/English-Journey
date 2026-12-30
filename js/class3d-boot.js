@@ -51,7 +51,15 @@
     function conn(v){ if(hot && !v) coldAt = Date.now(); hot = v; tell(); fire(); }
     function send(q){ var t; return Promise.race([Promise.resolve(real.presence(q)), new Promise(function(ok){ t = setTimeout(ok, 4000); })]).then(function(){ clearTimeout(t); }, function(e){ clearTimeout(t); err(e); throw e; }); }
     function pid(){ return myReal || 'db:' + uid + ':' + tab; }
-    function fresh(r){ return r.x.v === 1 && r.s && Date.now() - r.t < (r.s.aw ? 150000 : 70000); }
+    /* 31/12/2026: tin này gửi lúc nào, tính theo giờ GHI TRONG TIN chứ không theo lúc nhận. Mở web lên là máy nhận bản lưu cũ rồi mới tới sổ mới (máy vừa ngủ dậy cũng vậy):
+       tính theo lúc nhận thì ai từng ghé từ lần trước tới giờ đều hoá "vừa vào". Máy nào đồng hồ lệch thì đợi hai tin liền nhau cùng một độ lệch mới tin là đang sống. g là sổ nhớ của máy đó */
+    function when(g, t, now){
+      t = +t || 0; var L = now - t; if(t === g.xt) return g.at;
+      if(g.xt && t > g.xt && Math.abs(L) > 5000 && Math.abs(L - g.L) < 6000 && now - g.now > 1500) g.k = L; else if(g.k !== undefined && L < g.k - 6000) g.k = undefined;
+      g.xt = t; g.L = L; g.now = now; return g.at = g.k !== undefined ? Math.min(now, t + g.k) : L < -5000 ? 0 : Math.min(now, t);
+    }
+    /* đang xem web thì 12 giây báo một lần, quá 45 giây không thấy là đã ra; rời tab (aw) thì máy hay bị ngủ nên chờ 100 giây, nhưng không đếm là đang online */
+    function fresh(r){ return r.x.v === 1 && r.s && Date.now() - r.t < (r.s.aw ? 100000 : 45000); }
     /* mọi người đang có mặt, gộp hai đường; ai có ở phòng chung thì lấy tin phòng chung vì nhanh hơn */
     function people(){
       var cut = bad(), out = [], ids = {}, me = false, k, r;
@@ -75,7 +83,7 @@
       var now = Date.now(), ch = false; got2 = true; if(!uid) return;
       snap.docs.forEach(function(d){
         var x = d.data() || {}, r = P2[d.id], v = x.t + '|' + x.tab, old = r && r.s; if(d.id === uid && x.tab === tab) return;
-        if(!r) r = P2[d.id] = { id: d.id, t: Math.min(now, +x.t || 0), Q: [], D: 1100 }; else if(r.v === v) return; else r.t = now;
+        if(!r) r = P2[d.id] = { id: d.id, g: {}, Q: [], D: 1100 }; else if(r.v === v) return; if(r.tab !== x.tab){ r.tab = x.tab; r.g = {}; } r.t = when(r.g, x.t, now);
         r.v = v; r.x = x; r.s = x.s && typeof x.s === 'object' ? x.s : null; ch = true; if(!r.s){ r.o = null; return; }
         var L = Array.isArray(x.tr) ? x.tr.filter(function(q){ return Array.isArray(q) && isFinite(q[0]); }).slice(-60) : [];
         if(!old || old.r !== r.s.r || old.z !== r.s.z || r.pid !== x.pid || !L.length){ r.Q = []; r.at = null; if(old && old.r !== r.s.r || r.pid !== x.pid) r.off = undefined; }
@@ -94,9 +102,11 @@
       if(!b && !helps() || full.v !== 1){ if(wrote) put2({ v: 0, pid: pid(), tab: tab, t: now }); lastJ = ''; TR = []; return; }
       var s = JSON.parse(JSON.stringify(full)), p = JSON.stringify([s.p, s.y]), j; delete s.c; j = JSON.stringify(Object.assign({}, s, { p: 0, w: 0, y: 0 }));
       /* cùng tài khoản đang mở ở máy khác và máy kia vừa ghi: máy đứng yên thì nhường */
-      if(j === lastJ && p === lastP && (el < 25000 || o && now - o.t < 30000)) return; if(el < (j !== lastJ ? Math.max(DU && DU.got ? 1500 : 600, gap * .6) : pace(b))) return; /* đang PK bằng đường riêng thì đường chung nhường bớt lượt ghi */
+      if(j === lastJ && p === lastP && (el < (document.hidden ? 25000 : 12000) || o && now - o.t < 15000)) return; if(el < (j !== lastJ ? Math.max(DU && DU.got ? 1500 : 600, gap * .6) : pace(b))) return; /* đang PK bằng đường riêng thì đường chung nhường bớt lượt ghi */
       lastJ = j; lastP = p; put2({ v: 1, pid: pid(), tab: tab, nr: b && !document.hidden ? 1 : 0, t: now, s: s, tr: TR.splice(0) });
     }, 200);
+    /* lúc đóng trang thì không kịp ghi gì nữa (đo 31/12: 17 trên 17 máy). Ngay khi trang vừa khuất là báo liền, không đợi lượt */
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ if(full.aw){ full = Object.assign({}, full); delete full.aw; lastJ = ''; } return; } if(!wrote || !col || !uid || full.v !== 1) return; full = Object.assign({}, full, { aw: 1 }); var s = JSON.parse(JSON.stringify(full)); delete s.c; lastJ = ''; put2({ v: 1, pid: pid(), tab: tab, nr: 0, t: Date.now(), s: s, tr: [] }); });
     if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
       if(!a || !a.db || !a.myId) return; uid = String(a.myId); a2 = a.db; try{ col = a.db.collection('here'); col.onSnapshot(hear, function(e){ why = 'so:' + String(e && e.code || 'loi').slice(0, 30); got2 = false; col = null; tell(); }); }catch(e){ col = null; }
     }, none);
@@ -130,7 +140,7 @@
       close: function(id){ var u = DU; if(!u || id && u.id !== id) return; DU = null; if(u.off) try{ u.off(); }catch(e){} }
     };
     return {
-      duel: duel,
+      duel: duel, when: when, last: function(id){ var r = P2[id]; return r ? { t: r.t, on: !!fresh(r) && !r.s.aw } : null; },
       diag: function(){ return { s: dead ? 'dead' : !real ? 'wait' : hot ? 'on' : 'off', m: got2 ? 1 : 0, n: cnt, e: why }; },
       presence: function(q){
         if(!q) q = { v: 0 }; var k, m = {}; for(k in full) m[k] = full[k]; for(k in q) if(q[k] === null) delete m[k]; else if(q[k] !== undefined) m[k] = q[k]; else delete q[k]; full = m;
@@ -285,7 +295,7 @@
     var who = {}, tk = {}, L = r && r.peers || [];
     L.forEach(function(p){
       if(p.sameTab){ myPeer = p.peer; return; } var s = p.presence, e = s && s.e; if(!s || s.v !== 1 || p.kind === 'agent') return;
-      if(!p.isMe){ who[p.by || s.u || p.peer] = String(s.n || 'Bạn mới').slice(0, 40); if(!s.o && s.t) tk[p.by || s.u || p.peer] = ['', 'ielts', 'gt', 'g9'][s.t | 0]; }
+      if(!p.isMe && !s.aw){ who[p.by || s.u || p.peer] = String(s.n || 'Bạn mới').slice(0, 40); if(!s.o && s.t) tk[p.by || s.u || p.peer] = ['', 'ielts', 'gt', 'g9'][s.t | 0]; }
       if(!e || typeof e.n !== 'number') return; var was = evs[p.peer]; evs[p.peer] = e.n;
       if(was !== undefined && was !== e.n && myPeer && e.to === myPeer && !in3d() && /^(invite|wave|five)$/.test(e.k)) hello(String(s.n || 'Một bạn').slice(0, 40), e.k === 'invite');
     });
