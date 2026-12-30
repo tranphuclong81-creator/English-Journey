@@ -43,7 +43,7 @@
   var LINE = window.I8_LINE = (function(){
     if(!window.claude || !claude.use) return null;
     var real = null, dead = false, hot = false, coldAt = Date.now(), mine = {}, full = {}, F = [], C = [], none = function(){}, why = '', cnt = 0, was = null, realP = [], myReal = '';
-    var col = null, uid = '', tab = Math.random().toString(36).slice(2, 8), P2 = {}, got2 = false, TR = [], busy2 = false, wrote = false, lastW = 0, lastJ = '', lastP = '', gap = 1000, hold = 0, fT = 0;
+    var col = null, uid = '', tab = Math.random().toString(36).slice(2, 8), P2 = {}, got2 = false, TR = [], busy2 = false, a2 = null, wrote = false, lastW = 0, lastJ = '', lastP = '', gap = 1000, hold = 0, fT = 0;
     function err(e){ if(e) why = String(e.code || e.message || e).slice(0, 40); if(e && /^(revoked|not_granted|capability_|transform_)/.test(String(e.code || ''))){ dead = true; hot = false; coldAt = 0; tell(); } }
     function bad(){ return dead || !hot && Date.now() - coldAt > 5000; }
     function linked(){ return hot && !dead || bad() && got2; }
@@ -94,13 +94,43 @@
       if(!b && !helps() || full.v !== 1){ if(wrote) put2({ v: 0, pid: pid(), tab: tab, t: now }); lastJ = ''; TR = []; return; }
       var s = JSON.parse(JSON.stringify(full)), p = JSON.stringify([s.p, s.y]), j; delete s.c; j = JSON.stringify(Object.assign({}, s, { p: 0, w: 0, y: 0 }));
       /* cùng tài khoản đang mở ở máy khác và máy kia vừa ghi: máy đứng yên thì nhường */
-      if(j === lastJ && p === lastP && (el < 25000 || o && now - o.t < 30000)) return; if(el < (j !== lastJ ? Math.max(600, gap * .6) : pace(b))) return;
+      if(j === lastJ && p === lastP && (el < 25000 || o && now - o.t < 30000)) return; if(el < (j !== lastJ ? Math.max(DU && DU.got ? 1500 : 600, gap * .6) : pace(b))) return; /* đang PK bằng đường riêng thì đường chung nhường bớt lượt ghi */
       lastJ = j; lastP = p; put2({ v: 1, pid: pid(), tab: tab, nr: b && !document.hidden ? 1 : 0, t: now, s: s, tr: TR.splice(0) });
     }, 200);
     if(window.CLS_AUTH) window.CLS_AUTH.then(function(a){
-      if(!a || !a.db || !a.myId) return; uid = String(a.myId); try{ col = a.db.collection('here'); col.onSnapshot(hear, function(e){ why = 'so:' + String(e && e.code || 'loi').slice(0, 30); got2 = false; col = null; tell(); }); }catch(e){ col = null; }
+      if(!a || !a.db || !a.myId) return; uid = String(a.myId); a2 = a.db; try{ col = a.db.collection('here'); col.onSnapshot(hear, function(e){ why = 'so:' + String(e && e.code || 'loi').slice(0, 30); got2 = false; col = null; tell(); }); }catch(e){ col = null; }
     }, none);
+    /* ---- đường tin riêng cho trận PK (30/12/2026) ----
+       Phần lớn máy học sinh không được cấp phòng chung nên lời nhắn PK phải đi nhờ sổ 'here', gửi chung với chỗ đứng của cả lớp: chậm và hay phải đợi lượt.
+       Giờ mỗi em có một ô riêng 'duel/{id của em}' (ghi đè, không đầy kho). Có tin là ghi ngay, bạn kia nghe đúng ô đó. Luồng nghe bị đứt thì tự hỏi lại (hurry).
+       Mỗi tin kèm giờ máy mình để hai máy tính được đồng hồ lệch nhau bao nhiêu, nhờ vậy cùng mở đáp án một lúc. Lời nhắn vẫn gửi song song qua đường cũ để dự phòng và cho người xem. */
+    var DU = null;
+    function duIn(u, x){
+      if(DU !== u || !x || x.id !== u.id || x.to !== uid || !(x.n > u.last)) return; var now = Date.now(); u.last = x.n; u.at = now; u.got = 1;
+      if(typeof x.c === 'number') u.d = Math.min(u.d, now - x.c); if(typeof x.d === 'number') u.od = Math.min(u.od, x.d);
+      if(x.q && typeof x.q === 'object') try{ u.f(x.q); }catch(e){ console.error(e); }
+    }
+    function duPut(){
+      var u = DU; if(!u || u.busy || !u.q || !a2 || Date.now() < u.wait) return; u.busy = true; u.dirty = false; u.sent = Date.now(); var t, x = { id: u.id, to: u.op, n: ++u.n, c: Date.now(), q: u.q }; if(u.d < 1e11) x.d = u.d;
+      Promise.race([Promise.resolve(a2.collection('duel').doc(uid).set(x)), new Promise(function(ok, no){ t = setTimeout(function(){ no({ code: 'cham' }); }, 5000); })]).then(function(){ clearTimeout(t); u.busy = false; u.bad = 0; if(u.dirty) duPut(); }, function(e){ clearTimeout(t); u.busy = false; u.dirty = true; u.bad++; u.wait = Date.now() + Math.min(3000, 250 * u.bad); why = 'pk:' + String(e && e.code || 'loi').slice(0, 30); });
+    }
+    function duSub(u){ try{ u.off = a2.collection('duel').doc(u.op).onSnapshot(function(s){ duIn(u, s && s.exists !== false && s.data()); }, function(){ u.off = null; u.dead = Date.now(); }); }catch(e){ u.off = null; u.dead = Date.now(); } }
+    function duAsk(u, ms){ var now = Date.now(); if(u.poll || now - Math.max(u.at, u.asked) < ms) return; u.poll = true; u.asked = now; Promise.resolve(a2.collection('duel').doc(u.op).get()).then(function(s){ u.poll = false; duIn(u, s && s.exists !== false && s.data()); }, function(){ u.poll = false; }); }
+    setInterval(function(){ var u = DU, now = Date.now(); if(!u || !a2) return; if(u.dirty) duPut(); else if(u.q && now - u.sent > 7000) duPut(); if(!u.off && now - u.dead > 3000){ u.dead = now; duSub(u); } duAsk(u, now < u.gap ? 1100 : 5000); }, 200);
+    var duel = {
+      ok: function(){ return !!(a2 && uid); },
+      /* mở đường tới bạn có id là op cho trận id. f nhận từng lời nhắn của bạn */
+      open: function(id, op, f){ if(!a2 || !uid || !op || op === uid) return false; if(DU && DU.id === id && DU.op === op){ DU.f = f; return true; } duel.close(); DU = { id: id, op: op, f: f, q: null, n: Date.now(), last: 0, at: 0, got: 0, d: 1e12, od: 1e12, sent: 0, busy: false, dirty: false, bad: 0, wait: 0, off: null, dead: 0, poll: false, asked: Date.now(), gap: 0 }; duSub(DU); return true; },
+      say: function(id, q){ if(DU && DU.id === id){ DU.q = q; DU.dirty = true; duPut(); } },
+      /* đang chờ bạn: hỏi lại dày hơn trong giây lát */
+      hurry: function(){ if(DU) DU.gap = Date.now() + 1500; },
+      heard: function(id){ return DU && DU.id === id ? DU.at : 0; },
+      /* đồng hồ máy bạn trừ đồng hồ máy mình, tính bằng mili giây; chưa biết thì null */
+      clock: function(id){ return DU && DU.id === id && DU.d < 1e11 && DU.od < 1e11 ? (DU.od - DU.d) / 2 : null; },
+      close: function(id){ var u = DU; if(!u || id && u.id !== id) return; DU = null; if(u.off) try{ u.off(); }catch(e){} }
+    };
     return {
+      duel: duel,
       diag: function(){ return { s: dead ? 'dead' : !real ? 'wait' : hot ? 'on' : 'off', m: got2 ? 1 : 0, n: cnt, e: why }; },
       presence: function(q){
         if(!q) q = { v: 0 }; var k, m = {}; for(k in full) m[k] = full[k]; for(k in q) if(q[k] === null) delete m[k]; else if(q[k] !== undefined) m[k] = q[k]; else delete q[k]; full = m;
