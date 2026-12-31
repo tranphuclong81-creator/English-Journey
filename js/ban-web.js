@@ -33,7 +33,7 @@ function menu(){
   function o(q, on){ return { k: q.k, n: q.n, d: q.ic, f: q.f || function(){ W.phong(q.rm); }, c3: q.rm != null && !q.f, soon: q.soon, s: q.s, c: q.c }; }
   var voc = { k: 'words', n: 'Sổ từ vựng', d: IC.voc, f: toi('#words'), h: /^words/, so: D || '' };
   if(k === 'ielts') G.push(['Học', [{ k: 'home', n: 'Lộ trình tuần', d: IC.week, f: toi(W.home()), h: /^week-/ }, { k: 'prac', n: 'Luyện thêm', d: IC.prac, f: function(){ if(window.I8_KHO) I8_KHO.list('#'); }, kho: 1 }, voc, { k: 'docs', n: 'Thư viện', d: IC.lib, f: toi('#docs'), h: /^docs/ }]]);
-  else if(k === 'gt') G.push(['Học', [{ k: 'home', n: 'Lộ trình tuần', d: IC.week, f: toi(W.home()), h: /^gt/ }, voc]], ['Tập nói', ['food', 'talk', 'film', 'rest', 'clinic'].map(function(z){ return X[z] && o(X[z]); }).filter(Boolean)]);
+  else if(k === 'gt') G.push(['Học', [{ k: 'home', n: 'Lộ trình tuần', d: IC.week, f: toi(W.home()), h: /^gt/ }, voc].concat(X.sol ? [{ k: 'sol', n: X.sol.n, d: X.sol.ic, c: X.sol.c, s: X.sol.s, f: function(){ W.sol(1); } }] : [])], ['Tập nói', ['food', 'talk', 'film', 'rest', 'clinic'].map(function(z){ return X[z] && o(X[z]); }).filter(Boolean)]);
   else G.push(['Học', [{ k: 'home', n: 'Trang chủ', d: IC.nha, f: toi(W.home()), h: /^g9/ }].concat(['g9g', 'lib', 'g9l', 'voc'].map(function(z){ return X[z] && o(X[z]); }).filter(Boolean))]);
   G.push(['Cùng cả lớp', [{ k: 'lop', n: 'Phòng học', d: IC.lop, f: function(){ W.phong(0); }, live: 1 }, { k: 'pk', n: 'Đấu PK', d: IC.pk, f: dauPk }, { k: 'chuong', n: 'Rung Chuông Vàng', d: IC.chuong, f: chuong }]]);
   if(own){
@@ -100,7 +100,7 @@ function veChu(){
   if(!own){ var t = el('section', 'webt-b webt-td'), ds = me.days || [], tg = ds.reduce(function(p, q){ return p + (+q || 0); }, 0), mx = Math.max.apply(null, ds.concat([1800])), ct = el('div', 'webt-ct'); t.append(el('h2', null, 'Tuần này của em'), el('p', null, 'Đã học ' + phut(tg) + (me.xp ? ', có ' + me.xp + ' XP' : ''))); ds.forEach(function(v, i){ var o = el('div'), b = el('i'); b.style.height = Math.max(4, Math.round((+v || 0) / mx * 52)) + 'px'; if(v > 0) b.className = 'co'; o.append(b, el('small', null, ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][i])); o.title = phut(+v || 0); ct.append(o); }); t.append(ct); ben.append(t); }
   noi.textContent = ''; var K = window.I8_KHO, g4 = el('div', 'webt-g4');
   if(k === 'ielts' && K){ noi.append(el('h2', null, 'Luyện thêm')); [['R', 'Reading', 'Đọc nhanh, đoán ý', IC.r, '#1f7a5c'], ['L', 'Listening', 'Nghe số, nghe tên, nghe bẫy', IC.l, '#c2571a'], ['w', 'Writing', 'Viết câu, viết body', IC.w, '#6a48c2'], ['s', 'Speaking', 'Name It, nói Part 2 và 3', IC.s, '#c02c5b']].forEach(function(z){ g4.append(o4(z[1], z[2], z[3], z[4], function(){ K.list(z[0]); })); }); noi.append(g4); }
-  if(k === 'gt'){ noi.append(el('h2', null, 'Tập nói như ngoài đời')); L.filter(function(q){ return q.c3; }).forEach(function(q){ g4.append(o4(q.n, q.s, q.d, q.c, q.f)); }); noi.append(g4); }
+  if(k === 'gt'){ noi.append(el('h2', null, 'Tập nói như ngoài đời')); L.filter(function(q){ return q.c3 || q.k === 'sol'; }).forEach(function(q){ g4.append(o4(q.n, q.s, q.d, q.c, q.f)); }); noi.append(g4); }
   noi.hidden = !noi.firstChild;
 }
 function o4(n, s, d, c, f){ var b = nut('webt-o', null, f), i = el('i'), x = el('span'); i.innerHTML = svg(d); b.style.setProperty('--c', c || '#b3141f'); x.append(el('b', null, n), el('small', null, s || '')); b.append(i, x); return b; }
